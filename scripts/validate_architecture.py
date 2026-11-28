@@ -400,9 +400,12 @@ def _validate_repositories(
 
 
 # MET-REGISTRY-001 (VIS-284-ARGV): the registry with its successor rows, through the one composition reader: the
-# canonical thirteen above, then EXPECTED_SUCCESSOR_REPOSITORIES, fifteen in all.
+# canonical thirteen above, then EXPECTED_SUCCESSOR_REPOSITORIES (R13, R14 and, from MET-017, R15 of kind product),
+# sixteen in all; the total is counted from the two maps, never typed.
 EXPECTED_SUCCESSOR_REPOSITORIES = {"research-lab": "mas-harness-research-lab",
-                                   "reference-lab": "mas-harness-reference-lab"}
+                                   "reference-lab": "mas-harness-reference-lab",
+                                   "frontend": "mas-harness-frontend"}
+EXPECTED_COMPOSED_COUNT = len(EXPECTED_REPOSITORIES) + len(EXPECTED_SUCCESSOR_REPOSITORIES)
 
 
 def _validate_composed_repositories(root: Path, repositories: dict[str, str]) -> None:
@@ -411,10 +414,11 @@ def _validate_composed_repositories(root: Path, repositories: dict[str, str]) ->
     except (OSError, ValueError) as exc:
         raise ArchitectureValidationError(f"cannot compose the repository registry: {exc}") from exc
     composed = {row["id"]: row["name"] for row in rows}
-    _require(len(rows) == len(composed) == 15, "the registry with its successor rows must hold exactly 15 unique records")
+    _require(len(rows) == len(composed) == EXPECTED_COMPOSED_COUNT,
+             f"the registry with its successor rows must hold exactly {EXPECTED_COMPOSED_COUNT} unique records")
     _require(
         composed == {**repositories, **EXPECTED_SUCCESSOR_REPOSITORIES},
-        "repository IDs and names differ from the canonical fifteen",
+        "repository IDs and names differ from the canonical rows and their successors",
     )
 
 

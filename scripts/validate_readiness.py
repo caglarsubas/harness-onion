@@ -691,8 +691,8 @@ def validate_architecture(validation: Validation) -> tuple[set[str], set[str]]:
         live_rows = ()
     live_names = {item["name"] for item in live_rows}
     validation.require(
-        EXPECTED_REPOSITORIES < live_names and len(live_names) == len(live_rows) == 15,
-        "repository registry with its successor rows must contain exactly 15 approved repositories",
+        EXPECTED_REPOSITORIES < live_names and len(live_names) == len(live_rows) == 16,
+        "repository registry with its successor rows must contain exactly 16 approved repositories",
     )
     try:
         successor_record = load_json(ROOT / SUCCESSOR_REGISTRY)
@@ -5399,7 +5399,9 @@ def validate_packets(
     # MET-007 (slot 288, MON-288-C2-RULE OQ-5): R14 mas-harness-reference-lab is registered without a task packet. The
     # exemption is exactly {"mas-harness-reference-lab"} and holds only while no packet names it; REF-ESTATE-001's
     # first packet removes it (C2-2's form), so that packet fails here until the exemption goes.
-    unpacketed_repositories = {"mas-harness-reference-lab"}
+    # MET-017 (slot 299): R15 mas-harness-frontend is registered the same way, without a harness-onion task packet; the
+    # first packet naming it as its repository removes its name here (C2-2's form). Its bootstrap PR is in R15 itself.
+    unpacketed_repositories = {"mas-harness-reference-lab", "mas-harness-frontend"}
     validation.require(
         not unpacketed_repositories & covered_repositories,
         "an exempted repository has a task packet: remove its exemption",

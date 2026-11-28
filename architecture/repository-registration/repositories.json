@@ -17,6 +17,15 @@
       "kind": "meta",
       "dependsOn": [],
       "releaseSet": "EXCLUDED"
+    },
+    {
+      "id": "frontend",
+      "name": "mas-harness-frontend",
+      "kind": "product",
+      "dependsOn": [
+        "contracts",
+        "sdks"
+      ]
     }
   ]
 }

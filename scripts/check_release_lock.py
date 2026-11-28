@@ -26,6 +26,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SCHEMA_PATH = ROOT / "schemas/release-set.schema.json"
 POLICY_PATH = ROOT / "release/evidence-policy.yaml"
 REGISTRY_PATH = ROOT / "architecture/repositories.yaml"
+PROVIDERS_PATH = ROOT / "architecture/providers.yaml"  # MET-017 (option (c)): the provider catalogue's module owners
 REGISTRATION_ROOT = ROOT  # MET-REGISTRY-001: the root the composition reader reads (VIS-284-LPORACLE)
 
 COMPONENT_AXES = ["SOURCE", "CI", "MERGE", "ARTIFACT", "SIGNATURE"]
@@ -153,6 +154,34 @@ def registry_with_successors() -> tuple[dict[str, Any], ...]:
         raise ReleaseLockError(f"cannot compose the repository registry: {exc}") from exc
 
 
+def successor_products_not_expected(repositories: tuple[dict[str, Any], ...]) -> tuple[str, ...]:
+    """MET-017 (option (c); the owner's release-model answer "Inside, expected later"): a successor row of kind product
+    with no releaseSet member is in the release set, but a lock expects it only once a module row of the provider
+    catalogue (`modules` in architecture/providers.yaml) with at least one install unit has owner {type: REPOSITORY,
+    name: <the row's name>}. Returns the names of the successor product rows not yet expected, sorted; the registry's
+    own rows count as before. The catalogue is read only when such a row exists, and its read refuses when the
+    catalogue cannot be read (fail closed)."""
+    base = load_document(Path(REGISTRATION_ROOT) / "architecture/repositories.yaml")  # composed just before
+    base_ids = {row["id"] for row in base["repositories"]}
+    candidates = [row for row in repositories
+                  if row["id"] not in base_ids and row.get("kind") == "product" and "releaseSet" not in row]
+    if not candidates:
+        return ()
+    try:
+        modules = load_document(PROVIDERS_PATH).get("modules")
+    except ReleaseLockError as exc:
+        raise ReleaseLockError(f"the provider catalogue cannot be read: {exc}") from exc
+    if not isinstance(modules, list) or not all(isinstance(module, dict) for module in modules):
+        raise ReleaseLockError("the provider catalogue cannot be read: no list of module rows")
+    owners = {
+        module["owner"]["name"]
+        for module in modules
+        if isinstance(module.get("owner"), dict) and module["owner"].get("type") == "REPOSITORY"
+        and isinstance(module.get("installUnits"), list) and module["installUnits"]
+    }
+    return tuple(sorted(row["name"] for row in candidates if row["name"] not in owners))
+
+
 def sha256_reference(path: Path) -> str:
     digest = hashlib.sha256()
     try:
@@ -276,14 +305,19 @@ class ReleaseLockReport:
     target: str
     decision: str
     lock_digest: str
+    # MET-017 (option (c)): the successor product rows in the set but not yet expected in a lock, sorted.
+    successor_products_not_expected: tuple[str, ...] = ()
 
     def render(self) -> str:
-        return (
+        text = (
             "release lock validation passed: "
             f"kind={self.document_kind} repositories={self.repositories} "
             f"artifacts={self.artifacts} target={self.target} "
             f"decision={self.decision} digest={self.lock_digest}"
         )
+        if self.successor_products_not_expected:
+            text += " not-yet-expected=" + ",".join(self.successor_products_not_expected)
+        return text
 
 
 def validate_release_lock(path: Path) -> tuple[dict[str, Any], ReleaseLockReport]:
@@ -322,6 +356,7 @@ def validate_release_lock(path: Path) -> tuple[dict[str, Any], ReleaseLockReport
     for repository in repositories:  # MET-REGISTRY-001 condition 1: before every lock kind's return
         if repository.get("releaseSet") == "EXCLUDED" and repository.get("kind") != "meta":
             raise ReleaseLockError("releaseSet EXCLUDED on a product repository")
+    not_expected = successor_products_not_expected(repositories)  # MET-017 (option (c)): once, for every lock kind
     if document["documentKind"] == "INERT_LOCK":
         expected_blockers = ["NO_PRODUCT_RELEASES_PUBLISHED"]
         if document["promotion"]["blockers"] != expected_blockers:
@@ -333,12 +368,13 @@ def validate_release_lock(path: Path) -> tuple[dict[str, Any], ReleaseLockReport
             target=target,
             decision=decision,
             lock_digest=sha256_reference(path),
+            successor_products_not_expected=not_expected,
         )
 
     expected_repositories = {  # the release-set repositories: the registry with its successor rows, minus EXCLUDED
-        repository["id"]: repository["name"]
+        repository["id"]: repository["name"]  # and minus the successor product rows not yet expected (option (c))
         for repository in repositories
-        if repository.get("releaseSet") != "EXCLUDED"
+        if repository.get("releaseSet") != "EXCLUDED" and repository["name"] not in not_expected
     }
     if len(expected_repositories) != 13:
         raise ReleaseLockError("repository registry no longer contains exactly 13 release-set repositories")
@@ -482,6 +518,7 @@ def validate_release_lock(path: Path) -> tuple[dict[str, Any], ReleaseLockReport
         target=target,
         decision=decision,
         lock_digest=sha256_reference(path),
+        successor_products_not_expected=not_expected,
     )
 
 
