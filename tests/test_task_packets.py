@@ -116,14 +116,13 @@ def test_catalog_covers_all_thirteen_repositories() -> None:
     assert len(registered_names) == 13
     # MET-REGISTRY-001: the packets cover the registry with its successor rows (R13 through the successor record).
     composed_names = {row["name"] for row in registry_rows(ROOT, _registry_safe_load)}  # VIS-284-LPORACLE
-    assert packet_repositories == composed_names - {"mas-harness-reference-lab", "mas-harness-frontend"}
+    assert packet_repositories == composed_names - {"mas-harness-reference-lab"}
     # MET-007 (slot 288): R14 mas-harness-reference-lab is registered without a packet, the only registered
     # repository without one; REF-ESTATE-001's first packet (the bundle v8 route) removes this exemption. The exempted
     # set is exactly R14's name and that name has no packet, so R14's first packet fails here until it removes the
     # exemption, which therefore expires on its own (C2-2).
-    # MET-017 (slot 299): R15 mas-harness-frontend is registered the same way, without a packet (C2-2 again).
-    assert composed_names - packet_repositories == {"mas-harness-reference-lab", "mas-harness-frontend"}
-    assert "mas-harness-reference-lab" not in packet_repositories and "mas-harness-frontend" not in packet_repositories
+    assert composed_names - packet_repositories == {"mas-harness-reference-lab"}
+    assert "mas-harness-reference-lab" not in packet_repositories
 
 
 def test_predecessor_graph_is_closed_acyclic_and_indexed_topologically() -> None:

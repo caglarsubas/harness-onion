@@ -21,14 +21,35 @@ Non-goals:
 
 ## Repository structure and exact tree
 
-This tree projects the current task-packet `allowedPaths`. No harness-onion packet names this repository yet, so
-the tree lists no root entry.
+This tree projects the current task-packet `allowedPaths`: those of UI-REPO-BOOTSTRAP-R15 (slot 299), the first
+packet naming this repository. LICENSE, the owner's initial commit, is no packet's path.
 
 ```text
 mas-harness-frontend/
+├── .gitignore
+├── README.md
+├── SECURITY.md
+├── NOTICE
+├── .node-version
+├── package.json
+├── ci/
+│   ├── verify-offline.sh
+│   ├── warm-source-isolation.sh
+│   ├── network_canary.py
+│   └── run_packet_argv.py
+├── tokens/
+│   └── source/
+├── tools/
+│   ├── token-export.mjs
+│   └── css-media.mjs
+├── packages/
+│   └── tokens/
+│       └── dist/
+└── tests/
+    └── tokens.test.mjs
 ```
 
-R15's own bootstrap PR (under "## PR packets") lays down its first files in R15 itself:
+That packet (under "## PR packets") lays down these first files in R15 itself, beside the owner's LICENSE:
 - `LICENSE` (the owner's initial commit 0bb2499e, kept byte for byte), `README.md`, `SECURITY.md`, `NOTICE`,
   `.gitignore`, `.node-version` (24.20.0) and `package.json` (private, type module, engines node 24.20.0, no
   dependencies);
@@ -140,12 +161,13 @@ checklist only (owner, 11-24). Nothing is copied from it.
 
 ## PR packets
 
-None in harness-onion yet. R15 is registered by MET-017 (kind product, with no releaseSet member) without a
-harness-onion packet; the first packet naming R15 as its repository removes all three registered-without-packet
-exemptions: tests/test_task_packets.py, tests/test_packet_declaration_consistency.py and scripts/validate_readiness.py.
+One harness-onion packet names R15 as its repository: `UI-REPO-BOOTSTRAP-R15` (slot 299). As the first, it
+removed the three registered-without-packet exemptions (tests/test_task_packets.py,
+tests/test_packet_declaration_consistency.py and scripts/validate_readiness.py). R15 is registered by MET-017 (kind
+product, with no releaseSet member).
 
-R15's own PRs, in R15's repository, in order:
-- UI-REPO-BOOTSTRAP-R15: a source-only shell from the exact owner-created commit
+R15's PRs, in R15's repository, in order:
+- UI-REPO-BOOTSTRAP-R15, the packet above: a source-only shell from the exact owner-created commit
   `0bb2499ee7081bd3ffd791012067fa8809c0d428`. It has:
   - exact Node 24.20.0 and no third-party dependency;
   - the token source and its export;

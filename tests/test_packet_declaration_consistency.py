@@ -77,8 +77,7 @@ def _assert_semantic_catalog_consistency(
     # MET-007 (slot 288, MON-288-C2-RULE OQ-2): R14 mas-harness-reference-lab has its plan page and no packet. The root
     # side's exemption is exactly {"mas-harness-reference-lab"} and holds only while that name owns no packet;
     # REF-ESTATE-001's first packet removes it (C2-2's form), so that packet fails here until the exemption goes.
-    # MET-017 (slot 299): R15 mas-harness-frontend joins it the same way, its plan page with no packet.
-    unpacketed = {"mas-harness-reference-lab", "mas-harness-frontend"}
+    unpacketed = {"mas-harness-reference-lab"}
     assert not unpacketed & set(physical_owners.values()), "an exempted repository owns a packet"
     assert set(root_sets) - unpacketed == set(physical_owners.values()), "repository membership differs"
 
