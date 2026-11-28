@@ -649,7 +649,7 @@ def test_br_tt_4_native_rows_and_frameworks_sources():
     natives = [r for r in data["outsideCatalogue"] if r["id"] in lp.NATIVE_ROWS]
     assert len(natives) == 2 and all(r["frameworks"] == [] and "frameworksSources" not in r for r in natives)
     assert all(d["frameworksSources"] for d in data["deployables"] if d["plannedLanguage"] != "UPSTREAM_OWN")
-    assert HEAD_SUMMARY["spans"] == 116
+    assert HEAD_SUMMARY["spans"] == 117
 
 
 def test_br_tt_5_the_v1_cases_change_as_appendix_c_states():

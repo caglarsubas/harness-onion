@@ -293,6 +293,22 @@ def validate_packet_ownership(packets: dict[str, dict[str, Any]]) -> list[str]:
         if (successor and packet.get("predecessors") == [successor.group(1)]
                 and packets.get(successor.group(1), {}).get("repository") == repository):
             descriptor_id = successor.group(1)
+        elif successor:
+            # MET-017 (slot 299): so does a chain of such letter successors in one repository, each step one
+            # letter whose predecessors are exactly the previous id (<P> plus an earlier letter, or <P>), ending at
+            # <P> (IND-BANK-003B -> IND-BANK-003A -> IND-BANK-003).
+            step, chain = packet, successor
+            while type(step.get("predecessors")) is list and len(step["predecessors"]) == 1:
+                previous = step["predecessors"][0]
+                if packets.get(previous, {}).get("repository") != repository:
+                    break
+                if previous == chain.group(1):
+                    descriptor_id = previous
+                    break
+                earlier = re.fullmatch(re.escape(chain.group(1)) + r"([A-Z])", previous)
+                if not earlier or earlier.group(1) >= chain.group(2):
+                    break
+                step, chain = packets[previous], re.fullmatch(r"(.*[0-9])([A-Z])", previous)
         descriptor_path = f"ci/targets/{descriptor_id.casefold()}.json"
         owns_makefile = "Makefile" in allowed_paths
         owns_descriptor = descriptor_path in allowed_paths

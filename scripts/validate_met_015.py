@@ -1218,12 +1218,12 @@ def validate() -> None:
             == record["validatorNormalizedSha256"], "execml grrt weights validator drift")
     paths = sorted((ROOT / "task-packets").glob("*.yaml"))
     old = set(record["baselinePackets"])
-    require(len(paths) == 323
-            and {path.stem for path in paths} == old | {NEW_PACKET, successor.NEW_PACKET} | set(PRODUCT_PACKETS),
-            "closed 323-packet catalog retaining the 322-packet checkpoint")
+    require(len(paths) == 326
+            and {path.stem for path in paths} == old | {NEW_PACKET, successor.NEW_PACKET, successor.successor.NEW_PACKET, *successor.successor.PRODUCT_PACKETS} | set(PRODUCT_PACKETS),
+            "closed 326-packet catalog retaining the 322-packet checkpoint")
     packets = {}
     for path in paths:
-        if path.stem == successor.NEW_PACKET:
+        if path.stem in (successor.NEW_PACKET, successor.successor.NEW_PACKET, *successor.successor.PRODUCT_PACKETS):
             continue
         raw = regular_bytes("task-packets/" + path.name)
         expected = (record["packetSha256"] if path.stem == NEW_PACKET
@@ -1264,4 +1264,4 @@ def validate() -> None:
 
 if __name__ == "__main__":
     validate()
-    print("Execml grrt weights valid: 323 current specifications at slot 297; 322-packet checkpoint and exact 320-packet predecessor; contract reviewed.")
+    print("Execml grrt weights valid: 326 current specifications at slot 297; 322-packet checkpoint and exact 320-packet predecessor; contract reviewed.")
