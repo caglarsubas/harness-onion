@@ -1,0 +1,58 @@
+{
+ "schemaVersion": "planeon.oracle-identity/v1",
+ "file": {
+  "path": "tests/test_met_017_oracle.py",
+  "sha256": "c0c6fb9a11b63096be372f423a6c10eadfaa3a25c72eea983721b519e97fc1cb"
+ },
+ "oracle": {
+  "agentId": "a7a2fb90dbcef2523",
+  "model": "claude-opus-5-5"
+ },
+ "operator": {
+  "role": "LANE_SESSION",
+  "agentId": "c025cfbb-67f5-4d79-aa43-4e9cc90cfc44",
+  "lane": "r00"
+ },
+ "author": {
+  "agentIds": [
+   "c025cfbb-67f5-4d79-aa43-4e9cc90cfc44"
+  ]
+ },
+ "briefSha256": "b2b4ef2b2e97274d4552213b5b6de5ff666639144f86fcb58e2ea23e15a126f8",
+ "candidateCommit": "503569bad4af70730ac730b7289681343611ce22",
+ "launched": "2026-11-28T19:26:44+08:00",
+ "finished": "2026-11-28T19:59:55+08:00",
+ "ruling": {
+  "decision": "KEEP",
+  "by": "LANE_MONITOR",
+  "ref": "ORC-R00-299-C3-IDENTITY-KEEP",
+  "date": "2026-11-28"
+ },
+ "disclosures": [
+  "bound inputs: exactly the D5a file c0c6fb9a11b63096be372f423a6c10eadfaa3a25c72eea983721b519e97fc1cb and the table b7a08d238e52ff174946449f3cf8f16e9b25222b91a91a9047e6f8faeaceea0e; this record binds no other digest: not the authority, the head, the YAML or the hunk-class record, which change when it is added",
+  "D5a (CONTRACT_299 r5 c3): this file's author is one fresh non-author agent (C26 category 1), launched once with the filled launch 2c66c34b on kit r1 (ORC-R00-299-C3-SLOT-A) and resumed once on the same kit with the resume message 3b106706 carrying the triage's author part 02a624ff and the hub's open-point-1 line (ORC-R00-299-C3-TRIAGE-RULED), after the hub's ruling on a fresh non-author triage (launch 508f336a; evidence part 5e9641ce); the author part was passed by path and digest, never opened by the operator; the author's changes file 4f744432 was filed by the operator after a privacy scan; its first file is kept by bytes outside the tree",
+  "the kit: brief b2b4ef2b on kit r1, one brief for the launch and the resume; CN fifteen files: CONTRACT_299.md (f714bd8c), HUB-268-ANSWERS.r0.md (178aa950), IND-BANK-003B.yaml (f57e7c0b), MET-017.masked.yaml (8e9952fe), MODEL-WEIGHTS-POLICY-001.class-r2.md (c737c133), MODEL-WEIGHTS-POLICY-001.step4-r2.md (9218f385), MODEL-WEIGHTS-POLICY-001A.note-268-r2.md (385bc34d), MODEL-WEIGHTS-POLICY-001A.note-269-r1.md (bfffe684), MODEL-WEIGHTS-POLICY-001A.note-270-r1.md (4525c181), O1-INPUTS.r0.md (6305baf4), R15-REPO-PLAN-TEXT.r3.md (459c93df), RELEASE-MODEL-R15-OPTIONS.r0.md (473c5286), SCOPE-299.r1.md (3a98d5bb), UI-REPO-BOOTSTRAP-R15.yaml (c495b43a), WEIGHTS-TRIGGER-TABLE.r0.md (7e71824a); line anchors read from c2 r4's head 441e96ca",
+  "the author is a fresh agent that authored nothing in c1..c2 r5 and ran only the kit's in-memory syntax check 25edeaaf and C18's static live-read scan 1e33cdec on its own file, no test run and no py_compile; its file a95813ad -> c0c6fb9a; its report: 51 tests, 47 parametrized cases, 0 asserts without a cite (the author's own count); its scan: test_met_017_oracle.py: live 0, names 1, era 19, other 0, git 0: PASS | LIVE-READ SCAN PASS: 1 file(s), 0 with live reads",
+  "author disclosure 1: run 1: its context carried an auto-injected memory index and account context; it used none of it",
+  "author disclosure 2: run 1: its first combined read of the three notes failed on a zsh separator after printing one note; it re-ran the read with a quoted separator",
+  "author disclosure 3: run 1: partial reading named in its report: SCOPE-299 r1 and lines 121-159 of the class note r2 unread; the two product YAMLs, the masked MET-017 YAML and the options paper read through cut at 260-600 characters",
+  "author disclosure 4: run 1: reads beyond the brief's read list named in its report: one test reads every PACKET_FILES path and one every BASE_FILES path through reviewed_bytes to build byte mutations; one test names six changed files as keys only, never read",
+  "author disclosure 5: run 1: four expected values resting on inference and one construction risk (shapes CN does not state), each named in its report; six BEYOND items, kept as the author's BEYOND list by the hub's ruling",
+  "author disclosure 6: run 2: the memory index and account context were present again; it used none",
+  "author disclosure 7: run 2: it read in full the texts it had left unread or read cut, as the resume's condition a asked; 5 parts were written before their owning text was read in full, values unchanged on re-read",
+  "author disclosure 8: run 2: it changed 7 functions (14 nodes), added and removed none; triage nodes 1-4 changed; inference (ii) fixed, (i), (iii) and (iv) kept, each with a cite; every change listed old to new with its cite in its changes file",
+  "author disclosure 9: run 2: slips named in its report: one message held four Edits, against the one-call rule; two cite line numbers corrected",
+  "author disclosure 10: all runs: asserts without a cite 0 by its own count; the six catalog strings 0; expected values found only in a fixture: none known",
+  "operator note 1: the operator checked each file by hash, line count and tool output only (never decoded or printed): not a link; the kit's syntax check and C18 scan as the author gave them; the six catalog strings 0",
+  "operator note 2: candidate run 1 on the c3 candidate at c2 r4 with the first file failed 4 of 90; a fresh non-author triage (ORC-R00-299-C3-RUN1-ROUTE; ORC-R00-299-C3-TRIAGE-SLOT-A) classed them CONSTRUCTION 4, CANDIDATE-DEFECT 0, CN-AMBIGUOUS 0; the hub accepted all four (ORC-R00-299-C3-TRIAGE-RULED) and raised open point 1 (six #269 refusal tests likely vacuous), carried to the resume as the hub's line; after the resume all 90 pass, the six among them",
+  "operator note 3: the first file is kept by bytes outside the tree; this file was placed by hash on a fresh clone of c2 r4 (the first clone keeps the first file as evidence); the measured rows were placed after the sweep and the authority re-derived by the c3 steps",
+  "operator note 4: c2 r5 503569ba (ORC-R00-299-AB-RULED (2)) is c2 r4 with tests/test_sector_catalog.py's frozen catalogue readers gaining scripts/check_release_lock.py and its test (+2 lines), the head, the authority and the hunk record re-derived; the D5a file, the table, the CN texts and the kit are unchanged; candidate run 1 and the sweep ran on c3 at c2 r4, and a D5a sweep on c3 r2 follows",
+  "operator note 5: the KEEP ruling (ORC-R00-299-AB-RULED (1); ref ORC-R00-299-C3-IDENTITY-KEEP, 2026-11-28): the D5a file c0c6fb9a passed 90/90 after its 4 of 4 CONSTRUCTION triage, and the table is b7a08d23",
+  "operator note 6: the hub's note (ORC-R00-299-C3-RUN2-OK): CN never names the derivation code, and the test takes it as the code containing \"DERIV\", from C-6's word. The 5 read-cut parts are recorded as slips that changed no value.",
+  "author run 1 (the first file, from the filled launch on kit r1 (ORC-R00-299-C3-SLOT-A)): 2026-11-28T19:26:44+08:00 to 2026-11-28T19:36:34+08:00, 32 tool calls; its file after the run a95813ad",
+  "author run 2 (this file, resumed once on kit r1 with the triage's author part and the hub's open-point-1 line (ORC-R00-299-C3-TRIAGE-RULED)): 2026-11-28T19:55:23+08:00 to 2026-11-28T19:59:55+08:00, 29 tool calls; its file after the run c0c6fb9a",
+  "the D5a file's runs, by the operator on the hub's words, node counts only: candidate run 1 on the c3 candidate at c2 r4 (f3cdeb3a, tree 50944cff) with the first file: 86 passed, 4 failed of 90 (summary 540c7e8c; STOP, triaged by a non-author); the c3 sweep on a fresh clone of c2 r4 with this file: 90 passed of 90, then the head test: 224 passed of 224 (summary 26d31a83)",
+  "the table is main's with both rows measured at c3 from the c3 sweep by 292's rule (round(S, 1), overhead 0.0): the head test 26.1 and this D5a file 12.3 (227 entries)",
+  "at run time the file reads repository files only through the head's era reader reviewed_bytes (C18) and runs the head's own checks; ruled KEEP by the lane monitor (ORC-R00-299-C3-IDENTITY-KEEP)"
+ ]
+}

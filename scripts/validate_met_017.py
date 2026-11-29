@@ -25,7 +25,7 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parents[1]
 AUTHORITY_PATH = "architecture/bank-weights-r15-authority.json"
-AUTHORITY_SHA256 = "2aec87c7289688902a4d1ffbde13e747707145079f7787c92eda279593a0ce37"
+AUTHORITY_SHA256 = "bd3a0c864319df11d7d1ab82cb27e89c5e0f6ac61be6850ef1cab25e95858523"
 VALIDATOR_PATH = "scripts/validate_met_017.py"
 BASE_COMMIT = "a56c26167f4e9d433870971f57c836c24eefbb42"
 NEW_PACKET = "MET-017"
@@ -543,7 +543,7 @@ ERA_SHA256 = MappingProxyType({
     "architecture/review-briefs/REVIEW_BRIEF_PACKET.md": "6dcff68d7e6b01823f1740063e94910edcc159a71a6ee803f1b66c62fd06e274",
     "architecture/review-record/briefs.json": "4010b9e47a89f069346a9106d358db4276bf2bad780e80aaeef73c2a90e97956",
     "ci/chain_checkpoint.py": "8c8789073698f4e7441b6fda6e7fae8675ad9e8cdd3b30c1a4471809fdc874a0",
-    "docs/MASTER_DEVELOPMENT_PLAN.md": "0325d7b6fc0da1967823178a172a97faa8c55ef9da6614ec6b93c0dc25dbc955",
+    "docs/MASTER_DEVELOPMENT_PLAN.md": "2537d258c144b9f1a7cce78f5e6a96463c1ff0027906c82b4a0a1bf606fd0dd3",
     "docs/adr/0001-repository-boundaries.md": "657a6610c87655796b776f4ca76a491a896bc63c1d951f4677531d3401ce255c",
     "docs/repositories/04-mas-harness-control-plane.md": "05373b78bc9215721d5b342807767ec22e43ec6e6f2feb5b6ad2481a1e6ac7f8",
     "docs/repositories/15-mas-harness-frontend.md": "20bfc8c92c8c379e033ff6b79a47da5649e6eec4015b8fd48fc013dbbaf61052",
