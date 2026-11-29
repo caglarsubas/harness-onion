@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "harness.planeon.ai/repository-registration-rule/v1",
+  "packet": "MET-017",
+  "extends": [
+    {
+      "path": "architecture/repository-registration/rule-288.json",
+      "sha256": "413c6e798ba749d7ce46f6bfa30e8af2c1cda5347f94d9afca083a1e036a2e44",
+      "clause": "allowedNames from slot 288"
+    },
+    {
+      "path": "scripts/repository_registration_288.py",
+      "sha256": "6aff2571fa8db90c52d26124d74289021877f6347fe6f60bdf5f9348b1fb5d4f",
+      "clause": "R8 clause 2 from slot 288"
+    },
+    {
+      "path": "scripts/repository_registration_299.py",
+      "sha256": "13408289a61d3b39223e17e8788c2621ad8e9ad80f24521195de34ead40eb69d",
+      "clause": "R8 clause 2 from slot 299"
+    }
+  ],
+  "allowedNames": [
+    {
+      "fromSlot": 299,
+      "add": [
+        "mas-harness-frontend"
+      ]
+    }
+  ],
+  "refusedName": "Harness-Engineering",
+  "kindNote": [
+    "R15 mas-harness-frontend is kind product in its row of the successor registry record, and its",
+    "bootstrap packet (UI-REPO-BOOTSTRAP-R15, slot 299) is a product packet; allowedNames reads only the",
+    "name (VIS-284)."
+  ]
+}

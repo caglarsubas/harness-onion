@@ -158,7 +158,7 @@ EXPECTED_BASE_SOURCES = {
     "harness-onion-raster",
 }
 
-EXPECTED_PACKET_COUNT = 323
+EXPECTED_PACKET_COUNT = 326
 EXPECTED_REUSE_PATH_COUNT = 5107
 LIVE_CAMPAIGN_PACKET_IDS = {
     "CONF-A1-001",
@@ -691,8 +691,8 @@ def validate_architecture(validation: Validation) -> tuple[set[str], set[str]]:
         live_rows = ()
     live_names = {item["name"] for item in live_rows}
     validation.require(
-        EXPECTED_REPOSITORIES < live_names and len(live_names) == len(live_rows) == 15,
-        "repository registry with its successor rows must contain exactly 15 approved repositories",
+        EXPECTED_REPOSITORIES < live_names and len(live_names) == len(live_rows) == 16,
+        "repository registry with its successor rows must contain exactly 16 approved repositories",
     )
     try:
         successor_record = load_json(ROOT / SUCCESSOR_REGISTRY)
@@ -5279,6 +5279,12 @@ def validate_packets(
                             for path in packets["MET-016"]["allowedPaths"]
                             if path in authority_owner or path.startswith(("architecture/", "scripts/"))})
     authority_owner["task-packets/MET-016.yaml"] = "MET-016"
+    authority_owner.update({path: "MET-017"
+                            for path in packets["MET-017"]["allowedPaths"]
+                            if path in authority_owner or path.startswith(("architecture/", "scripts/"))})
+    authority_owner["task-packets/MET-017.yaml"] = "MET-017"
+    authority_owner["task-packets/IND-BANK-003B.yaml"] = "MET-017"
+    authority_owner["task-packets/UI-REPO-BOOTSTRAP-R15.yaml"] = "MET-017"
     authority_owner["task-packets/EXEC-ML-ADOPT-PINS-001.yaml"] = "MET-015"
     authority_owner["task-packets/MODEL-ADOPT-PINS-001.yaml"] = "MET-012"
     authority_owner["task-packets/IND-BANK-003A.yaml"] = "MET-012"

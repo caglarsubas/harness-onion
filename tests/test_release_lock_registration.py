@@ -27,6 +27,10 @@ SCHEMA_PIN = {"path": "architecture/repository-registration/repositories.schema.
               "sha256": json.loads(SUCCESSOR_PATH.read_text(encoding="utf-8"))["schema"]["sha256"]}
 R13_ROW = {"id": "research-lab", "name": "mas-harness-research-lab", "kind": "meta", "dependsOn": [], "releaseSet": "EXCLUDED"}
 R14_ROW = {"id": "reference-lab", "name": "mas-harness-reference-lab", "kind": "meta", "dependsOn": [], "releaseSet": "EXCLUDED"}
+# MET-017: R15, kind product, with no releaseSet member: in the set, expected in a lock only once the provider
+# catalogue names it as a module owner with an install unit (option (c), check_release_lock.py).
+R15_ROW = {"id": "frontend", "name": "mas-harness-frontend", "kind": "product", "dependsOn": ["contracts", "sdks"]}
+SUCCESSOR_ROWS = [R13_ROW, R14_ROW, R15_ROW]
 
 
 def _load_module(name: str, path: Path):
@@ -78,7 +82,7 @@ def test_excluded_release_set_is_refused_on_a_product_repository(monkeypatch, tm
 
 def test_excluded_release_set_is_admitted_on_the_meta_repository(tmp_path: Path) -> None:
     rows = CHECKER.registry_with_successors()
-    assert len(rows) == 15
+    assert len(rows) == 13 + len(SUCCESSOR_ROWS)
     assert [(r["id"], r["kind"]) for r in rows if r.get("releaseSet") == "EXCLUDED"] == [("research-lab", "meta"),
                                                                                      ("reference-lab", "meta")]
     document = fixture_document()
@@ -104,7 +108,7 @@ def _record(rows: list) -> bytes:
 def test_the_composed_rows_are_the_registry_then_the_successor_rows() -> None:
     base = safe_yaml_load(REGISTRY_PATH.read_bytes())["repositories"]
     rows = composed_rows(REGISTRY_PATH.read_bytes(), SUCCESSOR_PATH.read_bytes(), SCHEMA_PATH.read_bytes(), safe_yaml_load)
-    assert len(base) == 13 and list(rows[:13]) == base and list(rows[13:]) == [R13_ROW, R14_ROW]
+    assert len(base) == 13 and list(rows[:13]) == base and list(rows[13:]) == SUCCESSOR_ROWS
     assert registry_rows(ROOT, safe_yaml_load) == rows
 
 
@@ -119,7 +123,7 @@ def test_the_record_in_the_root_decides_base_rows_or_composed_and_pinned(tmp_pat
     with pytest.raises(Refused, match="repositories.schema.json cannot be read"):
         registry_rows(root, safe_yaml_load)
     _copy_into(root, SCHEMA_PATH)
-    assert list(registry_rows(root, safe_yaml_load)[13:]) == [R13_ROW, R14_ROW]
+    assert list(registry_rows(root, safe_yaml_load)[13:]) == SUCCESSOR_ROWS
     record = root / SUCCESSOR_PATH.relative_to(ROOT)
     record.unlink()
     record.mkdir()
@@ -205,7 +209,7 @@ def test_both_successor_records_meet_their_schemas_and_the_placement_reader_comp
     base = json.loads((ROOT / registration.BASE_PLACEMENT_PATH).read_bytes())["repositories"]
     rows = registration.placement_rows(ROOT)
     assert len(base) == 13 and list(rows[:13]) == base and [r["id"] for r in rows[13:]] == ["research-lab",
-                                                                                           "reference-lab"]
+                                                                                           "reference-lab", "frontend"]
     assert registration.placement_record_present(ROOT) and registration.record_present(ROOT)
 
 
@@ -219,7 +223,7 @@ def test_the_placement_record_decides_in_its_own_root_and_refuses_never_degrades
     with pytest.raises(Refused, match="language-placement.schema.json cannot be read"):
         registration.placement_rows(root)
     _copy_into(root, schema)
-    assert len(registration.placement_rows(root)) == 15
+    assert len(registration.placement_rows(root)) == 13 + len(SUCCESSOR_ROWS)
     base, raw, schema_raw = json.loads(data.read_bytes())["repositories"], record.read_bytes(), schema.read_bytes()
     at = len(schema_raw) // 2
     with pytest.raises(Refused, match="successor placement schema is not the pinned one"):
@@ -232,3 +236,73 @@ def test_the_placement_record_decides_in_its_own_root_and_refuses_never_degrades
                             ({"repositories": [dict(value["repositories"][0], id="contracts")]}, "repeats or overrides")):
         with pytest.raises(Refused, match=message):
             registration.composed_placement_rows(base, json.dumps(dict(value, **change)).encode(), schema_raw)
+
+
+# MET-017 (slot 299, option (c); the owner's release-model answer "Inside, expected later"): R15's product row has no
+# releaseSet member, so it is in the set, but a lock expects it only once the provider catalogue names it as the owner
+# of a module row with at least one install unit. The report names the rows not yet expected.
+
+
+def _catalogue(monkeypatch, tmp_path: Path, modules) -> None:
+    path = tmp_path / "providers.yaml"
+    path.write_text(yaml.safe_dump({"modules": modules}, sort_keys=False), encoding="utf-8")
+    monkeypatch.setattr(CHECKER, "PROVIDERS_PATH", path)
+
+
+R15_MODULE = {"id": "module.ui.frontend-test", "owner": {"type": "REPOSITORY", "name": "mas-harness-frontend"},
+              "installUnits": [{"id": "unit.frontend-test"}]}
+
+
+def test_option_c_the_frontend_row_is_in_the_set_and_not_yet_expected(tmp_path: Path) -> None:
+    rows = CHECKER.registry_with_successors()
+    assert [r for r in rows if r["id"] == "frontend"] == [R15_ROW]
+    assert CHECKER.successor_products_not_expected(rows) == ("mas-harness-frontend",)
+    _, report = validate_mutation(tmp_path, fixture_document())
+    assert report.repositories == 13 and report.successor_products_not_expected == ("mas-harness-frontend",)
+    assert report.render().endswith(" not-yet-expected=mas-harness-frontend")
+    _, inert = CHECKER.validate_release_lock(INERT_LOCK_PATH)
+    assert inert.successor_products_not_expected == ("mas-harness-frontend",)
+
+
+def test_option_c_a_catalogue_owner_with_an_install_unit_expects_the_row(monkeypatch, tmp_path: Path) -> None:
+    _catalogue(monkeypatch, tmp_path, [R15_MODULE])
+    assert CHECKER.successor_products_not_expected(CHECKER.registry_with_successors()) == ()
+    with pytest.raises(CHECKER.ReleaseLockError, match="no longer contains exactly 13 release-set repositories"):
+        validate_mutation(tmp_path, fixture_document())
+
+
+def test_option_c_a_module_row_without_an_install_unit_does_not(monkeypatch, tmp_path: Path) -> None:
+    vendor = {"type": "VENDOR", "name": "mas-harness-frontend"}
+    _catalogue(monkeypatch, tmp_path, [dict(R15_MODULE, installUnits=[]), dict(R15_MODULE, owner=vendor)])
+    assert CHECKER.successor_products_not_expected(CHECKER.registry_with_successors()) == ("mas-harness-frontend",)
+    _, report = validate_mutation(tmp_path, fixture_document())
+    assert report.repositories == 13
+
+
+def test_option_c_an_unreadable_catalogue_is_refused(monkeypatch, tmp_path: Path) -> None:
+    monkeypatch.setattr(CHECKER, "PROVIDERS_PATH", tmp_path / "absent-providers.yaml")
+    with pytest.raises(CHECKER.ReleaseLockError, match="the provider catalogue cannot be read"):
+        validate_mutation(tmp_path, fixture_document())
+    with pytest.raises(CHECKER.ReleaseLockError, match="the provider catalogue cannot be read"):
+        CHECKER.validate_release_lock(INERT_LOCK_PATH)
+    _catalogue(monkeypatch, tmp_path, {"not": "a list"})
+    with pytest.raises(CHECKER.ReleaseLockError, match="the provider catalogue cannot be read"):
+        validate_mutation(tmp_path, fixture_document())
+
+
+def test_option_c_reads_no_catalogue_without_a_candidate_row(monkeypatch, tmp_path: Path) -> None:
+    _successor_copy(monkeypatch, tmp_path, [R13_ROW, R14_ROW])
+    monkeypatch.setattr(CHECKER, "PROVIDERS_PATH", tmp_path / "absent-providers.yaml")
+    assert CHECKER.successor_products_not_expected(CHECKER.registry_with_successors()) == ()
+    _, report = validate_mutation(tmp_path, fixture_document())
+    assert report.repositories == 13 and report.successor_products_not_expected == ()
+    assert "not-yet-expected" not in report.render()
+
+
+def test_option_c_condition_one_and_the_labs_hold(monkeypatch, tmp_path: Path) -> None:
+    _successor_copy(monkeypatch, tmp_path, [R13_ROW, R14_ROW, dict(R15_ROW, releaseSet="EXCLUDED")])
+    with pytest.raises(CHECKER.ReleaseLockError, match="releaseSet EXCLUDED on a product repository"):
+        validate_mutation(tmp_path, fixture_document())
+    _successor_copy(monkeypatch, tmp_path, SUCCESSOR_ROWS)
+    _, report = validate_mutation(tmp_path, fixture_document())
+    assert report.repositories == 13 and report.successor_products_not_expected == ("mas-harness-frontend",)

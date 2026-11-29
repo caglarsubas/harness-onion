@@ -89,6 +89,8 @@ from scripts import chain_identity_v2 as identity_v2
 from scripts import chain_identity_v3 as identity_v3
 from scripts import chain_identity_v4 as identity_v4
 from scripts import repository_registration as registration
+from scripts import repository_registration_288 as registration_288
+from scripts import repository_registration_299 as registration_299
 
 
 def packets():
@@ -109,7 +111,7 @@ def test_exact_current_source_and_complete_history_chain():
     assert profile.validate() is None
     current = packets()
     accepted = profile.historical_catalog(current)
-    assert len(current) == 323 and len(accepted) == 254
+    assert len(current) == 326 and len(accepted) == 254
     assert set(accepted) == set(current) - {profile.NEW_PACKET, profile.successor.NEW_PACKET,
                                             profile.successor.successor.NEW_PACKET,
                                             profile.successor.successor.successor.NEW_PACKET,
@@ -164,7 +166,9 @@ def test_exact_current_source_and_complete_history_chain():
                                             profile.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.NEW_PACKET,
                                             profile.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.NEW_PACKET,
                                             *profile.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.PRODUCT_PACKETS,
-                                            profile.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.NEW_PACKET}
+                                            profile.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.NEW_PACKET,
+                                            profile.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.NEW_PACKET,
+                                            *profile.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.PRODUCT_PACKETS}
     assert len(i6v4.historical_catalog(current)) == 253
     assert len(dcap.historical_catalog(current)) == 252
     assert len(np5.historical_catalog(current)) == 251
@@ -1426,13 +1430,25 @@ def test_every_listed_product_meets_the_rule():
     v2, _ = _v3()
     listed = {slot: identity_v3.layer_products(tree, v2) for slot, _, _, tree in chain}
     listed = {slot: ids for slot, ids in listed.items() if ids}
-    # MET-REGISTRY-001 (contract E8): R8 clause 2 by slot through the successor function and its record.
+    # MET-REGISTRY-001 (contract E8): R8 clause 2 by slot through the successor function and its record; from MET-017
+    # (slot 299, F-1) through the 299 module, which delegates by slot to the 288 module and, through it, to the 284 one.
     record = registration.load(profile.regular_bytes(registration.RECORD_PATH),
                                profile.regular_bytes(V2_RECORD_DIR + "/rule.json"),
                                profile.regular_bytes(registration.MODULE_PATH))
-    count = registration.check_products(
+    record_288 = registration_288.load(profile.regular_bytes(registration_288.RECORD_PATH),
+                                       profile.regular_bytes(registration.RECORD_PATH),
+                                       profile.regular_bytes(registration.MODULE_PATH),
+                                       profile.regular_bytes(registration_288.MODULE_PATH))
+    record_299 = registration_299.load(profile.regular_bytes(registration_299.RECORD_PATH),
+                                       profile.regular_bytes(registration_288.RECORD_PATH),
+                                       profile.regular_bytes(registration_288.MODULE_PATH),
+                                       profile.regular_bytes(registration_299.MODULE_PATH))
+    count = registration_299.check_products(
+        registration_299.pin_288(registration_288, profile.regular_bytes(registration_288.MODULE_PATH)),
+        registration_288.pin_284(registration, profile.regular_bytes(registration.MODULE_PATH)),
         ext, listed, profile.regular_bytes, safe_load, _chain_packet_ids(chain),
-        registration.pin_v2(identity_v2, profile.regular_bytes("scripts/chain_identity_v2.py")), record)
+        registration.pin_v2(identity_v2, profile.regular_bytes("scripts/chain_identity_v2.py")), record_299,
+        record_288, record)
     assert count == sum(len(ids) for ids in listed.values())
 
 

@@ -172,6 +172,9 @@ edit it; a future copy transaction requires a revised `PORT_CANDIDATE` packet.
 ## Dependencies
 
 - Upstream: contracts, SDK TypeScript/Python packages, signed industry-pack artifacts, OIDC provider, PostgreSQL.
+- Build artifact from R15 (`mas-harness-frontend`): control-web pins each R15 screen package at an exact version under its
+  scoped name, with the tarball's sha512 in its lock, and pins R15's release record in its own consumer packet
+  (R04-R15-PKG-R; `docs/repositories/15-mas-harness-frontend.md`). The edge is buildArtifact, so `dependsOn` is unchanged.
 - Downstream: distribution consumes locked bundle requests; operator consumes released bundle/profile artifacts, never the live control API; conformance tests the journey.
 - Trust decisions are requested through the trust API. A trust outage blocks approvals and profile locking but not read-only viewing of the last verified projection, which must be explicitly stale or source-unavailable.
 - Operator/install and evidence summaries are asynchronous projection inputs, not synchronous browser dependencies. Source loss cannot fabricate current health and does not place the control plane on a runtime request path.
