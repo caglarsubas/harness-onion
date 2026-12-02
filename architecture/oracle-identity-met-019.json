@@ -1,0 +1,51 @@
+{
+ "schemaVersion": "planeon.oracle-identity/v1",
+ "file": {
+  "path": "tests/test_met_019_oracle.py",
+  "sha256": "c89905c1d8fb0da18744db7d7a1dafabcec74824ffbae57c0608f5303714c446"
+ },
+ "oracle": {
+  "agentId": "a0172217bdaa28879",
+  "model": "claude-opus-5-5"
+ },
+ "operator": {
+  "role": "LANE_SESSION",
+  "agentId": "fabc5b16-ca40-4275-8e8b-6218ab095923",
+  "lane": "r00"
+ },
+ "author": {
+  "agentIds": [
+   "fabc5b16-ca40-4275-8e8b-6218ab095923"
+  ]
+ },
+ "briefSha256": "bab5eb9877059f5e1195e28551f85f19bf91e36497eedab93a36e0c2d820655d",
+ "candidateCommit": "ea67937ea338e23f097d62676606905e385b5991",
+ "launched": "2026-12-03T03:12:55+08:00",
+ "finished": "2026-12-03T03:54:56+08:00",
+ "ruling": {
+  "decision": "KEEP",
+  "by": "LANE_MONITOR",
+  "ref": "ORC-R00-301-D5A-KEEP",
+  "date": "2026-12-02"
+ },
+ "disclosures": [
+  "bound inputs: exactly the D5a file c89905c1d8fb0da18744db7d7a1dafabcec74824ffbae57c0608f5303714c446 and the table 268af869444bf08ae926ec560bf5105a5d324cc5b98fa78c4973e31df354cb09; this record binds no other digest: not the authority, the head, the YAML or the hunk-class record, which change when it is added",
+  "D5a (CONTRACT_301 r2 c3): this file's author is one fresh non-author agent (C26 category 1), launched once with the filled launch 62762cec (ORC-R00-301-D5A-GRANT) and resumed once on the same kit (C19's one resume), after a fresh non-author triage classed its five failed nodes (4 CONSTRUCTION, 1 CN-AMBIGUOUS ruled reading B): the resume (message 6c993f30; ORC-R00-301-D5A-RESUME) with the triage's author part 2ed35325 (launch c8ef8360, evidence 35616e57) and OPERATOR-FACTS-301 r0 6d8b1106, read by the author by exact path; the resume message is filed with the tmp root masked; the author's first file is kept by bytes outside the tree",
+  "the kit: brief bab5eb98, one brief for the launch and the resume; CN nine files: CONTRACT_301.md (0c8c745c), CTRL-CONSOLE-HONEST-001.DESIGN-NOTE.md (ce0c1815), CTRL-CONSOLE-HONEST-001.DRYRUN-r0.md (5398a3e1), CTRL-CONSOLE-HONEST-001.REISSUE-NOTE.md (20cef5bf), CTRL-CONSOLE-HONEST-001.yaml (bfa8a4f6), MET-019.masked.yaml (45aa9732), R00-ANSWERS-Q-R00-1-3.r0.md (318f9137), R04-MERGE-RECORD-PR16.json (234cadfd), SCOPE-301.r1.md (c7aa6605); line anchors read from c3s's head 72faf82a",
+  "the author is a fresh agent that authored nothing in c1..c3s and ran only the kit's in-memory syntax check 25edeaaf and C18's static live-read scan 1e33cdec on its own file, no test run and no py_compile; its file e98769f0 -> c89905c1; its report: 30 tests, 32 parametrized cases, 0 asserts without a cite (the author's own count); its scan: test_met_019_oracle.py: live 0, names 1, era 21, other 0, git 0: PASS | LIVE-READ SCAN PASS: 1 file(s), 0 with live reads",
+  "author disclosure 1: the head module is registered in sys.modules under a new unique name before it is executed (the standard importlib recipe); no existing module is replaced",
+  "author disclosure 2: the bytes of V1's PACKET_FILES and E2's BASE_FILES are read through head.reviewed_bytes, iterated from the head's own lists, which the brief's read list does not name",
+  "author disclosure 3: the no-state-moves check reads the record's before bytes through head._undo_this_layer",
+  "author disclosure 4: construction assumptions: the record's shape, the registry, the rider and the plan-page item are found from CN's wording",
+  "author disclosure 5: construction weakness: the V4 and V6 mutations re-serialize JSON; the comparator-order mutation moves both pins in its authority copy; the E3 mutation uses a made-up path",
+  "author disclosure 6: in the resume, two Edit calls went in one message; both applied, and every later call was one per message",
+  "operator note 1: the operator checked each file by hash, line count and tool output only (never decoded or printed): not a link; the kit's syntax check and C18 scan as the author gave them",
+  "operator note 2: run 1 on the first file failed 5 of 54; one fresh non-author triage classed 4 nodes CONSTRUCTION and 1 CN-AMBIGUOUS (CANDIDATE-DEFECT 0); four of the five came from an operator-stated fact the operator had worded wrongly (the checker's return form), corrected by OPERATOR-FACTS-301 r0; the hub ruled the one resume (ORC-R00-301-D5A-RESUME)",
+  "operator note 3: the author read the triage's author part and the facts by exact path; the operator read neither the author part nor any node name",
+  "author run 1 (the first file, from the filled launch on the kit (ORC-R00-301-D5A-GRANT)): 2026-12-03T03:12:55+08:00 to 2026-12-03T03:25:17+08:00, 23 tool calls; its file after the run e98769f0",
+  "author run 2 (the one resume on the kit with the triage's author part and OPERATOR-FACTS-301 r0 (ORC-R00-301-D5A-RESUME)): 2026-12-03T03:53:56+08:00 to 2026-12-03T03:54:56+08:00, 10 tool calls; its file after the run c89905c1",
+  "the D5a file's runs, by the operator on the hub's words, node counts only, on a fresh clone of c3s ea67937e (tree c4439aec) with the c3 placement: run 1 with the first file: 49 passed, 5 failed of 54 (summary ab93f86b); run 2 with this file: 54 passed, 0 failed of 54 (summary d398d13b); then the c3 sweep on the same clone: this file 54 passed, 0 failed of 54 (summary ff527770) and the head test 230 passed, 0 failed of 230 (summary ff30c917)",
+  "the table is main's with both rows measured at c3 from the c3 sweep by 292's rule (round(S, 1), overhead 0.0, S the run's SESSION_END session clock): the head test 23.5 and this D5a file 4.8 (231 entries)",
+  "at run time the file reads repository files only through the head's era reader reviewed_bytes (C18) and runs the head's own checks; ruled KEEP by the lane monitor (ORC-R00-301-D5A-KEEP)"
+ ]
+}

@@ -25,7 +25,7 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parents[1]
 AUTHORITY_PATH = "architecture/release-evidence-repoint-authority.json"
-AUTHORITY_SHA256 = "0d187da9fed78b228481e4457d96c48f962e386e6f377c433b27cbe216b731f5"
+AUTHORITY_SHA256 = "f1c156bdc01aec8c48ee2d015d3d06f1735e674055f3cae85dd9b5b911b2ff9e"
 VALIDATOR_PATH = "scripts/validate_met_019.py"
 BASE_COMMIT = "85d0fe49275c5ac3f623a7551d5c87bf21ea5fbe"
 NEW_PACKET = "MET-019"
