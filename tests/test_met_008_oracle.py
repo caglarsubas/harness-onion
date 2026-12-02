@@ -714,17 +714,92 @@ GUARD_CASES = [
 ]
 
 
+# Slot 301 R1 (CONTRACT_301 r2 sections 3a and 4b): code and data of one era, 301's. 301 changes the projection, the
+# checker and the record on purpose (3a); the nodes that run the projection or the checker against the record or a
+# mutation of it read the record, its basis files and the projection's and checker's bytes through 301's head's era
+# reader (reviewed_bytes; C18), and run the projection and the checker from those bytes as new module objects (no
+# module already loaded is replaced, patched or swapped). Used only by those nodes.
+HEAD_301 = "scripts/validate_met_019.py"  # operator-stated: 301's head
+
+
+@functools.lru_cache(maxsize=None)
+def _head_301():
+    """301's head, loaded by file path into a fresh module object, as head() loads MET-008's (operator-stated)."""
+    return _load(HEAD_301, "head_301")
+
+
+@functools.lru_cache(maxsize=None)
+def _bytes_301(relative):
+    """The bytes of one repository file at 301's era: 301's head's reviewed_bytes (operator-stated)."""
+    text = str(relative)
+    pure = PurePosixPath(text)
+    if not text or pure.is_absolute() or ".." in pure.parts:
+        raise ValueError("not a repository path: %r" % text)
+    return _head_301().reviewed_bytes(text)
+
+
+def _era_module_301(relative, tag):
+    """A new module object executed from 301's era bytes of `relative` (the file itself is not read)."""
+    spec = importlib.util.spec_from_file_location("met008_oracle_301_" + tag, ROOT / relative)
+    module = importlib.util.module_from_spec(spec)
+    exec(compile(_bytes_301(relative), str(ROOT / relative), "exec"), module.__dict__)
+    return module
+
+
+@functools.lru_cache(maxsize=None)
+def _projection_301():
+    return _era_module_301("scripts/release_evidence.py", "projection")
+
+
+@functools.lru_cache(maxsize=None)
+def _checker_301():
+    return _era_module_301("scripts/validate_release_evidence.py", "checker")
+
+
+def _reader_301(served=None):
+    """A plain reader: the served bytes for the paths in `served`, 301's era bytes otherwise."""
+    table = dict(served or {})
+
+    def read(path):
+        key = str(path)
+        if key in table:
+            return table[key]
+        return _bytes_301(key)
+
+    return read
+
+
+def _record_301():
+    """A fresh parsed copy of the record at 301's era."""
+    return json.loads(_bytes_301(RECORD))
+
+
+def _served_301(path, mutate):
+    """{path: the bytes of a mutated copy of that JSON file at 301's era}."""
+    raw = _bytes_301(path)
+    data = json.loads(raw)
+    mutate(data)
+    return {path: _dump_like(raw, data)}
+
+
+def _validate_301(record, served=None):
+    result = _checker_301().validate(record, _reader_301(served))
+    _assert_well_formed(result)
+    return result
+
+
 # ==============================================================================================================
 # 1. The live record (sections 3 and 4)
 # ==============================================================================================================
 
 
 def test_live_record_passes_the_checker():
-    """Sections 3 to 5: validate(<the record parsed from RECORD_PATH>, <the head's era reader>) returns []: the record
-    and its basis files through one reader, the head's era reader."""
+    """Sections 3 to 5: validate(<the record parsed from RECORD_PATH>, <301's head's era reader>) returns []: the
+    record, its basis files and the checker of one era, 301's, through one reader, 301's head's era reader."""
     # CONTRACT_294 erratum E11 (D7) and C18: the record and its basis files through one reader, the head's era
-    # reader (reviewed_bytes), never the live tree; CONTRACT_289 sections 3.1 and 5 (the bytes the reader gives)
-    result = checker().validate(_record(), _reader())
+    # reader (reviewed_bytes), never the live tree; CONTRACT_289 sections 3.1 and 5 (the bytes the reader gives);
+    # CONTRACT_301 r2 sections 3a and 4b: the checker from the same era's bytes as the record (one era, 301's)
+    result = _checker_301().validate(_record_301(), _reader_301())
     # CONTRACT_289 section 5 ([] accepts)
     assert result == []
 
@@ -1310,16 +1385,17 @@ def test_schema_rejects_a_changed_record(mutate):
 
 
 def test_projection_reproduces_the_record():
-    """Section 5: serialize(project(<the head's era reader>)) equals the record's bytes: the record and its basis
-    files through one reader, the head's era reader."""
-    raw = _disk(RECORD)
+    """Section 5: serialize(project(<301's head's era reader>)) equals the record's bytes: the record, its basis
+    files and the projection of one era, 301's, through one reader, 301's head's era reader."""
+    raw = _bytes_301(RECORD)
     # CONTRACT_294 erratum E11 (D7) and C18: the record and its basis files through one reader, the head's era
-    # reader (reviewed_bytes), never the live tree; CONTRACT_289 sections 3.1 and 5 (the bytes the reader gives)
-    projected = projection().project(_reader())
+    # reader (reviewed_bytes), never the live tree; CONTRACT_289 sections 3.1 and 5 (the bytes the reader gives);
+    # CONTRACT_301 r2 sections 3a and 4b: the projection from the same era's bytes as the record (one era, 301's)
+    projected = _projection_301().project(_reader_301())
     # CONTRACT_289 section 5 (project returns the record)
     assert projected == json.loads(raw)
     # CONTRACT_289 section 5 (canonical bytes)
-    assert projection().serialize(projected) == raw
+    assert _projection_301().serialize(projected) == raw
 
 
 def test_the_record_is_in_canonical_form():
@@ -1337,7 +1413,9 @@ def test_the_record_is_in_canonical_form():
 
 def test_projection_reads_only_the_three_basis_files():
     """Section 5: project reads only the three basis files through its injected reader; it never probes."""
-    served = {path: _disk(path) for path in BASIS_PATHS}
+    # CONTRACT_301 r2 sections 3a and 4b: the basis files, the record and the projection of one era, 301's, through
+    # 301's head's era reader
+    served = {path: _bytes_301(path) for path in BASIS_PATHS}
     asked = []
 
     def read(path):
@@ -1346,11 +1424,11 @@ def test_projection_reads_only_the_three_basis_files():
             raise FileNotFoundError(str(path))
         return served[str(path)]
 
-    record = projection().project(read)
+    record = _projection_301().project(read)
     # CONTRACT_289 section 5 (only the three basis files)
     assert set(asked) <= set(BASIS_PATHS)
     # CONTRACT_289 section 5 (the record, from those bytes alone)
-    assert projection().serialize(record) == _disk(RECORD)
+    assert _projection_301().serialize(record) == _bytes_301(RECORD)
 
 
 def test_projection_derives_from_the_served_profile():
@@ -1371,10 +1449,12 @@ def test_projection_derives_from_the_served_profile():
 def test_projection_raises_on_a_broken_premise(path, mutate):
     """Section 5 (MET008-C2-8): project raises ValueError on a non-inert lock, an exitEvidence.at other than
     CONF-A2-001, or an attestation.requirement other than SIGNED_ENVIRONMENT_FACT."""
-    read = _reader(_served(path, mutate))
+    # CONTRACT_301 r2 sections 3a and 4b: a basis file at 301's era changed one way, 301's era bytes otherwise, and
+    # the projection of the same era
+    read = _reader_301(_served_301(path, mutate))
     # CONTRACT_289 section 5 (project raises ValueError)
     with pytest.raises(ValueError):
-        projection().project(read)
+        _projection_301().project(read)
 
 
 # ==============================================================================================================
@@ -1440,28 +1520,31 @@ SHAPE_CASES = [
 @pytest.mark.parametrize("mutate", SHAPE_CASES)
 def test_re_shape(mutate):
     """Section 5 (RE_SHAPE, MET008-C2-1 form (a)): a shape refusal returns ["RE_SHAPE"] alone."""
-    record = _record()
+    # CONTRACT_301 r2 sections 3a and 4b: 301's record, changed one way, against 301's checker (one era)
+    record = _record_301()
     mutate(record)
     # CONTRACT_289 section 5 (RE_SHAPE alone)
-    assert _validate(record) == ["RE_SHAPE"]
+    assert _validate_301(record) == ["RE_SHAPE"]
 
 
 def test_re_shape_for_a_record_that_is_not_an_object():
     """Section 5 (RE_SHAPE): the JSON types at every level, the top level included."""
+    # CONTRACT_301 r2 sections 3a and 4b: 301's record, changed one way, against 301's checker (one era)
     # CONTRACT_289 section 5 (RE_SHAPE alone)
-    assert _validate([_record()]) == ["RE_SHAPE"]
+    assert _validate_301([_record_301()]) == ["RE_SHAPE"]
 
 
 def test_a_shape_refusal_stands_alone():
     """Section 5: when RE_SHAPE applies, the list is ["RE_SHAPE"] alone, whatever else is wrong."""
-    record = _record()
+    # CONTRACT_301 r2 sections 3a and 4b: 301's record, changed in the ways this case names, against 301's checker
+    record = _record_301()
     record["basis"]["profile"]["sha256"] = "0" * 64
     _swap_list("rows", 0, 1)(record)
     _set_cell(_first_module, "deploymentProfile", "state", "QUALIFIED")(record)
     record["exclusionRows"][0]["side"] = "CONSUMER"
     record["notes"] = "extra"
     # CONTRACT_289 section 5 (RE_SHAPE alone)
-    assert _validate(record) == ["RE_SHAPE"]
+    assert _validate_301(record) == ["RE_SHAPE"]
 
 
 BASIS_CASES = [
@@ -1479,11 +1562,13 @@ BASIS_CASES = [
 @pytest.mark.parametrize("mutate, served_path", BASIS_CASES)
 def test_re_basis(mutate, served_path):
     """Section 5 (RE_BASIS): three pins at the named paths, each digest the reader's bytes, the profile id."""
-    record = _record()
+    # CONTRACT_301 r2 sections 3a and 4b: 301's record or one basis file at 301's era, changed one way, against
+    # 301's checker (one era)
+    record = _record_301()
     if mutate is not None:
         mutate(record)
-    served = {served_path: _disk(served_path) + b"\n"} if served_path else None
-    result = _validate(record, served)
+    served = {served_path: _bytes_301(served_path) + b"\n"} if served_path else None
+    result = _validate_301(record, served)
     # CONTRACT_289 section 5 (RE_BASIS)
     assert "RE_BASIS" in result, result
     # CONTRACT_289 section 5 (RE_PROJECTION: the record's bytes no longer equal the projection's)
@@ -1492,9 +1577,10 @@ def test_re_basis(mutate, served_path):
 
 def test_a_fourth_basis_pin_is_refused():
     """Section 5 (RE_BASIS: a catalog path or any fourth pin refuses; the closed member set is RE_SHAPE's)."""
-    record = _record()
+    # CONTRACT_301 r2 sections 3a and 4b: 301's record, changed one way, against 301's checker (one era)
+    record = _record_301()
     record["basis"]["catalog"] = {"path": CATALOG_PATH, "sha256": "0" * 64}
-    result = _validate(record)
+    result = _validate_301(record)
     # CONTRACT_289 section 5 (refused: RE_SHAPE alone for the closed member set, or RE_BASIS)
     assert result == ["RE_SHAPE"] or "RE_BASIS" in result, result
 
@@ -1513,9 +1599,10 @@ CLOSURE_CASES = [
 @pytest.mark.parametrize("mutate", CLOSURE_CASES)
 def test_re_closure(mutate):
     """Section 5 (RE_CLOSURE): the 41 ids in closure.nodes order, module classes, tenant facts as TENANT_FACT."""
-    record = _record()
+    # CONTRACT_301 r2 sections 3a and 4b: 301's record, changed one way, against 301's checker (one era)
+    record = _record_301()
     mutate(record)
-    result = _validate(record)
+    result = _validate_301(record)
     # CONTRACT_289 section 5 (RE_CLOSURE)
     assert "RE_CLOSURE" in result, result
     # CONTRACT_289 section 5 (RE_PROJECTION)
@@ -1539,16 +1626,19 @@ PROJECTION_ONLY = [
 @pytest.mark.parametrize("mutate", PROJECTION_ONLY)
 def test_re_projection_alone(mutate):
     """Section 5 (RE_PROJECTION): a change that no other code checks is refused by RE_PROJECTION alone."""
-    record = _record()
+    # CONTRACT_301 r2 sections 3a and 4b: 301's record, changed one way, against 301's checker (one era)
+    record = _record_301()
     mutate(record)
     # CONTRACT_289 section 5 (RE_PROJECTION; RE_SHAPE checks types only, the other codes do not read these values)
-    assert _validate(record) == ["RE_PROJECTION"]
+    assert _validate_301(record) == ["RE_PROJECTION"]
 
 
 @pytest.mark.parametrize("path, mutate", GUARD_CASES)
 def test_re_projection_on_a_broken_premise(path, mutate):
     """Sections 3.3 and 5: an exception from project refuses RE_PROJECTION."""
-    result = _validate(_record(), _served(path, mutate))
+    # CONTRACT_301 r2 sections 3a and 4b: 301's record with one basis file at 301's era changed one way, against
+    # 301's checker (one era)
+    result = _validate_301(_record_301(), _served_301(path, mutate))
     # CONTRACT_289 section 5 (RE_PROJECTION)
     assert "RE_PROJECTION" in result, result
 
@@ -1589,9 +1679,10 @@ CELLS_CASES = [
 def test_re_cells(mutate):
     """Section 5 (RE_CELLS): reference forms and resolution, the pairing, owner, date, nextAction, no QUALIFIED or
     FAILED cell, and each state by the three-branch rule."""
-    record = _record()
+    # CONTRACT_301 r2 sections 3a and 4b: 301's record, changed one way, against 301's checker (one era)
+    record = _record_301()
     mutate(record)
-    result = _validate(record)
+    result = _validate_301(record)
     # CONTRACT_289 section 5 (RE_CELLS)
     assert "RE_CELLS" in result, result
     # CONTRACT_289 section 5 (RE_PROJECTION)
@@ -1609,9 +1700,10 @@ DOMAINS_CASES = [
 def test_re_domains(mutate):
     """Section 5 (RE_DOMAINS): on module rows, tenantAcceptance and customerAcceptance share no non-null producer
     or reference."""
-    record = _record()
+    # CONTRACT_301 r2 sections 3a and 4b: 301's record, changed one way, against 301's checker (one era)
+    record = _record_301()
     mutate(record)
-    result = _validate(record)
+    result = _validate_301(record)
     # CONTRACT_289 section 5 (RE_DOMAINS)
     assert "RE_DOMAINS" in result, result
 
@@ -1645,9 +1737,10 @@ EXCLUSION_CASES = [
 @pytest.mark.parametrize("mutate", EXCLUSION_CASES)
 def test_re_exclusions(mutate):
     """Section 5 (RE_EXCLUSIONS, MET008-C1-19): the nine ids in order and each refusal section 5 lists."""
-    record = _record()
+    # CONTRACT_301 r2 sections 3a and 4b: 301's record, changed one way, against 301's checker (one era)
+    record = _record_301()
     mutate(record)
-    result = _validate(record)
+    result = _validate_301(record)
     # CONTRACT_289 section 5 (RE_EXCLUSIONS)
     assert "RE_EXCLUSIONS" in result, result
     # CONTRACT_289 section 5 (RE_PROJECTION)
@@ -1656,7 +1749,8 @@ def test_re_exclusions(mutate):
 
 def test_codes_come_in_section_5_order():
     """Section 5: every code that applies, each once, in section 5's order (RE_PROFILE passes on the live tree)."""
-    record = _record()
+    # CONTRACT_301 r2 sections 3a and 4b: 301's record, changed in the ways this case names, against 301's checker
+    record = _record_301()
     record["basis"]["profile"]["id"] = "profile.other-amd64"
     _swap_list("rows", 0, 1)(record)
     module = _first_module(record)
@@ -1664,7 +1758,7 @@ def test_codes_come_in_section_5_order():
     _cell(module, "customerAcceptance")["reference"] = _cell(module, "tenantAcceptance")["reference"]
     record["exclusionRows"][0]["side"] = "CONSUMER"
     # CONTRACT_289 section 5 (the order of the codes)
-    assert _validate(record) == ["RE_BASIS", "RE_CLOSURE", "RE_PROJECTION", "RE_CELLS", "RE_DOMAINS", "RE_EXCLUSIONS"]
+    assert _validate_301(record) == ["RE_BASIS", "RE_CLOSURE", "RE_PROJECTION", "RE_CELLS", "RE_DOMAINS", "RE_EXCLUSIONS"]
 
 
 # ==============================================================================================================
