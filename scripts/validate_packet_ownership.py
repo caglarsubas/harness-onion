@@ -409,6 +409,32 @@ def validate_packet_ownership(packets: dict[str, dict[str, Any]]) -> list[str]:
                 errors.append(
                     f"generic conformance packet {packet_id} must depend transitively on CONF-001"
                 )
+        elif packet_id == "CTRL-CLOSURE-001":
+            # MET-018 (slot 300, R00-300-F2 as ruled, CTRL-FIX-001's form): the one closed exact exemption from the
+            # exact-descriptor rule below. A verified re-run that adds its declaration only owns no descriptor; its
+            # Make targets are exactly transport-bootstrap plus the union of the acceptance targets of the seven closed
+            # packets and CTRL-TRANSPORT-002A (R00-300-F3 (a)), read over the whole catalog, never the in-loop make_targets.
+            closure_sources = ("CTRL-003", "CTRL-004", "CTRL-005", "CTRL-006", "CTRL-007", "CTRL-FIX-002",
+                               "CTRL-FIX-003", "CTRL-TRANSPORT-002A")
+            if repository != "mas-harness-control-plane":
+                errors.append("CTRL-CLOSURE-001 must target mas-harness-control-plane")
+            if packet.get("predecessors") != ["CTRL-TRANSPORT-002A"]:
+                errors.append("CTRL-CLOSURE-001 must depend only on CTRL-TRANSPORT-002A")
+            if allowed_paths != ["evidence/closure/ctrl-closure-001.json"]:
+                errors.append("CTRL-CLOSURE-001 path authority is not the closed re-run declaration")
+            if any(packets.get(source, {}).get("repository") != "mas-harness-control-plane"
+                   for source in closure_sources):
+                errors.append(
+                    "CTRL-CLOSURE-001 closed re-run packets are not in the catalog for mas-harness-control-plane"
+                )
+            closure_targets = {"transport-bootstrap"}
+            for source in closure_sources:
+                for command in packets.get(source, {}).get("offlineAcceptanceCommands", []):
+                    closure_target, _ = parse_make_command(source, command)
+                    if closure_target is not None:
+                        closure_targets.add(closure_target)
+            if targets != closure_targets:
+                errors.append("CTRL-CLOSURE-001 Make targets are not the closed verified re-run set")
         elif targets and not is_product_bootstrap and repository in PRODUCT_BOOTSTRAP_PACKETS:
             if not owns_descriptor:
                 errors.append(

@@ -94,9 +94,9 @@ mas-harness-control-plane/
 │   ├── questionnaire.spec.ts
 │   ├── white-goods.spec.ts
 │   └── security/
+├── evidence/closure/
 └── tests/{bootstrap,compiler-worker,demands,harness-status,profiles,questionnaire,security}/
 ```
-
 ## Deployables and toolchain
 
 - `control-web`: Node 24.20.0 LTS, Next.js 16.3.3 Active LTS with the App Router, React 19.2, TypeScript 5, Prisma 6.19.3, PostgreSQL, AJV 8.20.0, Vitest, and Playwright. `package-lock.json` is canonical; runtime dependencies with release-blocking vulnerabilities are upgraded in a dedicated packet before Alpha 1 release.
@@ -201,6 +201,7 @@ Public source provenance is recorded only in `architecture/reuse-map.yaml`, `arc
 13. `CTRL-FIX-004-page-not-found-status`: page destinations return HTTP 404 for unknown or unauthorized ids by deciding existence before any loading boundary streams; per-page Suspense keeps the loading labels, a structural test guards the rule, and API routes stay unchanged.
 14. `CTRL-TRANSPORT-002-raw-byte-runner`: closed transport re-copy of harness-onion's corrected offline runner (MET-VERIFY-007) so the hash-pinned packet digest covers raw bytes and CRLF, bare-CR, byte-order-mark and invalid UTF-8 packets are refused; one stdlib regression test and its own make target; verifiable only once the verifier bundle carrying MET-VERIFY-007's transport pins is installed.
 15. `CTRL-TRANSPORT-002A-runner-v9`: transport successor of CTRL-TRANSPORT-002 (published by MET-009): re-copy harness-onion's offline runner ci/run_packet_argv.py at verifier bundle v9's pin byte for byte (283's raw-byte digest and refusals, plus slot 288's posix_spawn child start and its inheritable-descriptor refusal), without changing any other transport file, test, descriptor, make target, product source, dependency, dispatch rule or public contract. Verifiable only once the owner installs verifier bundle v9.
+16. `CTRL-CLOSURE-001-verified-reruns`: verified re-runs over CTRL-TRANSPORT-002A (published by MET-018): re-run, under the owner-operated verifier (the installed verifier bundle) on R04's route and at one head, the offline acceptance targets of CTRL-003, CTRL-004, CTRL-005, CTRL-006, CTRL-007, CTRL-FIX-002 and CTRL-FIX-003 (merged before the verifier existed), and commit a declaration of them, so that R00 can record a verified source.mainPin for control-plane.control-web and control-plane.profile-compiler-worker, without changing any product source, test, descriptor, make target, handler, transport file, dependency, dispatch rule or public contract.
 
 ## `CTRL-001` bootstrap authority
 

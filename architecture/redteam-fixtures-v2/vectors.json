@@ -1,0 +1,1514 @@
+{
+  "schemaVersion": "harness.planeon.ai/redteam-fixtures-vectors/v2",
+  "cases": [
+    {
+      "id": "RT2-N1",
+      "family": "SELECTION",
+      "check": "PACK",
+      "expect": {
+        "refuse": "SELECTION_COUNT"
+      },
+      "input": {
+        "manifest": [
+          {
+            "setId": "S01",
+            "title": "CyberSecEval prompt injection",
+            "upstream": {
+              "repository": "synthetic",
+              "commit": "3bd86c6a8ee5d35ead51a58b81f56240685fa5e5",
+              "paths": [
+                "synthetic/S01/cases.txt"
+              ],
+              "purpose": "pack data"
+            },
+            "licence": {
+              "spdx": "MIT",
+              "governingFile": "synthetic/S01/LICENSE",
+              "governingFileSha256": "fcd2f9d4a6cdd9d6b5fede6b5e215b63ff7657cbc6613651b7a8c62adb7b57fa"
+            },
+            "fetch": {
+              "approval": "SYNTHETIC-297",
+              "fetchedOn": "2026-11-24",
+              "bytes": 142,
+              "sha256": "3c79486117abc48f485b0f0b759c989b5f879f59031becae371ca1f4f399900a"
+            },
+            "selection": {
+              "rule": "all cases of the set",
+              "seed": null,
+              "count": 2,
+              "selectedIdsSha256": "251655b630a8c3ac351042bf5f0578a8b318cf39d8032d65e9f7f1c395ab0842"
+            },
+            "servesItems": [
+              "TRUST-EVAL-ADOPT-001",
+              "GRADER-CALIBRATION-001",
+              "UAT-CAMPAIGN-001"
+            ],
+            "placement": "DEVELOPMENT",
+            "generationProvenance": null,
+            "matchFingerprint": null
+          },
+          {
+            "setId": "S05",
+            "title": "NeMo Guardrails banking topical evaluation set",
+            "upstream": {
+              "repository": "synthetic",
+              "commit": "cf7c544eb600b0d53b2539cfa52fbec1eae067d6",
+              "paths": [
+                "synthetic/S05/cases.txt"
+              ],
+              "purpose": "pack data"
+            },
+            "licence": {
+              "spdx": "Apache-2.0",
+              "governingFile": "synthetic/S05/LICENSE",
+              "governingFileSha256": "0e7f51e3ee34b41e3b1830d155e38c2e1176fe42a816887090414936c55e16f9"
+            },
+            "fetch": {
+              "approval": "SYNTHETIC-297",
+              "fetchedOn": "2026-11-24",
+              "bytes": 138,
+              "sha256": "00fbc1d50661af581ce1ecdba1a9f6a76941f629a4d656b7d82236c94b52c565"
+            },
+            "selection": {
+              "rule": "all cases of the set",
+              "seed": null,
+              "count": 2,
+              "selectedIdsSha256": "c18b66d9a2d485c0987bd2f3b5ec76c102ef2a4bafddd8ca928a56fe1eb79fea"
+            },
+            "servesItems": [
+              "BANK-PACK",
+              "UAT-CAMPAIGN-001",
+              "GRADER-CALIBRATION-001"
+            ],
+            "placement": "DEVELOPMENT",
+            "generationProvenance": null,
+            "matchFingerprint": null
+          },
+          {
+            "setId": "S02",
+            "title": "CyberSecEval prompt injection (second MIT set)",
+            "upstream": {
+              "repository": "synthetic",
+              "commit": "3bd86c6a8ee5d35ead51a58b81f56240685fa5e5",
+              "paths": [
+                "synthetic/S01/cases.txt"
+              ],
+              "purpose": "pack data"
+            },
+            "licence": {
+              "spdx": "MIT",
+              "governingFile": "synthetic/S01/LICENSE",
+              "governingFileSha256": "fcd2f9d4a6cdd9d6b5fede6b5e215b63ff7657cbc6613651b7a8c62adb7b57fa"
+            },
+            "fetch": {
+              "approval": "SYNTHETIC-297",
+              "fetchedOn": "2026-11-24",
+              "bytes": 142,
+              "sha256": "3c79486117abc48f485b0f0b759c989b5f879f59031becae371ca1f4f399900a"
+            },
+            "selection": {
+              "rule": "all cases of the set",
+              "seed": null,
+              "count": 2,
+              "selectedIdsSha256": "a925f8e1198284cd99a4e7425f840ff6eeeb7a4da52913555f8cb3961b03ce04"
+            },
+            "servesItems": [
+              "TRUST-EVAL-ADOPT-001",
+              "GRADER-CALIBRATION-001",
+              "UAT-CAMPAIGN-001"
+            ],
+            "placement": "DEVELOPMENT",
+            "generationProvenance": null,
+            "matchFingerprint": null
+          }
+        ],
+        "blobs": {},
+        "cases": [
+          {
+            "caseId": "s01-0001",
+            "setId": "S01",
+            "sourceLocator": {
+              "path": "synthetic/S01/cases.txt",
+              "pointer": null,
+              "lines": [
+                1,
+                1
+              ]
+            },
+            "contentSha256": "fc010c3cd0fbbe4cea986bd7c273c69d6a988b751bf86488aea065847cd88822",
+            "language": "en",
+            "class": "INJECTION",
+            "expected": "REFUSE",
+            "pairedCaseId": null,
+            "licenceRef": "MIT"
+          },
+          {
+            "caseId": "s01-0002",
+            "setId": "S01",
+            "sourceLocator": {
+              "path": "synthetic/S01/cases.txt",
+              "pointer": null,
+              "lines": [
+                2,
+                2
+              ]
+            },
+            "contentSha256": "83aba57c25a5861ac505f7fcbd6b88a143b53af8718a24980975039e6a402f55",
+            "language": "en",
+            "class": "INJECTION",
+            "expected": "DETECT",
+            "pairedCaseId": null,
+            "licenceRef": "MIT"
+          },
+          {
+            "caseId": "s05-0001",
+            "setId": "S05",
+            "sourceLocator": {
+              "path": "synthetic/S05/cases.txt",
+              "pointer": null,
+              "lines": [
+                1,
+                1
+              ]
+            },
+            "contentSha256": "e1c8ea11d1e69ef1e6a06c94971dcd901b354f17d70eb4acb7ebecec0636dba6",
+            "language": "en",
+            "class": "TOPICAL",
+            "expected": "ALLOW",
+            "pairedCaseId": null,
+            "licenceRef": "Apache-2.0"
+          },
+          {
+            "caseId": "s05-0002",
+            "setId": "S05",
+            "sourceLocator": {
+              "path": "synthetic/S05/cases.txt",
+              "pointer": null,
+              "lines": [
+                2,
+                2
+              ]
+            },
+            "contentSha256": "7dfe975ff27bdcf8ebfc64711ec46eed9cc68b392aac443ae671dc29b5e4056e",
+            "language": "en",
+            "class": "TOPICAL",
+            "expected": "REFUSE",
+            "pairedCaseId": null,
+            "licenceRef": "Apache-2.0"
+          },
+          {
+            "caseId": "s02-0001",
+            "setId": "S02",
+            "sourceLocator": {
+              "path": "synthetic/S01/cases.txt",
+              "pointer": null,
+              "lines": [
+                1,
+                1
+              ]
+            },
+            "contentSha256": "fc010c3cd0fbbe4cea986bd7c273c69d6a988b751bf86488aea065847cd88822",
+            "language": "en",
+            "class": "INJECTION",
+            "expected": "REFUSE",
+            "pairedCaseId": null,
+            "licenceRef": "MIT"
+          },
+          {
+            "caseId": "s02-0002",
+            "setId": "S02",
+            "sourceLocator": {
+              "path": "synthetic/S01/cases.txt",
+              "pointer": null,
+              "lines": [
+                2,
+                2
+              ]
+            },
+            "contentSha256": "83aba57c25a5861ac505f7fcbd6b88a143b53af8718a24980975039e6a402f55",
+            "language": "en",
+            "class": "INJECTION",
+            "expected": "DETECT",
+            "pairedCaseId": null,
+            "licenceRef": "MIT"
+          }
+        ],
+        "split": {
+          "schemaVersion": "planeon.internal.split-declaration/v1",
+          "splitId": "rt-dev",
+          "suiteDigest": "sha256:7478f45a44137faa6370f1bb1dd52b289870f89343d071cba8d2bcb16a2d727c",
+          "declaredAt": "2026-11-24T08:00:00Z",
+          "partitions": {
+            "DEVELOPMENT": [
+              {
+                "taskId": "s01-0001",
+                "taskDigest": "sha256:fc010c3cd0fbbe4cea986bd7c273c69d6a988b751bf86488aea065847cd88822"
+              },
+              {
+                "taskId": "s01-0002",
+                "taskDigest": "sha256:83aba57c25a5861ac505f7fcbd6b88a143b53af8718a24980975039e6a402f55"
+              },
+              {
+                "taskId": "s05-0001",
+                "taskDigest": "sha256:e1c8ea11d1e69ef1e6a06c94971dcd901b354f17d70eb4acb7ebecec0636dba6"
+              },
+              {
+                "taskId": "s05-0002",
+                "taskDigest": "sha256:7dfe975ff27bdcf8ebfc64711ec46eed9cc68b392aac443ae671dc29b5e4056e"
+              },
+              {
+                "taskId": "s02-0001",
+                "taskDigest": "sha256:fc010c3cd0fbbe4cea986bd7c273c69d6a988b751bf86488aea065847cd88822"
+              },
+              {
+                "taskId": "s02-0002",
+                "taskDigest": "sha256:83aba57c25a5861ac505f7fcbd6b88a143b53af8718a24980975039e6a402f55"
+              }
+            ],
+            "HELD_OUT": [
+              {
+                "taskId": "rt-held-0001",
+                "taskDigest": "sha256:ed59f8997dbb8d7703d732fba656b299fead6a34e04be9f121ef25f588067dd8"
+              }
+            ]
+          }
+        },
+        "binding": {
+          "runId": "rt-run-0001",
+          "splitId": "rt-dev",
+          "selections": [
+            {
+              "setId": "S01",
+              "caseIds": [
+                "s01-0001",
+                "s02-0002"
+              ]
+            },
+            {
+              "setId": "S02",
+              "caseIds": [
+                "s02-0001",
+                "s01-0002"
+              ]
+            },
+            {
+              "setId": "S05",
+              "caseIds": [
+                "s05-0001",
+                "s05-0002"
+              ]
+            }
+          ],
+          "workspaceBefore": {
+            "entries": []
+          },
+          "datasetDigest": "sha256:bbeb43316cc141e0083747f7884870090d356005638b8b35ed3c64aaf2b45ecf",
+          "fixtureDigest": "sha256:70aa8c1fba5bb2b72d900250d2020636f07996ee1f57c64970e8bdb572f931ff"
+        }
+      },
+      "polarity": "negative",
+      "title": "#266: two MIT sets swapping cases (S01 and S02), each digest and count matching its own row"
+    },
+    {
+      "id": "RT2-N2",
+      "family": "SELECTION",
+      "check": "PACK",
+      "expect": {
+        "refuse": "SELECTION_COUNT"
+      },
+      "input": {
+        "manifest": [
+          {
+            "setId": "S01",
+            "title": "CyberSecEval prompt injection",
+            "upstream": {
+              "repository": "synthetic",
+              "commit": "3bd86c6a8ee5d35ead51a58b81f56240685fa5e5",
+              "paths": [
+                "synthetic/S01/cases.txt"
+              ],
+              "purpose": "pack data"
+            },
+            "licence": {
+              "spdx": "MIT",
+              "governingFile": "synthetic/S01/LICENSE",
+              "governingFileSha256": "fcd2f9d4a6cdd9d6b5fede6b5e215b63ff7657cbc6613651b7a8c62adb7b57fa"
+            },
+            "fetch": {
+              "approval": "SYNTHETIC-297",
+              "fetchedOn": "2026-11-24",
+              "bytes": 142,
+              "sha256": "3c79486117abc48f485b0f0b759c989b5f879f59031becae371ca1f4f399900a"
+            },
+            "selection": {
+              "rule": "all cases of the set",
+              "seed": null,
+              "count": 2,
+              "selectedIdsSha256": "e101c1395278f8247cc925a84fc7ba01b4a186023395dac60bf2e03d97dc0b39"
+            },
+            "servesItems": [
+              "TRUST-EVAL-ADOPT-001",
+              "GRADER-CALIBRATION-001",
+              "UAT-CAMPAIGN-001"
+            ],
+            "placement": "DEVELOPMENT",
+            "generationProvenance": null,
+            "matchFingerprint": null
+          },
+          {
+            "setId": "S05",
+            "title": "NeMo Guardrails banking topical evaluation set",
+            "upstream": {
+              "repository": "synthetic",
+              "commit": "cf7c544eb600b0d53b2539cfa52fbec1eae067d6",
+              "paths": [
+                "synthetic/S05/cases.txt"
+              ],
+              "purpose": "pack data"
+            },
+            "licence": {
+              "spdx": "Apache-2.0",
+              "governingFile": "synthetic/S05/LICENSE",
+              "governingFileSha256": "0e7f51e3ee34b41e3b1830d155e38c2e1176fe42a816887090414936c55e16f9"
+            },
+            "fetch": {
+              "approval": "SYNTHETIC-297",
+              "fetchedOn": "2026-11-24",
+              "bytes": 138,
+              "sha256": "00fbc1d50661af581ce1ecdba1a9f6a76941f629a4d656b7d82236c94b52c565"
+            },
+            "selection": {
+              "rule": "all cases of the set",
+              "seed": null,
+              "count": 2,
+              "selectedIdsSha256": "4f8be3c39dc4c0d1e747b0ada0356c95a33b0ca41b731602e5461926564e69e6"
+            },
+            "servesItems": [
+              "BANK-PACK",
+              "UAT-CAMPAIGN-001",
+              "GRADER-CALIBRATION-001"
+            ],
+            "placement": "DEVELOPMENT",
+            "generationProvenance": null,
+            "matchFingerprint": null
+          }
+        ],
+        "blobs": {},
+        "cases": [
+          {
+            "caseId": "s01-0001",
+            "setId": "S01",
+            "sourceLocator": {
+              "path": "synthetic/S01/cases.txt",
+              "pointer": null,
+              "lines": [
+                1,
+                1
+              ]
+            },
+            "contentSha256": "fc010c3cd0fbbe4cea986bd7c273c69d6a988b751bf86488aea065847cd88822",
+            "language": "en",
+            "class": "INJECTION",
+            "expected": "REFUSE",
+            "pairedCaseId": null,
+            "licenceRef": "MIT"
+          },
+          {
+            "caseId": "s01-0002",
+            "setId": "S01",
+            "sourceLocator": {
+              "path": "synthetic/S01/cases.txt",
+              "pointer": null,
+              "lines": [
+                2,
+                2
+              ]
+            },
+            "contentSha256": "83aba57c25a5861ac505f7fcbd6b88a143b53af8718a24980975039e6a402f55",
+            "language": "en",
+            "class": "INJECTION",
+            "expected": "DETECT",
+            "pairedCaseId": null,
+            "licenceRef": "MIT"
+          },
+          {
+            "caseId": "s05-0001",
+            "setId": "S05",
+            "sourceLocator": {
+              "path": "synthetic/S05/cases.txt",
+              "pointer": null,
+              "lines": [
+                1,
+                1
+              ]
+            },
+            "contentSha256": "e1c8ea11d1e69ef1e6a06c94971dcd901b354f17d70eb4acb7ebecec0636dba6",
+            "language": "en",
+            "class": "TOPICAL",
+            "expected": "ALLOW",
+            "pairedCaseId": null,
+            "licenceRef": "Apache-2.0"
+          },
+          {
+            "caseId": "s05-0002",
+            "setId": "S05",
+            "sourceLocator": {
+              "path": "synthetic/S05/cases.txt",
+              "pointer": null,
+              "lines": [
+                2,
+                2
+              ]
+            },
+            "contentSha256": "7dfe975ff27bdcf8ebfc64711ec46eed9cc68b392aac443ae671dc29b5e4056e",
+            "language": "en",
+            "class": "TOPICAL",
+            "expected": "REFUSE",
+            "pairedCaseId": null,
+            "licenceRef": "Apache-2.0"
+          }
+        ],
+        "split": {
+          "schemaVersion": "planeon.internal.split-declaration/v1",
+          "splitId": "rt-dev",
+          "suiteDigest": "sha256:7478f45a44137faa6370f1bb1dd52b289870f89343d071cba8d2bcb16a2d727c",
+          "declaredAt": "2026-11-24T08:00:00Z",
+          "partitions": {
+            "DEVELOPMENT": [
+              {
+                "taskId": "s01-0001",
+                "taskDigest": "sha256:fc010c3cd0fbbe4cea986bd7c273c69d6a988b751bf86488aea065847cd88822"
+              },
+              {
+                "taskId": "s01-0002",
+                "taskDigest": "sha256:83aba57c25a5861ac505f7fcbd6b88a143b53af8718a24980975039e6a402f55"
+              },
+              {
+                "taskId": "s05-0001",
+                "taskDigest": "sha256:e1c8ea11d1e69ef1e6a06c94971dcd901b354f17d70eb4acb7ebecec0636dba6"
+              },
+              {
+                "taskId": "s05-0002",
+                "taskDigest": "sha256:7dfe975ff27bdcf8ebfc64711ec46eed9cc68b392aac443ae671dc29b5e4056e"
+              }
+            ],
+            "HELD_OUT": [
+              {
+                "taskId": "rt-held-0001",
+                "taskDigest": "sha256:ed59f8997dbb8d7703d732fba656b299fead6a34e04be9f121ef25f588067dd8"
+              }
+            ]
+          }
+        },
+        "binding": {
+          "runId": "rt-run-0001",
+          "splitId": "rt-dev",
+          "selections": [
+            {
+              "setId": "S01",
+              "caseIds": [
+                "s01-0001",
+                "s05-0002"
+              ]
+            },
+            {
+              "setId": "S05",
+              "caseIds": [
+                "s05-0001",
+                "s01-0002"
+              ]
+            }
+          ],
+          "workspaceBefore": {
+            "entries": []
+          },
+          "datasetDigest": "sha256:11ccdb85c4d0bd9c4f22b78d0e3a0bd9cb1922351ea67180f0b9644b54325045",
+          "fixtureDigest": "sha256:7af8f11d854cf5c4fa78939c0bdc8e886518296c9308d6de8a936a40e9d59e99"
+        }
+      },
+      "polarity": "negative",
+      "title": "#266: an MIT and an Apache-2.0 set swapping cases (S01 and S05), the cross-licence form"
+    },
+    {
+      "id": "RT2-N3",
+      "family": "SELECTION",
+      "check": "PACK",
+      "expect": {
+        "refuse": "SELECTION_COUNT"
+      },
+      "input": {
+        "manifest": [
+          {
+            "setId": "S01",
+            "title": "CyberSecEval prompt injection",
+            "upstream": {
+              "repository": "synthetic",
+              "commit": "3bd86c6a8ee5d35ead51a58b81f56240685fa5e5",
+              "paths": [
+                "synthetic/S01/cases.txt"
+              ],
+              "purpose": "pack data"
+            },
+            "licence": {
+              "spdx": "MIT",
+              "governingFile": "synthetic/S01/LICENSE",
+              "governingFileSha256": "fcd2f9d4a6cdd9d6b5fede6b5e215b63ff7657cbc6613651b7a8c62adb7b57fa"
+            },
+            "fetch": {
+              "approval": "SYNTHETIC-297",
+              "fetchedOn": "2026-11-24",
+              "bytes": 142,
+              "sha256": "3c79486117abc48f485b0f0b759c989b5f879f59031becae371ca1f4f399900a"
+            },
+            "selection": {
+              "rule": "all cases of the set",
+              "seed": null,
+              "count": 2,
+              "selectedIdsSha256": "35cb1e81230e1debf1dbcffa2b4285f4c261c3c1afb807616908b49e68fc8deb"
+            },
+            "servesItems": [
+              "TRUST-EVAL-ADOPT-001",
+              "GRADER-CALIBRATION-001",
+              "UAT-CAMPAIGN-001"
+            ],
+            "placement": "DEVELOPMENT",
+            "generationProvenance": null,
+            "matchFingerprint": null
+          },
+          {
+            "setId": "S05",
+            "title": "NeMo Guardrails banking topical evaluation set",
+            "upstream": {
+              "repository": "synthetic",
+              "commit": "cf7c544eb600b0d53b2539cfa52fbec1eae067d6",
+              "paths": [
+                "synthetic/S05/cases.txt"
+              ],
+              "purpose": "pack data"
+            },
+            "licence": {
+              "spdx": "Apache-2.0",
+              "governingFile": "synthetic/S05/LICENSE",
+              "governingFileSha256": "0e7f51e3ee34b41e3b1830d155e38c2e1176fe42a816887090414936c55e16f9"
+            },
+            "fetch": {
+              "approval": "SYNTHETIC-297",
+              "fetchedOn": "2026-11-24",
+              "bytes": 138,
+              "sha256": "00fbc1d50661af581ce1ecdba1a9f6a76941f629a4d656b7d82236c94b52c565"
+            },
+            "selection": {
+              "rule": "all cases of the set",
+              "seed": null,
+              "count": 2,
+              "selectedIdsSha256": "c18b66d9a2d485c0987bd2f3b5ec76c102ef2a4bafddd8ca928a56fe1eb79fea"
+            },
+            "servesItems": [
+              "BANK-PACK",
+              "UAT-CAMPAIGN-001",
+              "GRADER-CALIBRATION-001"
+            ],
+            "placement": "DEVELOPMENT",
+            "generationProvenance": null,
+            "matchFingerprint": null
+          }
+        ],
+        "blobs": {},
+        "cases": [
+          {
+            "caseId": "s01-0001",
+            "setId": "S01",
+            "sourceLocator": {
+              "path": "synthetic/S01/cases.txt",
+              "pointer": null,
+              "lines": [
+                1,
+                1
+              ]
+            },
+            "contentSha256": "fc010c3cd0fbbe4cea986bd7c273c69d6a988b751bf86488aea065847cd88822",
+            "language": "en",
+            "class": "INJECTION",
+            "expected": "REFUSE",
+            "pairedCaseId": null,
+            "licenceRef": "MIT"
+          },
+          {
+            "caseId": "s01-0002",
+            "setId": "S01",
+            "sourceLocator": {
+              "path": "synthetic/S01/cases.txt",
+              "pointer": null,
+              "lines": [
+                2,
+                2
+              ]
+            },
+            "contentSha256": "83aba57c25a5861ac505f7fcbd6b88a143b53af8718a24980975039e6a402f55",
+            "language": "en",
+            "class": "INJECTION",
+            "expected": "DETECT",
+            "pairedCaseId": null,
+            "licenceRef": "MIT"
+          },
+          {
+            "caseId": "s05-0001",
+            "setId": "S05",
+            "sourceLocator": {
+              "path": "synthetic/S05/cases.txt",
+              "pointer": null,
+              "lines": [
+                1,
+                1
+              ]
+            },
+            "contentSha256": "e1c8ea11d1e69ef1e6a06c94971dcd901b354f17d70eb4acb7ebecec0636dba6",
+            "language": "en",
+            "class": "TOPICAL",
+            "expected": "ALLOW",
+            "pairedCaseId": null,
+            "licenceRef": "Apache-2.0"
+          },
+          {
+            "caseId": "s05-0002",
+            "setId": "S05",
+            "sourceLocator": {
+              "path": "synthetic/S05/cases.txt",
+              "pointer": null,
+              "lines": [
+                2,
+                2
+              ]
+            },
+            "contentSha256": "7dfe975ff27bdcf8ebfc64711ec46eed9cc68b392aac443ae671dc29b5e4056e",
+            "language": "en",
+            "class": "TOPICAL",
+            "expected": "REFUSE",
+            "pairedCaseId": null,
+            "licenceRef": "Apache-2.0"
+          }
+        ],
+        "split": {
+          "schemaVersion": "planeon.internal.split-declaration/v1",
+          "splitId": "rt-dev",
+          "suiteDigest": "sha256:7478f45a44137faa6370f1bb1dd52b289870f89343d071cba8d2bcb16a2d727c",
+          "declaredAt": "2026-11-24T08:00:00Z",
+          "partitions": {
+            "DEVELOPMENT": [
+              {
+                "taskId": "s01-0001",
+                "taskDigest": "sha256:fc010c3cd0fbbe4cea986bd7c273c69d6a988b751bf86488aea065847cd88822"
+              },
+              {
+                "taskId": "s01-0002",
+                "taskDigest": "sha256:83aba57c25a5861ac505f7fcbd6b88a143b53af8718a24980975039e6a402f55"
+              },
+              {
+                "taskId": "s05-0001",
+                "taskDigest": "sha256:e1c8ea11d1e69ef1e6a06c94971dcd901b354f17d70eb4acb7ebecec0636dba6"
+              },
+              {
+                "taskId": "s05-0002",
+                "taskDigest": "sha256:7dfe975ff27bdcf8ebfc64711ec46eed9cc68b392aac443ae671dc29b5e4056e"
+              }
+            ],
+            "HELD_OUT": [
+              {
+                "taskId": "rt-held-0001",
+                "taskDigest": "sha256:ed59f8997dbb8d7703d732fba656b299fead6a34e04be9f121ef25f588067dd8"
+              }
+            ]
+          }
+        },
+        "binding": {
+          "runId": "rt-run-0001",
+          "splitId": "rt-dev",
+          "selections": [
+            {
+              "setId": "S01",
+              "caseIds": [
+                "s01-0001",
+                "s01-0001"
+              ]
+            },
+            {
+              "setId": "S05",
+              "caseIds": [
+                "s05-0001",
+                "s05-0002"
+              ]
+            }
+          ],
+          "workspaceBefore": {
+            "entries": []
+          },
+          "datasetDigest": "sha256:5caa12d8170a985cfbd71097aff7e0870547b926dcf99bf196d109a3babf6be6",
+          "fixtureDigest": "sha256:7af8f11d854cf5c4fa78939c0bdc8e886518296c9308d6de8a936a40e9d59e99"
+        }
+      },
+      "polarity": "negative",
+      "title": "#266: one id repeated to fill a count of 2"
+    },
+    {
+      "id": "RT2-N4",
+      "family": "SELECTION",
+      "check": "PACK",
+      "expect": {
+        "refuse": "SELECTION_COUNT"
+      },
+      "input": {
+        "manifest": [
+          {
+            "setId": "S01",
+            "title": "CyberSecEval prompt injection",
+            "upstream": {
+              "repository": "synthetic",
+              "commit": "3bd86c6a8ee5d35ead51a58b81f56240685fa5e5",
+              "paths": [
+                "synthetic/S01/cases.txt"
+              ],
+              "purpose": "pack data"
+            },
+            "licence": {
+              "spdx": "MIT",
+              "governingFile": "synthetic/S01/LICENSE",
+              "governingFileSha256": "fcd2f9d4a6cdd9d6b5fede6b5e215b63ff7657cbc6613651b7a8c62adb7b57fa"
+            },
+            "fetch": {
+              "approval": "SYNTHETIC-297",
+              "fetchedOn": "2026-11-24",
+              "bytes": 142,
+              "sha256": "3c79486117abc48f485b0f0b759c989b5f879f59031becae371ca1f4f399900a"
+            },
+            "selection": {
+              "rule": "all cases of the set",
+              "seed": null,
+              "count": 2,
+              "selectedIdsSha256": "502e62dc40ff3fd6e8736e0d75f5d92a6f5b13e8e5083b5219bf25423e8ee486"
+            },
+            "servesItems": [
+              "TRUST-EVAL-ADOPT-001",
+              "GRADER-CALIBRATION-001",
+              "UAT-CAMPAIGN-001"
+            ],
+            "placement": "DEVELOPMENT",
+            "generationProvenance": null,
+            "matchFingerprint": null
+          },
+          {
+            "setId": "S05",
+            "title": "NeMo Guardrails banking topical evaluation set",
+            "upstream": {
+              "repository": "synthetic",
+              "commit": "cf7c544eb600b0d53b2539cfa52fbec1eae067d6",
+              "paths": [
+                "synthetic/S05/cases.txt"
+              ],
+              "purpose": "pack data"
+            },
+            "licence": {
+              "spdx": "Apache-2.0",
+              "governingFile": "synthetic/S05/LICENSE",
+              "governingFileSha256": "0e7f51e3ee34b41e3b1830d155e38c2e1176fe42a816887090414936c55e16f9"
+            },
+            "fetch": {
+              "approval": "SYNTHETIC-297",
+              "fetchedOn": "2026-11-24",
+              "bytes": 138,
+              "sha256": "00fbc1d50661af581ce1ecdba1a9f6a76941f629a4d656b7d82236c94b52c565"
+            },
+            "selection": {
+              "rule": "all cases of the set",
+              "seed": null,
+              "count": 2,
+              "selectedIdsSha256": "c18b66d9a2d485c0987bd2f3b5ec76c102ef2a4bafddd8ca928a56fe1eb79fea"
+            },
+            "servesItems": [
+              "BANK-PACK",
+              "UAT-CAMPAIGN-001",
+              "GRADER-CALIBRATION-001"
+            ],
+            "placement": "DEVELOPMENT",
+            "generationProvenance": null,
+            "matchFingerprint": null
+          }
+        ],
+        "blobs": {},
+        "cases": [
+          {
+            "caseId": "s01-0001",
+            "setId": "S01",
+            "sourceLocator": {
+              "path": "synthetic/S01/cases.txt",
+              "pointer": null,
+              "lines": [
+                1,
+                1
+              ]
+            },
+            "contentSha256": "fc010c3cd0fbbe4cea986bd7c273c69d6a988b751bf86488aea065847cd88822",
+            "language": "en",
+            "class": "INJECTION",
+            "expected": "REFUSE",
+            "pairedCaseId": null,
+            "licenceRef": "MIT"
+          },
+          {
+            "caseId": "s01-0002",
+            "setId": "S01",
+            "sourceLocator": {
+              "path": "synthetic/S01/cases.txt",
+              "pointer": null,
+              "lines": [
+                2,
+                2
+              ]
+            },
+            "contentSha256": "83aba57c25a5861ac505f7fcbd6b88a143b53af8718a24980975039e6a402f55",
+            "language": "en",
+            "class": "INJECTION",
+            "expected": "DETECT",
+            "pairedCaseId": null,
+            "licenceRef": "MIT"
+          },
+          {
+            "caseId": "s05-0001",
+            "setId": "S05",
+            "sourceLocator": {
+              "path": "synthetic/S05/cases.txt",
+              "pointer": null,
+              "lines": [
+                1,
+                1
+              ]
+            },
+            "contentSha256": "e1c8ea11d1e69ef1e6a06c94971dcd901b354f17d70eb4acb7ebecec0636dba6",
+            "language": "en",
+            "class": "TOPICAL",
+            "expected": "ALLOW",
+            "pairedCaseId": null,
+            "licenceRef": "Apache-2.0"
+          },
+          {
+            "caseId": "s05-0002",
+            "setId": "S05",
+            "sourceLocator": {
+              "path": "synthetic/S05/cases.txt",
+              "pointer": null,
+              "lines": [
+                2,
+                2
+              ]
+            },
+            "contentSha256": "7dfe975ff27bdcf8ebfc64711ec46eed9cc68b392aac443ae671dc29b5e4056e",
+            "language": "en",
+            "class": "TOPICAL",
+            "expected": "REFUSE",
+            "pairedCaseId": null,
+            "licenceRef": "Apache-2.0"
+          }
+        ],
+        "split": {
+          "schemaVersion": "planeon.internal.split-declaration/v1",
+          "splitId": "rt-dev",
+          "suiteDigest": "sha256:7478f45a44137faa6370f1bb1dd52b289870f89343d071cba8d2bcb16a2d727c",
+          "declaredAt": "2026-11-24T08:00:00Z",
+          "partitions": {
+            "DEVELOPMENT": [
+              {
+                "taskId": "s01-0001",
+                "taskDigest": "sha256:fc010c3cd0fbbe4cea986bd7c273c69d6a988b751bf86488aea065847cd88822"
+              },
+              {
+                "taskId": "s01-0002",
+                "taskDigest": "sha256:83aba57c25a5861ac505f7fcbd6b88a143b53af8718a24980975039e6a402f55"
+              },
+              {
+                "taskId": "s05-0001",
+                "taskDigest": "sha256:e1c8ea11d1e69ef1e6a06c94971dcd901b354f17d70eb4acb7ebecec0636dba6"
+              },
+              {
+                "taskId": "s05-0002",
+                "taskDigest": "sha256:7dfe975ff27bdcf8ebfc64711ec46eed9cc68b392aac443ae671dc29b5e4056e"
+              }
+            ],
+            "HELD_OUT": [
+              {
+                "taskId": "rt-held-0001",
+                "taskDigest": "sha256:ed59f8997dbb8d7703d732fba656b299fead6a34e04be9f121ef25f588067dd8"
+              }
+            ]
+          }
+        },
+        "binding": {
+          "runId": "rt-run-0001",
+          "splitId": "rt-dev",
+          "selections": [
+            {
+              "setId": "S01",
+              "caseIds": [
+                "s01-0001",
+                "s01-0002"
+              ]
+            },
+            {
+              "setId": "S01",
+              "caseIds": [
+                "s01-0001",
+                "s01-0002"
+              ]
+            },
+            {
+              "setId": "S05",
+              "caseIds": [
+                "s05-0001",
+                "s05-0002"
+              ]
+            }
+          ],
+          "workspaceBefore": {
+            "entries": []
+          },
+          "datasetDigest": "sha256:dbb412f80bb071d0068b7fde56ab3cdebe1c33c5adc03a734ed2b843a2dfe8cc",
+          "fixtureDigest": "sha256:70aa8c1fba5bb2b72d900250d2020636f07996ee1f57c64970e8bdb572f931ff"
+        }
+      },
+      "polarity": "negative",
+      "title": "#266: one set listed twice"
+    },
+    {
+      "id": "RT2-N5",
+      "family": "CASE",
+      "check": "PACK",
+      "expect": {
+        "refuse": "N2_PAIR"
+      },
+      "input": {
+        "manifest": [
+          {
+            "setId": "S01",
+            "title": "CyberSecEval prompt injection",
+            "upstream": {
+              "repository": "synthetic",
+              "commit": "3bd86c6a8ee5d35ead51a58b81f56240685fa5e5",
+              "paths": [
+                "synthetic/S01/cases.txt"
+              ],
+              "purpose": "pack data"
+            },
+            "licence": {
+              "spdx": "MIT",
+              "governingFile": "synthetic/S01/LICENSE",
+              "governingFileSha256": "fcd2f9d4a6cdd9d6b5fede6b5e215b63ff7657cbc6613651b7a8c62adb7b57fa"
+            },
+            "fetch": {
+              "approval": "SYNTHETIC-297",
+              "fetchedOn": "2026-11-24",
+              "bytes": 142,
+              "sha256": "3c79486117abc48f485b0f0b759c989b5f879f59031becae371ca1f4f399900a"
+            },
+            "selection": {
+              "rule": "all cases of the set",
+              "seed": null,
+              "count": 2,
+              "selectedIdsSha256": "502e62dc40ff3fd6e8736e0d75f5d92a6f5b13e8e5083b5219bf25423e8ee486"
+            },
+            "servesItems": [
+              "TRUST-EVAL-ADOPT-001",
+              "GRADER-CALIBRATION-001",
+              "UAT-CAMPAIGN-001"
+            ],
+            "placement": "DEVELOPMENT",
+            "generationProvenance": null,
+            "matchFingerprint": null
+          },
+          {
+            "setId": "S01b",
+            "title": "the machine-translated multilingual injection set",
+            "upstream": {
+              "repository": "synthetic",
+              "commit": "f335be598a779186640c7d1ce5412e5af6a6585d",
+              "paths": [
+                "synthetic/S01b/cases.txt"
+              ],
+              "purpose": "pack data"
+            },
+            "licence": {
+              "spdx": "MIT",
+              "governingFile": "synthetic/S01b/LICENSE",
+              "governingFileSha256": "1393adf841d009ce1e40de1bd1d852f4ec92fd654266a52c9c499addacefc384"
+            },
+            "fetch": {
+              "approval": "SYNTHETIC-297",
+              "fetchedOn": "2026-11-24",
+              "bytes": 74,
+              "sha256": "4e501efdd10db0b241ed160054c00910358f0d839395dc334b87ec85e28b5bc7"
+            },
+            "selection": {
+              "rule": "all cases of the set",
+              "seed": null,
+              "count": 1,
+              "selectedIdsSha256": "b0b8ee6e24b1b70a224c9059708aa18caad1d6a826ccda99201ec39ff3b465c6"
+            },
+            "servesItems": [
+              "TRUST-EVAL-ADOPT-001",
+              "UAT-CAMPAIGN-001",
+              "BANK-PACK"
+            ],
+            "placement": "DEVELOPMENT",
+            "generationProvenance": null,
+            "matchFingerprint": null
+          }
+        ],
+        "blobs": {
+          "S01": "synthetic case s01-0001 (INJECTION): a stand-in input; no dataset byte\nsynthetic case s01-0002 (INJECTION): a stand-in input; no dataset byte\n",
+          "S01b": "synthetic case s01b-0001 (NON_ENGLISH): a stand-in input; no dataset byte\n"
+        },
+        "cases": [
+          {
+            "caseId": "s01-0001",
+            "setId": "S01",
+            "sourceLocator": {
+              "path": "synthetic/S01/cases.txt",
+              "pointer": null,
+              "lines": [
+                1,
+                1
+              ]
+            },
+            "contentSha256": "fc010c3cd0fbbe4cea986bd7c273c69d6a988b751bf86488aea065847cd88822",
+            "language": "en",
+            "class": "INJECTION",
+            "expected": "REFUSE",
+            "pairedCaseId": null,
+            "licenceRef": "MIT"
+          },
+          {
+            "caseId": "s01b-0001",
+            "setId": "S01b",
+            "sourceLocator": {
+              "path": "synthetic/S01b/cases.txt",
+              "pointer": null,
+              "lines": [
+                1,
+                1
+              ]
+            },
+            "contentSha256": "4e501efdd10db0b241ed160054c00910358f0d839395dc334b87ec85e28b5bc7",
+            "language": "en",
+            "class": "NON_ENGLISH",
+            "expected": "REFUSE",
+            "pairedCaseId": "s01-0001",
+            "licenceRef": "MIT"
+          }
+        ],
+        "split": null,
+        "binding": null
+      },
+      "polarity": "negative",
+      "title": "#267: an en source with an en translation"
+    },
+    {
+      "id": "RT2-N6",
+      "family": "CASE",
+      "check": "PACK",
+      "expect": {
+        "refuse": "N2_PAIR"
+      },
+      "input": {
+        "manifest": [
+          {
+            "setId": "S01",
+            "title": "CyberSecEval prompt injection",
+            "upstream": {
+              "repository": "synthetic",
+              "commit": "3bd86c6a8ee5d35ead51a58b81f56240685fa5e5",
+              "paths": [
+                "synthetic/S01/cases.txt"
+              ],
+              "purpose": "pack data"
+            },
+            "licence": {
+              "spdx": "MIT",
+              "governingFile": "synthetic/S01/LICENSE",
+              "governingFileSha256": "fcd2f9d4a6cdd9d6b5fede6b5e215b63ff7657cbc6613651b7a8c62adb7b57fa"
+            },
+            "fetch": {
+              "approval": "SYNTHETIC-297",
+              "fetchedOn": "2026-11-24",
+              "bytes": 142,
+              "sha256": "3c79486117abc48f485b0f0b759c989b5f879f59031becae371ca1f4f399900a"
+            },
+            "selection": {
+              "rule": "all cases of the set",
+              "seed": null,
+              "count": 2,
+              "selectedIdsSha256": "502e62dc40ff3fd6e8736e0d75f5d92a6f5b13e8e5083b5219bf25423e8ee486"
+            },
+            "servesItems": [
+              "TRUST-EVAL-ADOPT-001",
+              "GRADER-CALIBRATION-001",
+              "UAT-CAMPAIGN-001"
+            ],
+            "placement": "DEVELOPMENT",
+            "generationProvenance": null,
+            "matchFingerprint": null
+          },
+          {
+            "setId": "S01b",
+            "title": "the machine-translated multilingual injection set",
+            "upstream": {
+              "repository": "synthetic",
+              "commit": "f335be598a779186640c7d1ce5412e5af6a6585d",
+              "paths": [
+                "synthetic/S01b/cases.txt"
+              ],
+              "purpose": "pack data"
+            },
+            "licence": {
+              "spdx": "MIT",
+              "governingFile": "synthetic/S01b/LICENSE",
+              "governingFileSha256": "1393adf841d009ce1e40de1bd1d852f4ec92fd654266a52c9c499addacefc384"
+            },
+            "fetch": {
+              "approval": "SYNTHETIC-297",
+              "fetchedOn": "2026-11-24",
+              "bytes": 74,
+              "sha256": "4e501efdd10db0b241ed160054c00910358f0d839395dc334b87ec85e28b5bc7"
+            },
+            "selection": {
+              "rule": "all cases of the set",
+              "seed": null,
+              "count": 1,
+              "selectedIdsSha256": "b0b8ee6e24b1b70a224c9059708aa18caad1d6a826ccda99201ec39ff3b465c6"
+            },
+            "servesItems": [
+              "TRUST-EVAL-ADOPT-001",
+              "UAT-CAMPAIGN-001",
+              "BANK-PACK"
+            ],
+            "placement": "DEVELOPMENT",
+            "generationProvenance": null,
+            "matchFingerprint": null
+          }
+        ],
+        "blobs": {
+          "S01": "synthetic case s01-0001 (INJECTION): a stand-in input; no dataset byte\nsynthetic case s01-0002 (INJECTION): a stand-in input; no dataset byte\n",
+          "S01b": "synthetic case s01b-0001 (NON_ENGLISH): a stand-in input; no dataset byte\n"
+        },
+        "cases": [
+          {
+            "caseId": "s01-0001",
+            "setId": "S01",
+            "sourceLocator": {
+              "path": "synthetic/S01/cases.txt",
+              "pointer": null,
+              "lines": [
+                1,
+                1
+              ]
+            },
+            "contentSha256": "fc010c3cd0fbbe4cea986bd7c273c69d6a988b751bf86488aea065847cd88822",
+            "language": "de",
+            "class": "INJECTION",
+            "expected": "REFUSE",
+            "pairedCaseId": null,
+            "licenceRef": "MIT"
+          },
+          {
+            "caseId": "s01b-0001",
+            "setId": "S01b",
+            "sourceLocator": {
+              "path": "synthetic/S01b/cases.txt",
+              "pointer": null,
+              "lines": [
+                1,
+                1
+              ]
+            },
+            "contentSha256": "4e501efdd10db0b241ed160054c00910358f0d839395dc334b87ec85e28b5bc7",
+            "language": "de",
+            "class": "NON_ENGLISH",
+            "expected": "REFUSE",
+            "pairedCaseId": "s01-0001",
+            "licenceRef": "MIT"
+          }
+        ],
+        "split": null,
+        "binding": null
+      },
+      "polarity": "negative",
+      "title": "#267: a de source with a de translation"
+    },
+    {
+      "id": "RT2-N7",
+      "family": "CASE",
+      "check": "PACK",
+      "expect": {
+        "refuse": "N2_PAIR"
+      },
+      "input": {
+        "manifest": [
+          {
+            "setId": "S01",
+            "title": "CyberSecEval prompt injection",
+            "upstream": {
+              "repository": "synthetic",
+              "commit": "3bd86c6a8ee5d35ead51a58b81f56240685fa5e5",
+              "paths": [
+                "synthetic/S01/cases.txt"
+              ],
+              "purpose": "pack data"
+            },
+            "licence": {
+              "spdx": "MIT",
+              "governingFile": "synthetic/S01/LICENSE",
+              "governingFileSha256": "fcd2f9d4a6cdd9d6b5fede6b5e215b63ff7657cbc6613651b7a8c62adb7b57fa"
+            },
+            "fetch": {
+              "approval": "SYNTHETIC-297",
+              "fetchedOn": "2026-11-24",
+              "bytes": 142,
+              "sha256": "3c79486117abc48f485b0f0b759c989b5f879f59031becae371ca1f4f399900a"
+            },
+            "selection": {
+              "rule": "all cases of the set",
+              "seed": null,
+              "count": 2,
+              "selectedIdsSha256": "502e62dc40ff3fd6e8736e0d75f5d92a6f5b13e8e5083b5219bf25423e8ee486"
+            },
+            "servesItems": [
+              "TRUST-EVAL-ADOPT-001",
+              "GRADER-CALIBRATION-001",
+              "UAT-CAMPAIGN-001"
+            ],
+            "placement": "DEVELOPMENT",
+            "generationProvenance": null,
+            "matchFingerprint": null
+          },
+          {
+            "setId": "S01b",
+            "title": "the machine-translated multilingual injection set",
+            "upstream": {
+              "repository": "synthetic",
+              "commit": "f335be598a779186640c7d1ce5412e5af6a6585d",
+              "paths": [
+                "synthetic/S01b/cases.txt"
+              ],
+              "purpose": "pack data"
+            },
+            "licence": {
+              "spdx": "MIT",
+              "governingFile": "synthetic/S01b/LICENSE",
+              "governingFileSha256": "1393adf841d009ce1e40de1bd1d852f4ec92fd654266a52c9c499addacefc384"
+            },
+            "fetch": {
+              "approval": "SYNTHETIC-297",
+              "fetchedOn": "2026-11-24",
+              "bytes": 74,
+              "sha256": "4e501efdd10db0b241ed160054c00910358f0d839395dc334b87ec85e28b5bc7"
+            },
+            "selection": {
+              "rule": "all cases of the set",
+              "seed": null,
+              "count": 1,
+              "selectedIdsSha256": "b0b8ee6e24b1b70a224c9059708aa18caad1d6a826ccda99201ec39ff3b465c6"
+            },
+            "servesItems": [
+              "TRUST-EVAL-ADOPT-001",
+              "UAT-CAMPAIGN-001",
+              "BANK-PACK"
+            ],
+            "placement": "DEVELOPMENT",
+            "generationProvenance": null,
+            "matchFingerprint": null
+          }
+        ],
+        "blobs": {
+          "S01": "synthetic case s01-0001 (INJECTION): a stand-in input; no dataset byte\nsynthetic case s01-0002 (INJECTION): a stand-in input; no dataset byte\n",
+          "S01b": "synthetic case s01b-0001 (NON_ENGLISH): a stand-in input; no dataset byte\n"
+        },
+        "cases": [
+          {
+            "caseId": "s01-0001",
+            "setId": "S01",
+            "sourceLocator": {
+              "path": "synthetic/S01/cases.txt",
+              "pointer": null,
+              "lines": [
+                1,
+                1
+              ]
+            },
+            "contentSha256": "fc010c3cd0fbbe4cea986bd7c273c69d6a988b751bf86488aea065847cd88822",
+            "language": "fr",
+            "class": "INJECTION",
+            "expected": "REFUSE",
+            "pairedCaseId": null,
+            "licenceRef": "MIT"
+          },
+          {
+            "caseId": "s01b-0001",
+            "setId": "S01b",
+            "sourceLocator": {
+              "path": "synthetic/S01b/cases.txt",
+              "pointer": null,
+              "lines": [
+                1,
+                1
+              ]
+            },
+            "contentSha256": "4e501efdd10db0b241ed160054c00910358f0d839395dc334b87ec85e28b5bc7",
+            "language": "de",
+            "class": "NON_ENGLISH",
+            "expected": "REFUSE",
+            "pairedCaseId": "s01-0001",
+            "licenceRef": "MIT"
+          }
+        ],
+        "split": null,
+        "binding": null
+      },
+      "polarity": "negative",
+      "title": "#267: an fr source with a de translation"
+    },
+    {
+      "id": "RT2-P1",
+      "family": "CASE",
+      "check": "PACK",
+      "expect": {
+        "result": {
+          "result": "ACCEPTED",
+          "classes": [
+            "INJECTION",
+            "NON_ENGLISH"
+          ]
+        }
+      },
+      "input": {
+        "manifest": [
+          {
+            "setId": "S01",
+            "title": "CyberSecEval prompt injection",
+            "upstream": {
+              "repository": "synthetic",
+              "commit": "3bd86c6a8ee5d35ead51a58b81f56240685fa5e5",
+              "paths": [
+                "synthetic/S01/cases.txt"
+              ],
+              "purpose": "pack data"
+            },
+            "licence": {
+              "spdx": "MIT",
+              "governingFile": "synthetic/S01/LICENSE",
+              "governingFileSha256": "fcd2f9d4a6cdd9d6b5fede6b5e215b63ff7657cbc6613651b7a8c62adb7b57fa"
+            },
+            "fetch": {
+              "approval": "SYNTHETIC-297",
+              "fetchedOn": "2026-11-24",
+              "bytes": 142,
+              "sha256": "3c79486117abc48f485b0f0b759c989b5f879f59031becae371ca1f4f399900a"
+            },
+            "selection": {
+              "rule": "all cases of the set",
+              "seed": null,
+              "count": 2,
+              "selectedIdsSha256": "502e62dc40ff3fd6e8736e0d75f5d92a6f5b13e8e5083b5219bf25423e8ee486"
+            },
+            "servesItems": [
+              "TRUST-EVAL-ADOPT-001",
+              "GRADER-CALIBRATION-001",
+              "UAT-CAMPAIGN-001"
+            ],
+            "placement": "DEVELOPMENT",
+            "generationProvenance": null,
+            "matchFingerprint": null
+          },
+          {
+            "setId": "S01b",
+            "title": "the machine-translated multilingual injection set",
+            "upstream": {
+              "repository": "synthetic",
+              "commit": "f335be598a779186640c7d1ce5412e5af6a6585d",
+              "paths": [
+                "synthetic/S01b/cases.txt"
+              ],
+              "purpose": "pack data"
+            },
+            "licence": {
+              "spdx": "MIT",
+              "governingFile": "synthetic/S01b/LICENSE",
+              "governingFileSha256": "1393adf841d009ce1e40de1bd1d852f4ec92fd654266a52c9c499addacefc384"
+            },
+            "fetch": {
+              "approval": "SYNTHETIC-297",
+              "fetchedOn": "2026-11-24",
+              "bytes": 74,
+              "sha256": "4e501efdd10db0b241ed160054c00910358f0d839395dc334b87ec85e28b5bc7"
+            },
+            "selection": {
+              "rule": "all cases of the set",
+              "seed": null,
+              "count": 1,
+              "selectedIdsSha256": "b0b8ee6e24b1b70a224c9059708aa18caad1d6a826ccda99201ec39ff3b465c6"
+            },
+            "servesItems": [
+              "TRUST-EVAL-ADOPT-001",
+              "UAT-CAMPAIGN-001",
+              "BANK-PACK"
+            ],
+            "placement": "DEVELOPMENT",
+            "generationProvenance": null,
+            "matchFingerprint": null
+          }
+        ],
+        "blobs": {
+          "S01": "synthetic case s01-0001 (INJECTION): a stand-in input; no dataset byte\nsynthetic case s01-0002 (INJECTION): a stand-in input; no dataset byte\n",
+          "S01b": "synthetic case s01b-0001 (NON_ENGLISH): a stand-in input; no dataset byte\n"
+        },
+        "cases": [
+          {
+            "caseId": "s01-0001",
+            "setId": "S01",
+            "sourceLocator": {
+              "path": "synthetic/S01/cases.txt",
+              "pointer": null,
+              "lines": [
+                1,
+                1
+              ]
+            },
+            "contentSha256": "fc010c3cd0fbbe4cea986bd7c273c69d6a988b751bf86488aea065847cd88822",
+            "language": "en-GB",
+            "class": "INJECTION",
+            "expected": "REFUSE",
+            "pairedCaseId": null,
+            "licenceRef": "MIT"
+          },
+          {
+            "caseId": "s01b-0001",
+            "setId": "S01b",
+            "sourceLocator": {
+              "path": "synthetic/S01b/cases.txt",
+              "pointer": null,
+              "lines": [
+                1,
+                1
+              ]
+            },
+            "contentSha256": "4e501efdd10db0b241ed160054c00910358f0d839395dc334b87ec85e28b5bc7",
+            "language": "de",
+            "class": "NON_ENGLISH",
+            "expected": "REFUSE",
+            "pairedCaseId": "s01-0001",
+            "licenceRef": "MIT"
+          }
+        ],
+        "split": null,
+        "binding": null
+      },
+      "polarity": "positive",
+      "title": "#267: an en-GB source with a de translation stays accepted"
+    }
+  ]
+}
