@@ -1,0 +1,57 @@
+{
+ "schemaVersion": "planeon.oracle-identity/v1",
+ "file": {
+  "path": "tests/test_met_018_oracle.py",
+  "sha256": "4d0b623e0dc9e37da82d34cf8c8ac43552ceaf13a83015c01b46877b9297bcca"
+ },
+ "oracle": {
+  "agentId": "ad4901b8572216277",
+  "model": "claude-opus-5-5"
+ },
+ "operator": {
+  "role": "LANE_SESSION",
+  "agentId": "fabc5b16-ca40-4275-8e8b-6218ab095923",
+  "lane": "r00"
+ },
+ "author": {
+  "agentIds": [
+   "fabc5b16-ca40-4275-8e8b-6218ab095923"
+  ]
+ },
+ "briefSha256": "1c0df9e28aa0c3d8e30c14cbb6b2f3767dd4be69b9e1f89cc1bd7ce3f047d89f",
+ "candidateCommit": "2d3aa515aa9845f064143712f41fa1fa73d4f198",
+ "launched": "2026-12-02T12:35:35+08:00",
+ "finished": "2026-12-02T13:30:38+08:00",
+ "ruling": {
+  "decision": "KEEP",
+  "by": "LANE_MONITOR",
+  "ref": "ORC-R00-300-KEEP",
+  "date": "2026-12-02"
+ },
+ "disclosures": [
+  "bound inputs: exactly the D5a file 4d0b623e0dc9e37da82d34cf8c8ac43552ceaf13a83015c01b46877b9297bcca and the table 0b0e14b96465b5f0945b4f83fc4507eee09a54413617a65ec915876bd6e40122; this record binds no other digest: not the authority, the head, the YAML or the hunk-class record, which change when it is added",
+  "D5a (CONTRACT_300 r4 c3): this file's author is one fresh non-author agent (C26 category 1), launched once with the filled launch 1cd971a6 (ORC-SLOT-A-300-D5A-2) and resumed three times on the same kit, each after a fresh non-author triage classed its one or two failed nodes CONSTRUCTION: resume 1 (message 4b94dfc4; ORC-SLOT-A-300-RESUME) with triage r1's author part 3fb97577 (launch 3c2605c6, evidence 3f1e117d); resume 2 (message c81a14e4; ORC-SLOT-A-300-RESUME2) with triage r2's author part 70401cea (launch 72fcbcf4, evidence f5d7cd4d) and OPERATOR-FACTS-300 r1 a108bc61; resume 3, a bounded fix (message bad36a05; ORC-SLOT-A-300-FIX3), with triage r3's author part 616bcf6b (launch f33e7759, evidence 6272f2b6) and OPERATOR-FACTS-300 r2 ed135009; the author parts and the facts were passed verbatim; the resume messages are filed with the tmp root masked; the author's earlier files are kept by bytes outside the tree",
+  "the kit: brief 1c0df9e2, one brief for the launch and every resume; CN nine files: CONTRACT_300.md (196b7d9e), CTRL-CLOSURE-001.DESIGN-NOTE.md (6e552bd8), CTRL-CLOSURE-001.DRYRUN-r1.md (9cd8ab32), CTRL-CLOSURE-001.yaml (af5e8719), EXEMPTION-DELTA-300.r0.md (5d851a11), GR-REDTEAM-FIXTURES-001.note-266-r1.md (42563277), GR-REDTEAM-FIXTURES-001.note-267-r1.md (85746048), MET-018.masked.yaml (f5b98ad5), SCOPE-300.r1.md (05a3eb63); line anchors read from c2 r2's head 6767406e",
+  "the author is a fresh agent that authored nothing in c1..c2 r2 and ran only the kit's in-memory syntax check 25edeaaf and C18's static live-read scan 1e33cdec on its own file, no test run and no py_compile; its file 8860cbfd -> e1f02e83 -> 6817db77 -> 4d0b623e; its report: 44 tests, 17 parametrized cases, 0 asserts without a cite (the author's own count); its scan: test_met_018_oracle.py: live 0, names 1, era 22, other 0, git 0: PASS | LIVE-READ SCAN PASS: 1 file(s), 0 with live reads",
+  "author disclosure 1: every run: its context carried an auto-injected memory index and account context; it used none (run 3's report omitted the line; runs 1, 2 and 4 stated it)",
+  "author disclosure 2: run 1: a third command on its own file (shasum) beyond the brief's two runs; the shorter CN files read with cat or cat -n and wc -l on the nine; one zsh -c pipeline hashed CN lines only",
+  "author disclosure 3: run 1: construction risks named in its report, kept by the hub as slips: the V1 and E2 cases read every PACKET_FILES and BASE_FILES path through reviewed_bytes beyond the brief's read list; #266/#267 vector shapes found at run time by key names; V4's rider-dropped case and V6's four record cases re-serialize the JSON; 002A's 9-command order derived by the author; the fixed values 229, 47 and the rider last rest on reviewed_bytes projecting to slot 300",
+  "author disclosure 4: run 1: four BEYOND items, kept as the author's BEYOND list: the whole-head validate_met_018 run (item 4); M1's row path checks and v1's digest prefixes (item 1); K2's offlineExecution match, the exact 9-command list and the at-least-7 v2 vector count (item 3); the MET-018 line count 16 and the 326-immutable-packets phrase (item 5)",
+  "author disclosure 5: run 2: three commands beyond the two allowed runs (sed -n reads, grep -n, shasum); its report named two test functions against the launch's rule (the operator masked them in the relay); old line ranges worked out from edit offsets; no CN text names refusal codes, so its first #266 control showed a refusal only as control accepted beside form refused",
+  "author disclosure 6: run 3: one extra command (shasum with grep -n); the first resume's helpers left unused; its canonical form equals RFC 8785 for ASCII keys, strings and integers only, behind a guard that reproduces RT-P3's own digests first; an added set copied only its row, cases and partition entries; the #267 forms re-derive nothing",
+  "author disclosure 7: run 4 (the bounded fix): three extra commands on its own file (two sed -n reads, grep -n, shasum); within the hub's scope only: the caseId lookup with licenceRef clones, the one-pack-case-per-selected-id guard, the nine dead helpers dropped",
+  "author disclosure 8: all runs: asserts without a cite 0 by its own count; expected values found only in a fixture: none",
+  "operator note 1: the operator checked each file by hash, line count and tool output only (never decoded or printed): not a link; the kit's syntax check and C18 scan as the author gave them",
+  "operator note 2: run 1 on the first file failed 2 of 56, run 2 1 of 56 and run 3 1 of 56; three fresh non-author triages classed every failed node CONSTRUCTION (CANDIDATE-DEFECT 0, CN-AMBIGUOUS 0); the hub ruled each resume (ORC-SLOT-A-300-RESUME, ORC-SLOT-A-300-RESUME2, ORC-SLOT-A-300-FIX3), the third a bounded fix that amends its own last-resume word",
+  "operator note 3: the operator facts (OPERATOR-FACTS-300 r1, then r2 adding the pack's case fields) cite M1's model and checker at c1a by file:line and carry no candidate test value; the operator's r0 of the facts was filed with one line over 120 columns and never given to the author (slip logged by the hub)",
+  "operator note 4: each file was placed by hash on a fresh clone of c2 r2 (four clones, the earlier three keep the earlier files as evidence); the measured rows were placed after the sweep and the authority re-derived by the c3 steps (allowlist to head_probe: errata converged, head checks 0 failed)",
+  "operator note 5: the operator's relay of the author's second report masked two test function names the author had named against the launch's rule; the hub was told",
+  "author run 1 (the first file, from the filled launch on the kit (ORC-SLOT-A-300-D5A-2)): 2026-12-02T12:35:35+08:00 to 2026-12-02T12:43:47+08:00, 24 tool calls; its file after the run 8860cbfd",
+  "author run 2 (resume 1 on the kit with triage r1's author part and the hub's re-check of three helper-built nodes (ORC-SLOT-A-300-RESUME)): 2026-12-02T12:52:54+08:00 to 2026-12-02T12:55:31+08:00, 10 tool calls; its file after the run e1f02e83",
+  "author run 3 (resume 2 on the kit with triage r2's author part, OPERATOR-FACTS-300 r1 and the hub's ruling (3) (ORC-SLOT-A-300-RESUME2)): 2026-12-02T13:14:49+08:00 to 2026-12-02T13:17:36+08:00, 7 tool calls; its file after the run 6817db77",
+  "author run 4 (this file: resume 3, a bounded fix, with triage r3's author part and OPERATOR-FACTS-300 r2 (ORC-SLOT-A-300-FIX3)): 2026-12-02T13:29:37+08:00 to 2026-12-02T13:30:38+08:00, 13 tool calls; its file after the run 4d0b623e",
+  "the D5a file's runs, by the operator on the hub's words, node counts only, each on a fresh clone of c2 r2 2d3aa515 (tree de05c2a8) with the c3 placement: run 1 with the first file: 54 passed, 2 failed of 56 (summary dc8f67d6); run 2: 55 passed, 1 failed of 56 (summary 2456c09a); run 3: 55 passed, 1 failed of 56 (summary e3b30674); run 4 with this file: 56 passed, 0 failed of 56 (summary 8ab0a9c3); then the c3 sweep on run 4's clone: this file 56 passed, 0 failed of 56 (summary d53e07b5) and the head test 228 passed, 0 failed of 228 (summary 4a5327f7)",
+  "the table is main's with both rows measured at c3 from the c3 sweep by 292's rule (round(S, 1), overhead 0.0, S the run's SESSION_END session clock): the head test 21.6 and this D5a file 7.1 (229 entries)",
+  "at run time the file reads repository files only through the head's era reader reviewed_bytes (C18) and runs the head's own checks; ruled KEEP by the lane monitor (ORC-R00-300-KEEP)"
+ ]
+}
