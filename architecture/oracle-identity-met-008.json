@@ -2,7 +2,7 @@
  "schemaVersion": "planeon.oracle-identity/v1",
  "file": {
   "path": "tests/test_met_008_oracle.py",
-  "sha256": "946179495fb4244780aa6b9beee20bde11ed7c89041e1924dab412c21b82e35d"
+  "sha256": "ebc423897090b1c5fda56e5bcb0b7b43d3b6415ba83f45d6595e0723b565a1cb"
  },
  "oracle": {
   "agentId": "local_e5eba7b8-6525-4b8a-b967-3749ce4fa839",
@@ -25,8 +25,8 @@
  "ruling": {
   "decision": "KEEP",
   "by": "LANE_MONITOR",
-  "ref": "ORC-294-R4-KEEP",
-  "date": "2026-11-22"
+  "ref": "ORC-R00N-301-E6-KEEP",
+  "date": "2026-12-02"
  },
  "disclosures": [
   "brief c113a406 (template 985b2091, 288's form with the CR2/C1R no-listing and counts-only rules and the catalog-bytes rule) and launch prompt 6071477e (template 694bb925); the author's only inputs are CONTRACT_289 rev 3 with errata [E-1] and [E-2] (2b4c83b3), the release-evidence record (c725fafa) and schema (681f86fc), the three basis files (the profile 2997bff1, the deployable record with 4 closed-path strings masked 97eae6f0, the lock 6067ca5e) and the meta YAML with 9 closed-path strings masked (80bd4751); the operator-stated facts are the projection's, the checker's, the head's and c-B's reader's signatures with line numbers computed from commit B's blobs",
@@ -41,6 +41,12 @@
   "R4's scope (D7, CONTRACT_294 erratum E11): the checks that compare MET-008's record with its basis inputs read both sides through the head's era reader (C18), where the file had read the two sides through different readers; by the author's counts: 2 of the 2 failing nodes fixed, 1 other places with the same mixing fixed and 0 (two more places judged not the same mixing, out of scope on the lane orchestrator's read) left; the places are named in its notes file, for the reviewer (the operator never opens it); 4 (+15/-6 lines against c10) changed line ranges; by its report, no assert loosened, no expectation changed and no node removed or renamed; the operator's SCAN: live 0 -> 0, names 0 -> 0, era 1 -> 1; 2137 -> 2146 lines",
   "operator note (ORC-294-R4-GRANT point 1): the brief c113a406 named above is not on disk at slot 294; R4's kit carried CONTRACT_289 rev 3 with errata [E-1] and [E-2] (2b4c83b3), the input the first disclosure names",
   "R4's acceptance by the operator (R00), by totals only: the file placed by bytes on the c11 candidate object 8a62c86b (c10, MET-008's record re-projected (D6) and this file) and run as an oracle item: rc 0, passed 272, failed 0 of 272, 126.12 s",
-  "at run time the file reads MET-008's record and its basis files only through the head's era reader reviewed_bytes (C18) and runs the head's own checks; ruled KEEP by the lane monitor (ORC-294-R4-KEEP)"
+  "at run time the file reads MET-008's record and its basis files only through the head's era reader reviewed_bytes (C18) and runs the head's own checks; ruled KEEP by the lane monitor (ORC-294-R4-KEEP)",
+  "R1 (slot 301, MET-019; the O1 round for MET-008's oracle; scope as the hub ruled it: MET-008's release-evidence projection-equality and mutation-refusal checks, re-targeted to 301's re-pointed projection and record): 16 nodes edited, 3 the hub's triage names (class CONSTRUCTION, cause RE_PROJECTION: the checker's acceptance of the record, the projection reproducing the record's bytes, and the projection's read set with its byte comparison) and 13 refusal cases (the projection's ValueError on a broken premise, and the checker's refusals RE_SHAPE (3 nodes), RE_BASIS (2), RE_CLOSURE, RE_PROJECTION (2), RE_CELLS, RE_DOMAINS, RE_EXCLUSIONS and the order of the codes); why: CONTRACT_301 r2 section 3a changes the projection, the checker and the record on purpose, so the record read through MET-008's bridged era reader no longer pairs with the projection and checker loaded from their files; section 4b gives the successor form, F3/N2 and F4/N3; every expected value is kept as ORACLE_BRIEF_289 and CONTRACT_289 sections 3, 3.1 and 5 give it; CONTRACT_289 [E-3] does not apply (it bounds the head's E1, which no edited node runs)",
+  "R1's construction: the edited nodes read the record, its basis files and the projection's and checker's bytes through 301's head's era reader (scripts/validate_met_019.py, reviewed_bytes; C18) and run the projection and the checker from those bytes as new module objects (code and data of one era, 301's); one block of module-level helpers used only by the edited nodes carries this; no assert removed, loosened or added, no expectation changed, no node added, removed, renamed or skipped; 2146 -> 2240 lines, 34 changed line ranges; the brief's syntax check: syntax OK, 2240 lines; the brief's live-read scan after the edit: live 0, names 0, era 2, other 0, git 0, PASS",
+  "R1: the rest of the file is unchanged, byte for byte: every other node, the imports, the existing helpers, mutators and parameter lists, and their order",
+  "R1's author: a fresh blind agent, slot 301 R1, ORC-R00N-301-E6-GO; its only inputs: ORACLE_BRIEF_289 (c113a406), CONTRACT_289 rev 3 with [E-1] and [E-2] (2b4c83b3), CONTRACT_301 r2 sections 3a, 4a and 4b (extract b51dcbb5), the hub's triage for the author (1cbeaf0a), the extract with CONTRACT_289 [E-3] (88d15ff2) and this file and its identity as at 301 (94617949, 610763ad); it ran the brief's syntax check, live-read scan and digests only, never pytest or py_compile",
+  "R1's acceptance: the pass under 301's tree is checked by the operator, by totals only (passed equal to collected, failed 0); F3/N2 on the 13 refusal cases is checked by a non-author reader",
+  "R1's limit, deferred to the successor queue: the checker reaches the projection through its own import of the repository module, not through the module object this file executes from 301's era bytes; at 301 both are 301's projection, while at a later slot that changes the projection the checker's RE_PROJECTION would run the newer one; the mutators shared with other nodes still read the profile through MET-008's era reader (a file 301 does not change)"
  ]
 }

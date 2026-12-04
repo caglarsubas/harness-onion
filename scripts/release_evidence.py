@@ -78,18 +78,33 @@ SOURCE = {
     "distribution": {"registryRow": "distribution", "mainPin": "fe49981e",
                      "note": "R11 main a60de413 since 2026-11-08 (DIST-TRANSPORT-002); the named artifacts are unchanged there",
                      "path": "."},
-    "control-plane": {"registryRow": "control-plane", "mainPin": None,
-                      "note": "no verified pin: no record names R04's artifacts at a pin; Build-R04's closure-proof packet records it",
+    "control-plane": {"registryRow": "control-plane", "mainPin": "cf1b9f07c35236656923d3207d798ab61bd3d58e",
+                      "note": ("R04 main cf1b9f07 (CTRL-CLOSURE-001, PR 16); the harness-onion merge record "
+                               "handoff/merge-decisions/2026-12-02-mas-harness-control-plane-PR16.json sha256 "
+                               "234cadfdc320d3b871c1d5d0d6f7248043edeb461611e94ddc58a7bd23feae16"
+                               " names the verified merge and the declaration "
+                               "evidence/closure/ctrl-closure-001.json (sha256 "
+                               "d7f422f7ad28abd2e8c86cac1d1ff76482cde94fb7644bc260420030dfdb70bc"
+                               ") naming control-web and profile-compiler-worker"),
                       "path": "."},
 }
-CLOSURE_PROOF = {  # registry id -> (owner, producer, next action) of an exclusion row's BLOCKED cells
-    "distribution": ("R11", "Build-R11's closure-proof packet (Q-R11-FIRST)",
-                     "the closure-proof packet, after bundle v9 and R11's adoption of v9's hosted-runner digest"),
-    "control-plane": ("R04", "Build-R04's closure-proof packet (F-R04-2)", "the closure-proof packet"),
+# an exclusion row's BLOCKED cells, per column or domain -> (producer, owner, next action): the module rows' words
+# for the same producers, each producer a STATUS_KEY key (RELEASE-EVIDENCE-002, MET-019)
+EXCLUSION_CELLS = {
+    "sourceCommit": ("R11's release set", "R11", "publish the first product release"),
+    "artifactDigest": ("R11's release set", "R11", "publish the first product release"),
+    "deploymentProfile": (EXIT_AT, "R12", "unblock and run " + EXIT_AT),
+    "runtimeCampaign": (EXIT_AT, "R12", "unblock and run " + EXIT_AT),
+    "independentAssurance": (EXIT_AT, "R12", "unblock and run " + EXIT_AT),
+    "tenantAcceptance": ("CONF-WG-001 (the candidate)", "R12",
+                         "unblock and run CONF-WG-001; the tenant accepts after the candidate"),
+    "deploymentRecovery": (EXIT_AT, "R12", "unblock and run " + EXIT_AT),
 }
+# R11's closure proof (DIST-CLOSURE-001) has not run: on its rows the two lock cells name it first
+EXCLUSION_ACTIONS = {("distribution", c): "the closure-proof packet (DIST-CLOSURE-001), then publish the first "
+                                          "product release" for c in ("sourceCommit", "artifactDigest")}
 # a cell's producer -> its statuses key (the producer the rule consults); a tenant fact's supplier has none
-STATUS_KEY = {"R11's release set": "RO-IMPL-R11", CLOSURE_PROOF["distribution"][1]: "RO-IMPL-R11",
-              CLOSURE_PROOF["control-plane"][1]: "RO-IMPL-R04", "CONF-WG-001 (the candidate)": "CONF-WG-001",
+STATUS_KEY = {"R11's release set": "RO-IMPL-R11", "CONF-WG-001 (the candidate)": "CONF-WG-001",
               "CONF-A2-001": "CONF-A2-001", "CONF-LINUX-001": "CONF-LINUX-001", "CAP-CATALOG-001": "CAP-CATALOG-001",
               "UAT-CAMPAIGN-001": "UAT-CAMPAIGN-001"}
 # the module rows' consulted producer per column or domain: "e" is the module's exitEvidence.at
@@ -175,13 +190,13 @@ def _exclusion_cells(xid, registry):
         none = lambda: _not_selected(None, "none: enterprise-release scope, not selected for "
                                            "profile.banking-readonly-amd64")
         return {c: none() for c in COLUMNS}, {d: none() for d in DOMAINS}
-    owner, producer, action = CLOSURE_PROOF[registry]
-    blocked = lambda: _cell("BLOCKED", LOCK_PATH, producer, "an artifact record for repositoryId " + registry +
-                            " in a non-inert release-set lock", owner, action)
+    required = "an artifact record for repositoryId " + registry + " in a non-inert release-set lock"
+    blocked = lambda name: _cell("BLOCKED", LOCK_PATH, EXCLUSION_CELLS[name][0], required, EXCLUSION_CELLS[name][1],
+                                 EXCLUSION_ACTIONS.get((registry, name), EXCLUSION_CELLS[name][2]))
     no_mode = lambda: _not_selected(None, "none: an artifact row has no execution mode or qualification bundle")
     no_domain = lambda: _not_selected(None, "none: an artifact row answers deployment and recovery only")
-    return ({c: (no_mode() if c in ARTIFACT_NOT_SELECTED_COLUMNS else blocked()) for c in COLUMNS},
-            {d: (blocked() if d == ARTIFACT_DOMAIN else no_domain()) for d in DOMAINS})
+    return ({c: (no_mode() if c in ARTIFACT_NOT_SELECTED_COLUMNS else blocked(c)) for c in COLUMNS},
+            {d: (blocked(d) if d == ARTIFACT_DOMAIN else no_domain()) for d in DOMAINS})
 
 
 def project(read) -> dict:

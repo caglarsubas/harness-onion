@@ -6286,56 +6286,56 @@
         "sourceCommit": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R11's closure-proof packet (Q-R11-FIRST)",
+          "producer": "R11's release set",
           "requiredSource": "an artifact record for repositoryId distribution in a non-inert release-set lock",
           "owner": "R11",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet, after bundle v9 and R11's adoption of v9's hosted-runner digest"
+          "nextAction": "the closure-proof packet (DIST-CLOSURE-001), then publish the first product release"
         },
         "artifactDigest": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R11's closure-proof packet (Q-R11-FIRST)",
+          "producer": "R11's release set",
           "requiredSource": "an artifact record for repositoryId distribution in a non-inert release-set lock",
           "owner": "R11",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet, after bundle v9 and R11's adoption of v9's hosted-runner digest"
+          "nextAction": "the closure-proof packet (DIST-CLOSURE-001), then publish the first product release"
         },
         "deploymentProfile": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R11's closure-proof packet (Q-R11-FIRST)",
+          "producer": "CONF-A2-001",
           "requiredSource": "an artifact record for repositoryId distribution in a non-inert release-set lock",
-          "owner": "R11",
+          "owner": "R12",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet, after bundle v9 and R11's adoption of v9's hosted-runner digest"
+          "nextAction": "unblock and run CONF-A2-001"
         },
         "runtimeCampaign": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R11's closure-proof packet (Q-R11-FIRST)",
+          "producer": "CONF-A2-001",
           "requiredSource": "an artifact record for repositoryId distribution in a non-inert release-set lock",
-          "owner": "R11",
+          "owner": "R12",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet, after bundle v9 and R11's adoption of v9's hosted-runner digest"
+          "nextAction": "unblock and run CONF-A2-001"
         },
         "independentAssurance": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R11's closure-proof packet (Q-R11-FIRST)",
+          "producer": "CONF-A2-001",
           "requiredSource": "an artifact record for repositoryId distribution in a non-inert release-set lock",
-          "owner": "R11",
+          "owner": "R12",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet, after bundle v9 and R11's adoption of v9's hosted-runner digest"
+          "nextAction": "unblock and run CONF-A2-001"
         },
         "tenantAcceptance": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R11's closure-proof packet (Q-R11-FIRST)",
+          "producer": "CONF-WG-001 (the candidate)",
           "requiredSource": "an artifact record for repositoryId distribution in a non-inert release-set lock",
-          "owner": "R11",
+          "owner": "R12",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet, after bundle v9 and R11's adoption of v9's hosted-runner digest"
+          "nextAction": "unblock and run CONF-WG-001; the tenant accepts after the candidate"
         },
         "executionMode": {
           "state": "NOT_SELECTED",
@@ -6396,11 +6396,11 @@
         "deploymentRecovery": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R11's closure-proof packet (Q-R11-FIRST)",
+          "producer": "CONF-A2-001",
           "requiredSource": "an artifact record for repositoryId distribution in a non-inert release-set lock",
-          "owner": "R11",
+          "owner": "R12",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet, after bundle v9 and R11's adoption of v9's hosted-runner digest"
+          "nextAction": "unblock and run CONF-A2-001"
         },
         "customerAcceptance": {
           "state": "NOT_SELECTED",
@@ -6433,56 +6433,56 @@
         "sourceCommit": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R11's closure-proof packet (Q-R11-FIRST)",
+          "producer": "R11's release set",
           "requiredSource": "an artifact record for repositoryId distribution in a non-inert release-set lock",
           "owner": "R11",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet, after bundle v9 and R11's adoption of v9's hosted-runner digest"
+          "nextAction": "the closure-proof packet (DIST-CLOSURE-001), then publish the first product release"
         },
         "artifactDigest": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R11's closure-proof packet (Q-R11-FIRST)",
+          "producer": "R11's release set",
           "requiredSource": "an artifact record for repositoryId distribution in a non-inert release-set lock",
           "owner": "R11",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet, after bundle v9 and R11's adoption of v9's hosted-runner digest"
+          "nextAction": "the closure-proof packet (DIST-CLOSURE-001), then publish the first product release"
         },
         "deploymentProfile": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R11's closure-proof packet (Q-R11-FIRST)",
+          "producer": "CONF-A2-001",
           "requiredSource": "an artifact record for repositoryId distribution in a non-inert release-set lock",
-          "owner": "R11",
+          "owner": "R12",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet, after bundle v9 and R11's adoption of v9's hosted-runner digest"
+          "nextAction": "unblock and run CONF-A2-001"
         },
         "runtimeCampaign": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R11's closure-proof packet (Q-R11-FIRST)",
+          "producer": "CONF-A2-001",
           "requiredSource": "an artifact record for repositoryId distribution in a non-inert release-set lock",
-          "owner": "R11",
+          "owner": "R12",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet, after bundle v9 and R11's adoption of v9's hosted-runner digest"
+          "nextAction": "unblock and run CONF-A2-001"
         },
         "independentAssurance": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R11's closure-proof packet (Q-R11-FIRST)",
+          "producer": "CONF-A2-001",
           "requiredSource": "an artifact record for repositoryId distribution in a non-inert release-set lock",
-          "owner": "R11",
+          "owner": "R12",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet, after bundle v9 and R11's adoption of v9's hosted-runner digest"
+          "nextAction": "unblock and run CONF-A2-001"
         },
         "tenantAcceptance": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R11's closure-proof packet (Q-R11-FIRST)",
+          "producer": "CONF-WG-001 (the candidate)",
           "requiredSource": "an artifact record for repositoryId distribution in a non-inert release-set lock",
-          "owner": "R11",
+          "owner": "R12",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet, after bundle v9 and R11's adoption of v9's hosted-runner digest"
+          "nextAction": "unblock and run CONF-WG-001; the tenant accepts after the candidate"
         },
         "executionMode": {
           "state": "NOT_SELECTED",
@@ -6543,11 +6543,11 @@
         "deploymentRecovery": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R11's closure-proof packet (Q-R11-FIRST)",
+          "producer": "CONF-A2-001",
           "requiredSource": "an artifact record for repositoryId distribution in a non-inert release-set lock",
-          "owner": "R11",
+          "owner": "R12",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet, after bundle v9 and R11's adoption of v9's hosted-runner digest"
+          "nextAction": "unblock and run CONF-A2-001"
         },
         "customerAcceptance": {
           "state": "NOT_SELECTED",
@@ -6580,56 +6580,56 @@
         "sourceCommit": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R11's closure-proof packet (Q-R11-FIRST)",
+          "producer": "R11's release set",
           "requiredSource": "an artifact record for repositoryId distribution in a non-inert release-set lock",
           "owner": "R11",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet, after bundle v9 and R11's adoption of v9's hosted-runner digest"
+          "nextAction": "the closure-proof packet (DIST-CLOSURE-001), then publish the first product release"
         },
         "artifactDigest": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R11's closure-proof packet (Q-R11-FIRST)",
+          "producer": "R11's release set",
           "requiredSource": "an artifact record for repositoryId distribution in a non-inert release-set lock",
           "owner": "R11",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet, after bundle v9 and R11's adoption of v9's hosted-runner digest"
+          "nextAction": "the closure-proof packet (DIST-CLOSURE-001), then publish the first product release"
         },
         "deploymentProfile": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R11's closure-proof packet (Q-R11-FIRST)",
+          "producer": "CONF-A2-001",
           "requiredSource": "an artifact record for repositoryId distribution in a non-inert release-set lock",
-          "owner": "R11",
+          "owner": "R12",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet, after bundle v9 and R11's adoption of v9's hosted-runner digest"
+          "nextAction": "unblock and run CONF-A2-001"
         },
         "runtimeCampaign": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R11's closure-proof packet (Q-R11-FIRST)",
+          "producer": "CONF-A2-001",
           "requiredSource": "an artifact record for repositoryId distribution in a non-inert release-set lock",
-          "owner": "R11",
+          "owner": "R12",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet, after bundle v9 and R11's adoption of v9's hosted-runner digest"
+          "nextAction": "unblock and run CONF-A2-001"
         },
         "independentAssurance": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R11's closure-proof packet (Q-R11-FIRST)",
+          "producer": "CONF-A2-001",
           "requiredSource": "an artifact record for repositoryId distribution in a non-inert release-set lock",
-          "owner": "R11",
+          "owner": "R12",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet, after bundle v9 and R11's adoption of v9's hosted-runner digest"
+          "nextAction": "unblock and run CONF-A2-001"
         },
         "tenantAcceptance": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R11's closure-proof packet (Q-R11-FIRST)",
+          "producer": "CONF-WG-001 (the candidate)",
           "requiredSource": "an artifact record for repositoryId distribution in a non-inert release-set lock",
-          "owner": "R11",
+          "owner": "R12",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet, after bundle v9 and R11's adoption of v9's hosted-runner digest"
+          "nextAction": "unblock and run CONF-WG-001; the tenant accepts after the candidate"
         },
         "executionMode": {
           "state": "NOT_SELECTED",
@@ -6690,11 +6690,11 @@
         "deploymentRecovery": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R11's closure-proof packet (Q-R11-FIRST)",
+          "producer": "CONF-A2-001",
           "requiredSource": "an artifact record for repositoryId distribution in a non-inert release-set lock",
-          "owner": "R11",
+          "owner": "R12",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet, after bundle v9 and R11's adoption of v9's hosted-runner digest"
+          "nextAction": "unblock and run CONF-A2-001"
         },
         "customerAcceptance": {
           "state": "NOT_SELECTED",
@@ -6727,56 +6727,56 @@
         "sourceCommit": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R11's closure-proof packet (Q-R11-FIRST)",
+          "producer": "R11's release set",
           "requiredSource": "an artifact record for repositoryId distribution in a non-inert release-set lock",
           "owner": "R11",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet, after bundle v9 and R11's adoption of v9's hosted-runner digest"
+          "nextAction": "the closure-proof packet (DIST-CLOSURE-001), then publish the first product release"
         },
         "artifactDigest": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R11's closure-proof packet (Q-R11-FIRST)",
+          "producer": "R11's release set",
           "requiredSource": "an artifact record for repositoryId distribution in a non-inert release-set lock",
           "owner": "R11",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet, after bundle v9 and R11's adoption of v9's hosted-runner digest"
+          "nextAction": "the closure-proof packet (DIST-CLOSURE-001), then publish the first product release"
         },
         "deploymentProfile": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R11's closure-proof packet (Q-R11-FIRST)",
+          "producer": "CONF-A2-001",
           "requiredSource": "an artifact record for repositoryId distribution in a non-inert release-set lock",
-          "owner": "R11",
+          "owner": "R12",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet, after bundle v9 and R11's adoption of v9's hosted-runner digest"
+          "nextAction": "unblock and run CONF-A2-001"
         },
         "runtimeCampaign": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R11's closure-proof packet (Q-R11-FIRST)",
+          "producer": "CONF-A2-001",
           "requiredSource": "an artifact record for repositoryId distribution in a non-inert release-set lock",
-          "owner": "R11",
+          "owner": "R12",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet, after bundle v9 and R11's adoption of v9's hosted-runner digest"
+          "nextAction": "unblock and run CONF-A2-001"
         },
         "independentAssurance": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R11's closure-proof packet (Q-R11-FIRST)",
+          "producer": "CONF-A2-001",
           "requiredSource": "an artifact record for repositoryId distribution in a non-inert release-set lock",
-          "owner": "R11",
+          "owner": "R12",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet, after bundle v9 and R11's adoption of v9's hosted-runner digest"
+          "nextAction": "unblock and run CONF-A2-001"
         },
         "tenantAcceptance": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R11's closure-proof packet (Q-R11-FIRST)",
+          "producer": "CONF-WG-001 (the candidate)",
           "requiredSource": "an artifact record for repositoryId distribution in a non-inert release-set lock",
-          "owner": "R11",
+          "owner": "R12",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet, after bundle v9 and R11's adoption of v9's hosted-runner digest"
+          "nextAction": "unblock and run CONF-WG-001; the tenant accepts after the candidate"
         },
         "executionMode": {
           "state": "NOT_SELECTED",
@@ -6837,11 +6837,11 @@
         "deploymentRecovery": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R11's closure-proof packet (Q-R11-FIRST)",
+          "producer": "CONF-A2-001",
           "requiredSource": "an artifact record for repositoryId distribution in a non-inert release-set lock",
-          "owner": "R11",
+          "owner": "R12",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet, after bundle v9 and R11's adoption of v9's hosted-runner digest"
+          "nextAction": "unblock and run CONF-A2-001"
         },
         "customerAcceptance": {
           "state": "NOT_SELECTED",
@@ -6874,56 +6874,56 @@
         "sourceCommit": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R11's closure-proof packet (Q-R11-FIRST)",
+          "producer": "R11's release set",
           "requiredSource": "an artifact record for repositoryId distribution in a non-inert release-set lock",
           "owner": "R11",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet, after bundle v9 and R11's adoption of v9's hosted-runner digest"
+          "nextAction": "the closure-proof packet (DIST-CLOSURE-001), then publish the first product release"
         },
         "artifactDigest": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R11's closure-proof packet (Q-R11-FIRST)",
+          "producer": "R11's release set",
           "requiredSource": "an artifact record for repositoryId distribution in a non-inert release-set lock",
           "owner": "R11",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet, after bundle v9 and R11's adoption of v9's hosted-runner digest"
+          "nextAction": "the closure-proof packet (DIST-CLOSURE-001), then publish the first product release"
         },
         "deploymentProfile": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R11's closure-proof packet (Q-R11-FIRST)",
+          "producer": "CONF-A2-001",
           "requiredSource": "an artifact record for repositoryId distribution in a non-inert release-set lock",
-          "owner": "R11",
+          "owner": "R12",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet, after bundle v9 and R11's adoption of v9's hosted-runner digest"
+          "nextAction": "unblock and run CONF-A2-001"
         },
         "runtimeCampaign": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R11's closure-proof packet (Q-R11-FIRST)",
+          "producer": "CONF-A2-001",
           "requiredSource": "an artifact record for repositoryId distribution in a non-inert release-set lock",
-          "owner": "R11",
+          "owner": "R12",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet, after bundle v9 and R11's adoption of v9's hosted-runner digest"
+          "nextAction": "unblock and run CONF-A2-001"
         },
         "independentAssurance": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R11's closure-proof packet (Q-R11-FIRST)",
+          "producer": "CONF-A2-001",
           "requiredSource": "an artifact record for repositoryId distribution in a non-inert release-set lock",
-          "owner": "R11",
+          "owner": "R12",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet, after bundle v9 and R11's adoption of v9's hosted-runner digest"
+          "nextAction": "unblock and run CONF-A2-001"
         },
         "tenantAcceptance": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R11's closure-proof packet (Q-R11-FIRST)",
+          "producer": "CONF-WG-001 (the candidate)",
           "requiredSource": "an artifact record for repositoryId distribution in a non-inert release-set lock",
-          "owner": "R11",
+          "owner": "R12",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet, after bundle v9 and R11's adoption of v9's hosted-runner digest"
+          "nextAction": "unblock and run CONF-WG-001; the tenant accepts after the candidate"
         },
         "executionMode": {
           "state": "NOT_SELECTED",
@@ -6984,11 +6984,11 @@
         "deploymentRecovery": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R11's closure-proof packet (Q-R11-FIRST)",
+          "producer": "CONF-A2-001",
           "requiredSource": "an artifact record for repositoryId distribution in a non-inert release-set lock",
-          "owner": "R11",
+          "owner": "R12",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet, after bundle v9 and R11's adoption of v9's hosted-runner digest"
+          "nextAction": "unblock and run CONF-A2-001"
         },
         "customerAcceptance": {
           "state": "NOT_SELECTED",
@@ -7021,56 +7021,56 @@
         "sourceCommit": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R11's closure-proof packet (Q-R11-FIRST)",
+          "producer": "R11's release set",
           "requiredSource": "an artifact record for repositoryId distribution in a non-inert release-set lock",
           "owner": "R11",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet, after bundle v9 and R11's adoption of v9's hosted-runner digest"
+          "nextAction": "the closure-proof packet (DIST-CLOSURE-001), then publish the first product release"
         },
         "artifactDigest": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R11's closure-proof packet (Q-R11-FIRST)",
+          "producer": "R11's release set",
           "requiredSource": "an artifact record for repositoryId distribution in a non-inert release-set lock",
           "owner": "R11",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet, after bundle v9 and R11's adoption of v9's hosted-runner digest"
+          "nextAction": "the closure-proof packet (DIST-CLOSURE-001), then publish the first product release"
         },
         "deploymentProfile": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R11's closure-proof packet (Q-R11-FIRST)",
+          "producer": "CONF-A2-001",
           "requiredSource": "an artifact record for repositoryId distribution in a non-inert release-set lock",
-          "owner": "R11",
+          "owner": "R12",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet, after bundle v9 and R11's adoption of v9's hosted-runner digest"
+          "nextAction": "unblock and run CONF-A2-001"
         },
         "runtimeCampaign": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R11's closure-proof packet (Q-R11-FIRST)",
+          "producer": "CONF-A2-001",
           "requiredSource": "an artifact record for repositoryId distribution in a non-inert release-set lock",
-          "owner": "R11",
+          "owner": "R12",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet, after bundle v9 and R11's adoption of v9's hosted-runner digest"
+          "nextAction": "unblock and run CONF-A2-001"
         },
         "independentAssurance": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R11's closure-proof packet (Q-R11-FIRST)",
+          "producer": "CONF-A2-001",
           "requiredSource": "an artifact record for repositoryId distribution in a non-inert release-set lock",
-          "owner": "R11",
+          "owner": "R12",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet, after bundle v9 and R11's adoption of v9's hosted-runner digest"
+          "nextAction": "unblock and run CONF-A2-001"
         },
         "tenantAcceptance": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R11's closure-proof packet (Q-R11-FIRST)",
+          "producer": "CONF-WG-001 (the candidate)",
           "requiredSource": "an artifact record for repositoryId distribution in a non-inert release-set lock",
-          "owner": "R11",
+          "owner": "R12",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet, after bundle v9 and R11's adoption of v9's hosted-runner digest"
+          "nextAction": "unblock and run CONF-WG-001; the tenant accepts after the candidate"
         },
         "executionMode": {
           "state": "NOT_SELECTED",
@@ -7131,11 +7131,11 @@
         "deploymentRecovery": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R11's closure-proof packet (Q-R11-FIRST)",
+          "producer": "CONF-A2-001",
           "requiredSource": "an artifact record for repositoryId distribution in a non-inert release-set lock",
-          "owner": "R11",
+          "owner": "R12",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet, after bundle v9 and R11's adoption of v9's hosted-runner digest"
+          "nextAction": "unblock and run CONF-A2-001"
         },
         "customerAcceptance": {
           "state": "NOT_SELECTED",
@@ -7307,64 +7307,64 @@
       "rider": "RELEASE-PROFILE-001 errata (2026-10-31): F-R04-2",
       "source": {
         "registryRow": "control-plane",
-        "mainPin": null,
-        "note": "no verified pin: no record names R04's artifacts at a pin; Build-R04's closure-proof packet records it",
+        "mainPin": "cf1b9f07c35236656923d3207d798ab61bd3d58e",
+        "note": "R04 main cf1b9f07 (CTRL-CLOSURE-001, PR 16); the harness-onion merge record handoff/merge-decisions/2026-12-02-mas-harness-control-plane-PR16.json sha256 234cadfdc320d3b871c1d5d0d6f7248043edeb461611e94ddc58a7bd23feae16 names the verified merge and the declaration evidence/closure/ctrl-closure-001.json (sha256 d7f422f7ad28abd2e8c86cac1d1ff76482cde94fb7644bc260420030dfdb70bc) naming control-web and profile-compiler-worker",
         "path": "."
       },
       "cells": {
         "sourceCommit": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R04's closure-proof packet (F-R04-2)",
+          "producer": "R11's release set",
           "requiredSource": "an artifact record for repositoryId control-plane in a non-inert release-set lock",
-          "owner": "R04",
+          "owner": "R11",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet"
+          "nextAction": "publish the first product release"
         },
         "artifactDigest": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R04's closure-proof packet (F-R04-2)",
+          "producer": "R11's release set",
           "requiredSource": "an artifact record for repositoryId control-plane in a non-inert release-set lock",
-          "owner": "R04",
+          "owner": "R11",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet"
+          "nextAction": "publish the first product release"
         },
         "deploymentProfile": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R04's closure-proof packet (F-R04-2)",
+          "producer": "CONF-A2-001",
           "requiredSource": "an artifact record for repositoryId control-plane in a non-inert release-set lock",
-          "owner": "R04",
+          "owner": "R12",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet"
+          "nextAction": "unblock and run CONF-A2-001"
         },
         "runtimeCampaign": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R04's closure-proof packet (F-R04-2)",
+          "producer": "CONF-A2-001",
           "requiredSource": "an artifact record for repositoryId control-plane in a non-inert release-set lock",
-          "owner": "R04",
+          "owner": "R12",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet"
+          "nextAction": "unblock and run CONF-A2-001"
         },
         "independentAssurance": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R04's closure-proof packet (F-R04-2)",
+          "producer": "CONF-A2-001",
           "requiredSource": "an artifact record for repositoryId control-plane in a non-inert release-set lock",
-          "owner": "R04",
+          "owner": "R12",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet"
+          "nextAction": "unblock and run CONF-A2-001"
         },
         "tenantAcceptance": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R04's closure-proof packet (F-R04-2)",
+          "producer": "CONF-WG-001 (the candidate)",
           "requiredSource": "an artifact record for repositoryId control-plane in a non-inert release-set lock",
-          "owner": "R04",
+          "owner": "R12",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet"
+          "nextAction": "unblock and run CONF-WG-001; the tenant accepts after the candidate"
         },
         "executionMode": {
           "state": "NOT_SELECTED",
@@ -7425,11 +7425,11 @@
         "deploymentRecovery": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R04's closure-proof packet (F-R04-2)",
+          "producer": "CONF-A2-001",
           "requiredSource": "an artifact record for repositoryId control-plane in a non-inert release-set lock",
-          "owner": "R04",
+          "owner": "R12",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet"
+          "nextAction": "unblock and run CONF-A2-001"
         },
         "customerAcceptance": {
           "state": "NOT_SELECTED",
@@ -7454,64 +7454,64 @@
       "rider": "RELEASE-PROFILE-001 errata (2026-10-31): F-R04-2",
       "source": {
         "registryRow": "control-plane",
-        "mainPin": null,
-        "note": "no verified pin: no record names R04's artifacts at a pin; Build-R04's closure-proof packet records it",
+        "mainPin": "cf1b9f07c35236656923d3207d798ab61bd3d58e",
+        "note": "R04 main cf1b9f07 (CTRL-CLOSURE-001, PR 16); the harness-onion merge record handoff/merge-decisions/2026-12-02-mas-harness-control-plane-PR16.json sha256 234cadfdc320d3b871c1d5d0d6f7248043edeb461611e94ddc58a7bd23feae16 names the verified merge and the declaration evidence/closure/ctrl-closure-001.json (sha256 d7f422f7ad28abd2e8c86cac1d1ff76482cde94fb7644bc260420030dfdb70bc) naming control-web and profile-compiler-worker",
         "path": "."
       },
       "cells": {
         "sourceCommit": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R04's closure-proof packet (F-R04-2)",
+          "producer": "R11's release set",
           "requiredSource": "an artifact record for repositoryId control-plane in a non-inert release-set lock",
-          "owner": "R04",
+          "owner": "R11",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet"
+          "nextAction": "publish the first product release"
         },
         "artifactDigest": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R04's closure-proof packet (F-R04-2)",
+          "producer": "R11's release set",
           "requiredSource": "an artifact record for repositoryId control-plane in a non-inert release-set lock",
-          "owner": "R04",
+          "owner": "R11",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet"
+          "nextAction": "publish the first product release"
         },
         "deploymentProfile": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R04's closure-proof packet (F-R04-2)",
+          "producer": "CONF-A2-001",
           "requiredSource": "an artifact record for repositoryId control-plane in a non-inert release-set lock",
-          "owner": "R04",
+          "owner": "R12",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet"
+          "nextAction": "unblock and run CONF-A2-001"
         },
         "runtimeCampaign": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R04's closure-proof packet (F-R04-2)",
+          "producer": "CONF-A2-001",
           "requiredSource": "an artifact record for repositoryId control-plane in a non-inert release-set lock",
-          "owner": "R04",
+          "owner": "R12",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet"
+          "nextAction": "unblock and run CONF-A2-001"
         },
         "independentAssurance": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R04's closure-proof packet (F-R04-2)",
+          "producer": "CONF-A2-001",
           "requiredSource": "an artifact record for repositoryId control-plane in a non-inert release-set lock",
-          "owner": "R04",
+          "owner": "R12",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet"
+          "nextAction": "unblock and run CONF-A2-001"
         },
         "tenantAcceptance": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R04's closure-proof packet (F-R04-2)",
+          "producer": "CONF-WG-001 (the candidate)",
           "requiredSource": "an artifact record for repositoryId control-plane in a non-inert release-set lock",
-          "owner": "R04",
+          "owner": "R12",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet"
+          "nextAction": "unblock and run CONF-WG-001; the tenant accepts after the candidate"
         },
         "executionMode": {
           "state": "NOT_SELECTED",
@@ -7572,11 +7572,11 @@
         "deploymentRecovery": {
           "state": "BLOCKED",
           "reference": "release/repos.lock.json",
-          "producer": "Build-R04's closure-proof packet (F-R04-2)",
+          "producer": "CONF-A2-001",
           "requiredSource": "an artifact record for repositoryId control-plane in a non-inert release-set lock",
-          "owner": "R04",
+          "owner": "R12",
           "date": "2026-11-14",
-          "nextAction": "the closure-proof packet"
+          "nextAction": "unblock and run CONF-A2-001"
         },
         "customerAcceptance": {
           "state": "NOT_SELECTED",

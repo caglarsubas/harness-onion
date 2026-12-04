@@ -220,8 +220,8 @@ def _expected(kind, name, row, profile, inert, statuses):
     if row["id"] in projection.NOT_SELECTED_ROWS or name in projection.ARTIFACT_NOT_SELECTED_COLUMNS or (
             name in projection.DOMAINS and name != projection.ARTIFACT_DOMAIN):
         return "NOT_SELECTED"
-    registry = row["id"].split(".", 1)[0]
-    return "BLOCKED" if inert else projection.rule(projection.STATUS_KEY[projection.CLOSURE_PROOF[registry][1]], statuses)
+    producer = projection.EXCLUSION_CELLS[name][0]  # the cell table's producer for this column or domain
+    return "BLOCKED" if inert else projection.rule(projection.STATUS_KEY[producer], statuses)
 
 
 def _cells_ok(record, read) -> bool:
