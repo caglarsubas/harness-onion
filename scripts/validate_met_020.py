@@ -25,7 +25,7 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parents[1]
 AUTHORITY_PATH = "architecture/redteam-v2-ctrl-fixes-authority.json"
-AUTHORITY_SHA256 = "6581310f0661a457b84efba2174d36c30bb4ae4c565e2d58f33e06e9b4a5a6de"
+AUTHORITY_SHA256 = "d256324e788d78377406e73a243a455ceeeea0e52221cb0d3627ddf3405b0317"
 VALIDATOR_PATH = "scripts/validate_met_020.py"
 BASE_COMMIT = "0f8fb6f9a85435a5a542ef17ce91892b81569ad2"
 NEW_PACKET = "MET-020"
