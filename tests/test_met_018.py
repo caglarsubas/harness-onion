@@ -152,9 +152,10 @@ def test_exact_current_source_and_complete_history_chain():
     assert profile.validate() is None
     current = packets()
     accepted = profile.historical_catalog(current)
-    assert len(current) == 331 and len(accepted) == 326
+    assert len(current) == 332 and len(accepted) == 326
     assert set(accepted) == set(current) - {profile.NEW_PACKET, *profile.PRODUCT_PACKETS, profile.successor.NEW_PACKET, *profile.successor.PRODUCT_PACKETS,
-                                            profile.successor.successor.NEW_PACKET}
+                                            profile.successor.successor.NEW_PACKET,
+                                            profile.successor.successor.successor.NEW_PACKET}
     assert len(m017.historical_catalog(current)) == 323
     assert len(m016.historical_catalog(current)) == 322
     assert len(m015.historical_catalog(current)) == 320
