@@ -21,7 +21,7 @@ evenly over about 100 test files, and every packet adds to it. Owner decisions (
     pinned weights in `ci/parallel_suite_weights.json`.
   - PERF-WORKERS-ENV (MET-008): `PLANEON_PARALLEL_SUITE_WORKERS` (1 to 64) and `PLANEON_PARALLEL_SUITE_DEADLINE`
     (900 to 3,600 s) set the worker count and the worker deadline, read once in the parent at `pytest_configure`.
-    Unset, the defaults hold (12 workers, 900 s); any other value is refused, naming the variable. The verify's runner
+    Unset, the defaults hold (12 workers, 1,800 s); any other value is refused, naming the variable. The verify's runner
     scrubs both names (it keeps only its allow-listed environment names), so a verify always runs with the defaults.
   - Each worker runs `python -m pytest -p ci.parallel_suite <its files>` in the same checkout and sandbox. It streams
     pytest's own serialized reports, and the warnings recorded while its tests run, to a private file.
@@ -52,7 +52,7 @@ evenly over about 100 test files, and every packet adds to it. Owner decisions (
     - every report and warning came from the worker that owns its node;
     - every node reported exactly one setup and one teardown, and a call if and only if its setup passed;
     - every record decoded;
-    - every worker exited 0, or 1 with a failed report of its own, within 900 s (MET-PERF-038; 600 s before).
+    - every worker exited 0, or 1 with a failed report of its own, within 1,800 s (MET-021; 900 s before).
   - A failure names the problems (worker-supplied text as repr) and each worker's in-flight node, and adds a
     "parallel-suite-incomplete" count to the final summary line; an interruption adds "parallel-suite-interrupted". The
     exit code is the authority.
