@@ -25,7 +25,7 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parents[1]
 AUTHORITY_PATH = "architecture/worker-deadline-authority.json"
-AUTHORITY_SHA256 = "99515883185cab00a218ffdf40eba48fa41e6e30857d0babe97aeaa8a0589246"
+AUTHORITY_SHA256 = "3f915aef7c58dd04c11e0e28332c6e74b133dd9129d6f1daa56fe171e53d75b7"
 VALIDATOR_PATH = "scripts/validate_met_021.py"
 BASE_COMMIT = "b21ef289a079bc5a86b7fa30d24e0de832ea7760"
 NEW_PACKET = "MET-021"

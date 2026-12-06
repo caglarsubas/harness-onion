@@ -1,0 +1,56 @@
+{
+ "schemaVersion": "planeon.oracle-identity/v1",
+ "file": {
+  "path": "tests/test_met_021_oracle.py",
+  "sha256": "db459e2f76d68a237e5f867378d2999d86af709e3f903eeff2785a9768954634"
+ },
+ "oracle": {
+  "agentId": "a74c336f478818e60",
+  "model": "claude-opus-5-5"
+ },
+ "operator": {
+  "role": "LANE_SESSION",
+  "agentId": "46da241c-ed75-460a-bdea-0330d7e804ce",
+  "lane": "r00"
+ },
+ "author": {
+  "agentIds": [
+   "46da241c-ed75-460a-bdea-0330d7e804ce"
+  ]
+ },
+ "briefSha256": "4ca1e7896c6ba800a7717161f7f89c23f3214b4fa3ac2fffc3983c07ed8b4914",
+ "candidateCommit": "0fab1695b73c45c596c833eb48981662b85c572d",
+ "launched": "2026-12-07T05:50:41+08:00",
+ "finished": "2026-12-07T05:56:52+08:00",
+ "ruling": {
+  "decision": "KEEP",
+  "by": "LANE_MONITOR",
+  "ref": "ORC-R00-303-C3-RULED",
+  "date": "2026-12-07"
+ },
+ "disclosures": [
+  "bound inputs: exactly the D5a file db459e2f76d68a237e5f867378d2999d86af709e3f903eeff2785a9768954634 and the table e153ea56e7c4ebe714bea15f9193dcb85940bb9d6cac4de9e81826b0ae766e51; this record binds no other digest: not the authority, the head, the YAML or the hunk-class record, which change when it is added",
+  "D5a (CONTRACT_303 r3 c3): this file's author is one fresh non-author agent (C26 category 1), launched once with the filled launch c42c1732 (ORC-R00-303-D5A-GO); no resume; the file accepted as authored (ORC-R00-303-D5A-RULED-C3-GO)",
+  "the kit: brief 4ca1e789; CN three files: CONTRACT_303.md (48ce4b4a), MET-021.masked.yaml (05a0cfbc), SCOPE-303.r0.md (4d420a7f); line anchors read from the head at the candidate commit (named by the commit, not by its digest, since that digest is the tree's head until the authority line is re-pinned)",
+  "the author is a fresh agent that authored nothing in c1..c2 and ran the kit's in-memory syntax check 25edeaaf and C18's static live-read scan 1e33cdec on its own file (and the third run its disclosure 2 names), no test run and no py_compile; its file db459e2f; its report: 31 tests, 37 parametrized cases, 0 asserts without a cite (the author's own count); its scan: test_met_021_oracle.py: live 0, names 1, era 7, other 0, git 0: PASS | LIVE-READ SCAN PASS: 1 file(s), 0 with live reads",
+  "author disclosure 1: the author's context carried an auto-injected memory index and a session environment and skills listing; it used none of them",
+  "author disclosure 2: a third run on its own file beyond the brief's two: its own standard-library hash helper in the work area's aux folder, which computes the file's sha256, line count and byte size and does not execute the file",
+  "author disclosure 3: expected values found only in a fixture: none; closed-token paths skipped while authoring: 0; the file filters closed-token paths from the base, class and changed lists at run time and never names them",
+  "author disclosure 4: BEYOND: none written; the authority item also checks the three files' before digests (section 4) and that MET-020 is among the 331 base ids while MET-021 is not, both read as part of the listed item",
+  "author disclosure 5: construction risk: the worker-override input values are inferred from section 3b's quote of the bounds test",
+  "author disclosure 6: construction risk: which E1 message each E1 mutation expects follows the order in which the operator-stated facts list the E1 messages",
+  "author disclosure 7: construction risk: the extra registry rider and the other-class rewrite are built without the shapes of the registry and the hunk-class record, which no CN text gives",
+  "author disclosure 8: construction risk: V6's afters take the changed-file entries whose reverseHunks is non-empty",
+  "author disclosure 9: construction risk: V6's context comes from the record before the steps are changed",
+  "author disclosure 10: construction risk: the head is loaded under a fresh module name in sys.modules",
+  "operator note 1: the operator checked the file by hash, line and byte counts and count-only scans only (never decoded or printed): not a link; the syntax check and C18 scan lines are the author's, as copied",
+  "operator note 2: the hub accepted the file as authored and logged the author's disclosures (no void); it ruled the two asks of author disclosure 4 inside the authority item, not BEYOND, and kept them (ORC-R00-303-D5A-RULED-C3-GO)",
+  "operator note 3: the construction risks of author disclosures 5 to 10 wait for the file's run and are never loosened (ORC-R00-303-D5A-RULED-C3-GO)",
+  "operator note 4: the brief is r1: the hub's two fixes to r0 (ORC-R00-303-D5A-ASK-RULED) were applied before the kit was built; the author saw only r1",
+  "author run 1 (the file, from the filled launch on the kit (ORC-R00-303-D5A-GO)): 2026-12-07T05:50:41+08:00 to 2026-12-07T05:56:52+08:00, 17 tool calls; its file after the run db459e2f",
+  "the file's run at c3 b412a3c7 (tree e20d4051; c2, the candidate the brief states, with the c3 mechanics in place), on the hub's word (heavy word 3), node counts only: 57 passed of 57, beside the head test's 227 of 227 (summary e82cfbba)",
+  "the c3 sweep (summary becb738f), one whole run per file on c3 with this record's first KEEP form and its re-pins in place: the head test 227 of 227 in 21.10 s, this file 57 of 57 in 5.94 s",
+  "the table is main's with the head test's and this D5a file's rows measured at c3 by 292's rule, round(S, 1) of each sweep run's session seconds: 21.1 and 5.9 (235 entries); a successor replaces its file's row value only",
+  "at run time the file reads repository files only through the head's era reader reviewed_bytes (C18) and runs the head's own checks; ruled KEEP by the lane monitor (ORC-R00-303-C3-RULED)"
+ ]
+}
