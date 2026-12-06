@@ -314,9 +314,12 @@ def validate_packet_ownership(packets: dict[str, dict[str, Any]]) -> list[str]:
         owns_descriptor = descriptor_path in allowed_paths
 
         is_product_bootstrap = packet_id == bootstrap_packet
+        # MET-020 (#277, OQ-C302-2 (a)): CTRL-CLOSURE-001 is never a generic consumer, so its named checks below run
+        # whatever the generic clauses say.
         is_generic_conformance_consumer = (
             repository == "mas-harness-conformance-labs"
             and packet_id != "CONF-001"
+            and packet_id != "CTRL-CLOSURE-001"
             and bool(targets)
             and targets <= CONFORMANCE_GENERIC_MAKE_TARGETS
         )
