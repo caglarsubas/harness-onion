@@ -56,6 +56,10 @@ The split must be declared no later than the manifest is written, and the run mu
 (`SPLIT_AFTER_RUN`, `STARTED_BEFORE_WRITTEN`; equal times are allowed). Environmental reproducibility is the locks;
 statistical reproducibility is the distribution gate below.
 
+A run's configuration may change while it runs only through `CONFIGURATION_CHANGE` events in its run-event log
+(MAS-RA-003); everything not changed by such an event is as this manifest states, so the configuration at run end is
+this manifest plus the log's change events, applied in sequence order.
+
 **Configuration-level evaluation record** (A2). Its scope:
 - one configuration tuple and one suite;
 - one split partition, so held-out scores are stored apart from development scores (Q-MAS2-C);

@@ -20,6 +20,12 @@ envelope, the loop trace, verdict ledger and run manifest are referenced by dige
 only; Q-MAS3-E (a) exact integer rationals. Standard library only. The derivation and the log, report and annotation
 checks take the MAS-RA-008 model (`scripts/agent_loop.py`) as the argument `loop`, so a caller decides which bytes of it
 run (the layer runs its era's).
+
+A CONFIGURATION_CHANGE point (MET-022, RUN-CHANGE-RECORD-001) records one change of the run's configuration while it
+runs: the changed class and element, the old and new digests, the requesting role, the approval, the sequence it takes
+effect from and the change it reverses. The log check takes the evolution surface (EVOLUTION-SURFACE-001) as the
+argument `evolution`, a pair of its model (`scripts/evolution_surface.py`) and its record, as it takes `loop`: the
+caller decides which bytes run. `end_configuration` folds a log's changes into its run manifest's configuration.
 """
 from __future__ import annotations
 
@@ -35,7 +41,7 @@ MAX_ITEMS = 65536
 MAX_INT = 2 ** 53 - 1
 # Operations: spans have a START and an END event, points one POINT event attached to an open span.
 SPANS = ("RUN", "AGENT_INVOKE", "MODEL_CALL", "TOOL_CALL", "VERIFICATION")
-POINTS = ("HOOK", "HANDOFF", "MESSAGE", "ENVIRONMENT", "CLAIM", "MERGE")
+POINTS = ("HOOK", "HANDOFF", "MESSAGE", "ENVIRONMENT", "CLAIM", "MERGE", "CONFIGURATION_CHANGE")
 OPERATIONS = SPANS + POINTS
 PHASES = ("START", "END", "POINT")
 WORK = ("MODEL_CALL", "TOOL_CALL")
@@ -43,7 +49,8 @@ STEP_OUTCOMES = ("OK", "FAIL", "ERROR", "UNKNOWN")
 RUN_OUTCOMES = ("COMPLETED", "FAILED", "HANDED_OFF", "ABORTED")
 TRUST_LABELS = ("TRUSTED_TOOL_OUTPUT", "UNTRUSTED_TOOL_OUTPUT")
 LOG_CODES = ("SHAPE", "DUPLICATE_ID", "SEQUENCE", "RUN_BOUNDS", "SPAN_ORDER", "RUN_SCOPE", "LOGICAL_TIME", "TIME_ORDER",
-             "MESSAGE_PAIRING", "CLAIM_CONFLICT", "UNKNOWN_REFERENCE", "SOURCE_BINDING", "DERIVATION")
+             "MESSAGE_PAIRING", "CLAIM_CONFLICT", "UNKNOWN_REFERENCE", "SOURCE_BINDING", "CHANGE_CHAIN",
+             "CHANGE_AUTHORITY", "CHANGE_APPROVAL", "CHANGE_ORDER", "CHANGE_REVERSAL", "DERIVATION")
 METRIC_CODES = ("SHAPE", "UNKNOWN_REFERENCE", "METRIC_INPUT", "METRIC_VALUE")
 DIGEST = re.compile(r"sha256:[0-9a-f]{64}\Z")
 IDENT = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}\Z")
@@ -224,7 +231,18 @@ ATTRIBUTES = {
     ("ENVIRONMENT", "POINT"): {"transition": _ident, "stateDigest": _digest_str},
     ("CLAIM", "POINT"): {"claimId": _ident, "taskDigest": _digest_str, "conflictsWith": _opt_ident},
     ("MERGE", "POINT"): {"mergeId": _ident, "conflict": _BOOL},
+    ("CONFIGURATION_CHANGE", "POINT"): {
+        "changed": lambda v: _closed(v, ("class", "element")) and _ident(v["class"]) and _ident(v["element"]),
+        "digests": lambda v: _closed(v, ("old", "new")) and _digest_str(v["old"]) and _digest_str(v["new"]),
+        "requestingRole": _ident, "approval": _opt_digest, "effectiveFrom": lambda v: _int(v, 1, MAX_INT),
+        "reverses": lambda v: v is None or _int(v, 1, MAX_INT)},
 }
+# The elements a CONFIGURATION_CHANGE may name (F5): each one member of the run manifest's `configuration` or `locks`
+# (MAS-RA-002), taken whole; its digests hash the member's canonical value.
+CONFIGURATION_ELEMENTS = ("configuration.model", "configuration.harness", "configuration.budget",
+                          "configuration.agentCount", "locks.specsDigest", "locks.promptDigests",
+                          "locks.toolSchemaDigests", "locks.imageDigests", "locks.dependencyLockDigests",
+                          "locks.fixtureDigest", "locks.datasetDigest", "locks.evaluator", "locks.environmentDigest")
 
 
 def _event_shape(e) -> bool:
@@ -259,7 +277,7 @@ def _log_shape(doc) -> None:
 
 # ---------------------------------------------------------------- run-event log: the rules, one whole-log pass each
 
-def _duplicate_ids(doc, stores, loop) -> None:
+def _duplicate_ids(doc, stores, loop, evolution) -> None:
     events = doc["events"]
     starts = [e["spanId"] for e in events if e["phase"] == "START"]
     for key, op in (("messageId", "MESSAGE"), ("claimId", "CLAIM"), ("mergeId", "MERGE")):
@@ -268,13 +286,15 @@ def _duplicate_ids(doc, stores, loop) -> None:
     _refuse(len(starts) == len(set(starts)), "DUPLICATE_ID")
     runs = [e["runId"] for e in events if e["operation"] == "RUN" and e["phase"] == "START"]
     _refuse(len(runs) == len(set(runs)), "DUPLICATE_ID")
+    approvals = [e["attributes"]["approval"] for e in _changes(doc) if e["attributes"]["approval"] is not None]
+    _refuse(len(approvals) == len(set(approvals)), "DUPLICATE_ID")
 
 
-def _sequence(doc, stores, loop) -> None:
+def _sequence(doc, stores, loop, evolution) -> None:
     _refuse([e["sequence"] for e in doc["events"]] == list(range(1, len(doc["events"]) + 1)), "SEQUENCE")
 
 
-def _run_bounds(doc, stores, loop) -> None:
+def _run_bounds(doc, stores, loop, evolution) -> None:
     first, last = doc["events"][0], doc["events"][-1]
     _refuse(first["operation"] == "RUN" and first["phase"] == "START" and first["runId"] == doc["rootRunId"]
             and first["parentSpanId"] is None
@@ -284,7 +304,7 @@ def _run_bounds(doc, stores, loop) -> None:
     _refuse(all(e["spanId"] == first["spanId"] for e in roots), "RUN_BOUNDS")
 
 
-def _span_order(doc, stores, loop) -> None:
+def _span_order(doc, stores, loop, evolution) -> None:
     """A span starts once, under a parent that is open at that moment, ends once with its START's parent, after every
     span it parents has ended; a point attaches to an open span; nothing follows the root's END."""
     open_spans, started, parent_of, children_open = set(), {}, {}, {}
@@ -311,12 +331,12 @@ def _span_order(doc, stores, loop) -> None:
     _refuse(not open_spans, "SPAN_ORDER")
 
 
-def _run_scope(doc, stores, loop) -> None:
+def _run_scope(doc, stores, loop, evolution) -> None:
     """Every event of a run lies inside that run's RUN span and belongs to that run's agent (one agent per run); a child
     run's RUN span opens under an AGENT_INVOKE span of its parent run that names it, at depth 1; an AGENT_INVOKE names
     exactly one child run and ends as it does (OK exactly when the child run COMPLETED, with its output, payload and
     tokens); a verification's subject and a revision's target are spans of the same run whose END comes before its START
-    in the sequence."""
+    in the sequence; a configuration change is a point on the root run's RUN span."""
     started = {}
     run_span = {}
     for e in doc["events"]:
@@ -346,6 +366,8 @@ def _run_scope(doc, stores, loop) -> None:
     for e in doc["events"]:
         if e["phase"] == "POINT":
             _refuse(started[e["spanId"]]["runId"] == e["runId"], "RUN_SCOPE")
+        if e["operation"] == "CONFIGURATION_CHANGE":
+            _refuse(e["runId"] == doc["rootRunId"] and started[e["spanId"]]["operation"] == "RUN", "RUN_SCOPE")
         if e["operation"] == "AGENT_INVOKE" and e["phase"] == "END":
             _refuse(e["spanId"] in invoked, "RUN_SCOPE")
     ended = {e["spanId"]: e for e in doc["events"] if e["phase"] == "END"}
@@ -373,7 +395,7 @@ def _run_scope(doc, stores, loop) -> None:
                     and invoke["attributes"]["tokens"] == child["attributes"]["tokens"], "RUN_SCOPE")
 
 
-def _logical_time(doc, stores, loop) -> None:
+def _logical_time(doc, stores, loop, evolution) -> None:
     """Logical time never decreases along the sequence, and a message is received at a later logical time than it was
     sent."""
     times = [e["logicalTime"] for e in doc["events"]]
@@ -385,7 +407,7 @@ def _logical_time(doc, stores, loop) -> None:
             _refuse(e["logicalTime"] > sent[e["attributes"]["messageId"]], "LOGICAL_TIME")
 
 
-def _time_order(doc, stores, loop) -> None:
+def _time_order(doc, stores, loop, evolution) -> None:
     """Times nest like the spans: the root run starts at 0 ms; a span ends no earlier than it starts, starts no earlier
     than its parent span starts and ends no later than its parent span ends; a point lies within its span."""
     events = doc["events"]
@@ -406,7 +428,7 @@ def _time_order(doc, stores, loop) -> None:
             _refuse(start[span] <= e["timeMs"] <= end[span], "TIME_ORDER")
 
 
-def _message_pairing(doc, stores, loop) -> None:
+def _message_pairing(doc, stores, loop, evolution) -> None:
     """Every received message was sent earlier in the log, no later in time, by its sender to its receiver with the same
     tokens and payload; the sender's event belongs to the sending agent and the receiver's to the receiving agent."""
     sent = {}
@@ -425,7 +447,7 @@ def _message_pairing(doc, stores, loop) -> None:
                     "MESSAGE_PAIRING")
 
 
-def _claim_conflict(doc, stores, loop) -> None:
+def _claim_conflict(doc, stores, loop, evolution) -> None:
     """A conflicting claim names an earlier claim on the same task by another agent; a claim that conflicts with no
     earlier claim names none."""
     claims = {}
@@ -446,14 +468,19 @@ def _claim_conflict(doc, stores, loop) -> None:
 SOURCE_STORES = (("loopTraceDigest", "traces"), ("runManifestDigest", "manifests"), ("verdictLedgerDigest", "ledgers"))
 
 
-def _unknown_reference(doc, stores, loop) -> None:
-    """Every named source record is stored under its digest and hashes to it."""
+def _unknown_reference(doc, stores, loop, evolution) -> None:
+    """Every named source record is stored under its digest and hashes to it; a configuration change names one of the
+    elements and a class and a role of the evolution surface's product level (a log with a change needs the surface)."""
     for key, store in SOURCE_STORES:
         ref = doc["sources"][key]
         _refuse(ref is None or _stored(stores, store, ref) is not None, "UNKNOWN_REFERENCE")
+    for e in _changes(doc):
+        a = e["attributes"]
+        _refuse(a["changed"]["element"] in CONFIGURATION_ELEMENTS, "UNKNOWN_REFERENCE")
+        _decide(evolution, a["requestingRole"], a["changed"]["class"])
 
 
-def _source_binding(doc, stores, loop) -> None:
+def _source_binding(doc, stores, loop, evolution) -> None:
     """A named run manifest (MAS-RA-002) is this root run's: its runId is the log's root run id, and its ledger digest
     (or null) is the log's verdict ledger digest. The manifest and the ledger are otherwise checked by their own models."""
     manifest = _stored(stores, "manifests", doc["sources"]["runManifestDigest"])
@@ -464,6 +491,117 @@ def _source_binding(doc, stores, loop) -> None:
             "SOURCE_BINDING")
 
 
+def _changes(doc) -> list:
+    return [e for e in doc["events"] if e["operation"] == "CONFIGURATION_CHANGE"]
+
+
+def _decide(evolution, role: str, cls: str) -> dict:
+    """The evolution surface's answer to `role` activating `cls` at the product level; no surface, an invalid record,
+    an unknown role or an unknown class is UNKNOWN_REFERENCE."""
+    _refuse(type(evolution) is tuple and len(evolution) == 2, "UNKNOWN_REFERENCE")
+    model, record = evolution
+    try:
+        return model.decide(record, "product", role, cls, "activate")
+    except model.Refused as refusal:
+        raise Refused("UNKNOWN_REFERENCE") from refusal
+
+
+def _evolvable(evolution, cls: str) -> bool:
+    """Whether the surface's product class `cls` is evolvable: listed and not never-autonomous."""
+    return any(c["id"] == cls and c["neverAutonomous"] is False for c in evolution[1]["levels"]["product"]["classes"])
+
+
+def _element_digest(manifest, element: str) -> str:
+    """The digest of the run manifest's canonical value of `element` (its whole member)."""
+    section, member = element.split(".", 1)
+    _refuse(type(manifest.get(section)) is dict and member in manifest[section], "CHANGE_CHAIN")
+    return digest(manifest[section][member])
+
+
+def _change_chain(doc, stores, loop, evolution) -> None:
+    """A log with a change names a run manifest; an element's first change starts from the digest of the manifest's
+    value and every later one from the new digest of the element's previous change in record order, whatever their
+    effectiveFrom; a change changes the digest."""
+    changes = _changes(doc)
+    if not changes:
+        return
+    manifest = _stored(stores, "manifests", doc["sources"]["runManifestDigest"])
+    _refuse(type(manifest) is dict, "CHANGE_CHAIN")
+    current = {}
+    for e in changes:
+        a = e["attributes"]
+        element = a["changed"]["element"]
+        if element not in current:
+            current[element] = _element_digest(manifest, element)
+        _refuse(a["digests"]["old"] == current[element] and a["digests"]["old"] != a["digests"]["new"], "CHANGE_CHAIN")
+        current[element] = a["digests"]["new"]
+
+
+def _change_authority(doc, stores, loop, evolution) -> None:
+    """The requesting role may activate the changed class under the evolution surface (Q-304-2 (a)), so an AGENT role
+    never activates a never-autonomous class."""
+    for e in _changes(doc):
+        a = e["attributes"]
+        _refuse(_decide(evolution, a["requestingRole"], a["changed"]["class"])["decision"] == "ALLOWED",
+                "CHANGE_AUTHORITY")
+
+
+def _change_approval(doc, stores, loop, evolution) -> None:
+    """A change with a null approval is only the surface's approval-free rollback (Q-304-3 (a)): it reverses a change,
+    its class is evolvable and its role is the class's activator."""
+    for e in _changes(doc):
+        a = e["attributes"]
+        if a["approval"] is None:
+            _refuse(a["reverses"] is not None and _evolvable(evolution, a["changed"]["class"])
+                    and _decide(evolution, a["requestingRole"], a["changed"]["class"])["decision"] == "ALLOWED",
+                    "CHANGE_APPROVAL")
+
+
+def _change_order(doc, stores, loop, evolution) -> None:
+    """A change takes effect after its own event and no later than the root run's END; per element, effectiveFrom never
+    decreases in record order."""
+    end = doc["events"][-1]["sequence"]
+    last = {}
+    for e in _changes(doc):
+        a = e["attributes"]
+        element = a["changed"]["element"]
+        _refuse(e["sequence"] < a["effectiveFrom"] <= end and a["effectiveFrom"] >= last.get(element, 1),
+                "CHANGE_ORDER")
+        last[element] = a["effectiveFrom"]
+
+
+def _change_reversal(doc, stores, loop, evolution) -> None:
+    """Rule S, the undo stack: `reverses` names the latest of the element's changes that are neither reversals nor
+    already reversed, earlier in the log, and the reversal's digests are that change's, swapped; a change naming a
+    reversal is refused (a redo is a new change with `reverses` null and a fresh approval)."""
+    by_sequence = {e["sequence"]: e for e in _changes(doc)}
+    stacks = {}
+    for e in _changes(doc):
+        a = e["attributes"]
+        stack = stacks.setdefault(a["changed"]["element"], [])
+        if a["reverses"] is None:
+            stack.append(e["sequence"])
+            continue
+        target = by_sequence.get(a["reverses"])
+        _refuse(target is not None and bool(stack) and stack[-1] == a["reverses"] < e["sequence"]
+                and target["attributes"]["digests"] == {"old": a["digests"]["new"], "new": a["digests"]["old"]},
+                "CHANGE_REVERSAL")
+        stack.pop()
+
+
+def end_configuration(doc: dict, stores: dict) -> dict | None:
+    """The configuration at a checked log's root run END, by element: the digest of its run manifest's value, replaced
+    by each CONFIGURATION_CHANGE's new digest in sequence order (the run-manifest contract's sentence); None when the
+    log names no stored run manifest."""
+    manifest = _stored(stores, "manifests", doc["sources"]["runManifestDigest"])
+    if type(manifest) is not dict:
+        return None
+    configuration = {element: _element_digest(manifest, element) for element in CONFIGURATION_ELEMENTS}
+    for e in _changes(doc):
+        configuration[e["attributes"]["changed"]["element"]] = e["attributes"]["digests"]["new"]
+    return configuration
+
+
 def bindings_of(doc) -> dict:
     """The derivation's bindings a log carries: its run manifest and verdict ledger digests and its root run's cost."""
     return {"runManifestDigest": doc["sources"]["runManifestDigest"],
@@ -471,7 +609,7 @@ def bindings_of(doc) -> dict:
             "costMicros": doc["events"][-1]["attributes"]["costMicros"]}
 
 
-def _derivation(doc, stores, loop) -> None:
+def _derivation(doc, stores, loop, evolution) -> None:
     trace = _stored(stores, "traces", doc["sources"]["loopTraceDigest"])
     if trace is None:   # none named (or UNKNOWN_REFERENCE's case)
         return
@@ -486,19 +624,26 @@ LOG_RULES = (("DUPLICATE_ID", _duplicate_ids), ("SEQUENCE", _sequence), ("RUN_BO
              ("SPAN_ORDER", _span_order), ("RUN_SCOPE", _run_scope), ("LOGICAL_TIME", _logical_time),
              ("TIME_ORDER", _time_order), ("MESSAGE_PAIRING", _message_pairing), ("CLAIM_CONFLICT", _claim_conflict),
              ("UNKNOWN_REFERENCE", _unknown_reference), ("SOURCE_BINDING", _source_binding),
-             ("DERIVATION", _derivation))
+             ("CHANGE_CHAIN", _change_chain), ("CHANGE_AUTHORITY", _change_authority),
+             ("CHANGE_APPROVAL", _change_approval), ("CHANGE_ORDER", _change_order),
+             ("CHANGE_REVERSAL", _change_reversal), ("DERIVATION", _derivation))
 
 
-def check_log(doc: dict, stores: dict, loop) -> dict:
+def check_log(doc: dict, stores: dict, loop, evolution=None) -> dict:
     """Check a run-event log against the stores (`traces`, `profiles`, `manifests`, `ledgers`: digest -> record), with
-    `loop` the MAS-RA-008 model; return its facts or raise Refused."""
+    `loop` the MAS-RA-008 model and `evolution` the evolution surface as (model, record) (None: a log with a change is
+    UNKNOWN_REFERENCE); return its facts (with `endConfiguration` for a log with a change) or raise Refused."""
     def run():
         _log_shape(doc)
         for _, rule in LOG_RULES:
-            rule(doc, stores, loop)
+            rule(doc, stores, loop, evolution)
         events = doc["events"]
-        return {"events": len(events), "runs": sum(1 for e in events if e["operation"] == "RUN" and e["phase"] == "START"),
-                "agents": len({e["agentId"] for e in events}), "outcome": events[-1]["outcome"]}
+        facts = {"events": len(events),
+                 "runs": sum(1 for e in events if e["operation"] == "RUN" and e["phase"] == "START"),
+                 "agents": len({e["agentId"] for e in events}), "outcome": events[-1]["outcome"]}
+        if _changes(doc):
+            facts["endConfiguration"] = end_configuration(doc, stores)
+        return facts
     return _guarded(run)
 
 
@@ -989,9 +1134,21 @@ def to_otel(log: dict) -> list:
                                     "gen_ai.evaluation.score.label": e["outcome"]}})
         else:
             spans[e["spanId"]]["events"].append({"name": OTEL_POINT_EVENTS[e["operation"]], "timeMs": e["timeMs"],
-                                                 "attributes": {"planeon.%s" % k: v for k, v in
-                                                                sorted(e["attributes"].items()) if v is not None}})
+                                                 "attributes": _flat(e["attributes"], "planeon.")})
     return [spans[span] for span in order]
+
+
+def _flat(attributes: dict, prefix: str) -> dict:
+    """A point's attributes as span-event attributes: an object member flattens to dotted names (a configuration
+    change's `planeon.changed.class`, `planeon.digests.old`, ...), and a null is left out (OTel values are never
+    objects or null)."""
+    flat = {}
+    for k, v in sorted(attributes.items()):
+        if type(v) is dict:
+            flat.update(_flat(v, prefix + k + "."))
+        elif v is not None:
+            flat[prefix + k] = v
+    return flat
 
 
 if __name__ == "__main__":
@@ -1003,9 +1160,15 @@ if __name__ == "__main__":
     spec = importlib.util.spec_from_file_location("_agent_loop", root / "scripts/agent_loop.py")
     loop_model = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(loop_model)
+    spec = importlib.util.spec_from_file_location("_evolution_surface", root / "scripts/evolution_surface.py")
+    surface_model = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(surface_model)
+    surface = (surface_model,
+               json.loads((root / "architecture/evolution-surface/evolution-surface.json").read_bytes()))
     vectors = json.loads((root / "architecture/run-events/vectors.json").read_bytes())
     stores = vectors["stores"]
-    checks = {"log": lambda d: check_log(d, stores, loop_model), "report": lambda d: check_report(d, stores, loop_model),
+    checks = {"log": lambda d: check_log(d, stores, loop_model, surface),
+              "report": lambda d: check_report(d, stores, loop_model),
               "annotation": lambda d: check_annotation(d, stores, loop_model)}
     for row in vectors["cases"]:
         try:
