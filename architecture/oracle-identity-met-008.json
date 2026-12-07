@@ -2,7 +2,7 @@
  "schemaVersion": "planeon.oracle-identity/v1",
  "file": {
   "path": "tests/test_met_008_oracle.py",
-  "sha256": "ebc423897090b1c5fda56e5bcb0b7b43d3b6415ba83f45d6595e0723b565a1cb"
+  "sha256": "ef999b1405e8687b6026ede58ff0c4466f1ec0d3b05e68f80650bd9494bdc8f7"
  },
  "oracle": {
   "agentId": "local_e5eba7b8-6525-4b8a-b967-3749ce4fa839",
@@ -25,8 +25,8 @@
  "ruling": {
   "decision": "KEEP",
   "by": "LANE_MONITOR",
-  "ref": "ORC-R00N-301-E6-KEEP",
-  "date": "2026-12-02"
+  "ref": "ORC-R00-303-E6-KEEP",
+  "date": "2026-12-07"
  },
  "disclosures": [
   "brief c113a406 (template 985b2091, 288's form with the CR2/C1R no-listing and counts-only rules and the catalog-bytes rule) and launch prompt 6071477e (template 694bb925); the author's only inputs are CONTRACT_289 rev 3 with errata [E-1] and [E-2] (2b4c83b3), the release-evidence record (c725fafa) and schema (681f86fc), the three basis files (the profile 2997bff1, the deployable record with 4 closed-path strings masked 97eae6f0, the lock 6067ca5e) and the meta YAML with 9 closed-path strings masked (80bd4751); the operator-stated facts are the projection's, the checker's, the head's and c-B's reader's signatures with line numbers computed from commit B's blobs",
@@ -47,6 +47,11 @@
   "R1: the rest of the file is unchanged, byte for byte: every other node, the imports, the existing helpers, mutators and parameter lists, and their order",
   "R1's author: a fresh blind agent, slot 301 R1, ORC-R00N-301-E6-GO; its only inputs: ORACLE_BRIEF_289 (c113a406), CONTRACT_289 rev 3 with [E-1] and [E-2] (2b4c83b3), CONTRACT_301 r2 sections 3a, 4a and 4b (extract b51dcbb5), the hub's triage for the author (1cbeaf0a), the extract with CONTRACT_289 [E-3] (88d15ff2) and this file and its identity as at 301 (94617949, 610763ad); it ran the brief's syntax check, live-read scan and digests only, never pytest or py_compile",
   "R1's acceptance: the pass under 301's tree is checked by the operator, by totals only (passed equal to collected, failed 0); F3/N2 on the 13 refusal cases is checked by a non-author reader",
-  "R1's limit, deferred to the successor queue: the checker reaches the projection through its own import of the repository module, not through the module object this file executes from 301's era bytes; at 301 both are 301's projection, while at a later slot that changes the projection the checker's RE_PROJECTION would run the newer one; the mutators shared with other nodes still read the profile through MET-008's era reader (a file 301 does not change)"
+  "R1's limit, deferred to the successor queue: the checker reaches the projection through its own import of the repository module, not through the module object this file executes from 301's era bytes; at 301 both are 301's projection, while at a later slot that changes the projection the checker's RE_PROJECTION would run the newer one; the mutators shared with other nodes still read the profile through MET-008's era reader (a file 301 does not change)",
+  "R1 (slot 303, MET-021; the O1 round for MET-008's oracle; scope as the hub ruled it, ORC-R00-303-E6-SCOPE f26af58f): 9 nodes edited, N1-N9 of the blind triage for the author (4a9092c2), all class CONSTRUCTION and none a refusal case: the suite-constants node, the seven accepted-values rows that leave the deadline name unset (both unset, an unrelated name, five workers-only values) and the default-deadline fit node; why: CONTRACT_303 r3 section 3a moves the suite's default worker deadline on purpose and keeps its bounds (CONTRACT_303_r3_3a-3c_4.md:5-6), section 3b moves the suite's own fit check to bundle v11's 3,000 s cap (:14-15, :17-19), section 4a names the default as the cause successors owe (:81) and section 4b gives the E6 form and the bound (:90-95, :100); each edited node's expected default follows the suite's own constant DEADLINE_SECONDS, read at test time through the file's existing loader, and types no pre- or post-303 value; the fit node takes 3b's form (the default plus 60 + 120 + 90 within the 3,000 s cap, cited 3b); every other expected value is kept as ORACLE_BRIEF_289 and CONTRACT_289 section 7 give it; CONTRACT_289 [E-3] and ERRATUM-303-1 E1-1 do not apply to the edited nodes (none runs the head's E1 or an era test of the suite)",
+  "R1 (slot 303)'s construction: one module-level sentinel (with two comment lines) used only by the seven edited rows, resolved to the suite's constant by one added line in the accepted-values node's shared body (the four rows that set the deadline name pass through it unchanged); the suite-constants node checks that the constant is the default an unset name gives; no assert removed or added, no node added, removed, renamed or skipped, node ids unchanged; 2240 -> 2249 lines, 4 changed line ranges; the brief's syntax check: syntax OK, 2249 lines; the brief's live-read scan after the edit: live 0, names 0, era 2, other 0, git 0, PASS",
+  "R1 (slot 303): the rest of the file is unchanged, byte for byte: every other node (the rows that set the deadline name, the refusal cases and the bounds checks among them), the imports, the existing helpers, mutators and parameter lists, and their order; the accepted-values node's shared body changes only by the one resolution line, its cite comment above and the reworded defaults cite",
+  "R1 (slot 303)'s author: a fresh blind agent, slot 303 R1, ORC-R00N-303-E6-GO; its only inputs: ORACLE_BRIEF_289 as a masked copy (5a87bb78; the original c113a406), CONTRACT_289 rev 3 with [E-1] and [E-2] (2b4c83b3), CONTRACT_303 r3 sections 3a-3c and 4 (extract dbde7190), the triage for the author (4a9092c2), the extract with CONTRACT_289 [E-3] and ERRATUM-303-1 E1-1 (8af9848b), CONTRACT_301 r2 sections 3a, 4a and 4b (extract b51dcbb5, context only, not opened) and this file and its identity as at 303 (ebc42389, 606336b6); it ran the brief's syntax check, live-read scan, digests and its one identity helper only, never pytest or py_compile; its slip: two Edit calls in one message (its first two oracle edits)",
+  "R1 (slot 303)'s acceptance: the pass under 303's tree is checked by the operator, by totals only (passed equal to collected, collected 272, failed 0); the refusal-reason rule by a non-author reader (no edited node is a refusal case)"
  ]
 }

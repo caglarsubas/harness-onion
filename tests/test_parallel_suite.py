@@ -57,7 +57,7 @@ def test_exact_current_source_and_complete_history_chain():
     assert profile.validate() is None
     current = packets()
     accepted = profile.historical_catalog(current)
-    assert len(current) == 331 and len(accepted) == 215
+    assert len(current) == 332 and len(accepted) == 215
     assert set(accepted) == set(current) - {profile.NEW_PACKET, profile.successor.NEW_PACKET,
                                             profile.successor.successor.NEW_PACKET,
                                             profile.successor.successor.successor.NEW_PACKET,
@@ -158,7 +158,8 @@ def test_exact_current_source_and_complete_history_chain():
                                             *profile.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.PRODUCT_PACKETS,
                                             profile.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.NEW_PACKET,
                                             *profile.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.PRODUCT_PACKETS,
-                                            profile.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.NEW_PACKET}
+                                            profile.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.NEW_PACKET,
+                                            profile.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.NEW_PACKET}
     assert len(yprofile.historical_catalog(current)) == 214
     assert len(xprofile.historical_catalog(current)) == 213
     assert len(pprofile.historical_catalog(current)) == 212
@@ -1007,13 +1008,13 @@ def test_an_inherited_ignored_hangup_stays_ignored(tmp_path):
 
 
 def test_deadline_fits_inside_the_verify_budget():
-    # argv 1-62 take about 2 minutes and the launcher's setup about 1, so a 900 s worker deadline fires before the
-    # trusted 1,500 s cap (bundle v8, 288-D-CAP), leaving the parent nodes their time; the unchanged local 750 s gate
-    # can still stop a local run before the deadline fires.
-    assert SUITE.DEADLINE_SECONDS == 900
-    # Q-289-T1 (b): the default deadline fits under the 1,500 s cap with the setup counted, in MET-PERF-038's terms:
-    # the launcher's setup 60 s, argv before the suite 120 s and the parent nodes 90 s (900 + 270 = 1,170).
-    assert SUITE.configured({})[1] + 60 + 120 + 90 <= 1500
+    # argv 1-62 take about 2 minutes and the launcher's setup about 1, so a 1,800 s worker deadline fires before the
+    # trusted 3,000 s cap (bundle v11, VERIFY-HEADROOM-301), leaving the parent nodes their time; the unchanged
+    # local 750 s gate can still stop a local run before the deadline fires.
+    assert SUITE.DEADLINE_SECONDS == 1800
+    # Q-289-T1 (b): the default deadline fits under the 3,000 s cap with the setup counted, in MET-PERF-038's terms:
+    # the launcher's setup 60 s, argv before the suite 120 s and the parent nodes 90 s (1,800 + 270 = 2,070).
+    assert SUITE.configured({})[1] + 60 + 120 + 90 <= 3000
 
 
 _SESSION_ATTRIBUTES = {"session", "pluginmanager", "stats", "testscollected", "testsfailed", "terminalreporter",
@@ -1138,7 +1139,7 @@ def test_with_the_environment_unset_the_assignment_is_unchanged(monkeypatch):
     for name in (SUITE.WORKERS_ENV, SUITE.DEADLINE_ENV):
         monkeypatch.delenv(name, raising=False)
     files = _pinned_files()
-    assert SUITE.configured(os.environ) == SUITE.configured({}) == (SUITE.WORKERS, SUITE.DEADLINE_SECONDS) == (12, 900)
+    assert SUITE.configured(os.environ) == SUITE.configured({}) == (SUITE.WORKERS, SUITE.DEADLINE_SECONDS) == (12, 1800)
     assert SUITE._plan(files, SUITE.configured({})[0], profile.ROOT) == SUITE._plan(files, 12, profile.ROOT)
 
 
@@ -1197,17 +1198,17 @@ def test_a_worker_count_of_one_takes_the_serial_path(monkeypatch):
 
 
 def test_the_run_loop_enforces_the_configured_deadline_and_names_it(monkeypatch, tmp_path):
-    workers, deadline = SUITE.configured({SUITE.DEADLINE_ENV: "1234"})
-    assert (workers, deadline) == (SUITE.WORKERS, 1234)
+    workers, deadline = SUITE.configured({SUITE.DEADLINE_ENV: "2345"})
+    assert (workers, deadline) == (SUITE.WORKERS, 2345)
     _open_the_gate(monkeypatch, workers, deadline)
-    work, clock, reporter = tmp_path / "work", [0.0, 1000.0, 1235.0], _Reporter()
+    work, clock, reporter = tmp_path / "work", [0.0, 2000.0, 2346.0], _Reporter()
     work.mkdir()
-    # The patched clock passes the default 900 s first (no problem yet), then the configured 1,234 s.
+    # The patched clock passes the default 1,800 s first (no problem yet), then the configured 2,345 s.
     monkeypatch.setattr(SUITE, "time", _NS(monotonic=lambda: clock.pop(0) if len(clock) > 1 else clock[0],
                                            sleep=lambda seconds: None))
     monkeypatch.setattr(SUITE, "tempfile", _NS(mkdtemp=lambda prefix: str(work)))
     monkeypatch.setattr(SUITE, "subprocess", _NS(Popen=lambda *args, **kwargs: _Worker(), STDOUT=_subprocess.STDOUT))
-    with pytest.raises(_Stop, match="parallel suite incomplete: deadline of 1234 s"):
+    with pytest.raises(_Stop, match="parallel suite incomplete: deadline of 2345 s"):
         SUITE.pytest_runtestloop(_loop_session(reporter))
-    assert "  deadline of 1234 s" in reporter.lines and not any("deadline of 900 s" in line for line in reporter.lines)
-    assert reporter.stats == [(SUITE.INCOMPLETE_STAT, ["deadline of 1234 s"])]
+    assert "  deadline of 2345 s" in reporter.lines and not any("deadline of 1800 s" in line for line in reporter.lines)
+    assert reporter.stats == [(SUITE.INCOMPLETE_STAT, ["deadline of 2345 s"])]

@@ -2142,26 +2142,31 @@ def test_authority_records_the_errata_files(path):
 
 
 def test_suite_constants():
-    """Section 7: WORKERS = 12 and DEADLINE_SECONDS = 900 stay; the two variable names."""
+    """Section 7: WORKERS = 12 stays; DEADLINE_SECONDS stays the constant and the default (its value is the suite's
+    own, moved on purpose by CONTRACT_303 r3 section 3a); the two variable names."""
     module = suite()
     # CONTRACT_289 section 7 (WORKERS = 12)
     assert module.WORKERS == 12
-    # CONTRACT_289 section 7 (DEADLINE_SECONDS = 900)
-    assert module.DEADLINE_SECONDS == 900
+    # CONTRACT_303 r3 sections 3a and 4b (CONTRACT_303_r3_3a-3c_4.md:5, :81, :90-95): no typed default value
+    # CONTRACT_289 section 7 (DEADLINE_SECONDS remains the constant and the default an unset name gives)
+    assert module.configured({})[1] == module.DEADLINE_SECONDS
     # CONTRACT_289 section 7 (the workers variable)
     assert module.WORKERS_ENV == WORKERS_NAME
     # CONTRACT_289 section 7 (the deadline variable)
     assert module.DEADLINE_ENV == DEADLINE_NAME
 
 
+# The suite's own default deadline, read from its constant DEADLINE_SECONDS at test time (CONTRACT_289 section 7: an
+# unset name gives the default; CONTRACT_303 r3 sections 3a and 4b, CONTRACT_303_r3_3a-3c_4.md:5, :81, :90-95).
+SUITE_DEADLINE = object()
 ACCEPTED = [
-    pytest.param({}, (12, 900), id="both-unset"),
-    pytest.param({"PLANEON_UNRELATED_NAME": "7"}, (12, 900), id="unrelated-name"),
-    pytest.param({WORKERS_NAME: "1"}, (1, 900), id="workers-1"),
-    pytest.param({WORKERS_NAME: "64"}, (64, 900), id="workers-64"),
-    pytest.param({WORKERS_NAME: "12"}, (12, 900), id="workers-12"),
-    pytest.param({WORKERS_NAME: "32"}, (32, 900), id="workers-32"),
-    pytest.param({WORKERS_NAME: "064"}, (64, 900), id="workers-leading-zero"),
+    pytest.param({}, (12, SUITE_DEADLINE), id="both-unset"),
+    pytest.param({"PLANEON_UNRELATED_NAME": "7"}, (12, SUITE_DEADLINE), id="unrelated-name"),
+    pytest.param({WORKERS_NAME: "1"}, (1, SUITE_DEADLINE), id="workers-1"),
+    pytest.param({WORKERS_NAME: "64"}, (64, SUITE_DEADLINE), id="workers-64"),
+    pytest.param({WORKERS_NAME: "12"}, (12, SUITE_DEADLINE), id="workers-12"),
+    pytest.param({WORKERS_NAME: "32"}, (32, SUITE_DEADLINE), id="workers-32"),
+    pytest.param({WORKERS_NAME: "064"}, (64, SUITE_DEADLINE), id="workers-leading-zero"),
     pytest.param({DEADLINE_NAME: "900"}, (12, 900), id="deadline-900"),
     pytest.param({DEADLINE_NAME: "3600"}, (12, 3600), id="deadline-3600"),
     pytest.param({DEADLINE_NAME: "1500"}, (12, 1500), id="deadline-1500"),
@@ -2175,7 +2180,9 @@ def test_configured_accepts(environ, expected):
     bounds gives its integer."""
     given = dict(environ)
     result = suite().configured(given)
-    # CONTRACT_289 section 7 (workers 1 to 64, the deadline 900 to 3,600 s; defaults 12 and 900)
+    # CONTRACT_303 r3 sections 3a and 4b (CONTRACT_303_r3_3a-3c_4.md:5, :81, :90-95): the default is the constant's
+    expected = tuple(suite().DEADLINE_SECONDS if value is SUITE_DEADLINE else value for value in expected)
+    # CONTRACT_289 section 7 (workers 1 to 64, the deadline 900 to 3,600 s; defaults 12 and DEADLINE_SECONDS)
     assert tuple(result) == expected
     # CONTRACT_289 section 7 (integers)
     assert all(type(value) is int for value in result)
@@ -2235,6 +2242,8 @@ def test_configured_names_the_refused_variable(bad, good, good_value):
 
 
 def test_default_deadline_fits_the_verify_cap():
-    """Section 7 (Q-289-T1 (b)): the default deadline plus 60 + 120 + 90 s of setup fits under the 1,500 s cap."""
-    # CONTRACT_289 section 7 (900 + 270 = 1,170 <= 1,500)
-    assert suite().configured({})[1] + 60 + 120 + 90 <= 1500
+    """Section 7 (Q-289-T1 (b)): the default deadline plus 60 + 120 + 90 s of setup fits under the cap, bundle v11's
+    installed 3,000 s cap (CONTRACT_303 r3 section 3b)."""
+    # CONTRACT_303 r3 sections 3b and 4b (CONTRACT_303_r3_3a-3c_4.md:5, :14-15, :17-19, :81, :90-95): the 3,000 s cap
+    # CONTRACT_289 section 7 (the default deadline plus 60 + 120 + 90 s of setup fits under the cap)
+    assert suite().configured({})[1] + 60 + 120 + 90 <= 3000
