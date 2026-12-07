@@ -1,6 +1,12 @@
 {
  "authorityPath": "architecture/worker-deadline-authority.json",
  "classes": {
+  "architecture/oracle-identity-met-008.json": [
+   "other",
+   "other",
+   "other",
+   "other"
+  ],
   "architecture/review-record/briefs.json": [
    "record"
   ],
@@ -1253,6 +1259,20 @@
   "tests/test_met_008.py": [
    "cascade",
    "cascade"
+  ],
+  "tests/test_met_008_oracle.py": [
+   "other",
+   "other",
+   "other",
+   "other",
+   "other",
+   "other",
+   "other",
+   "other",
+   "other",
+   "other",
+   "other",
+   "other"
   ],
   "tests/test_met_009.py": [
    "cascade",

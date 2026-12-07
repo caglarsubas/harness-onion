@@ -25,7 +25,7 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parents[1]
 AUTHORITY_PATH = "architecture/worker-deadline-authority.json"
-AUTHORITY_SHA256 = "3f915aef7c58dd04c11e0e28332c6e74b133dd9129d6f1daa56fe171e53d75b7"
+AUTHORITY_SHA256 = "af705b63c6f6bbfb8a49425eefd19ff0b43a6237b466ad02e15d6150460f9f14"
 VALIDATOR_PATH = "scripts/validate_met_021.py"
 BASE_COMMIT = "b21ef289a079bc5a86b7fa30d24e0de832ea7760"
 NEW_PACKET = "MET-021"
@@ -414,10 +414,12 @@ ERA_SHA256 = MappingProxyType({
     "tests/test_release_evidence_repoint.py": "2247e355d09a83599235e51ccb68f0023cd4f23c05168ed34f958fe8a030d39d",
 })
 ERRATA_LINES = MappingProxyType({
+    "architecture/oracle-identity-met-008.json": ((5, 5), (28, 29), (50, 50)),
     "ci/parallel_suite.py": ((64, 64),),
     "docs/alpha-2/PARALLEL_SUITE_PERF035.md": ((24, 24), (55, 55)),
     "tests/test_ci_performance.py": ((169, 169),),
     "tests/test_credential_lifecycle.py": ((362, 362),),
+    "tests/test_met_008_oracle.py": ((2145, 2145), (2149, 2150), (2156, 2164), (2178, 2178), (2238, 2240)),
     "tests/test_parallel_suite.py": ((1010, 1016), (1141, 1141), (1200, 1201), (1203, 1203), (1205, 1205), (1210, 1210), (1212, 1213)),
 })
 REGISTRY_PATH = "architecture/review-record/briefs.json"
