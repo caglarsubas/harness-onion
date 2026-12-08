@@ -25,7 +25,7 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parents[1]
 AUTHORITY_PATH = "architecture/run-change-record-authority.json"
-AUTHORITY_SHA256 = "32a4f08633330adc236b3600e70ab63724c72fe44ea9177839860dac9bf8e196"
+AUTHORITY_SHA256 = "74aca3728b1d034706b7f0b1dda4f1b08fa2db7d617c28c767d7bda33ea01bb3"
 VALIDATOR_PATH = "scripts/validate_met_022.py"
 BASE_COMMIT = "40f88d55d321f23d65ab49e4696a98054c60642f"
 NEW_PACKET = "MET-022"
