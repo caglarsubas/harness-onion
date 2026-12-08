@@ -257,3 +257,17 @@ VECTOR = [
                          + [(f, "RF_STORE") for f in STORE] + [(f, "RF_VECTOR") for f in VECTOR])
 def test_each_checker_code_has_failing_cases(run, code):
     assert run() == [code]
+
+
+def test_the_basis_is_read_through_the_chain_route(monkeypatch):
+    """Q-304-4 (MET-022, 3h): the run-manifest README moved after the record's era, so its disk bytes are not the pin;
+    read through the chain's earlier-version route they are, and read through the route again they are themselves.
+    The live record passes with the route, and its basis is refused without it."""
+    path, pin = RF.BASIS["readme"], RECORD["basis"]["readme"]["sha256"]
+    raw = READ(path)
+    once = RF.chain_bytes(path, raw)
+    assert hashlib.sha256(raw).hexdigest() != pin and hashlib.sha256(once).hexdigest() == pin
+    assert RF.chain_bytes(path, once) == once
+    assert RF.check(READ) == []
+    monkeypatch.setattr(RF, "chain_bytes", lambda path, raw: raw)
+    assert [code for code, _ in RF.check(READ)] == ["RF_BASIS"]

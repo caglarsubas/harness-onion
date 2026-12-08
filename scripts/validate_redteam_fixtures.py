@@ -9,7 +9,8 @@ paths only, no listing) and returns its refusals as (code, message) pairs, in th
 - GRRT_ORDER: the refusalOrder, the six rule families and their codes, the classes, expected values, licences,
   placement, the authored set, the N2 pair sets, the weights paths, the empty tree, the caseId pattern and RT-2's outcome
   table are the model's; the N1 table holds N1-01 to N1-09, each with a decision-record kind or none (N1-06).
-- GRRT_BASES: the base files are their pinned digests; HR-REPLAY's PLACEMENT family has the one code the pack reuses;
+- GRRT_BASES: the base files, each read through the chain's earlier-version route (`chain_bytes`, Q-304-4), are their
+  pinned digests; HR-REPLAY's PLACEMENT family has the one code the pack reuses;
   MAS-RA-002's era schema gives the partitions (so the closed partition is its second split.partition value, never a
   typed string) and the id pattern; the empty tree {entries: []} passes HR-REPLAY's TREE family (D1); GR-DEC's era
   record has the fail-closed values the model reads.
@@ -84,6 +85,17 @@ def need(ok, message):
 
 def digest(raw: bytes) -> str:
     return hashlib.sha256(raw).hexdigest()
+
+
+def chain_bytes(path: str, raw: bytes) -> bytes:
+    """A recorded base file's bytes at the record's era (Q-304-4, MET-022): `raw` read back through the chain's
+    earlier-version route, the base chain head's `historical_bytes` (validate_met_021; a bridged successor projects
+    newer bytes back first), as the other chain checks read their recorded files."""
+    try:
+        import validate_met_021 as chain
+    except ImportError:
+        from scripts import validate_met_021 as chain
+    return chain.historical_bytes(path, raw)
 
 
 def parse_json(raw):
@@ -195,13 +207,14 @@ def check(read):
                  for row in record["n1Cases"]), "each N1 row names its record kind (N1-06 none)")
 
     def bases():
+        base = lambda path: chain_bytes(path, read(path))
         for key, path in BASIS:
-            need(record["basis"][key]["sha256"] == digest(read(path)), "the base file %s's digest" % path)
-        replay = parse_json(read("architecture/replay-fixtures/record.json"))
+            need(record["basis"][key]["sha256"] == digest(base(path)), "the base file %s's digest" % path)
+        replay = parse_json(base("architecture/replay-fixtures/record.json"))
         placement = [f for f in replay["ruleFamilies"] if f["id"] == "PLACEMENT"]
         need(len(placement) == 1 and placement[0]["codes"] == [model.PLACEMENT_CODE],
              "HR-REPLAY's PLACEMENT family has the one code the pack reuses")
-        manifest = parse_json(read("architecture/run-manifest/run-manifest.schema.json"))
+        manifest = parse_json(base("architecture/run-manifest/run-manifest.schema.json"))
         enum = manifest["properties"]["split"]["properties"]["partition"]["enum"]
         need(enum == list(model.rf.PARTITIONS) and len(enum) == 2,
              "MAS-RA-002's era schema gives the partitions; the closed one is its second value")
@@ -211,7 +224,7 @@ def check(read):
         need(model.EMPTY_TREE == empty and model.rf._tree_shape(empty), "D1: the empty tree is HR-REPLAY's TREE shape")
         model.rf.check_tree_paths(empty, {})
         model.rf.check_tree_order(empty)
-        codes = parse_json(read("architecture/decision-record/reason-codes.json"))
+        codes = parse_json(base("architecture/decision-record/reason-codes.json"))
         need(codes["failClosed"] == dict(model.dr.FAIL_CLOSED) and not set(model.dr.FAIL_CLOSED.values())
              & set(model.dr.PERMITTING), "GR-DEC's era fail-closed values, none permitting")
 

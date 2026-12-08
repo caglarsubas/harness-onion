@@ -156,3 +156,18 @@ def test_vector_refusal():
     target = [c for c in vectors["cases"] if c["id"] == "RT-E01"][0]
     target["expect"]["result"]["errorCode"] = "ERR_TIMEOUT"
     assert _codes(_reader(vectors=vectors)) == ["GRRT_VECTOR"]
+
+
+def test_the_bases_are_read_through_the_chain_route(monkeypatch):
+    """Q-304-4 (MET-022, 3h): the run-manifest README and the replay checker moved after the contract's era, so their
+    disk bytes are not their pins; read through the chain's earlier-version route they are, and read through the route
+    again they are themselves. The live contract passes with the route, and its bases are refused without it."""
+    for key in ("runManifestReadme", "replayChecker"):
+        path, pin = dict(RT.BASIS)[key], RECORD["basis"][key]["sha256"]
+        raw = READ(path)
+        once = RT.chain_bytes(path, raw)
+        assert hashlib.sha256(raw).hexdigest() != pin and hashlib.sha256(once).hexdigest() == pin, key
+        assert RT.chain_bytes(path, once) == once, key
+    assert RT.check(READ) == []
+    monkeypatch.setattr(RT, "chain_bytes", lambda path, raw: raw)
+    assert _codes(READ) == ["GRRT_BASES"]

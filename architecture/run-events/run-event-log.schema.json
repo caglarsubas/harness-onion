@@ -142,7 +142,8 @@
        "MESSAGE",
        "ENVIRONMENT",
        "CLAIM",
-       "MERGE"
+       "MERGE",
+       "CONFIGURATION_CHANGE"
       ]
      },
      "phase": {
@@ -873,6 +874,104 @@
          },
          "conflict": {
           "type": "boolean"
+         }
+        }
+       },
+       "parentSpanId": {
+        "type": "null"
+       }
+      }
+     },
+     {
+      "properties": {
+       "operation": {
+        "const": "CONFIGURATION_CHANGE"
+       },
+       "phase": {
+        "const": "POINT"
+       },
+       "outcome": {
+        "type": "null"
+       },
+       "attributes": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "approval",
+         "changed",
+         "digests",
+         "effectiveFrom",
+         "requestingRole",
+         "reverses"
+        ],
+        "properties": {
+         "changed": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "class",
+           "element"
+          ],
+          "properties": {
+           "class": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}(?![\\s\\S])"
+           },
+           "element": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}(?![\\s\\S])"
+           }
+          }
+         },
+         "digests": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "new",
+           "old"
+          ],
+          "properties": {
+           "old": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])"
+           },
+           "new": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])"
+           }
+          }
+         },
+         "requestingRole": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}(?![\\s\\S])"
+         },
+         "approval": {
+          "oneOf": [
+           {
+            "type": "null"
+           },
+           {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])"
+           }
+          ]
+         },
+         "effectiveFrom": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+         },
+         "reverses": {
+          "oneOf": [
+           {
+            "type": "null"
+           },
+           {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+           }
+          ]
          }
         }
        },

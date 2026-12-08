@@ -8,8 +8,8 @@ order the codes run:
   the exit-code and blocker-code lists equal the model's; the rule families in their fixed order; every store path
   under the record's folder, and every blob named by its own sha256.
 - RF_BASIS: the schema's, the vectors file's, the model's and every stored file's digests; MAS-RA-002's README, two
-  schemas, status record (workItem MAS-RA-002) and scripts/run_manifest.py by digest; the model's lock names,
-  partitions and score bound equal MAS-RA-002's.
+  schemas, status record (workItem MAS-RA-002) and scripts/run_manifest.py by digest, each read through the chain's
+  earlier-version route (`chain_bytes`, Q-304-4); the model's lock names, partitions and score bound equal MAS-RA-002's.
 - RF_STORE: the split passes MAS-RA-002's check_split; each stored fixture passes the model as a public DEVELOPMENT
   fixture, names a stored recorded trajectory that passes the model (its manifest through MAS-RA-002's model), and is
   byte-equal in canonical form to its pinned generator's rebuild (the model's build_fixture, its digest the model
@@ -76,6 +76,17 @@ def need(ok, message):
 
 def sha(raw: bytes) -> str:
     return hashlib.sha256(raw).hexdigest()
+
+
+def chain_bytes(path: str, raw: bytes) -> bytes:
+    """A recorded base file's bytes at the record's era (Q-304-4, MET-022): `raw` read back through the chain's
+    earlier-version route, the base chain head's `historical_bytes` (validate_met_021; a bridged successor projects
+    newer bytes back first), as the other chain checks read their recorded files."""
+    try:
+        import validate_met_021 as chain
+    except ImportError:
+        from scripts import validate_met_021 as chain
+    return chain.historical_bytes(path, raw)
 
 
 def parse_json(raw):
@@ -198,10 +209,11 @@ def check(read):
         for key, path in (("schema", SCHEMA_PATH), ("vectors", VECTORS_PATH), ("model", MODEL_PATH)):
             need(record[key]["sha256"] == sha(read(path)), "the %s's digest" % key)
         for key, path in BASIS.items():
-            need(record["basis"][key]["sha256"] == sha(read(path)), "the base %s's digest" % key)
+            need(record["basis"][key]["sha256"] == sha(chain_bytes(path, read(path))), "the base %s's digest" % key)
         for row in store_paths(record):
             need(row["sha256"] == sha(read(row["path"])), "the stored file's digest: " + row["path"])
-        need(parse_json(read(BASIS["status"])).get("workItem") == "MAS-RA-002", "the base status record is MAS-RA-002's")
+        need(parse_json(chain_bytes(BASIS["status"], read(BASIS["status"]))).get("workItem") == "MAS-RA-002",
+             "the base status record is MAS-RA-002's")
         need(model.LOCK_NAMES == rm.LOCK_KEYS and model.PARTITIONS == rm.PARTITIONS and model.MAX_SCORE == rm.MAX_SCORE,
              "the model's lock names, partitions and score bound are MAS-RA-002's")
 

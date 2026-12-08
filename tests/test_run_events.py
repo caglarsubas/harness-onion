@@ -74,7 +74,7 @@ def test_exact_current_source_and_complete_history_chain():
     assert profile.validate() is None
     current = packets()
     accepted = profile.historical_catalog(current)
-    assert len(current) == 332 and len(accepted) == 232
+    assert len(current) == 333 and len(accepted) == 232
     assert set(accepted) == set(current) - {profile.NEW_PACKET, profile.successor.NEW_PACKET,
                                             profile.successor.successor.NEW_PACKET,
                                             profile.successor.successor.successor.NEW_PACKET,
@@ -159,7 +159,8 @@ def test_exact_current_source_and_complete_history_chain():
                                             profile.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.NEW_PACKET,
                                             *profile.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.PRODUCT_PACKETS,
                                             profile.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.NEW_PACKET,
-                                            profile.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.NEW_PACKET}
+                                            profile.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.NEW_PACKET,
+                                            profile.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.NEW_PACKET}
     assert len(filters.historical_catalog(current)) == 231
     assert len(loop.historical_catalog(current)) == 230
     assert len(manifest.historical_catalog(current)) == 229
@@ -1075,3 +1076,188 @@ def test_reviewed_bytes_is_the_only_semantic_read():
             attributes = {attribute.attr for attribute in ast.walk(node) if isinstance(attribute, ast.Attribute)}
             assert not used & {"regular_bytes", "open"} and not attributes & {"read_bytes", "read_text", "open"}, node.name
     assert seen == names
+
+
+# ---------------------------------------------------------------- MET-022: the run event "configuration changed"
+# RUN-CHANGE-RECORD-001: the current model, vectors and schema read as files (MET-022's own subject), not this era's
+# reviewed bytes.
+
+CHANGE_CODES = ("CHANGE_CHAIN", "CHANGE_AUTHORITY", "CHANGE_APPROVAL", "CHANGE_ORDER", "CHANGE_REVERSAL")
+CHANGE_VALID = ("R053", "R054", "R055", "R056")
+CHANGE_REFUSED = ("R057", "R058", "R059", "R060", "R061", "R062", "R063", "R064", "R065")
+
+
+def _current():
+    from scripts import agent_loop as current_loop
+    from scripts import evolution_surface as current_surface
+    from scripts import run_events as current
+    vectors = json.loads((profile.ROOT / "architecture/run-events/vectors.json").read_bytes())
+    record = json.loads((profile.ROOT / "architecture/evolution-surface/evolution-surface.json").read_bytes())
+    return current, current_loop, (current_surface, record), vectors
+
+
+def _case_row(vectors, case_id):
+    return next(row for row in vectors["cases"] if row["id"] == case_id)
+
+
+def _outcome(current, current_loop, surface, vectors, document):
+    try:
+        current.check_log(document, vectors["stores"], current_loop, surface)
+    except current.Refused as refusal:
+        return refusal.code
+    return None
+
+
+def test_the_change_codes_and_point_event_are_in_order_in_the_model_and_the_vectors():
+    current, _, _, vectors = _current()
+    at = current.LOG_CODES.index("SOURCE_BINDING") + 1
+    assert current.LOG_CODES[at:] == CHANGE_CODES + ("DERIVATION",)
+    assert [code for code, _ in current.LOG_RULES] == list(current.LOG_CODES[1:])
+    assert vectors["logCodes"] == list(current.LOG_CODES)
+    assert current.POINTS[-1] == "CONFIGURATION_CHANGE" and vectors["otelPointEvents"] == current.OTEL_POINT_EVENTS
+    assert current.OTEL_POINT_EVENTS["CONFIGURATION_CHANGE"] == "planeon.configuration_change"
+    assert {_case_row(vectors, case_id)["expect"] for case_id in CHANGE_REFUSED} == set(CHANGE_CODES)
+    assert [_case_row(vectors, case_id)["expect"] for case_id in CHANGE_VALID] == [None for _ in CHANGE_VALID]
+
+
+def test_every_vector_replays_through_the_current_model():
+    current, current_loop, surface, vectors = _current()
+    stores = vectors["stores"]
+    checks = {"log": lambda d: current.check_log(d, stores, current_loop, surface),
+              "report": lambda d: current.check_report(d, stores, current_loop),
+              "annotation": lambda d: current.check_annotation(d, stores, current_loop)}
+    for row in vectors["cases"]:
+        try:
+            facts, got = checks[row["kind"]](row["document"]), None
+        except current.Refused as refusal:
+            facts, got = None, refusal.code
+        assert got == row["expect"], row["id"]
+        if facts is not None and "facts" in row:
+            assert {k: facts[k] for k in row["facts"]} == row["facts"], row["id"]
+    ids = [row["id"] for row in vectors["cases"]]
+    assert ids == ["R%03d" % n for n in range(1, len(ids) + 1)]
+
+
+@pytest.mark.parametrize("case_id", CHANGE_REFUSED)
+def test_each_change_refusal_is_its_code_alone_and_passes_with_its_rule_disabled(monkeypatch, case_id):
+    current, current_loop, surface, vectors = _current()
+    row = _case_row(vectors, case_id)
+    assert _outcome(current, current_loop, surface, vectors, row["document"]) == row["expect"]
+    for valid in CHANGE_VALID:
+        assert _outcome(current, current_loop, surface, vectors, _case_row(vectors, valid)["document"]) is None
+    rules = tuple((code, (lambda *_args: None) if code == row["expect"] else rule) for code, rule in current.LOG_RULES)
+    monkeypatch.setattr(current, "LOG_RULES", rules)
+    assert _outcome(current, current_loop, surface, vectors, row["document"]) is None
+
+
+def test_the_schema_accepts_the_valid_changes_and_refuses_an_extra_or_a_missing_field():
+    import jsonschema
+    current, current_loop, surface, vectors = _current()
+    schema = json.loads((profile.ROOT / "architecture/run-events/run-event-log.schema.json").read_bytes())
+    validator = jsonschema.Draft202012Validator(schema)
+    for case_id in CHANGE_VALID:
+        assert list(validator.iter_errors(_case_row(vectors, case_id)["document"])) == [], case_id
+    extra = deepcopy(_case_row(vectors, "R053")["document"])
+    assert extra["events"][1]["operation"] == "CONFIGURATION_CHANGE"
+    extra["events"][1]["attributes"]["note"] = "extra"
+    missing = deepcopy(_case_row(vectors, "R053")["document"])
+    del missing["events"][1]["attributes"]["reverses"]
+    for document in (extra, missing):
+        assert list(validator.iter_errors(document))
+        assert _outcome(current, current_loop, surface, vectors, document) == "SHAPE"
+
+
+def test_the_end_configuration_of_the_valid_changes():
+    current, current_loop, surface, vectors = _current()
+    stores = vectors["stores"]
+    for case_id in CHANGE_VALID:
+        row = _case_row(vectors, case_id)
+        facts = current.check_log(row["document"], stores, current_loop, surface)
+        assert facts["endConfiguration"] == row["facts"]["endConfiguration"]
+        assert current.end_configuration(row["document"], stores) == facts["endConfiguration"]
+        assert list(facts["endConfiguration"]) == list(current.CONFIGURATION_ELEMENTS)
+    v4 = _case_row(vectors, "R056")
+    manifest = stores["manifests"][v4["document"]["sources"]["runManifestDigest"]]
+    initial = {element: current.digest(manifest[element.split(".", 1)[0]][element.split(".", 1)[1]])
+               for element in current.CONFIGURATION_ELEMENTS}
+    for case_id in ("R053", "R054", "R055"):
+        assert _case_row(vectors, case_id)["facts"]["endConfiguration"] == initial
+    last = v4["document"]["events"][-2]["attributes"]
+    assert v4["facts"]["endConfiguration"] == dict(initial, **{last["changed"]["element"]: last["digests"]["new"]})
+
+
+def test_a_change_projects_to_a_flattened_span_event_without_nulls():
+    current, _, _, vectors = _current()
+    root = current.to_otel(_case_row(vectors, "R054")["document"])[0]
+    events = [e for e in root["events"] if e["name"] == "planeon.configuration_change"]
+    assert len(events) == 2
+    first, second = (e["attributes"] for e in events)
+    assert set(first) == {"planeon.changed.class", "planeon.changed.element", "planeon.digests.old",
+                          "planeon.digests.new", "planeon.requestingRole", "planeon.approval", "planeon.effectiveFrom"}
+    assert set(second) == (set(first) - {"planeon.approval"}) | {"planeon.reverses"}
+    assert first["planeon.changed.class"] == "PROMPT" and second["planeon.reverses"] == 2
+    assert all(type(v) in (str, int) for e in events for v in e["attributes"].values())
+
+
+def test_a_derived_log_holds_no_change():
+    current, current_loop, _, vectors = _current()
+    stores = vectors["stores"]
+    derived = 0
+    for trace in stores["traces"].values():
+        try:
+            log = current.derive_log(trace, stores, current_loop)
+        except (current.Refused, current_loop.Refused):
+            continue
+        derived += 1
+        assert all(e["operation"] != "CONFIGURATION_CHANGE" for e in log["events"])
+    assert derived
+
+
+@pytest.mark.parametrize("edit, code", [
+    (lambda d: d["events"][2]["attributes"].update(approval=d["events"][1]["attributes"]["approval"]), "DUPLICATE_ID"),
+    (lambda d: d["events"][1]["attributes"]["changed"].update(element="configuration.seed"), "UNKNOWN_REFERENCE"),
+    (lambda d: d["events"][1]["attributes"]["changed"].update({"class": "UNLISTED_CLASS"}), "UNKNOWN_REFERENCE"),
+    (lambda d: d["events"][1]["attributes"].update(requestingRole="UNLISTED_ROLE"), "UNKNOWN_REFERENCE"),
+    (lambda d: d["sources"].update(runManifestDigest=None), "CHANGE_CHAIN"),
+    (lambda d: d["events"][1]["attributes"]["digests"].update(new=d["events"][1]["attributes"]["digests"]["old"]),
+     "CHANGE_CHAIN"),
+    (lambda d: d["events"][1]["attributes"].update(effectiveFrom=d["events"][1]["sequence"]), "CHANGE_ORDER"),
+    (lambda d: d["events"][1]["attributes"].update(effectiveFrom=d["events"][-1]["sequence"] + 1), "CHANGE_ORDER"),
+])
+def test_the_field_rules_of_a_change(edit, code):
+    current, current_loop, surface, vectors = _current()
+    document = deepcopy(_case_row(vectors, "R053")["document"])
+    edit(document)
+    assert _outcome(current, current_loop, surface, vectors, document) == code
+
+
+def test_a_log_with_a_change_needs_the_evolution_surface():
+    current, current_loop, _, vectors = _current()
+    with pytest.raises(current.Refused) as refusal:
+        current.check_log(_case_row(vectors, "R053")["document"], vectors["stores"], current_loop)
+    assert refusal.value.code == "UNKNOWN_REFERENCE"
+
+
+def test_a_change_is_a_point_on_the_root_run_span():
+    current, current_loop, surface, vectors = _current()
+    document = deepcopy(_case_row(vectors, "R056")["document"])
+    root, end = document["events"][0], document["events"][-1]
+    span = "0123456789abcdef"
+    start = dict(root, operation="MODEL_CALL", phase="START", spanId=span, parentSpanId=root["spanId"], name="step",
+                 attributes={"attempt": 1, "revisesSpanId": None, "provider": None, "model": None})
+    stop = dict(start, phase="END", outcome="OK", attributes={"tokens": 0})
+    document["events"] = [root, start] + [dict(e, spanId=span) for e in document["events"][1:-1]] + [stop, end]
+    for n, e in enumerate(document["events"], 1):
+        e["sequence"] = e["logicalTime"] = n
+    assert _outcome(current, current_loop, surface, vectors, document) == "RUN_SCOPE"
+
+
+def test_the_manifest_states_the_change_sentence_once_and_its_model_is_unchanged():
+    import hashlib
+    lines = (profile.ROOT / "architecture/run-manifest/README.md").read_text(encoding="utf-8").split("\n")
+    at = lines.index("statistical reproducibility is the distribution gate below.")
+    assert lines[at + 1] == "" and lines[at + 2].startswith("A run's configuration may change while it runs only")
+    assert "\n".join(lines).count("only through `CONFIGURATION_CHANGE` events in its run-event log") == 1
+    replay = json.loads((profile.ROOT / "architecture/replay-fixtures/record.json").read_bytes())
+    model = (profile.ROOT / "scripts/run_manifest.py").read_bytes()
+    assert hashlib.sha256(model).hexdigest() == replay["basis"]["model"]["sha256"]

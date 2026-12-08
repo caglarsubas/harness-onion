@@ -7,10 +7,10 @@ leaves H15's, H16's and H10's harness documents (`docs/harnesses/trust.observabi
 byte-identical (owner decision Q-MAS3-A).
 
 One ordered event model for execution, verification and replay. Every run, agent step, model call, tool call, verification
-check, inter-agent message, environment transition, claim and merge is a RunEvent in one stream per root run; large
-payloads are references, never content. The coordination metrics the MAS syntheses ask for (speedup, parallel efficiency,
-duplicated work, conflicting claims and the rest) are computed exactly from that stream, and a trace can carry MAST
-failure-mode annotations that point at its events.
+check, inter-agent message, environment transition, claim, merge and configuration change is a RunEvent in one stream
+per root run; large payloads are references, never content. The coordination metrics the MAS syntheses ask for
+(speedup, parallel efficiency, duplicated work, conflicting claims and the rest) are computed exactly from that stream,
+and a trace can carry MAST failure-mode annotations that point at its events.
 
 Crosswalk: `architecture/research-adoption-v2/crosswalk.json`, item MAS-RA-003, acceptance IDs MAS-RA-003-A1 to -A3.
 Harnesses: primary H15 `trust.observability-finops`; secondary H16 `trust.evaluation-assurance` and H10
@@ -24,8 +24,8 @@ Harnesses: primary H15 `trust.observability-finops`; secondary H16 `trust.evalua
 | `run-event-log.schema.json` | `planeon.internal.run-event-log/v1`: one root run's ordered events, with the records it derives from |
 | `mas-metrics.schema.json` | `planeon.internal.mas-metrics/v1`: the eighteen metrics of one or more logs |
 | `mast-annotation.schema.json` | `planeon.internal.mast-annotation/v1`: MAST failure modes read from a log, with their evidence |
-| `vectors.json` | 52 cases (14 valid, 38 refused; every log, metric and annotation code at least once) over shared stores (the agent-loop contract's profiles and traces, two run manifests and 13 logs, one of them deliberately stored under a key that is not its digest and one that fails the log check), 3 raw-text cases, the metric list, the MAST vocabulary, the OTel table with its pinned source, and 2 OTel projections |
-| `../../scripts/run_events.py` | Reference model, standard library only: `check_log`, `derive_log`, `compute_metrics`, `check_report`, `check_annotation`, `to_otel`, `parse`, `canonical`, `digest`; run directly, it replays every vector and projection |
+| `vectors.json` | 65 cases (18 valid, 47 refused; every log, metric and annotation code at least once) over shared stores (the agent-loop contract's profiles and traces, two run manifests and 13 logs, one of them deliberately stored under a key that is not its digest and one that fails the log check), 3 raw-text cases, the metric list, the MAST vocabulary, the OTel table with its pinned source, and 2 OTel projections |
+| `../../scripts/run_events.py` | Reference model, standard library only: `check_log`, `end_configuration`, `derive_log`, `compute_metrics`, `check_report`, `check_annotation`, `to_otel`, `parse`, `canonical`, `digest`; run directly, it replays every vector and projection |
 
 **Schemas and model.** The schemas state the closed shapes, including each operation's attribute set per phase. The model
 refuses a document as `SHAPE` exactly when its schema rejects it (patterns end in `(?![\s\S])`, so a trailing newline is
@@ -47,7 +47,7 @@ and its events. Each event has:
 | `timeMs` | milliseconds from the root run's start (integer, Q-MAS3-E); the root run starts at 0 |
 | `runId`, `agentId` | the run the event belongs to and that run's agent (one agent per run) |
 | `spanId`, `parentSpanId` | the OpenTelemetry span (16 hex digits) and, for a span's START and END, its parent span |
-| `operation`, `phase` | a span operation (RUN, AGENT_INVOKE, MODEL_CALL, TOOL_CALL, VERIFICATION) with START and END, or a point (HOOK, HANDOFF, MESSAGE, ENVIRONMENT, CLAIM, MERGE) attached to an open span |
+| `operation`, `phase` | a span operation (RUN, AGENT_INVOKE, MODEL_CALL, TOOL_CALL, VERIFICATION) with START and END, or a point (HOOK, HANDOFF, MESSAGE, ENVIRONMENT, CLAIM, MERGE, CONFIGURATION_CHANGE) attached to an open span |
 | `name` | the step or run name |
 | `outcome` | on END only: OK, FAIL, ERROR or UNKNOWN for a step; COMPLETED, FAILED, HANDED_OFF or ABORTED for a run |
 | `payloadRef` | `{digest, store}` of the payload, or null: never the payload itself (Q-MAS3-C) |
@@ -56,21 +56,54 @@ and its events. Each event has:
 
 No field is meant to carry prompt, completion, tool input or tool output content (Q-MAS3-C).
 
-Rules (codes in order): `SHAPE`; `DUPLICATE_ID` (span, run, message per direction, claim and merge ids);
+**A configuration change (MET-022, RUN-CHANGE-RECORD-001).** A `CONFIGURATION_CHANGE` point on the root run's RUN span,
+with the root run's agent, records one change of the run's configuration while it runs; its attributes are six fields:
+
+| Field | Meaning |
+|---|---|
+| `changed` | `{class, element}`: a product artifact class of the evolution surface (EVOLUTION-SURFACE-001) and the element of the run manifest it changes |
+| `digests` | `{old, new}`: the digests of the element's canonical value before and after; never equal |
+| `requestingRole` | a product role of the evolution surface |
+| `approval` | the digest of the approval, or null only for the surface's approval-free rollback; no digest twice in one log |
+| `effectiveFrom` | the sequence the change takes effect from: after its own event, no later than the root run's END |
+| `reverses` | the sequence of the change it reverses, or null |
+
+The element is one member of the run manifest's `configuration` or `locks` (MAS-RA-002), taken whole: its grain is the
+member, never a field inside it, so `digests` hash the canonical member value. The closed list, thirteen values: objects
+`configuration.model`, `configuration.harness`, `configuration.budget`, `locks.evaluator`; scalar members
+`configuration.agentCount`, `locks.specsDigest`, `locks.fixtureDigest`, `locks.datasetDigest`,
+`locks.environmentDigest`; array members `locks.promptDigests`, `locks.toolSchemaDigests`, `locks.imageDigests`,
+`locks.dependencyLockDigests`. The log check takes the evolution surface's model and record as its argument
+`evolution`; `end_configuration` gives the configuration at the root run's END, by element: the manifest's digests with
+each change's new digest applied in sequence order. A derived log holds no change (a loop trace records none).
+
+Rules (codes in order): `SHAPE`; `DUPLICATE_ID` (span, run, message per direction, claim and merge ids, and a change's
+approval digest);
 `SEQUENCE`; `RUN_BOUNDS` (the root run's START first and its END last; depth 0 exactly when no parent run);
 `SPAN_ORDER` (a span starts once under an open parent and ends once, with its START's identity, after every span it
 parents; a point attaches to an open span; nothing outside the root); `RUN_SCOPE` (every event of a run lies in that run's
 span and has that run's agent; a child run opens under the parent run's AGENT_INVOKE that names it, one level deeper,
 and the AGENT_INVOKE ends as its child run does: OK exactly when the child COMPLETED, with the child's output, payload and
 tokens; a verification's subject and a revision's target are spans of the same run whose END comes before the
-verification's or revision's START in the sequence); `LOGICAL_TIME`; `TIME_ORDER` (times nest
+verification's or revision's START in the sequence; a configuration change is a point on the root run's RUN span);
+`LOGICAL_TIME`; `TIME_ORDER` (times nest
 like the spans: the root starts at 0 ms; a span ends no earlier than it starts, starts no earlier than its parent starts
 and ends no later than its parent ends; a point lies within its span); `MESSAGE_PAIRING` (every received message was sent
 earlier, and no later in time, by its sender to its receiver with the same tokens and payload); `CLAIM_CONFLICT` (a conflicting claim names an
 earlier claim on the same task by another agent; a claim with such an earlier claim says so); `UNKNOWN_REFERENCE` (every
-named source record is stored under its digest and hashes to it); `SOURCE_BINDING` (a named run manifest is this root
-run's: its `runId` is the log's root run id and its `ledgerDigest` is the log's verdict ledger digest, both null or both
-the same); `DERIVATION`. The manifest and the ledger are checked here for presence, digest and this binding only; their own
+named source record is stored under its digest and hashes to it; a change's element is in the closed list, its class and
+role are the evolution surface's, and a log with a change has the surface); `SOURCE_BINDING` (a named run manifest is
+this root run's: its `runId` is the log's root run id and its `ledgerDigest` is the log's verdict ledger digest, both null
+or both the same); `CHANGE_CHAIN` (a log with a change names a run manifest; an element's first change starts from the
+digest of the manifest's value and every later one from the new digest of the element's previous change in record
+order, whatever their `effectiveFrom`); `CHANGE_AUTHORITY` (the evolution surface lets the requesting role activate the
+changed class, so an AGENT role never activates a never-autonomous class); `CHANGE_APPROVAL` (a null approval only for
+the surface's approval-free rollback: a change that reverses one, of an evolvable class, by the class's activator);
+`CHANGE_ORDER` (`effectiveFrom` after the change's own sequence and at most the root run END's, and per element never
+decreasing in record order); `CHANGE_REVERSAL` (rule S, the undo stack: `reverses` names the latest of the element's
+changes that are neither reversals nor already reversed, earlier in the log, and the reversal's digests are that
+change's, swapped; a change naming a reversal is refused, and a redo is a new change with `reverses` null and a fresh
+approval); `DERIVATION`. The manifest and the ledger are checked here for presence, digest and this binding only; their own
 models (MAS-RA-002, MAS-RA-001) check them.
 
 ## Derivation from the agent loop (Q-MAS3-B)
@@ -182,7 +215,9 @@ table below against them: every GenAI span type exists with the stated kind, eve
 - **Provider and model.** `gen_ai.provider.name` is required on a chat span. A log that does not know a call's provider
   (every derived log: MAS-RA-008 records none) projects a chat span without it; nothing else supplies it yet.
 - Points become span events named `planeon.` and the operation in lower case (`planeon.message`, `planeon.claim`, …) with
-  their non-null attributes under `planeon.`.
+  their non-null attributes under `planeon.`; an object attribute flattens to dotted names (`planeon.configuration_change`
+  carries `planeon.changed.class`, `planeon.changed.element`, `planeon.digests.old`, `planeon.digests.new`, …), and a null
+  `approval` or `reverses` is left out.
 - Never emitted (Q-MAS3-C): `gen_ai.input.messages`, `gen_ai.output.messages`, `gen_ai.system_instructions`,
   `gen_ai.tool.definitions`, `gen_ai.tool.call.arguments`, `gen_ai.tool.call.result`, `gen_ai.retrieval.documents`,
   `gen_ai.retrieval.query.text`, `gen_ai.memory.records`, `gen_ai.memory.query.text`, `gen_ai.prompt.variable`,
@@ -231,3 +266,6 @@ Quoted verbatim, with `[…]` marking an elision; the full texts are in the oper
   use the recorded work spans; waiting inside a span is busy time.
 - **MAST is a reading.** The fourteen modes are the paper's; whether an annotation is right is the annotator's; it binds
   no verdict.
+- **Configuration changes are records of a run.** There is no record per evolution-surface operation, only the changes
+  that took effect in a run; what may change, and by whom, is the evolution surface's rule, not this contract's; the
+  approval digest binds no stored record (H14's approval record is not in the log's stores).

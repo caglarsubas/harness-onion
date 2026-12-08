@@ -14,6 +14,11 @@
   "CLAIM_CONFLICT",
   "UNKNOWN_REFERENCE",
   "SOURCE_BINDING",
+  "CHANGE_CHAIN",
+  "CHANGE_AUTHORITY",
+  "CHANGE_APPROVAL",
+  "CHANGE_ORDER",
+  "CHANGE_REVERSAL",
   "DERIVATION"
  ],
  "metricCodes": [
@@ -210,7 +215,8 @@
   "MESSAGE": "planeon.message",
   "ENVIRONMENT": "planeon.environment",
   "CLAIM": "planeon.claim",
-  "MERGE": "planeon.merge"
+  "MERGE": "planeon.merge",
+  "CONFIGURATION_CHANGE": "planeon.configuration_change"
  },
  "otelNeverEmitted": [
   "gen_ai.input.messages",
@@ -40371,6 +40377,1930 @@
    },
    "expect": "ANNOTATION_EVIDENCE",
    "id": "R052"
+  },
+  {
+   "kind": "log",
+   "intent": "valid log: V-1, a configuration change and its reversal, each with an approval (MET-022)",
+   "document": {
+    "schemaVersion": "planeon.internal.run-event-log/v1",
+    "rootRunId": "run-ok",
+    "traceId": "837974b901174574d4eaf1eea3dafc66",
+    "sources": {
+     "loopTraceDigest": null,
+     "runManifestDigest": "sha256:e2302ff9cd8623d244ca20a39190abc75de056595a0d2c83eaa1dbc7fe8e8200",
+     "verdictLedgerDigest": null
+    },
+    "events": [
+     {
+      "sequence": 1,
+      "logicalTime": 1,
+      "timeMs": 0,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "RUN",
+      "phase": "START",
+      "name": "run-ok",
+      "outcome": null,
+      "payloadRef": null,
+      "inputHash": null,
+      "outputHash": null,
+      "attributes": {
+       "depth": 0,
+       "parentRunId": null
+      }
+     },
+     {
+      "sequence": 2,
+      "logicalTime": 2,
+      "timeMs": 1000,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "CONFIGURATION_CHANGE",
+      "phase": "POINT",
+      "name": "change-2",
+      "outcome": null,
+      "payloadRef": null,
+      "inputHash": null,
+      "outputHash": null,
+      "attributes": {
+       "changed": {
+        "class": "PROMPT",
+        "element": "locks.promptDigests"
+       },
+       "digests": {
+        "old": "sha256:8be6fdd0f92ac6c3c3befa2feb3e4c9081c6739e6d0dd5beb4e8f41006c8a393",
+        "new": "sha256:2ac54d9e86345333902e09dcd64ac9b36379aa0a23a4012f7db0515f1fddc8a0"
+       },
+       "requestingRole": "RUNTIME_ACTIVATOR",
+       "approval": "sha256:8ad9232ff02462342123011ef774c59ac2d05f9d12ee642747c2112a4a9d801b",
+       "effectiveFrom": 3,
+       "reverses": null
+      }
+     },
+     {
+      "sequence": 3,
+      "logicalTime": 3,
+      "timeMs": 2000,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "CONFIGURATION_CHANGE",
+      "phase": "POINT",
+      "name": "change-3",
+      "outcome": null,
+      "payloadRef": null,
+      "inputHash": null,
+      "outputHash": null,
+      "attributes": {
+       "changed": {
+        "class": "PROMPT",
+        "element": "locks.promptDigests"
+       },
+       "digests": {
+        "old": "sha256:2ac54d9e86345333902e09dcd64ac9b36379aa0a23a4012f7db0515f1fddc8a0",
+        "new": "sha256:8be6fdd0f92ac6c3c3befa2feb3e4c9081c6739e6d0dd5beb4e8f41006c8a393"
+       },
+       "requestingRole": "RUNTIME_ACTIVATOR",
+       "approval": "sha256:fd71ae7a2a1615abebbd54615374e5a8266deeae7ab7b4164a58a91a791e8557",
+       "effectiveFrom": 4,
+       "reverses": 2
+      }
+     },
+     {
+      "sequence": 4,
+      "logicalTime": 4,
+      "timeMs": 361000,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "RUN",
+      "phase": "END",
+      "name": "run-ok",
+      "outcome": "COMPLETED",
+      "payloadRef": {
+       "digest": "sha256:0000000000000000000000000000000000000000000000000000000000001f41",
+       "store": "artefacts"
+      },
+      "inputHash": null,
+      "outputHash": "sha256:0000000000000000000000000000000000000000000000000000000000001f41",
+      "attributes": {
+       "tokens": 4200,
+       "iterations": 2,
+       "costMicros": 125000
+      }
+     }
+    ]
+   },
+   "expect": null,
+   "id": "R053",
+   "facts": {
+    "endConfiguration": {
+     "configuration.model": "sha256:01a48d29a97ded30d0f3d0ccaf941cc10e9e8e1b05bbae2e036627eb5c992e45",
+     "configuration.harness": "sha256:10f4473827054e04fa782e3deaaae81dfcea68fe33a3070a0a894e7dc7b4eed0",
+     "configuration.budget": "sha256:770622d9f1f96fc9ad6e9c8ef0237c8ae50621474857ca9c7db3d0980c4d3a4c",
+     "configuration.agentCount": "sha256:6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+     "locks.specsDigest": "sha256:43eba6d12b8e031c30bf8abb6a99254159bc326121a2787a6af4d5451139020c",
+     "locks.promptDigests": "sha256:8be6fdd0f92ac6c3c3befa2feb3e4c9081c6739e6d0dd5beb4e8f41006c8a393",
+     "locks.toolSchemaDigests": "sha256:c23c5bf63b3716f3534998ba7180c543ffc2a2dee47a0c50afeeb4db325056de",
+     "locks.imageDigests": "sha256:f138a7c79dd84a1314f06c239128d9e9c78df921ccc1eca4eb98ef25d0a79b44",
+     "locks.dependencyLockDigests": "sha256:64a9edc42b634b000ecc8100b2875e5618975a0d3d856c325ab53ba63e5c1099",
+     "locks.fixtureDigest": "sha256:33e2980d76dc4e0a5fae937e9e76d9d854c4bb12adcea72fefc0b223c30a22b4",
+     "locks.datasetDigest": "sha256:68265cf7cde41f7d1792c4465f96a133af6d888320c3c65c0c6f2d6bc7e46ce3",
+     "locks.evaluator": "sha256:a782baba977006003bdaa2827d3b5ac613bcfc10f24a0062d4d7f66b4bab9437",
+     "locks.environmentDigest": "sha256:837dec2eaa70e073a0ed04fa6ee08de9235a00c1bd3f20d20bf192218c67d278"
+    }
+   }
+  },
+  {
+   "kind": "log",
+   "intent": "valid log: V-2, an approval-free rollback of PROMPT by RUNTIME_ACTIVATOR, its activator (Q-304-3)",
+   "document": {
+    "schemaVersion": "planeon.internal.run-event-log/v1",
+    "rootRunId": "run-ok",
+    "traceId": "837974b901174574d4eaf1eea3dafc66",
+    "sources": {
+     "loopTraceDigest": null,
+     "runManifestDigest": "sha256:e2302ff9cd8623d244ca20a39190abc75de056595a0d2c83eaa1dbc7fe8e8200",
+     "verdictLedgerDigest": null
+    },
+    "events": [
+     {
+      "sequence": 1,
+      "logicalTime": 1,
+      "timeMs": 0,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "RUN",
+      "phase": "START",
+      "name": "run-ok",
+      "outcome": null,
+      "payloadRef": null,
+      "inputHash": null,
+      "outputHash": null,
+      "attributes": {
+       "depth": 0,
+       "parentRunId": null
+      }
+     },
+     {
+      "sequence": 2,
+      "logicalTime": 2,
+      "timeMs": 1000,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "CONFIGURATION_CHANGE",
+      "phase": "POINT",
+      "name": "change-2",
+      "outcome": null,
+      "payloadRef": null,
+      "inputHash": null,
+      "outputHash": null,
+      "attributes": {
+       "changed": {
+        "class": "PROMPT",
+        "element": "locks.promptDigests"
+       },
+       "digests": {
+        "old": "sha256:8be6fdd0f92ac6c3c3befa2feb3e4c9081c6739e6d0dd5beb4e8f41006c8a393",
+        "new": "sha256:2ac54d9e86345333902e09dcd64ac9b36379aa0a23a4012f7db0515f1fddc8a0"
+       },
+       "requestingRole": "RUNTIME_ACTIVATOR",
+       "approval": "sha256:a02fce69e2a60076e628b1544a34a3c82b17196f6bc8bbc676d7f4937f4d4e2b",
+       "effectiveFrom": 3,
+       "reverses": null
+      }
+     },
+     {
+      "sequence": 3,
+      "logicalTime": 3,
+      "timeMs": 2000,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "CONFIGURATION_CHANGE",
+      "phase": "POINT",
+      "name": "change-3",
+      "outcome": null,
+      "payloadRef": null,
+      "inputHash": null,
+      "outputHash": null,
+      "attributes": {
+       "changed": {
+        "class": "PROMPT",
+        "element": "locks.promptDigests"
+       },
+       "digests": {
+        "old": "sha256:2ac54d9e86345333902e09dcd64ac9b36379aa0a23a4012f7db0515f1fddc8a0",
+        "new": "sha256:8be6fdd0f92ac6c3c3befa2feb3e4c9081c6739e6d0dd5beb4e8f41006c8a393"
+       },
+       "requestingRole": "RUNTIME_ACTIVATOR",
+       "approval": null,
+       "effectiveFrom": 4,
+       "reverses": 2
+      }
+     },
+     {
+      "sequence": 4,
+      "logicalTime": 4,
+      "timeMs": 361000,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "RUN",
+      "phase": "END",
+      "name": "run-ok",
+      "outcome": "COMPLETED",
+      "payloadRef": {
+       "digest": "sha256:0000000000000000000000000000000000000000000000000000000000001f41",
+       "store": "artefacts"
+      },
+      "inputHash": null,
+      "outputHash": "sha256:0000000000000000000000000000000000000000000000000000000000001f41",
+      "attributes": {
+       "tokens": 4200,
+       "iterations": 2,
+       "costMicros": 125000
+      }
+     }
+    ]
+   },
+   "expect": null,
+   "id": "R054",
+   "facts": {
+    "endConfiguration": {
+     "configuration.model": "sha256:01a48d29a97ded30d0f3d0ccaf941cc10e9e8e1b05bbae2e036627eb5c992e45",
+     "configuration.harness": "sha256:10f4473827054e04fa782e3deaaae81dfcea68fe33a3070a0a894e7dc7b4eed0",
+     "configuration.budget": "sha256:770622d9f1f96fc9ad6e9c8ef0237c8ae50621474857ca9c7db3d0980c4d3a4c",
+     "configuration.agentCount": "sha256:6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+     "locks.specsDigest": "sha256:43eba6d12b8e031c30bf8abb6a99254159bc326121a2787a6af4d5451139020c",
+     "locks.promptDigests": "sha256:8be6fdd0f92ac6c3c3befa2feb3e4c9081c6739e6d0dd5beb4e8f41006c8a393",
+     "locks.toolSchemaDigests": "sha256:c23c5bf63b3716f3534998ba7180c543ffc2a2dee47a0c50afeeb4db325056de",
+     "locks.imageDigests": "sha256:f138a7c79dd84a1314f06c239128d9e9c78df921ccc1eca4eb98ef25d0a79b44",
+     "locks.dependencyLockDigests": "sha256:64a9edc42b634b000ecc8100b2875e5618975a0d3d856c325ab53ba63e5c1099",
+     "locks.fixtureDigest": "sha256:33e2980d76dc4e0a5fae937e9e76d9d854c4bb12adcea72fefc0b223c30a22b4",
+     "locks.datasetDigest": "sha256:68265cf7cde41f7d1792c4465f96a133af6d888320c3c65c0c6f2d6bc7e46ce3",
+     "locks.evaluator": "sha256:a782baba977006003bdaa2827d3b5ac613bcfc10f24a0062d4d7f66b4bab9437",
+     "locks.environmentDigest": "sha256:837dec2eaa70e073a0ed04fa6ee08de9235a00c1bd3f20d20bf192218c67d278"
+    }
+   }
+  },
+  {
+   "kind": "log",
+   "intent": "valid log: V-3, the two-step approval-free rollback (seq 4 reverses 3, seq 5 reverses 2; rule S)",
+   "document": {
+    "schemaVersion": "planeon.internal.run-event-log/v1",
+    "rootRunId": "run-ok",
+    "traceId": "837974b901174574d4eaf1eea3dafc66",
+    "sources": {
+     "loopTraceDigest": null,
+     "runManifestDigest": "sha256:e2302ff9cd8623d244ca20a39190abc75de056595a0d2c83eaa1dbc7fe8e8200",
+     "verdictLedgerDigest": null
+    },
+    "events": [
+     {
+      "sequence": 1,
+      "logicalTime": 1,
+      "timeMs": 0,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "RUN",
+      "phase": "START",
+      "name": "run-ok",
+      "outcome": null,
+      "payloadRef": null,
+      "inputHash": null,
+      "outputHash": null,
+      "attributes": {
+       "depth": 0,
+       "parentRunId": null
+      }
+     },
+     {
+      "sequence": 2,
+      "logicalTime": 2,
+      "timeMs": 1000,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "CONFIGURATION_CHANGE",
+      "phase": "POINT",
+      "name": "change-2",
+      "outcome": null,
+      "payloadRef": null,
+      "inputHash": null,
+      "outputHash": null,
+      "attributes": {
+       "changed": {
+        "class": "MODEL_ADAPTER",
+        "element": "configuration.model"
+       },
+       "digests": {
+        "old": "sha256:01a48d29a97ded30d0f3d0ccaf941cc10e9e8e1b05bbae2e036627eb5c992e45",
+        "new": "sha256:2ac54d9e86345333902e09dcd64ac9b36379aa0a23a4012f7db0515f1fddc8a0"
+       },
+       "requestingRole": "RUNTIME_ACTIVATOR",
+       "approval": "sha256:aeb53ab25fdaec495561ed37de6e5eee14c150c101ff6e073a3e478259578d64",
+       "effectiveFrom": 3,
+       "reverses": null
+      }
+     },
+     {
+      "sequence": 3,
+      "logicalTime": 3,
+      "timeMs": 2000,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "CONFIGURATION_CHANGE",
+      "phase": "POINT",
+      "name": "change-3",
+      "outcome": null,
+      "payloadRef": null,
+      "inputHash": null,
+      "outputHash": null,
+      "attributes": {
+       "changed": {
+        "class": "MODEL_ADAPTER",
+        "element": "configuration.model"
+       },
+       "digests": {
+        "old": "sha256:2ac54d9e86345333902e09dcd64ac9b36379aa0a23a4012f7db0515f1fddc8a0",
+        "new": "sha256:01a48d29a97ded30d0f3d0ccaf941cc10e9e8e1b05bbae2e036627eb5c992e45"
+       },
+       "requestingRole": "RUNTIME_ACTIVATOR",
+       "approval": "sha256:e05c84e9d04f695d3b43c86213cc1189e16a625331406504c216d5e1c08d8da3",
+       "effectiveFrom": 4,
+       "reverses": null
+      }
+     },
+     {
+      "sequence": 4,
+      "logicalTime": 4,
+      "timeMs": 3000,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "CONFIGURATION_CHANGE",
+      "phase": "POINT",
+      "name": "change-4",
+      "outcome": null,
+      "payloadRef": null,
+      "inputHash": null,
+      "outputHash": null,
+      "attributes": {
+       "changed": {
+        "class": "MODEL_ADAPTER",
+        "element": "configuration.model"
+       },
+       "digests": {
+        "old": "sha256:01a48d29a97ded30d0f3d0ccaf941cc10e9e8e1b05bbae2e036627eb5c992e45",
+        "new": "sha256:2ac54d9e86345333902e09dcd64ac9b36379aa0a23a4012f7db0515f1fddc8a0"
+       },
+       "requestingRole": "RUNTIME_ACTIVATOR",
+       "approval": null,
+       "effectiveFrom": 5,
+       "reverses": 3
+      }
+     },
+     {
+      "sequence": 5,
+      "logicalTime": 5,
+      "timeMs": 4000,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "CONFIGURATION_CHANGE",
+      "phase": "POINT",
+      "name": "change-5",
+      "outcome": null,
+      "payloadRef": null,
+      "inputHash": null,
+      "outputHash": null,
+      "attributes": {
+       "changed": {
+        "class": "MODEL_ADAPTER",
+        "element": "configuration.model"
+       },
+       "digests": {
+        "old": "sha256:2ac54d9e86345333902e09dcd64ac9b36379aa0a23a4012f7db0515f1fddc8a0",
+        "new": "sha256:01a48d29a97ded30d0f3d0ccaf941cc10e9e8e1b05bbae2e036627eb5c992e45"
+       },
+       "requestingRole": "RUNTIME_ACTIVATOR",
+       "approval": null,
+       "effectiveFrom": 6,
+       "reverses": 2
+      }
+     },
+     {
+      "sequence": 6,
+      "logicalTime": 6,
+      "timeMs": 361000,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "RUN",
+      "phase": "END",
+      "name": "run-ok",
+      "outcome": "COMPLETED",
+      "payloadRef": {
+       "digest": "sha256:0000000000000000000000000000000000000000000000000000000000001f41",
+       "store": "artefacts"
+      },
+      "inputHash": null,
+      "outputHash": "sha256:0000000000000000000000000000000000000000000000000000000000001f41",
+      "attributes": {
+       "tokens": 4200,
+       "iterations": 2,
+       "costMicros": 125000
+      }
+     }
+    ]
+   },
+   "expect": null,
+   "id": "R055",
+   "facts": {
+    "endConfiguration": {
+     "configuration.model": "sha256:01a48d29a97ded30d0f3d0ccaf941cc10e9e8e1b05bbae2e036627eb5c992e45",
+     "configuration.harness": "sha256:10f4473827054e04fa782e3deaaae81dfcea68fe33a3070a0a894e7dc7b4eed0",
+     "configuration.budget": "sha256:770622d9f1f96fc9ad6e9c8ef0237c8ae50621474857ca9c7db3d0980c4d3a4c",
+     "configuration.agentCount": "sha256:6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+     "locks.specsDigest": "sha256:43eba6d12b8e031c30bf8abb6a99254159bc326121a2787a6af4d5451139020c",
+     "locks.promptDigests": "sha256:8be6fdd0f92ac6c3c3befa2feb3e4c9081c6739e6d0dd5beb4e8f41006c8a393",
+     "locks.toolSchemaDigests": "sha256:c23c5bf63b3716f3534998ba7180c543ffc2a2dee47a0c50afeeb4db325056de",
+     "locks.imageDigests": "sha256:f138a7c79dd84a1314f06c239128d9e9c78df921ccc1eca4eb98ef25d0a79b44",
+     "locks.dependencyLockDigests": "sha256:64a9edc42b634b000ecc8100b2875e5618975a0d3d856c325ab53ba63e5c1099",
+     "locks.fixtureDigest": "sha256:33e2980d76dc4e0a5fae937e9e76d9d854c4bb12adcea72fefc0b223c30a22b4",
+     "locks.datasetDigest": "sha256:68265cf7cde41f7d1792c4465f96a133af6d888320c3c65c0c6f2d6bc7e46ce3",
+     "locks.evaluator": "sha256:a782baba977006003bdaa2827d3b5ac613bcfc10f24a0062d4d7f66b4bab9437",
+     "locks.environmentDigest": "sha256:837dec2eaa70e073a0ed04fa6ee08de9235a00c1bd3f20d20bf192218c67d278"
+    }
+   }
+  },
+  {
+   "kind": "log",
+   "intent": "valid log: V-4, two TRUST_POLICY changes requested by TRUST_APPROVER with approvals (Q-304-2)",
+   "document": {
+    "schemaVersion": "planeon.internal.run-event-log/v1",
+    "rootRunId": "run-ok",
+    "traceId": "837974b901174574d4eaf1eea3dafc66",
+    "sources": {
+     "loopTraceDigest": null,
+     "runManifestDigest": "sha256:e2302ff9cd8623d244ca20a39190abc75de056595a0d2c83eaa1dbc7fe8e8200",
+     "verdictLedgerDigest": null
+    },
+    "events": [
+     {
+      "sequence": 1,
+      "logicalTime": 1,
+      "timeMs": 0,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "RUN",
+      "phase": "START",
+      "name": "run-ok",
+      "outcome": null,
+      "payloadRef": null,
+      "inputHash": null,
+      "outputHash": null,
+      "attributes": {
+       "depth": 0,
+       "parentRunId": null
+      }
+     },
+     {
+      "sequence": 2,
+      "logicalTime": 2,
+      "timeMs": 1000,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "CONFIGURATION_CHANGE",
+      "phase": "POINT",
+      "name": "change-2",
+      "outcome": null,
+      "payloadRef": null,
+      "inputHash": null,
+      "outputHash": null,
+      "attributes": {
+       "changed": {
+        "class": "TRUST_POLICY",
+        "element": "configuration.budget"
+       },
+       "digests": {
+        "old": "sha256:770622d9f1f96fc9ad6e9c8ef0237c8ae50621474857ca9c7db3d0980c4d3a4c",
+        "new": "sha256:2ac54d9e86345333902e09dcd64ac9b36379aa0a23a4012f7db0515f1fddc8a0"
+       },
+       "requestingRole": "TRUST_APPROVER",
+       "approval": "sha256:31764768a446fa2a5f5a6619a95348e1a2a6fe6b9709255cb23f9a774eaf740d",
+       "effectiveFrom": 3,
+       "reverses": null
+      }
+     },
+     {
+      "sequence": 3,
+      "logicalTime": 3,
+      "timeMs": 2000,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "CONFIGURATION_CHANGE",
+      "phase": "POINT",
+      "name": "change-3",
+      "outcome": null,
+      "payloadRef": null,
+      "inputHash": null,
+      "outputHash": null,
+      "attributes": {
+       "changed": {
+        "class": "TRUST_POLICY",
+        "element": "configuration.budget"
+       },
+       "digests": {
+        "old": "sha256:2ac54d9e86345333902e09dcd64ac9b36379aa0a23a4012f7db0515f1fddc8a0",
+        "new": "sha256:df76c6bfdffeece3a6eef9962abfae74e810e8f2b429de0edbb0b6295b34567a"
+       },
+       "requestingRole": "TRUST_APPROVER",
+       "approval": "sha256:635ea15e5db753682315b1549a1801238883839c0e59a7bd60d59eb36f6aecfc",
+       "effectiveFrom": 4,
+       "reverses": null
+      }
+     },
+     {
+      "sequence": 4,
+      "logicalTime": 4,
+      "timeMs": 361000,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "RUN",
+      "phase": "END",
+      "name": "run-ok",
+      "outcome": "COMPLETED",
+      "payloadRef": {
+       "digest": "sha256:0000000000000000000000000000000000000000000000000000000000001f41",
+       "store": "artefacts"
+      },
+      "inputHash": null,
+      "outputHash": "sha256:0000000000000000000000000000000000000000000000000000000000001f41",
+      "attributes": {
+       "tokens": 4200,
+       "iterations": 2,
+       "costMicros": 125000
+      }
+     }
+    ]
+   },
+   "expect": null,
+   "id": "R056",
+   "facts": {
+    "endConfiguration": {
+     "configuration.model": "sha256:01a48d29a97ded30d0f3d0ccaf941cc10e9e8e1b05bbae2e036627eb5c992e45",
+     "configuration.harness": "sha256:10f4473827054e04fa782e3deaaae81dfcea68fe33a3070a0a894e7dc7b4eed0",
+     "configuration.budget": "sha256:df76c6bfdffeece3a6eef9962abfae74e810e8f2b429de0edbb0b6295b34567a",
+     "configuration.agentCount": "sha256:6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+     "locks.specsDigest": "sha256:43eba6d12b8e031c30bf8abb6a99254159bc326121a2787a6af4d5451139020c",
+     "locks.promptDigests": "sha256:8be6fdd0f92ac6c3c3befa2feb3e4c9081c6739e6d0dd5beb4e8f41006c8a393",
+     "locks.toolSchemaDigests": "sha256:c23c5bf63b3716f3534998ba7180c543ffc2a2dee47a0c50afeeb4db325056de",
+     "locks.imageDigests": "sha256:f138a7c79dd84a1314f06c239128d9e9c78df921ccc1eca4eb98ef25d0a79b44",
+     "locks.dependencyLockDigests": "sha256:64a9edc42b634b000ecc8100b2875e5618975a0d3d856c325ab53ba63e5c1099",
+     "locks.fixtureDigest": "sha256:33e2980d76dc4e0a5fae937e9e76d9d854c4bb12adcea72fefc0b223c30a22b4",
+     "locks.datasetDigest": "sha256:68265cf7cde41f7d1792c4465f96a133af6d888320c3c65c0c6f2d6bc7e46ce3",
+     "locks.evaluator": "sha256:a782baba977006003bdaa2827d3b5ac613bcfc10f24a0062d4d7f66b4bab9437",
+     "locks.environmentDigest": "sha256:837dec2eaa70e073a0ed04fa6ee08de9235a00c1bd3f20d20bf192218c67d278"
+    }
+   }
+  },
+  {
+   "kind": "log",
+   "intent": "CHANGE_APPROVAL: V-1 with a null approval on a change that reverses nothing (N-1)",
+   "document": {
+    "schemaVersion": "planeon.internal.run-event-log/v1",
+    "rootRunId": "run-ok",
+    "traceId": "837974b901174574d4eaf1eea3dafc66",
+    "sources": {
+     "loopTraceDigest": null,
+     "runManifestDigest": "sha256:e2302ff9cd8623d244ca20a39190abc75de056595a0d2c83eaa1dbc7fe8e8200",
+     "verdictLedgerDigest": null
+    },
+    "events": [
+     {
+      "sequence": 1,
+      "logicalTime": 1,
+      "timeMs": 0,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "RUN",
+      "phase": "START",
+      "name": "run-ok",
+      "outcome": null,
+      "payloadRef": null,
+      "inputHash": null,
+      "outputHash": null,
+      "attributes": {
+       "depth": 0,
+       "parentRunId": null
+      }
+     },
+     {
+      "sequence": 2,
+      "logicalTime": 2,
+      "timeMs": 1000,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "CONFIGURATION_CHANGE",
+      "phase": "POINT",
+      "name": "change-2",
+      "outcome": null,
+      "payloadRef": null,
+      "inputHash": null,
+      "outputHash": null,
+      "attributes": {
+       "changed": {
+        "class": "PROMPT",
+        "element": "locks.promptDigests"
+       },
+       "digests": {
+        "old": "sha256:8be6fdd0f92ac6c3c3befa2feb3e4c9081c6739e6d0dd5beb4e8f41006c8a393",
+        "new": "sha256:2ac54d9e86345333902e09dcd64ac9b36379aa0a23a4012f7db0515f1fddc8a0"
+       },
+       "requestingRole": "RUNTIME_ACTIVATOR",
+       "approval": null,
+       "effectiveFrom": 3,
+       "reverses": null
+      }
+     },
+     {
+      "sequence": 3,
+      "logicalTime": 3,
+      "timeMs": 2000,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "CONFIGURATION_CHANGE",
+      "phase": "POINT",
+      "name": "change-3",
+      "outcome": null,
+      "payloadRef": null,
+      "inputHash": null,
+      "outputHash": null,
+      "attributes": {
+       "changed": {
+        "class": "PROMPT",
+        "element": "locks.promptDigests"
+       },
+       "digests": {
+        "old": "sha256:2ac54d9e86345333902e09dcd64ac9b36379aa0a23a4012f7db0515f1fddc8a0",
+        "new": "sha256:8be6fdd0f92ac6c3c3befa2feb3e4c9081c6739e6d0dd5beb4e8f41006c8a393"
+       },
+       "requestingRole": "RUNTIME_ACTIVATOR",
+       "approval": "sha256:339deab9f4453d88f9b63c8a9ce8d784c139c9646b3da7160b036538286f08f5",
+       "effectiveFrom": 4,
+       "reverses": 2
+      }
+     },
+     {
+      "sequence": 4,
+      "logicalTime": 4,
+      "timeMs": 361000,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "RUN",
+      "phase": "END",
+      "name": "run-ok",
+      "outcome": "COMPLETED",
+      "payloadRef": {
+       "digest": "sha256:0000000000000000000000000000000000000000000000000000000000001f41",
+       "store": "artefacts"
+      },
+      "inputHash": null,
+      "outputHash": "sha256:0000000000000000000000000000000000000000000000000000000000001f41",
+      "attributes": {
+       "tokens": 4200,
+       "iterations": 2,
+       "costMicros": 125000
+      }
+     }
+    ]
+   },
+   "expect": "CHANGE_APPROVAL",
+   "id": "R057"
+  },
+  {
+   "kind": "log",
+   "intent": "CHANGE_REVERSAL: V-2 with reverses naming a sequence that is no change event (N-2a)",
+   "document": {
+    "schemaVersion": "planeon.internal.run-event-log/v1",
+    "rootRunId": "run-ok",
+    "traceId": "837974b901174574d4eaf1eea3dafc66",
+    "sources": {
+     "loopTraceDigest": null,
+     "runManifestDigest": "sha256:e2302ff9cd8623d244ca20a39190abc75de056595a0d2c83eaa1dbc7fe8e8200",
+     "verdictLedgerDigest": null
+    },
+    "events": [
+     {
+      "sequence": 1,
+      "logicalTime": 1,
+      "timeMs": 0,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "RUN",
+      "phase": "START",
+      "name": "run-ok",
+      "outcome": null,
+      "payloadRef": null,
+      "inputHash": null,
+      "outputHash": null,
+      "attributes": {
+       "depth": 0,
+       "parentRunId": null
+      }
+     },
+     {
+      "sequence": 2,
+      "logicalTime": 2,
+      "timeMs": 1000,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "CONFIGURATION_CHANGE",
+      "phase": "POINT",
+      "name": "change-2",
+      "outcome": null,
+      "payloadRef": null,
+      "inputHash": null,
+      "outputHash": null,
+      "attributes": {
+       "changed": {
+        "class": "PROMPT",
+        "element": "locks.promptDigests"
+       },
+       "digests": {
+        "old": "sha256:8be6fdd0f92ac6c3c3befa2feb3e4c9081c6739e6d0dd5beb4e8f41006c8a393",
+        "new": "sha256:2ac54d9e86345333902e09dcd64ac9b36379aa0a23a4012f7db0515f1fddc8a0"
+       },
+       "requestingRole": "RUNTIME_ACTIVATOR",
+       "approval": "sha256:09c5f411ac48585bdf463ff1ea25341657367a311591b176c7899518348adf7f",
+       "effectiveFrom": 3,
+       "reverses": null
+      }
+     },
+     {
+      "sequence": 3,
+      "logicalTime": 3,
+      "timeMs": 2000,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "CONFIGURATION_CHANGE",
+      "phase": "POINT",
+      "name": "change-3",
+      "outcome": null,
+      "payloadRef": null,
+      "inputHash": null,
+      "outputHash": null,
+      "attributes": {
+       "changed": {
+        "class": "PROMPT",
+        "element": "locks.promptDigests"
+       },
+       "digests": {
+        "old": "sha256:2ac54d9e86345333902e09dcd64ac9b36379aa0a23a4012f7db0515f1fddc8a0",
+        "new": "sha256:8be6fdd0f92ac6c3c3befa2feb3e4c9081c6739e6d0dd5beb4e8f41006c8a393"
+       },
+       "requestingRole": "RUNTIME_ACTIVATOR",
+       "approval": null,
+       "effectiveFrom": 4,
+       "reverses": 1
+      }
+     },
+     {
+      "sequence": 4,
+      "logicalTime": 4,
+      "timeMs": 361000,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "RUN",
+      "phase": "END",
+      "name": "run-ok",
+      "outcome": "COMPLETED",
+      "payloadRef": {
+       "digest": "sha256:0000000000000000000000000000000000000000000000000000000000001f41",
+       "store": "artefacts"
+      },
+      "inputHash": null,
+      "outputHash": "sha256:0000000000000000000000000000000000000000000000000000000000001f41",
+      "attributes": {
+       "tokens": 4200,
+       "iterations": 2,
+       "costMicros": 125000
+      }
+     }
+    ]
+   },
+   "expect": "CHANGE_REVERSAL",
+   "id": "R058"
+  },
+  {
+   "kind": "log",
+   "intent": "CHANGE_REVERSAL: V-3 with reverses naming a sequence after its own (N-2b)",
+   "document": {
+    "schemaVersion": "planeon.internal.run-event-log/v1",
+    "rootRunId": "run-ok",
+    "traceId": "837974b901174574d4eaf1eea3dafc66",
+    "sources": {
+     "loopTraceDigest": null,
+     "runManifestDigest": "sha256:e2302ff9cd8623d244ca20a39190abc75de056595a0d2c83eaa1dbc7fe8e8200",
+     "verdictLedgerDigest": null
+    },
+    "events": [
+     {
+      "sequence": 1,
+      "logicalTime": 1,
+      "timeMs": 0,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "RUN",
+      "phase": "START",
+      "name": "run-ok",
+      "outcome": null,
+      "payloadRef": null,
+      "inputHash": null,
+      "outputHash": null,
+      "attributes": {
+       "depth": 0,
+       "parentRunId": null
+      }
+     },
+     {
+      "sequence": 2,
+      "logicalTime": 2,
+      "timeMs": 1000,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "CONFIGURATION_CHANGE",
+      "phase": "POINT",
+      "name": "change-2",
+      "outcome": null,
+      "payloadRef": null,
+      "inputHash": null,
+      "outputHash": null,
+      "attributes": {
+       "changed": {
+        "class": "MODEL_ADAPTER",
+        "element": "configuration.model"
+       },
+       "digests": {
+        "old": "sha256:01a48d29a97ded30d0f3d0ccaf941cc10e9e8e1b05bbae2e036627eb5c992e45",
+        "new": "sha256:2ac54d9e86345333902e09dcd64ac9b36379aa0a23a4012f7db0515f1fddc8a0"
+       },
+       "requestingRole": "RUNTIME_ACTIVATOR",
+       "approval": "sha256:fb43090686396f99a0b97947bbc232ae073b7f56951ec9733e5b30d87604ae95",
+       "effectiveFrom": 3,
+       "reverses": null
+      }
+     },
+     {
+      "sequence": 3,
+      "logicalTime": 3,
+      "timeMs": 2000,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "CONFIGURATION_CHANGE",
+      "phase": "POINT",
+      "name": "change-3",
+      "outcome": null,
+      "payloadRef": null,
+      "inputHash": null,
+      "outputHash": null,
+      "attributes": {
+       "changed": {
+        "class": "MODEL_ADAPTER",
+        "element": "configuration.model"
+       },
+       "digests": {
+        "old": "sha256:2ac54d9e86345333902e09dcd64ac9b36379aa0a23a4012f7db0515f1fddc8a0",
+        "new": "sha256:01a48d29a97ded30d0f3d0ccaf941cc10e9e8e1b05bbae2e036627eb5c992e45"
+       },
+       "requestingRole": "RUNTIME_ACTIVATOR",
+       "approval": "sha256:6fc5b17b25192aefb12a3e626b39a9aecea4eb8c2fb516555e8179d033577169",
+       "effectiveFrom": 4,
+       "reverses": null
+      }
+     },
+     {
+      "sequence": 4,
+      "logicalTime": 4,
+      "timeMs": 3000,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "CONFIGURATION_CHANGE",
+      "phase": "POINT",
+      "name": "change-4",
+      "outcome": null,
+      "payloadRef": null,
+      "inputHash": null,
+      "outputHash": null,
+      "attributes": {
+       "changed": {
+        "class": "MODEL_ADAPTER",
+        "element": "configuration.model"
+       },
+       "digests": {
+        "old": "sha256:01a48d29a97ded30d0f3d0ccaf941cc10e9e8e1b05bbae2e036627eb5c992e45",
+        "new": "sha256:2ac54d9e86345333902e09dcd64ac9b36379aa0a23a4012f7db0515f1fddc8a0"
+       },
+       "requestingRole": "RUNTIME_ACTIVATOR",
+       "approval": null,
+       "effectiveFrom": 5,
+       "reverses": 5
+      }
+     },
+     {
+      "sequence": 5,
+      "logicalTime": 5,
+      "timeMs": 4000,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "CONFIGURATION_CHANGE",
+      "phase": "POINT",
+      "name": "change-5",
+      "outcome": null,
+      "payloadRef": null,
+      "inputHash": null,
+      "outputHash": null,
+      "attributes": {
+       "changed": {
+        "class": "MODEL_ADAPTER",
+        "element": "configuration.model"
+       },
+       "digests": {
+        "old": "sha256:2ac54d9e86345333902e09dcd64ac9b36379aa0a23a4012f7db0515f1fddc8a0",
+        "new": "sha256:01a48d29a97ded30d0f3d0ccaf941cc10e9e8e1b05bbae2e036627eb5c992e45"
+       },
+       "requestingRole": "RUNTIME_ACTIVATOR",
+       "approval": null,
+       "effectiveFrom": 6,
+       "reverses": 2
+      }
+     },
+     {
+      "sequence": 6,
+      "logicalTime": 6,
+      "timeMs": 361000,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "RUN",
+      "phase": "END",
+      "name": "run-ok",
+      "outcome": "COMPLETED",
+      "payloadRef": {
+       "digest": "sha256:0000000000000000000000000000000000000000000000000000000000001f41",
+       "store": "artefacts"
+      },
+      "inputHash": null,
+      "outputHash": "sha256:0000000000000000000000000000000000000000000000000000000000001f41",
+      "attributes": {
+       "tokens": 4200,
+       "iterations": 2,
+       "costMicros": 125000
+      }
+     }
+    ]
+   },
+   "expect": "CHANGE_REVERSAL",
+   "id": "R059"
+  },
+  {
+   "kind": "log",
+   "intent": "CHANGE_AUTHORITY: V-4 requested by EVOLUTION_AGENT, which may not activate TRUST_POLICY (N-3)",
+   "document": {
+    "schemaVersion": "planeon.internal.run-event-log/v1",
+    "rootRunId": "run-ok",
+    "traceId": "837974b901174574d4eaf1eea3dafc66",
+    "sources": {
+     "loopTraceDigest": null,
+     "runManifestDigest": "sha256:e2302ff9cd8623d244ca20a39190abc75de056595a0d2c83eaa1dbc7fe8e8200",
+     "verdictLedgerDigest": null
+    },
+    "events": [
+     {
+      "sequence": 1,
+      "logicalTime": 1,
+      "timeMs": 0,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "RUN",
+      "phase": "START",
+      "name": "run-ok",
+      "outcome": null,
+      "payloadRef": null,
+      "inputHash": null,
+      "outputHash": null,
+      "attributes": {
+       "depth": 0,
+       "parentRunId": null
+      }
+     },
+     {
+      "sequence": 2,
+      "logicalTime": 2,
+      "timeMs": 1000,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "CONFIGURATION_CHANGE",
+      "phase": "POINT",
+      "name": "change-2",
+      "outcome": null,
+      "payloadRef": null,
+      "inputHash": null,
+      "outputHash": null,
+      "attributes": {
+       "changed": {
+        "class": "TRUST_POLICY",
+        "element": "configuration.budget"
+       },
+       "digests": {
+        "old": "sha256:770622d9f1f96fc9ad6e9c8ef0237c8ae50621474857ca9c7db3d0980c4d3a4c",
+        "new": "sha256:2ac54d9e86345333902e09dcd64ac9b36379aa0a23a4012f7db0515f1fddc8a0"
+       },
+       "requestingRole": "EVOLUTION_AGENT",
+       "approval": "sha256:1ddc798e8738f960313cff7c08adea3cd2041835e4b1192f326b62dbbb144a9c",
+       "effectiveFrom": 3,
+       "reverses": null
+      }
+     },
+     {
+      "sequence": 3,
+      "logicalTime": 3,
+      "timeMs": 2000,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "CONFIGURATION_CHANGE",
+      "phase": "POINT",
+      "name": "change-3",
+      "outcome": null,
+      "payloadRef": null,
+      "inputHash": null,
+      "outputHash": null,
+      "attributes": {
+       "changed": {
+        "class": "TRUST_POLICY",
+        "element": "configuration.budget"
+       },
+       "digests": {
+        "old": "sha256:2ac54d9e86345333902e09dcd64ac9b36379aa0a23a4012f7db0515f1fddc8a0",
+        "new": "sha256:df76c6bfdffeece3a6eef9962abfae74e810e8f2b429de0edbb0b6295b34567a"
+       },
+       "requestingRole": "TRUST_APPROVER",
+       "approval": "sha256:126d355ab335f16d2e1834b48748a2071c8e48358ee805655b15c4722ed137e9",
+       "effectiveFrom": 4,
+       "reverses": null
+      }
+     },
+     {
+      "sequence": 4,
+      "logicalTime": 4,
+      "timeMs": 361000,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "RUN",
+      "phase": "END",
+      "name": "run-ok",
+      "outcome": "COMPLETED",
+      "payloadRef": {
+       "digest": "sha256:0000000000000000000000000000000000000000000000000000000000001f41",
+       "store": "artefacts"
+      },
+      "inputHash": null,
+      "outputHash": "sha256:0000000000000000000000000000000000000000000000000000000000001f41",
+      "attributes": {
+       "tokens": 4200,
+       "iterations": 2,
+       "costMicros": 125000
+      }
+     }
+    ]
+   },
+   "expect": "CHANGE_AUTHORITY",
+   "id": "R060"
+  },
+  {
+   "kind": "log",
+   "intent": "CHANGE_REVERSAL: a reversal naming a reversal, with an approval (M-1)",
+   "document": {
+    "schemaVersion": "planeon.internal.run-event-log/v1",
+    "rootRunId": "run-ok",
+    "traceId": "837974b901174574d4eaf1eea3dafc66",
+    "sources": {
+     "loopTraceDigest": null,
+     "runManifestDigest": "sha256:e2302ff9cd8623d244ca20a39190abc75de056595a0d2c83eaa1dbc7fe8e8200",
+     "verdictLedgerDigest": null
+    },
+    "events": [
+     {
+      "sequence": 1,
+      "logicalTime": 1,
+      "timeMs": 0,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "RUN",
+      "phase": "START",
+      "name": "run-ok",
+      "outcome": null,
+      "payloadRef": null,
+      "inputHash": null,
+      "outputHash": null,
+      "attributes": {
+       "depth": 0,
+       "parentRunId": null
+      }
+     },
+     {
+      "sequence": 2,
+      "logicalTime": 2,
+      "timeMs": 1000,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "CONFIGURATION_CHANGE",
+      "phase": "POINT",
+      "name": "change-2",
+      "outcome": null,
+      "payloadRef": null,
+      "inputHash": null,
+      "outputHash": null,
+      "attributes": {
+       "changed": {
+        "class": "PROMPT",
+        "element": "locks.promptDigests"
+       },
+       "digests": {
+        "old": "sha256:8be6fdd0f92ac6c3c3befa2feb3e4c9081c6739e6d0dd5beb4e8f41006c8a393",
+        "new": "sha256:2ac54d9e86345333902e09dcd64ac9b36379aa0a23a4012f7db0515f1fddc8a0"
+       },
+       "requestingRole": "RUNTIME_ACTIVATOR",
+       "approval": "sha256:9e0455c7005d61b0eea49909b6417252d373eff10cf4228ea151304b2992234b",
+       "effectiveFrom": 3,
+       "reverses": null
+      }
+     },
+     {
+      "sequence": 3,
+      "logicalTime": 3,
+      "timeMs": 2000,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "CONFIGURATION_CHANGE",
+      "phase": "POINT",
+      "name": "change-3",
+      "outcome": null,
+      "payloadRef": null,
+      "inputHash": null,
+      "outputHash": null,
+      "attributes": {
+       "changed": {
+        "class": "PROMPT",
+        "element": "locks.promptDigests"
+       },
+       "digests": {
+        "old": "sha256:2ac54d9e86345333902e09dcd64ac9b36379aa0a23a4012f7db0515f1fddc8a0",
+        "new": "sha256:8be6fdd0f92ac6c3c3befa2feb3e4c9081c6739e6d0dd5beb4e8f41006c8a393"
+       },
+       "requestingRole": "RUNTIME_ACTIVATOR",
+       "approval": "sha256:f20f43f5eb8d83e1113e35dbb4b021323de3a2836354ef9db6bba07c4d97b127",
+       "effectiveFrom": 4,
+       "reverses": 2
+      }
+     },
+     {
+      "sequence": 4,
+      "logicalTime": 4,
+      "timeMs": 3000,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "CONFIGURATION_CHANGE",
+      "phase": "POINT",
+      "name": "change-4",
+      "outcome": null,
+      "payloadRef": null,
+      "inputHash": null,
+      "outputHash": null,
+      "attributes": {
+       "changed": {
+        "class": "PROMPT",
+        "element": "locks.promptDigests"
+       },
+       "digests": {
+        "old": "sha256:8be6fdd0f92ac6c3c3befa2feb3e4c9081c6739e6d0dd5beb4e8f41006c8a393",
+        "new": "sha256:2ac54d9e86345333902e09dcd64ac9b36379aa0a23a4012f7db0515f1fddc8a0"
+       },
+       "requestingRole": "RUNTIME_ACTIVATOR",
+       "approval": "sha256:1140fb97bea8ff46d4e5eda6aeba77442bb0295bc649a31ebcf78fdf61b33f69",
+       "effectiveFrom": 5,
+       "reverses": 3
+      }
+     },
+     {
+      "sequence": 5,
+      "logicalTime": 5,
+      "timeMs": 361000,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "RUN",
+      "phase": "END",
+      "name": "run-ok",
+      "outcome": "COMPLETED",
+      "payloadRef": {
+       "digest": "sha256:0000000000000000000000000000000000000000000000000000000000001f41",
+       "store": "artefacts"
+      },
+      "inputHash": null,
+      "outputHash": "sha256:0000000000000000000000000000000000000000000000000000000000001f41",
+      "attributes": {
+       "tokens": 4200,
+       "iterations": 2,
+       "costMicros": 125000
+      }
+     }
+    ]
+   },
+   "expect": "CHANGE_REVERSAL",
+   "id": "R061"
+  },
+  {
+   "kind": "log",
+   "intent": "CHANGE_REVERSAL: a reversal naming a reversal with a null approval, a free redo (M-1n)",
+   "document": {
+    "schemaVersion": "planeon.internal.run-event-log/v1",
+    "rootRunId": "run-ok",
+    "traceId": "837974b901174574d4eaf1eea3dafc66",
+    "sources": {
+     "loopTraceDigest": null,
+     "runManifestDigest": "sha256:e2302ff9cd8623d244ca20a39190abc75de056595a0d2c83eaa1dbc7fe8e8200",
+     "verdictLedgerDigest": null
+    },
+    "events": [
+     {
+      "sequence": 1,
+      "logicalTime": 1,
+      "timeMs": 0,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "RUN",
+      "phase": "START",
+      "name": "run-ok",
+      "outcome": null,
+      "payloadRef": null,
+      "inputHash": null,
+      "outputHash": null,
+      "attributes": {
+       "depth": 0,
+       "parentRunId": null
+      }
+     },
+     {
+      "sequence": 2,
+      "logicalTime": 2,
+      "timeMs": 1000,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "CONFIGURATION_CHANGE",
+      "phase": "POINT",
+      "name": "change-2",
+      "outcome": null,
+      "payloadRef": null,
+      "inputHash": null,
+      "outputHash": null,
+      "attributes": {
+       "changed": {
+        "class": "PROMPT",
+        "element": "locks.promptDigests"
+       },
+       "digests": {
+        "old": "sha256:8be6fdd0f92ac6c3c3befa2feb3e4c9081c6739e6d0dd5beb4e8f41006c8a393",
+        "new": "sha256:2ac54d9e86345333902e09dcd64ac9b36379aa0a23a4012f7db0515f1fddc8a0"
+       },
+       "requestingRole": "RUNTIME_ACTIVATOR",
+       "approval": "sha256:d1c72062168155d6be447e67c37d4fab2ec48fa63bb1b2563836c395fa0fac99",
+       "effectiveFrom": 3,
+       "reverses": null
+      }
+     },
+     {
+      "sequence": 3,
+      "logicalTime": 3,
+      "timeMs": 2000,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "CONFIGURATION_CHANGE",
+      "phase": "POINT",
+      "name": "change-3",
+      "outcome": null,
+      "payloadRef": null,
+      "inputHash": null,
+      "outputHash": null,
+      "attributes": {
+       "changed": {
+        "class": "PROMPT",
+        "element": "locks.promptDigests"
+       },
+       "digests": {
+        "old": "sha256:2ac54d9e86345333902e09dcd64ac9b36379aa0a23a4012f7db0515f1fddc8a0",
+        "new": "sha256:8be6fdd0f92ac6c3c3befa2feb3e4c9081c6739e6d0dd5beb4e8f41006c8a393"
+       },
+       "requestingRole": "RUNTIME_ACTIVATOR",
+       "approval": "sha256:efa2bee34004cb6f48da4b3bd38c110de0042c19be12d4ee5893c7434b55c9ea",
+       "effectiveFrom": 4,
+       "reverses": 2
+      }
+     },
+     {
+      "sequence": 4,
+      "logicalTime": 4,
+      "timeMs": 3000,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "CONFIGURATION_CHANGE",
+      "phase": "POINT",
+      "name": "change-4",
+      "outcome": null,
+      "payloadRef": null,
+      "inputHash": null,
+      "outputHash": null,
+      "attributes": {
+       "changed": {
+        "class": "PROMPT",
+        "element": "locks.promptDigests"
+       },
+       "digests": {
+        "old": "sha256:8be6fdd0f92ac6c3c3befa2feb3e4c9081c6739e6d0dd5beb4e8f41006c8a393",
+        "new": "sha256:2ac54d9e86345333902e09dcd64ac9b36379aa0a23a4012f7db0515f1fddc8a0"
+       },
+       "requestingRole": "RUNTIME_ACTIVATOR",
+       "approval": null,
+       "effectiveFrom": 5,
+       "reverses": 3
+      }
+     },
+     {
+      "sequence": 5,
+      "logicalTime": 5,
+      "timeMs": 361000,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "RUN",
+      "phase": "END",
+      "name": "run-ok",
+      "outcome": "COMPLETED",
+      "payloadRef": {
+       "digest": "sha256:0000000000000000000000000000000000000000000000000000000000001f41",
+       "store": "artefacts"
+      },
+      "inputHash": null,
+      "outputHash": "sha256:0000000000000000000000000000000000000000000000000000000000001f41",
+      "attributes": {
+       "tokens": 4200,
+       "iterations": 2,
+       "costMicros": 125000
+      }
+     }
+    ]
+   },
+   "expect": "CHANGE_REVERSAL",
+   "id": "R062"
+  },
+  {
+   "kind": "log",
+   "intent": "CHANGE_REVERSAL: reverses names a change below the top of the undo stack (M-2)",
+   "document": {
+    "schemaVersion": "planeon.internal.run-event-log/v1",
+    "rootRunId": "run-ok",
+    "traceId": "837974b901174574d4eaf1eea3dafc66",
+    "sources": {
+     "loopTraceDigest": null,
+     "runManifestDigest": "sha256:e2302ff9cd8623d244ca20a39190abc75de056595a0d2c83eaa1dbc7fe8e8200",
+     "verdictLedgerDigest": null
+    },
+    "events": [
+     {
+      "sequence": 1,
+      "logicalTime": 1,
+      "timeMs": 0,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "RUN",
+      "phase": "START",
+      "name": "run-ok",
+      "outcome": null,
+      "payloadRef": null,
+      "inputHash": null,
+      "outputHash": null,
+      "attributes": {
+       "depth": 0,
+       "parentRunId": null
+      }
+     },
+     {
+      "sequence": 2,
+      "logicalTime": 2,
+      "timeMs": 1000,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "CONFIGURATION_CHANGE",
+      "phase": "POINT",
+      "name": "change-2",
+      "outcome": null,
+      "payloadRef": null,
+      "inputHash": null,
+      "outputHash": null,
+      "attributes": {
+       "changed": {
+        "class": "PROMPT",
+        "element": "locks.promptDigests"
+       },
+       "digests": {
+        "old": "sha256:8be6fdd0f92ac6c3c3befa2feb3e4c9081c6739e6d0dd5beb4e8f41006c8a393",
+        "new": "sha256:2ac54d9e86345333902e09dcd64ac9b36379aa0a23a4012f7db0515f1fddc8a0"
+       },
+       "requestingRole": "RUNTIME_ACTIVATOR",
+       "approval": "sha256:3f38316de3c940af8e252b46232f41dc70c6ffd3a0ddc09d3cab269aaf9f40ab",
+       "effectiveFrom": 3,
+       "reverses": null
+      }
+     },
+     {
+      "sequence": 3,
+      "logicalTime": 3,
+      "timeMs": 2000,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "CONFIGURATION_CHANGE",
+      "phase": "POINT",
+      "name": "change-3",
+      "outcome": null,
+      "payloadRef": null,
+      "inputHash": null,
+      "outputHash": null,
+      "attributes": {
+       "changed": {
+        "class": "PROMPT",
+        "element": "locks.promptDigests"
+       },
+       "digests": {
+        "old": "sha256:2ac54d9e86345333902e09dcd64ac9b36379aa0a23a4012f7db0515f1fddc8a0",
+        "new": "sha256:8be6fdd0f92ac6c3c3befa2feb3e4c9081c6739e6d0dd5beb4e8f41006c8a393"
+       },
+       "requestingRole": "RUNTIME_ACTIVATOR",
+       "approval": "sha256:1d5e6d2e5f3792b6b00232531c382ce77c34f6840f0db7a3c6f128eb4bec8ed4",
+       "effectiveFrom": 4,
+       "reverses": null
+      }
+     },
+     {
+      "sequence": 4,
+      "logicalTime": 4,
+      "timeMs": 3000,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "CONFIGURATION_CHANGE",
+      "phase": "POINT",
+      "name": "change-4",
+      "outcome": null,
+      "payloadRef": null,
+      "inputHash": null,
+      "outputHash": null,
+      "attributes": {
+       "changed": {
+        "class": "PROMPT",
+        "element": "locks.promptDigests"
+       },
+       "digests": {
+        "old": "sha256:8be6fdd0f92ac6c3c3befa2feb3e4c9081c6739e6d0dd5beb4e8f41006c8a393",
+        "new": "sha256:2ac54d9e86345333902e09dcd64ac9b36379aa0a23a4012f7db0515f1fddc8a0"
+       },
+       "requestingRole": "RUNTIME_ACTIVATOR",
+       "approval": "sha256:6199af0822d0aee45436a867d210a248d34675efa1d6f60a1b19a92857188840",
+       "effectiveFrom": 5,
+       "reverses": null
+      }
+     },
+     {
+      "sequence": 5,
+      "logicalTime": 5,
+      "timeMs": 4000,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "CONFIGURATION_CHANGE",
+      "phase": "POINT",
+      "name": "change-5",
+      "outcome": null,
+      "payloadRef": null,
+      "inputHash": null,
+      "outputHash": null,
+      "attributes": {
+       "changed": {
+        "class": "PROMPT",
+        "element": "locks.promptDigests"
+       },
+       "digests": {
+        "old": "sha256:2ac54d9e86345333902e09dcd64ac9b36379aa0a23a4012f7db0515f1fddc8a0",
+        "new": "sha256:8be6fdd0f92ac6c3c3befa2feb3e4c9081c6739e6d0dd5beb4e8f41006c8a393"
+       },
+       "requestingRole": "RUNTIME_ACTIVATOR",
+       "approval": null,
+       "effectiveFrom": 6,
+       "reverses": 2
+      }
+     },
+     {
+      "sequence": 6,
+      "logicalTime": 6,
+      "timeMs": 361000,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "RUN",
+      "phase": "END",
+      "name": "run-ok",
+      "outcome": "COMPLETED",
+      "payloadRef": {
+       "digest": "sha256:0000000000000000000000000000000000000000000000000000000000001f41",
+       "store": "artefacts"
+      },
+      "inputHash": null,
+      "outputHash": "sha256:0000000000000000000000000000000000000000000000000000000000001f41",
+      "attributes": {
+       "tokens": 4200,
+       "iterations": 2,
+       "costMicros": 125000
+      }
+     }
+    ]
+   },
+   "expect": "CHANGE_REVERSAL",
+   "id": "R063"
+  },
+  {
+   "kind": "log",
+   "intent": "CHANGE_ORDER: an element's effectiveFrom decreases in record order (M-3)",
+   "document": {
+    "schemaVersion": "planeon.internal.run-event-log/v1",
+    "rootRunId": "run-ok",
+    "traceId": "837974b901174574d4eaf1eea3dafc66",
+    "sources": {
+     "loopTraceDigest": null,
+     "runManifestDigest": "sha256:e2302ff9cd8623d244ca20a39190abc75de056595a0d2c83eaa1dbc7fe8e8200",
+     "verdictLedgerDigest": null
+    },
+    "events": [
+     {
+      "sequence": 1,
+      "logicalTime": 1,
+      "timeMs": 0,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "RUN",
+      "phase": "START",
+      "name": "run-ok",
+      "outcome": null,
+      "payloadRef": null,
+      "inputHash": null,
+      "outputHash": null,
+      "attributes": {
+       "depth": 0,
+       "parentRunId": null
+      }
+     },
+     {
+      "sequence": 2,
+      "logicalTime": 2,
+      "timeMs": 1000,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "CONFIGURATION_CHANGE",
+      "phase": "POINT",
+      "name": "change-2",
+      "outcome": null,
+      "payloadRef": null,
+      "inputHash": null,
+      "outputHash": null,
+      "attributes": {
+       "changed": {
+        "class": "MODEL_ADAPTER",
+        "element": "configuration.model"
+       },
+       "digests": {
+        "old": "sha256:01a48d29a97ded30d0f3d0ccaf941cc10e9e8e1b05bbae2e036627eb5c992e45",
+        "new": "sha256:2ac54d9e86345333902e09dcd64ac9b36379aa0a23a4012f7db0515f1fddc8a0"
+       },
+       "requestingRole": "RUNTIME_ACTIVATOR",
+       "approval": "sha256:5c73334f73efe5db389e9e546d0c025277e360120a0fa4401ae49d8585c68251",
+       "effectiveFrom": 5,
+       "reverses": null
+      }
+     },
+     {
+      "sequence": 3,
+      "logicalTime": 3,
+      "timeMs": 2000,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "CONFIGURATION_CHANGE",
+      "phase": "POINT",
+      "name": "change-3",
+      "outcome": null,
+      "payloadRef": null,
+      "inputHash": null,
+      "outputHash": null,
+      "attributes": {
+       "changed": {
+        "class": "MODEL_ADAPTER",
+        "element": "configuration.model"
+       },
+       "digests": {
+        "old": "sha256:2ac54d9e86345333902e09dcd64ac9b36379aa0a23a4012f7db0515f1fddc8a0",
+        "new": "sha256:01a48d29a97ded30d0f3d0ccaf941cc10e9e8e1b05bbae2e036627eb5c992e45"
+       },
+       "requestingRole": "RUNTIME_ACTIVATOR",
+       "approval": "sha256:516b5e8b59f96326933055db1e845f99d59003887c9b67ed5b03b9655fb011dc",
+       "effectiveFrom": 4,
+       "reverses": null
+      }
+     },
+     {
+      "sequence": 4,
+      "logicalTime": 4,
+      "timeMs": 3000,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "CONFIGURATION_CHANGE",
+      "phase": "POINT",
+      "name": "change-4",
+      "outcome": null,
+      "payloadRef": null,
+      "inputHash": null,
+      "outputHash": null,
+      "attributes": {
+       "changed": {
+        "class": "PROMPT",
+        "element": "locks.promptDigests"
+       },
+       "digests": {
+        "old": "sha256:8be6fdd0f92ac6c3c3befa2feb3e4c9081c6739e6d0dd5beb4e8f41006c8a393",
+        "new": "sha256:2ac54d9e86345333902e09dcd64ac9b36379aa0a23a4012f7db0515f1fddc8a0"
+       },
+       "requestingRole": "RUNTIME_ACTIVATOR",
+       "approval": "sha256:80d6191193dad374eeb02b7f94245198cd47a44e5f5a04bf683a85ef3e4549b6",
+       "effectiveFrom": 5,
+       "reverses": null
+      }
+     },
+     {
+      "sequence": 5,
+      "logicalTime": 5,
+      "timeMs": 361000,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "RUN",
+      "phase": "END",
+      "name": "run-ok",
+      "outcome": "COMPLETED",
+      "payloadRef": {
+       "digest": "sha256:0000000000000000000000000000000000000000000000000000000000001f41",
+       "store": "artefacts"
+      },
+      "inputHash": null,
+      "outputHash": "sha256:0000000000000000000000000000000000000000000000000000000000001f41",
+      "attributes": {
+       "tokens": 4200,
+       "iterations": 2,
+       "costMicros": 125000
+      }
+     }
+    ]
+   },
+   "expect": "CHANGE_ORDER",
+   "id": "R064"
+  },
+  {
+   "kind": "log",
+   "intent": "CHANGE_CHAIN: V-4 whose second change does not start from the first change's new digest (C-1)",
+   "document": {
+    "schemaVersion": "planeon.internal.run-event-log/v1",
+    "rootRunId": "run-ok",
+    "traceId": "837974b901174574d4eaf1eea3dafc66",
+    "sources": {
+     "loopTraceDigest": null,
+     "runManifestDigest": "sha256:e2302ff9cd8623d244ca20a39190abc75de056595a0d2c83eaa1dbc7fe8e8200",
+     "verdictLedgerDigest": null
+    },
+    "events": [
+     {
+      "sequence": 1,
+      "logicalTime": 1,
+      "timeMs": 0,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "RUN",
+      "phase": "START",
+      "name": "run-ok",
+      "outcome": null,
+      "payloadRef": null,
+      "inputHash": null,
+      "outputHash": null,
+      "attributes": {
+       "depth": 0,
+       "parentRunId": null
+      }
+     },
+     {
+      "sequence": 2,
+      "logicalTime": 2,
+      "timeMs": 1000,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "CONFIGURATION_CHANGE",
+      "phase": "POINT",
+      "name": "change-2",
+      "outcome": null,
+      "payloadRef": null,
+      "inputHash": null,
+      "outputHash": null,
+      "attributes": {
+       "changed": {
+        "class": "TRUST_POLICY",
+        "element": "configuration.budget"
+       },
+       "digests": {
+        "old": "sha256:770622d9f1f96fc9ad6e9c8ef0237c8ae50621474857ca9c7db3d0980c4d3a4c",
+        "new": "sha256:2ac54d9e86345333902e09dcd64ac9b36379aa0a23a4012f7db0515f1fddc8a0"
+       },
+       "requestingRole": "TRUST_APPROVER",
+       "approval": "sha256:ec46a11af67dd9c5449ee77154eab237510030ad2b98192030f49373e6708154",
+       "effectiveFrom": 3,
+       "reverses": null
+      }
+     },
+     {
+      "sequence": 3,
+      "logicalTime": 3,
+      "timeMs": 2000,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "CONFIGURATION_CHANGE",
+      "phase": "POINT",
+      "name": "change-3",
+      "outcome": null,
+      "payloadRef": null,
+      "inputHash": null,
+      "outputHash": null,
+      "attributes": {
+       "changed": {
+        "class": "TRUST_POLICY",
+        "element": "configuration.budget"
+       },
+       "digests": {
+        "old": "sha256:10b35348bb60794ef69a84ba75fe77bcd215b74caff65409eb2a4b4fb5e62b33",
+        "new": "sha256:df76c6bfdffeece3a6eef9962abfae74e810e8f2b429de0edbb0b6295b34567a"
+       },
+       "requestingRole": "TRUST_APPROVER",
+       "approval": "sha256:307832c34046e1bb6e7294993c6518989e6550a82c6b2eecfff183d4b4e0ede2",
+       "effectiveFrom": 4,
+       "reverses": null
+      }
+     },
+     {
+      "sequence": 4,
+      "logicalTime": 4,
+      "timeMs": 361000,
+      "runId": "run-ok",
+      "agentId": "run-ok",
+      "spanId": "98bf0e4790f27a6a",
+      "parentSpanId": null,
+      "operation": "RUN",
+      "phase": "END",
+      "name": "run-ok",
+      "outcome": "COMPLETED",
+      "payloadRef": {
+       "digest": "sha256:0000000000000000000000000000000000000000000000000000000000001f41",
+       "store": "artefacts"
+      },
+      "inputHash": null,
+      "outputHash": "sha256:0000000000000000000000000000000000000000000000000000000000001f41",
+      "attributes": {
+       "tokens": 4200,
+       "iterations": 2,
+       "costMicros": 125000
+      }
+     }
+    ]
+   },
+   "expect": "CHANGE_CHAIN",
+   "id": "R065"
   }
  ],
  "texts": [
