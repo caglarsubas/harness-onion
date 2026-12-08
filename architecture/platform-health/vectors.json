@@ -1,0 +1,2057 @@
+{
+  "schemaVersion": "harness.planeon.ai/platform-health-vectors/v1",
+  "cases": [
+    {
+      "id": "PH-V-1",
+      "polarity": "POSITIVE",
+      "title": "The platform-wide read: all 28 services READY, NONE 0",
+      "refs": [
+        "SCOPE-305 2d V1",
+        "SCOPE-305 2a"
+      ],
+      "input": {
+        "schemaVersion": "harness.planeon.ai/platform-health/v1",
+        "organization": null,
+        "projectedAt": "2026-12-01T12:00:00Z",
+        "services": [
+          {
+            "service": "bundle-verifier",
+            "state": "READY",
+            "version": "1.0.0",
+            "digest": "sha256:8e623880e112c6687a1cad287d2d53936a918eec12c7531b67b10c1195179dad",
+            "lastConfirmed": "2026-12-01T11:59:00Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "otel-collector",
+            "state": "READY",
+            "version": "1.1.0",
+            "digest": "sha256:93cb9c89598f01d70b5f5cc175b9f656f7aaf28490300273e89320cba2c4b952",
+            "lastConfirmed": "2026-12-01T11:59:02Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "operator",
+            "state": "READY",
+            "version": "1.2.0",
+            "digest": "sha256:f1f5b16276ffeb6fd8db174def007f5b931c439547b2dbe48cc0368ca3d567e7",
+            "lastConfirmed": "2026-12-01T11:59:04Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "policy-decision",
+            "state": "READY",
+            "version": "1.3.0",
+            "digest": "sha256:54c2ec9a676337d2ac376d4eab12df42ec4d389e07df16b014783a3ae493bd92",
+            "lastConfirmed": "2026-12-01T11:59:06Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "sandbox-runner",
+            "state": "READY",
+            "version": "1.4.0",
+            "digest": "sha256:7bc126cbe9b0ba199a0dc31818bcac9e57785bc54be46433f33ae00771804845",
+            "lastConfirmed": "2026-12-01T11:59:08Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "fleet-sync-agent",
+            "state": "READY",
+            "version": "1.5.0",
+            "digest": "sha256:9077e5f65cb83791949d8093e0d278214bd7aa3afa3507376331797af28531a5",
+            "lastConfirmed": "2026-12-01T11:59:10Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "guardrail-service",
+            "state": "READY",
+            "version": "1.6.0",
+            "digest": "sha256:4fdb22f4ae650200a8c361416e2f0cfea0fb8c0c34b80e39913a26035a90fd9b",
+            "lastConfirmed": "2026-12-01T11:59:12Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "usage-ledger",
+            "state": "READY",
+            "version": "1.7.0",
+            "digest": "sha256:a9cb519c942d783d842325c75bbeb75bc7df4b1d345065fab44f898e31433e3c",
+            "lastConfirmed": "2026-12-01T11:59:14Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "governance-service",
+            "state": "READY",
+            "version": "1.8.0",
+            "digest": "sha256:4073300e993283941120c8e78cc56d5610b72a7dbdcfb0abd387ea1998c881a8",
+            "lastConfirmed": "2026-12-01T11:59:16Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "domain-service",
+            "state": "READY",
+            "version": "1.9.0",
+            "digest": "sha256:8a67b327215c6a6848bf89a8dc0ac63d8fb0262fe2b489566d9b1d22694d6350",
+            "lastConfirmed": "2026-12-01T11:59:18Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "registry-service",
+            "state": "READY",
+            "version": "1.10.0",
+            "digest": "sha256:8ac14fe135732321b0bcc1f66105930e71f2329d020a6611326a1348e98d9722",
+            "lastConfirmed": "2026-12-01T11:59:20Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "inference-api",
+            "state": "READY",
+            "version": "1.11.0",
+            "digest": "sha256:d457b35f1c5a41ee9d886582ff2c350c5def3280450be398fddee3873729d494",
+            "lastConfirmed": "2026-12-01T11:59:22Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "connector-controller",
+            "state": "READY",
+            "version": "1.12.0",
+            "digest": "sha256:c96bb818e274faed5405f2d729803c2b2b80e0381142cfae8864ee57e910f87a",
+            "lastConfirmed": "2026-12-01T11:59:24Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "memory-service",
+            "state": "READY",
+            "version": "1.13.0",
+            "digest": "sha256:75b6b9632fa5d61d26a345e884dc76c3089a6963879d961cae4b6ae19ad2671c",
+            "lastConfirmed": "2026-12-01T11:59:26Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "control-web",
+            "state": "READY",
+            "version": "1.14.0",
+            "digest": "sha256:bed22c888f06f8cf5c03e16239450c2d02b90110f97026a9696ea1da8d7d92c5",
+            "lastConfirmed": "2026-12-01T11:59:28Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "ingest-worker",
+            "state": "READY",
+            "version": "1.15.0",
+            "digest": "sha256:93fc6e115b479523cf37e5e98e057de0a5ddc99817a3059c24abb7afeb27374c",
+            "lastConfirmed": "2026-12-01T11:59:30Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "retrieval-service",
+            "state": "READY",
+            "version": "1.16.0",
+            "digest": "sha256:a6ec80dfb06a75781c7514596d182159312a391613ce8be0a6076d281d4132b5",
+            "lastConfirmed": "2026-12-01T11:59:32Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "protocol-gateway",
+            "state": "READY",
+            "version": "1.17.0",
+            "digest": "sha256:0b3c3ad11337c4d0a94bed4df957d242f437ef607ffd7d8185a285c990aa7a70",
+            "lastConfirmed": "2026-12-01T11:59:34Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "evidence-service",
+            "state": "READY",
+            "version": "1.18.0",
+            "digest": "sha256:c84e8aa05293fbf5cc42b1060a956f28e880dc462263086a38b9914cf3f825de",
+            "lastConfirmed": "2026-12-01T11:59:36Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "profile-compiler-worker",
+            "state": "READY",
+            "version": "1.19.0",
+            "digest": "sha256:4d616b65f21fcfb7cc2f804c4a4f5b8a9e3e958b348f09b5368694ad0f6b0c99",
+            "lastConfirmed": "2026-12-01T11:59:38Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "index-worker",
+            "state": "READY",
+            "version": "1.20.0",
+            "digest": "sha256:b4f9f2c9ea7a13295e0069799dde74915d7bb0af6c0af75ec68c6fc9150e89ae",
+            "lastConfirmed": "2026-12-01T11:59:40Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "orchestration-api",
+            "state": "READY",
+            "version": "1.21.0",
+            "digest": "sha256:ef47830c835dd4f8fd09243a3274b4e3bbed7ffbfb1acecd1cba53c77b3d9628",
+            "lastConfirmed": "2026-12-01T11:59:42Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "decision-service",
+            "state": "READY",
+            "version": "1.22.0",
+            "digest": "sha256:7d7746722c9b1bc90e8c7992911b72a9371daeb9f8357edb102963f561442194",
+            "lastConfirmed": "2026-12-01T11:59:44Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "assurance-worker",
+            "state": "READY",
+            "version": "1.23.0",
+            "digest": "sha256:bf5caf4eb4327201c45664cc9af76f8c4d9cbf4bc925d1be6624f7238e85ab4a",
+            "lastConfirmed": "2026-12-01T11:59:46Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "tool-broker",
+            "state": "READY",
+            "version": "1.24.0",
+            "digest": "sha256:2e1a6e5275392d7daf6f117166d788d6598198279b56a6db90ea9157779c7486",
+            "lastConfirmed": "2026-12-01T11:59:48Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "orchestration-worker",
+            "state": "READY",
+            "version": "1.25.0",
+            "digest": "sha256:1002072068007edaf2f6c11ab3bf1bd07cc441e8cd3cffa2c8304e7ef6458dc5",
+            "lastConfirmed": "2026-12-01T11:59:50Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "ai-gateway",
+            "state": "READY",
+            "version": "1.26.0",
+            "digest": "sha256:a49beb93d83b18a09e8f0891d15190f7050f24fdea404085bbb9d70f1018f14d",
+            "lastConfirmed": "2026-12-01T11:59:52Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "experience-gateway",
+            "state": "READY",
+            "version": "1.27.0",
+            "digest": "sha256:f4f1ffcba02f2abd4b425e6dd0ba97f107599ae57506e8681833ab32886d41eb",
+            "lastConfirmed": "2026-12-01T11:59:54Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          }
+        ]
+      },
+      "expect": {
+        "accept": true
+      }
+    },
+    {
+      "id": "PH-V-2",
+      "polarity": "POSITIVE",
+      "title": "One organisation, a mix of states with an UNKNOWN service and a DEGRADED one with DEPENDENCY 3",
+      "refs": [
+        "SCOPE-305 2d V2",
+        "SCOPE-305 2a"
+      ],
+      "input": {
+        "schemaVersion": "harness.planeon.ai/platform-health/v1",
+        "organization": {
+          "id": "org-7f3a2c",
+          "name": "Example Organisation"
+        },
+        "projectedAt": "2026-12-01T12:00:00Z",
+        "services": [
+          {
+            "service": "control-web",
+            "state": "READY",
+            "version": "2.3.0",
+            "digest": "sha256:2a022636965cc82f28904a9c1c8791a89d62ca66b3a69e57b60d9658c618b32a",
+            "lastConfirmed": "2026-12-01T11:59:40Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "inference-api",
+            "state": "DEGRADED",
+            "version": "1.9.1",
+            "digest": "sha256:c0b85948d987e00e1c3f12af4529e99983c25917a85a7708eb4ef1df9e96e2d2",
+            "lastConfirmed": "2026-12-01T11:59:10Z",
+            "errors": {
+              "class": "DEPENDENCY",
+              "count": 3
+            }
+          },
+          {
+            "service": "memory-service",
+            "state": "UNKNOWN",
+            "version": null,
+            "digest": null,
+            "lastConfirmed": null,
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "sandbox-runner",
+            "state": "ABSENT",
+            "version": null,
+            "digest": null,
+            "lastConfirmed": "2026-12-01T11:58:00Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "tool-broker",
+            "state": "STARTING",
+            "version": "3.0.0-rc.1",
+            "digest": "sha256:4dbadf0c4955d3905d4bb855b0e84675911f0e1f9859ef2528d37ca16d5c47e8",
+            "lastConfirmed": "2026-12-01T11:59:55Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "retrieval-service",
+            "state": "FAILED",
+            "version": "0.8.4+build.7",
+            "digest": "sha256:495db69a03fdf26c1498151073db2b72e3baad54cd21847b47ae4a6eff3688ed",
+            "lastConfirmed": "2026-12-01T11:57:30Z",
+            "errors": {
+              "class": "INTERNAL",
+              "count": 1
+            }
+          }
+        ]
+      },
+      "expect": {
+        "accept": true
+      }
+    },
+    {
+      "id": "PH-V-3",
+      "polarity": "POSITIVE",
+      "title": "One service only",
+      "refs": [
+        "SCOPE-305 2d V3",
+        "SCOPE-305 2a"
+      ],
+      "input": {
+        "schemaVersion": "harness.planeon.ai/platform-health/v1",
+        "organization": {
+          "id": "org-7f3a2c",
+          "name": "Example Organisation"
+        },
+        "projectedAt": "2026-12-01T12:00:00Z",
+        "services": [
+          {
+            "service": "control-web",
+            "state": "READY",
+            "version": "2.3.0",
+            "digest": "sha256:2a022636965cc82f28904a9c1c8791a89d62ca66b3a69e57b60d9658c618b32a",
+            "lastConfirmed": "2026-12-01T11:59:40Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          }
+        ]
+      },
+      "expect": {
+        "accept": true
+      }
+    },
+    {
+      "id": "PH-N-1",
+      "polarity": "NEGATIVE",
+      "title": "A service entry with an extra message field holding prompt text",
+      "refs": [
+        "SCOPE-305 2d N1",
+        "SCOPE-305 2c"
+      ],
+      "input": {
+        "schemaVersion": "harness.planeon.ai/platform-health/v1",
+        "organization": {
+          "id": "org-7f3a2c",
+          "name": "Example Organisation"
+        },
+        "projectedAt": "2026-12-01T12:00:00Z",
+        "services": [
+          {
+            "service": "control-web",
+            "state": "READY",
+            "version": "2.3.0",
+            "digest": "sha256:2a022636965cc82f28904a9c1c8791a89d62ca66b3a69e57b60d9658c618b32a",
+            "lastConfirmed": "2026-12-01T11:59:40Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "inference-api",
+            "state": "DEGRADED",
+            "version": "1.9.1",
+            "digest": "sha256:c0b85948d987e00e1c3f12af4529e99983c25917a85a7708eb4ef1df9e96e2d2",
+            "lastConfirmed": "2026-12-01T11:59:10Z",
+            "errors": {
+              "class": "DEPENDENCY",
+              "count": 3
+            },
+            "message": "Summarise the attached contract and draft a reply to the customer"
+          },
+          {
+            "service": "memory-service",
+            "state": "UNKNOWN",
+            "version": null,
+            "digest": null,
+            "lastConfirmed": null,
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "sandbox-runner",
+            "state": "ABSENT",
+            "version": null,
+            "digest": null,
+            "lastConfirmed": "2026-12-01T11:58:00Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "tool-broker",
+            "state": "STARTING",
+            "version": "3.0.0-rc.1",
+            "digest": "sha256:4dbadf0c4955d3905d4bb855b0e84675911f0e1f9859ef2528d37ca16d5c47e8",
+            "lastConfirmed": "2026-12-01T11:59:55Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "retrieval-service",
+            "state": "FAILED",
+            "version": "0.8.4+build.7",
+            "digest": "sha256:495db69a03fdf26c1498151073db2b72e3baad54cd21847b47ae4a6eff3688ed",
+            "lastConfirmed": "2026-12-01T11:57:30Z",
+            "errors": {
+              "class": "INTERNAL",
+              "count": 1
+            }
+          }
+        ]
+      },
+      "expect": {
+        "refuse": "SHAPE",
+        "pointer": "/services/1/message"
+      }
+    },
+    {
+      "id": "PH-N-2a",
+      "polarity": "NEGATIVE",
+      "title": "The envelope with an extra field holding an output",
+      "refs": [
+        "SCOPE-305 2d N2",
+        "SCOPE-305 2c"
+      ],
+      "input": {
+        "schemaVersion": "harness.planeon.ai/platform-health/v1",
+        "organization": {
+          "id": "org-7f3a2c",
+          "name": "Example Organisation"
+        },
+        "projectedAt": "2026-12-01T12:00:00Z",
+        "services": [
+          {
+            "service": "control-web",
+            "state": "READY",
+            "version": "2.3.0",
+            "digest": "sha256:2a022636965cc82f28904a9c1c8791a89d62ca66b3a69e57b60d9658c618b32a",
+            "lastConfirmed": "2026-12-01T11:59:40Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "inference-api",
+            "state": "DEGRADED",
+            "version": "1.9.1",
+            "digest": "sha256:c0b85948d987e00e1c3f12af4529e99983c25917a85a7708eb4ef1df9e96e2d2",
+            "lastConfirmed": "2026-12-01T11:59:10Z",
+            "errors": {
+              "class": "DEPENDENCY",
+              "count": 3
+            }
+          },
+          {
+            "service": "memory-service",
+            "state": "UNKNOWN",
+            "version": null,
+            "digest": null,
+            "lastConfirmed": null,
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "sandbox-runner",
+            "state": "ABSENT",
+            "version": null,
+            "digest": null,
+            "lastConfirmed": "2026-12-01T11:58:00Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "tool-broker",
+            "state": "STARTING",
+            "version": "3.0.0-rc.1",
+            "digest": "sha256:4dbadf0c4955d3905d4bb855b0e84675911f0e1f9859ef2528d37ca16d5c47e8",
+            "lastConfirmed": "2026-12-01T11:59:55Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "retrieval-service",
+            "state": "FAILED",
+            "version": "0.8.4+build.7",
+            "digest": "sha256:495db69a03fdf26c1498151073db2b72e3baad54cd21847b47ae4a6eff3688ed",
+            "lastConfirmed": "2026-12-01T11:57:30Z",
+            "errors": {
+              "class": "INTERNAL",
+              "count": 1
+            }
+          }
+        ],
+        "lastOutput": "Here is the summary you asked for: the contract renews in March."
+      },
+      "expect": {
+        "refuse": "SHAPE",
+        "pointer": "/lastOutput"
+      }
+    },
+    {
+      "id": "PH-N-2b",
+      "polarity": "NEGATIVE",
+      "title": "The envelope with an extra field holding a document",
+      "refs": [
+        "SCOPE-305 2d N2",
+        "SCOPE-305 2c"
+      ],
+      "input": {
+        "schemaVersion": "harness.planeon.ai/platform-health/v1",
+        "organization": {
+          "id": "org-7f3a2c",
+          "name": "Example Organisation"
+        },
+        "projectedAt": "2026-12-01T12:00:00Z",
+        "services": [
+          {
+            "service": "control-web",
+            "state": "READY",
+            "version": "2.3.0",
+            "digest": "sha256:2a022636965cc82f28904a9c1c8791a89d62ca66b3a69e57b60d9658c618b32a",
+            "lastConfirmed": "2026-12-01T11:59:40Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "inference-api",
+            "state": "DEGRADED",
+            "version": "1.9.1",
+            "digest": "sha256:c0b85948d987e00e1c3f12af4529e99983c25917a85a7708eb4ef1df9e96e2d2",
+            "lastConfirmed": "2026-12-01T11:59:10Z",
+            "errors": {
+              "class": "DEPENDENCY",
+              "count": 3
+            }
+          },
+          {
+            "service": "memory-service",
+            "state": "UNKNOWN",
+            "version": null,
+            "digest": null,
+            "lastConfirmed": null,
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "sandbox-runner",
+            "state": "ABSENT",
+            "version": null,
+            "digest": null,
+            "lastConfirmed": "2026-12-01T11:58:00Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "tool-broker",
+            "state": "STARTING",
+            "version": "3.0.0-rc.1",
+            "digest": "sha256:4dbadf0c4955d3905d4bb855b0e84675911f0e1f9859ef2528d37ca16d5c47e8",
+            "lastConfirmed": "2026-12-01T11:59:55Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "retrieval-service",
+            "state": "FAILED",
+            "version": "0.8.4+build.7",
+            "digest": "sha256:495db69a03fdf26c1498151073db2b72e3baad54cd21847b47ae4a6eff3688ed",
+            "lastConfirmed": "2026-12-01T11:57:30Z",
+            "errors": {
+              "class": "INTERNAL",
+              "count": 1
+            }
+          }
+        ],
+        "document": "Quarterly report draft, section 2: revenue by region."
+      },
+      "expect": {
+        "refuse": "SHAPE",
+        "pointer": "/document"
+      }
+    },
+    {
+      "id": "PH-N-3",
+      "polarity": "NEGATIVE",
+      "title": "A service entry with a customer identifier",
+      "refs": [
+        "SCOPE-305 2d N3",
+        "SCOPE-305 2c"
+      ],
+      "input": {
+        "schemaVersion": "harness.planeon.ai/platform-health/v1",
+        "organization": {
+          "id": "org-7f3a2c",
+          "name": "Example Organisation"
+        },
+        "projectedAt": "2026-12-01T12:00:00Z",
+        "services": [
+          {
+            "service": "control-web",
+            "state": "READY",
+            "version": "2.3.0",
+            "digest": "sha256:2a022636965cc82f28904a9c1c8791a89d62ca66b3a69e57b60d9658c618b32a",
+            "lastConfirmed": "2026-12-01T11:59:40Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            },
+            "customerId": "cust-000417"
+          },
+          {
+            "service": "inference-api",
+            "state": "DEGRADED",
+            "version": "1.9.1",
+            "digest": "sha256:c0b85948d987e00e1c3f12af4529e99983c25917a85a7708eb4ef1df9e96e2d2",
+            "lastConfirmed": "2026-12-01T11:59:10Z",
+            "errors": {
+              "class": "DEPENDENCY",
+              "count": 3
+            }
+          },
+          {
+            "service": "memory-service",
+            "state": "UNKNOWN",
+            "version": null,
+            "digest": null,
+            "lastConfirmed": null,
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "sandbox-runner",
+            "state": "ABSENT",
+            "version": null,
+            "digest": null,
+            "lastConfirmed": "2026-12-01T11:58:00Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "tool-broker",
+            "state": "STARTING",
+            "version": "3.0.0-rc.1",
+            "digest": "sha256:4dbadf0c4955d3905d4bb855b0e84675911f0e1f9859ef2528d37ca16d5c47e8",
+            "lastConfirmed": "2026-12-01T11:59:55Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "retrieval-service",
+            "state": "FAILED",
+            "version": "0.8.4+build.7",
+            "digest": "sha256:495db69a03fdf26c1498151073db2b72e3baad54cd21847b47ae4a6eff3688ed",
+            "lastConfirmed": "2026-12-01T11:57:30Z",
+            "errors": {
+              "class": "INTERNAL",
+              "count": 1
+            }
+          }
+        ]
+      },
+      "expect": {
+        "refuse": "SHAPE",
+        "pointer": "/services/0/customerId"
+      }
+    },
+    {
+      "id": "PH-N-4a",
+      "polarity": "NEGATIVE",
+      "title": "The organisation with a third field",
+      "refs": [
+        "SCOPE-305 2d N4",
+        "SCOPE-305 2c"
+      ],
+      "input": {
+        "schemaVersion": "harness.planeon.ai/platform-health/v1",
+        "organization": {
+          "id": "org-7f3a2c",
+          "name": "Example Organisation",
+          "billingContact": "accounts payable desk, second floor"
+        },
+        "projectedAt": "2026-12-01T12:00:00Z",
+        "services": [
+          {
+            "service": "control-web",
+            "state": "READY",
+            "version": "2.3.0",
+            "digest": "sha256:2a022636965cc82f28904a9c1c8791a89d62ca66b3a69e57b60d9658c618b32a",
+            "lastConfirmed": "2026-12-01T11:59:40Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "inference-api",
+            "state": "DEGRADED",
+            "version": "1.9.1",
+            "digest": "sha256:c0b85948d987e00e1c3f12af4529e99983c25917a85a7708eb4ef1df9e96e2d2",
+            "lastConfirmed": "2026-12-01T11:59:10Z",
+            "errors": {
+              "class": "DEPENDENCY",
+              "count": 3
+            }
+          },
+          {
+            "service": "memory-service",
+            "state": "UNKNOWN",
+            "version": null,
+            "digest": null,
+            "lastConfirmed": null,
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "sandbox-runner",
+            "state": "ABSENT",
+            "version": null,
+            "digest": null,
+            "lastConfirmed": "2026-12-01T11:58:00Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "tool-broker",
+            "state": "STARTING",
+            "version": "3.0.0-rc.1",
+            "digest": "sha256:4dbadf0c4955d3905d4bb855b0e84675911f0e1f9859ef2528d37ca16d5c47e8",
+            "lastConfirmed": "2026-12-01T11:59:55Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "retrieval-service",
+            "state": "FAILED",
+            "version": "0.8.4+build.7",
+            "digest": "sha256:495db69a03fdf26c1498151073db2b72e3baad54cd21847b47ae4a6eff3688ed",
+            "lastConfirmed": "2026-12-01T11:57:30Z",
+            "errors": {
+              "class": "INTERNAL",
+              "count": 1
+            }
+          }
+        ]
+      },
+      "expect": {
+        "refuse": "SHAPE",
+        "pointer": "/organization/billingContact"
+      }
+    },
+    {
+      "id": "PH-N-4b",
+      "polarity": "NEGATIVE",
+      "title": "The organisation as a bare string",
+      "refs": [
+        "SCOPE-305 2d N4",
+        "SCOPE-305 2c"
+      ],
+      "input": {
+        "schemaVersion": "harness.planeon.ai/platform-health/v1",
+        "organization": "Example Organisation",
+        "projectedAt": "2026-12-01T12:00:00Z",
+        "services": [
+          {
+            "service": "control-web",
+            "state": "READY",
+            "version": "2.3.0",
+            "digest": "sha256:2a022636965cc82f28904a9c1c8791a89d62ca66b3a69e57b60d9658c618b32a",
+            "lastConfirmed": "2026-12-01T11:59:40Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "inference-api",
+            "state": "DEGRADED",
+            "version": "1.9.1",
+            "digest": "sha256:c0b85948d987e00e1c3f12af4529e99983c25917a85a7708eb4ef1df9e96e2d2",
+            "lastConfirmed": "2026-12-01T11:59:10Z",
+            "errors": {
+              "class": "DEPENDENCY",
+              "count": 3
+            }
+          },
+          {
+            "service": "memory-service",
+            "state": "UNKNOWN",
+            "version": null,
+            "digest": null,
+            "lastConfirmed": null,
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "sandbox-runner",
+            "state": "ABSENT",
+            "version": null,
+            "digest": null,
+            "lastConfirmed": "2026-12-01T11:58:00Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "tool-broker",
+            "state": "STARTING",
+            "version": "3.0.0-rc.1",
+            "digest": "sha256:4dbadf0c4955d3905d4bb855b0e84675911f0e1f9859ef2528d37ca16d5c47e8",
+            "lastConfirmed": "2026-12-01T11:59:55Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "retrieval-service",
+            "state": "FAILED",
+            "version": "0.8.4+build.7",
+            "digest": "sha256:495db69a03fdf26c1498151073db2b72e3baad54cd21847b47ae4a6eff3688ed",
+            "lastConfirmed": "2026-12-01T11:57:30Z",
+            "errors": {
+              "class": "INTERNAL",
+              "count": 1
+            }
+          }
+        ]
+      },
+      "expect": {
+        "refuse": "SHAPE",
+        "pointer": "/organization"
+      }
+    },
+    {
+      "id": "PH-N-5",
+      "polarity": "NEGATIVE",
+      "title": "The error class as free text (a reason sentence) instead of an enum member",
+      "refs": [
+        "SCOPE-305 2d N5",
+        "SCOPE-305 2c"
+      ],
+      "input": {
+        "schemaVersion": "harness.planeon.ai/platform-health/v1",
+        "organization": {
+          "id": "org-7f3a2c",
+          "name": "Example Organisation"
+        },
+        "projectedAt": "2026-12-01T12:00:00Z",
+        "services": [
+          {
+            "service": "control-web",
+            "state": "READY",
+            "version": "2.3.0",
+            "digest": "sha256:2a022636965cc82f28904a9c1c8791a89d62ca66b3a69e57b60d9658c618b32a",
+            "lastConfirmed": "2026-12-01T11:59:40Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "inference-api",
+            "state": "DEGRADED",
+            "version": "1.9.1",
+            "digest": "sha256:c0b85948d987e00e1c3f12af4529e99983c25917a85a7708eb4ef1df9e96e2d2",
+            "lastConfirmed": "2026-12-01T11:59:10Z",
+            "errors": {
+              "class": "inference-api lost its required control dependency",
+              "count": 3
+            }
+          },
+          {
+            "service": "memory-service",
+            "state": "UNKNOWN",
+            "version": null,
+            "digest": null,
+            "lastConfirmed": null,
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "sandbox-runner",
+            "state": "ABSENT",
+            "version": null,
+            "digest": null,
+            "lastConfirmed": "2026-12-01T11:58:00Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "tool-broker",
+            "state": "STARTING",
+            "version": "3.0.0-rc.1",
+            "digest": "sha256:4dbadf0c4955d3905d4bb855b0e84675911f0e1f9859ef2528d37ca16d5c47e8",
+            "lastConfirmed": "2026-12-01T11:59:55Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "retrieval-service",
+            "state": "FAILED",
+            "version": "0.8.4+build.7",
+            "digest": "sha256:495db69a03fdf26c1498151073db2b72e3baad54cd21847b47ae4a6eff3688ed",
+            "lastConfirmed": "2026-12-01T11:57:30Z",
+            "errors": {
+              "class": "INTERNAL",
+              "count": 1
+            }
+          }
+        ]
+      },
+      "expect": {
+        "refuse": "SHAPE",
+        "pointer": "/services/1/errors/class"
+      }
+    },
+    {
+      "id": "PH-N-6",
+      "polarity": "NEGATIVE",
+      "title": "A service id not in the catalogue",
+      "refs": [
+        "SCOPE-305 2d N6",
+        "UNKNOWN_SERVICE"
+      ],
+      "input": {
+        "schemaVersion": "harness.planeon.ai/platform-health/v1",
+        "organization": {
+          "id": "org-7f3a2c",
+          "name": "Example Organisation"
+        },
+        "projectedAt": "2026-12-01T12:00:00Z",
+        "services": [
+          {
+            "service": "control-web",
+            "state": "READY",
+            "version": "2.3.0",
+            "digest": "sha256:2a022636965cc82f28904a9c1c8791a89d62ca66b3a69e57b60d9658c618b32a",
+            "lastConfirmed": "2026-12-01T11:59:40Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "inference-api",
+            "state": "DEGRADED",
+            "version": "1.9.1",
+            "digest": "sha256:c0b85948d987e00e1c3f12af4529e99983c25917a85a7708eb4ef1df9e96e2d2",
+            "lastConfirmed": "2026-12-01T11:59:10Z",
+            "errors": {
+              "class": "DEPENDENCY",
+              "count": 3
+            }
+          },
+          {
+            "service": "memory-service",
+            "state": "UNKNOWN",
+            "version": null,
+            "digest": null,
+            "lastConfirmed": null,
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "sandbox-runner",
+            "state": "ABSENT",
+            "version": null,
+            "digest": null,
+            "lastConfirmed": "2026-12-01T11:58:00Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "billing-service",
+            "state": "STARTING",
+            "version": "3.0.0-rc.1",
+            "digest": "sha256:4dbadf0c4955d3905d4bb855b0e84675911f0e1f9859ef2528d37ca16d5c47e8",
+            "lastConfirmed": "2026-12-01T11:59:55Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "retrieval-service",
+            "state": "FAILED",
+            "version": "0.8.4+build.7",
+            "digest": "sha256:495db69a03fdf26c1498151073db2b72e3baad54cd21847b47ae4a6eff3688ed",
+            "lastConfirmed": "2026-12-01T11:57:30Z",
+            "errors": {
+              "class": "INTERNAL",
+              "count": 1
+            }
+          }
+        ]
+      },
+      "expect": {
+        "refuse": "UNKNOWN_SERVICE",
+        "pointer": "/services/4/service"
+      }
+    },
+    {
+      "id": "PH-N-7",
+      "polarity": "NEGATIVE",
+      "title": "The same service twice",
+      "refs": [
+        "SCOPE-305 2d N7",
+        "DUPLICATE_SERVICE"
+      ],
+      "input": {
+        "schemaVersion": "harness.planeon.ai/platform-health/v1",
+        "organization": {
+          "id": "org-7f3a2c",
+          "name": "Example Organisation"
+        },
+        "projectedAt": "2026-12-01T12:00:00Z",
+        "services": [
+          {
+            "service": "control-web",
+            "state": "READY",
+            "version": "2.3.0",
+            "digest": "sha256:2a022636965cc82f28904a9c1c8791a89d62ca66b3a69e57b60d9658c618b32a",
+            "lastConfirmed": "2026-12-01T11:59:40Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "inference-api",
+            "state": "DEGRADED",
+            "version": "1.9.1",
+            "digest": "sha256:c0b85948d987e00e1c3f12af4529e99983c25917a85a7708eb4ef1df9e96e2d2",
+            "lastConfirmed": "2026-12-01T11:59:10Z",
+            "errors": {
+              "class": "DEPENDENCY",
+              "count": 3
+            }
+          },
+          {
+            "service": "memory-service",
+            "state": "UNKNOWN",
+            "version": null,
+            "digest": null,
+            "lastConfirmed": null,
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "sandbox-runner",
+            "state": "ABSENT",
+            "version": null,
+            "digest": null,
+            "lastConfirmed": "2026-12-01T11:58:00Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "tool-broker",
+            "state": "STARTING",
+            "version": "3.0.0-rc.1",
+            "digest": "sha256:4dbadf0c4955d3905d4bb855b0e84675911f0e1f9859ef2528d37ca16d5c47e8",
+            "lastConfirmed": "2026-12-01T11:59:55Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "control-web",
+            "state": "FAILED",
+            "version": "0.8.4+build.7",
+            "digest": "sha256:495db69a03fdf26c1498151073db2b72e3baad54cd21847b47ae4a6eff3688ed",
+            "lastConfirmed": "2026-12-01T11:57:30Z",
+            "errors": {
+              "class": "INTERNAL",
+              "count": 1
+            }
+          }
+        ]
+      },
+      "expect": {
+        "refuse": "DUPLICATE_SERVICE",
+        "pointer": "/services/5/service"
+      }
+    },
+    {
+      "id": "PH-N-8a",
+      "polarity": "NEGATIVE",
+      "title": "version set with digest null",
+      "refs": [
+        "SCOPE-305 2d N8",
+        "RELEASE_PAIR"
+      ],
+      "input": {
+        "schemaVersion": "harness.planeon.ai/platform-health/v1",
+        "organization": {
+          "id": "org-7f3a2c",
+          "name": "Example Organisation"
+        },
+        "projectedAt": "2026-12-01T12:00:00Z",
+        "services": [
+          {
+            "service": "control-web",
+            "state": "READY",
+            "version": "2.3.0",
+            "digest": null,
+            "lastConfirmed": "2026-12-01T11:59:40Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "inference-api",
+            "state": "DEGRADED",
+            "version": "1.9.1",
+            "digest": "sha256:c0b85948d987e00e1c3f12af4529e99983c25917a85a7708eb4ef1df9e96e2d2",
+            "lastConfirmed": "2026-12-01T11:59:10Z",
+            "errors": {
+              "class": "DEPENDENCY",
+              "count": 3
+            }
+          },
+          {
+            "service": "memory-service",
+            "state": "UNKNOWN",
+            "version": null,
+            "digest": null,
+            "lastConfirmed": null,
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "sandbox-runner",
+            "state": "ABSENT",
+            "version": null,
+            "digest": null,
+            "lastConfirmed": "2026-12-01T11:58:00Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "tool-broker",
+            "state": "STARTING",
+            "version": "3.0.0-rc.1",
+            "digest": "sha256:4dbadf0c4955d3905d4bb855b0e84675911f0e1f9859ef2528d37ca16d5c47e8",
+            "lastConfirmed": "2026-12-01T11:59:55Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "retrieval-service",
+            "state": "FAILED",
+            "version": "0.8.4+build.7",
+            "digest": "sha256:495db69a03fdf26c1498151073db2b72e3baad54cd21847b47ae4a6eff3688ed",
+            "lastConfirmed": "2026-12-01T11:57:30Z",
+            "errors": {
+              "class": "INTERNAL",
+              "count": 1
+            }
+          }
+        ]
+      },
+      "expect": {
+        "refuse": "RELEASE_PAIR",
+        "pointer": "/services/0/digest"
+      }
+    },
+    {
+      "id": "PH-N-8b",
+      "polarity": "NEGATIVE",
+      "title": "digest set with version null",
+      "refs": [
+        "SCOPE-305 2d N8",
+        "RELEASE_PAIR"
+      ],
+      "input": {
+        "schemaVersion": "harness.planeon.ai/platform-health/v1",
+        "organization": {
+          "id": "org-7f3a2c",
+          "name": "Example Organisation"
+        },
+        "projectedAt": "2026-12-01T12:00:00Z",
+        "services": [
+          {
+            "service": "control-web",
+            "state": "READY",
+            "version": "2.3.0",
+            "digest": "sha256:2a022636965cc82f28904a9c1c8791a89d62ca66b3a69e57b60d9658c618b32a",
+            "lastConfirmed": "2026-12-01T11:59:40Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "inference-api",
+            "state": "DEGRADED",
+            "version": "1.9.1",
+            "digest": "sha256:c0b85948d987e00e1c3f12af4529e99983c25917a85a7708eb4ef1df9e96e2d2",
+            "lastConfirmed": "2026-12-01T11:59:10Z",
+            "errors": {
+              "class": "DEPENDENCY",
+              "count": 3
+            }
+          },
+          {
+            "service": "memory-service",
+            "state": "UNKNOWN",
+            "version": null,
+            "digest": null,
+            "lastConfirmed": null,
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "sandbox-runner",
+            "state": "ABSENT",
+            "version": null,
+            "digest": null,
+            "lastConfirmed": "2026-12-01T11:58:00Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "tool-broker",
+            "state": "STARTING",
+            "version": null,
+            "digest": "sha256:4dbadf0c4955d3905d4bb855b0e84675911f0e1f9859ef2528d37ca16d5c47e8",
+            "lastConfirmed": "2026-12-01T11:59:55Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "retrieval-service",
+            "state": "FAILED",
+            "version": "0.8.4+build.7",
+            "digest": "sha256:495db69a03fdf26c1498151073db2b72e3baad54cd21847b47ae4a6eff3688ed",
+            "lastConfirmed": "2026-12-01T11:57:30Z",
+            "errors": {
+              "class": "INTERNAL",
+              "count": 1
+            }
+          }
+        ]
+      },
+      "expect": {
+        "refuse": "RELEASE_PAIR",
+        "pointer": "/services/4/version"
+      }
+    },
+    {
+      "id": "PH-N-8c",
+      "polarity": "NEGATIVE",
+      "title": "A READY service with version and digest both null",
+      "refs": [
+        "SCOPE-305 2a RELEASE_PAIR",
+        "RELEASE_PAIR"
+      ],
+      "input": {
+        "schemaVersion": "harness.planeon.ai/platform-health/v1",
+        "organization": {
+          "id": "org-7f3a2c",
+          "name": "Example Organisation"
+        },
+        "projectedAt": "2026-12-01T12:00:00Z",
+        "services": [
+          {
+            "service": "control-web",
+            "state": "READY",
+            "version": null,
+            "digest": null,
+            "lastConfirmed": "2026-12-01T11:59:40Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "inference-api",
+            "state": "DEGRADED",
+            "version": "1.9.1",
+            "digest": "sha256:c0b85948d987e00e1c3f12af4529e99983c25917a85a7708eb4ef1df9e96e2d2",
+            "lastConfirmed": "2026-12-01T11:59:10Z",
+            "errors": {
+              "class": "DEPENDENCY",
+              "count": 3
+            }
+          },
+          {
+            "service": "memory-service",
+            "state": "UNKNOWN",
+            "version": null,
+            "digest": null,
+            "lastConfirmed": null,
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "sandbox-runner",
+            "state": "ABSENT",
+            "version": null,
+            "digest": null,
+            "lastConfirmed": "2026-12-01T11:58:00Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "tool-broker",
+            "state": "STARTING",
+            "version": "3.0.0-rc.1",
+            "digest": "sha256:4dbadf0c4955d3905d4bb855b0e84675911f0e1f9859ef2528d37ca16d5c47e8",
+            "lastConfirmed": "2026-12-01T11:59:55Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "retrieval-service",
+            "state": "FAILED",
+            "version": "0.8.4+build.7",
+            "digest": "sha256:495db69a03fdf26c1498151073db2b72e3baad54cd21847b47ae4a6eff3688ed",
+            "lastConfirmed": "2026-12-01T11:57:30Z",
+            "errors": {
+              "class": "INTERNAL",
+              "count": 1
+            }
+          }
+        ]
+      },
+      "expect": {
+        "refuse": "RELEASE_PAIR",
+        "pointer": "/services/0/version"
+      }
+    },
+    {
+      "id": "PH-N-9",
+      "polarity": "NEGATIVE",
+      "title": "digest not in sha256 form",
+      "refs": [
+        "SCOPE-305 2d N9",
+        "SHAPE"
+      ],
+      "input": {
+        "schemaVersion": "harness.planeon.ai/platform-health/v1",
+        "organization": {
+          "id": "org-7f3a2c",
+          "name": "Example Organisation"
+        },
+        "projectedAt": "2026-12-01T12:00:00Z",
+        "services": [
+          {
+            "service": "control-web",
+            "state": "READY",
+            "version": "2.3.0",
+            "digest": "sha256:2a022636965cc82f28904a9c1c8791a89d62ca66b3a69e57b60d9658c618b32a",
+            "lastConfirmed": "2026-12-01T11:59:40Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "inference-api",
+            "state": "DEGRADED",
+            "version": "1.9.1",
+            "digest": "sha256:c0b85948d987e00e1c3f12af4529e99983c25917a85a7708eb4ef1df9e96e2d2",
+            "lastConfirmed": "2026-12-01T11:59:10Z",
+            "errors": {
+              "class": "DEPENDENCY",
+              "count": 3
+            }
+          },
+          {
+            "service": "memory-service",
+            "state": "UNKNOWN",
+            "version": null,
+            "digest": null,
+            "lastConfirmed": null,
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "sandbox-runner",
+            "state": "ABSENT",
+            "version": null,
+            "digest": null,
+            "lastConfirmed": "2026-12-01T11:58:00Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "tool-broker",
+            "state": "STARTING",
+            "version": "3.0.0-rc.1",
+            "digest": "sha256:4dbadf0c4955d3905d4bb855b0e84675911f0e1f9859ef2528d37ca16d5c47e8",
+            "lastConfirmed": "2026-12-01T11:59:55Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "retrieval-service",
+            "state": "FAILED",
+            "version": "0.8.4+build.7",
+            "digest": "sha1:1ef95fa5be2f3b4b9b1640f49135437f1aab7c04",
+            "lastConfirmed": "2026-12-01T11:57:30Z",
+            "errors": {
+              "class": "INTERNAL",
+              "count": 1
+            }
+          }
+        ]
+      },
+      "expect": {
+        "refuse": "SHAPE",
+        "pointer": "/services/5/digest"
+      }
+    },
+    {
+      "id": "PH-N-10a",
+      "polarity": "NEGATIVE",
+      "title": "lastConfirmed after projectedAt",
+      "refs": [
+        "SCOPE-305 2d N10",
+        "CONFIRMATION_TIME"
+      ],
+      "input": {
+        "schemaVersion": "harness.planeon.ai/platform-health/v1",
+        "organization": {
+          "id": "org-7f3a2c",
+          "name": "Example Organisation"
+        },
+        "projectedAt": "2026-12-01T12:00:00Z",
+        "services": [
+          {
+            "service": "control-web",
+            "state": "READY",
+            "version": "2.3.0",
+            "digest": "sha256:2a022636965cc82f28904a9c1c8791a89d62ca66b3a69e57b60d9658c618b32a",
+            "lastConfirmed": "2026-12-01T11:59:40Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "inference-api",
+            "state": "DEGRADED",
+            "version": "1.9.1",
+            "digest": "sha256:c0b85948d987e00e1c3f12af4529e99983c25917a85a7708eb4ef1df9e96e2d2",
+            "lastConfirmed": "2026-12-01T12:00:05Z",
+            "errors": {
+              "class": "DEPENDENCY",
+              "count": 3
+            }
+          },
+          {
+            "service": "memory-service",
+            "state": "UNKNOWN",
+            "version": null,
+            "digest": null,
+            "lastConfirmed": null,
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "sandbox-runner",
+            "state": "ABSENT",
+            "version": null,
+            "digest": null,
+            "lastConfirmed": "2026-12-01T11:58:00Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "tool-broker",
+            "state": "STARTING",
+            "version": "3.0.0-rc.1",
+            "digest": "sha256:4dbadf0c4955d3905d4bb855b0e84675911f0e1f9859ef2528d37ca16d5c47e8",
+            "lastConfirmed": "2026-12-01T11:59:55Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "retrieval-service",
+            "state": "FAILED",
+            "version": "0.8.4+build.7",
+            "digest": "sha256:495db69a03fdf26c1498151073db2b72e3baad54cd21847b47ae4a6eff3688ed",
+            "lastConfirmed": "2026-12-01T11:57:30Z",
+            "errors": {
+              "class": "INTERNAL",
+              "count": 1
+            }
+          }
+        ]
+      },
+      "expect": {
+        "refuse": "CONFIRMATION_TIME",
+        "pointer": "/services/1/lastConfirmed"
+      }
+    },
+    {
+      "id": "PH-N-10b",
+      "polarity": "NEGATIVE",
+      "title": "A READY service with lastConfirmed null",
+      "refs": [
+        "SCOPE-305 2a CONFIRMATION_TIME",
+        "CONFIRMATION_TIME"
+      ],
+      "input": {
+        "schemaVersion": "harness.planeon.ai/platform-health/v1",
+        "organization": {
+          "id": "org-7f3a2c",
+          "name": "Example Organisation"
+        },
+        "projectedAt": "2026-12-01T12:00:00Z",
+        "services": [
+          {
+            "service": "control-web",
+            "state": "READY",
+            "version": "2.3.0",
+            "digest": "sha256:2a022636965cc82f28904a9c1c8791a89d62ca66b3a69e57b60d9658c618b32a",
+            "lastConfirmed": null,
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "inference-api",
+            "state": "DEGRADED",
+            "version": "1.9.1",
+            "digest": "sha256:c0b85948d987e00e1c3f12af4529e99983c25917a85a7708eb4ef1df9e96e2d2",
+            "lastConfirmed": "2026-12-01T11:59:10Z",
+            "errors": {
+              "class": "DEPENDENCY",
+              "count": 3
+            }
+          },
+          {
+            "service": "memory-service",
+            "state": "UNKNOWN",
+            "version": null,
+            "digest": null,
+            "lastConfirmed": null,
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "sandbox-runner",
+            "state": "ABSENT",
+            "version": null,
+            "digest": null,
+            "lastConfirmed": "2026-12-01T11:58:00Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "tool-broker",
+            "state": "STARTING",
+            "version": "3.0.0-rc.1",
+            "digest": "sha256:4dbadf0c4955d3905d4bb855b0e84675911f0e1f9859ef2528d37ca16d5c47e8",
+            "lastConfirmed": "2026-12-01T11:59:55Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "retrieval-service",
+            "state": "FAILED",
+            "version": "0.8.4+build.7",
+            "digest": "sha256:495db69a03fdf26c1498151073db2b72e3baad54cd21847b47ae4a6eff3688ed",
+            "lastConfirmed": "2026-12-01T11:57:30Z",
+            "errors": {
+              "class": "INTERNAL",
+              "count": 1
+            }
+          }
+        ]
+      },
+      "expect": {
+        "refuse": "CONFIRMATION_TIME",
+        "pointer": "/services/0/lastConfirmed"
+      }
+    },
+    {
+      "id": "PH-N-11a",
+      "polarity": "NEGATIVE",
+      "title": "NONE with a count above 0",
+      "refs": [
+        "SCOPE-305 2d N11",
+        "ERROR_COUNT"
+      ],
+      "input": {
+        "schemaVersion": "harness.planeon.ai/platform-health/v1",
+        "organization": {
+          "id": "org-7f3a2c",
+          "name": "Example Organisation"
+        },
+        "projectedAt": "2026-12-01T12:00:00Z",
+        "services": [
+          {
+            "service": "control-web",
+            "state": "READY",
+            "version": "2.3.0",
+            "digest": "sha256:2a022636965cc82f28904a9c1c8791a89d62ca66b3a69e57b60d9658c618b32a",
+            "lastConfirmed": "2026-12-01T11:59:40Z",
+            "errors": {
+              "class": "NONE",
+              "count": 2
+            }
+          },
+          {
+            "service": "inference-api",
+            "state": "DEGRADED",
+            "version": "1.9.1",
+            "digest": "sha256:c0b85948d987e00e1c3f12af4529e99983c25917a85a7708eb4ef1df9e96e2d2",
+            "lastConfirmed": "2026-12-01T11:59:10Z",
+            "errors": {
+              "class": "DEPENDENCY",
+              "count": 3
+            }
+          },
+          {
+            "service": "memory-service",
+            "state": "UNKNOWN",
+            "version": null,
+            "digest": null,
+            "lastConfirmed": null,
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "sandbox-runner",
+            "state": "ABSENT",
+            "version": null,
+            "digest": null,
+            "lastConfirmed": "2026-12-01T11:58:00Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "tool-broker",
+            "state": "STARTING",
+            "version": "3.0.0-rc.1",
+            "digest": "sha256:4dbadf0c4955d3905d4bb855b0e84675911f0e1f9859ef2528d37ca16d5c47e8",
+            "lastConfirmed": "2026-12-01T11:59:55Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "retrieval-service",
+            "state": "FAILED",
+            "version": "0.8.4+build.7",
+            "digest": "sha256:495db69a03fdf26c1498151073db2b72e3baad54cd21847b47ae4a6eff3688ed",
+            "lastConfirmed": "2026-12-01T11:57:30Z",
+            "errors": {
+              "class": "INTERNAL",
+              "count": 1
+            }
+          }
+        ]
+      },
+      "expect": {
+        "refuse": "ERROR_COUNT",
+        "pointer": "/services/0/errors"
+      }
+    },
+    {
+      "id": "PH-N-11b",
+      "polarity": "NEGATIVE",
+      "title": "A class other than NONE with count 0",
+      "refs": [
+        "SCOPE-305 2d N11",
+        "ERROR_COUNT"
+      ],
+      "input": {
+        "schemaVersion": "harness.planeon.ai/platform-health/v1",
+        "organization": {
+          "id": "org-7f3a2c",
+          "name": "Example Organisation"
+        },
+        "projectedAt": "2026-12-01T12:00:00Z",
+        "services": [
+          {
+            "service": "control-web",
+            "state": "READY",
+            "version": "2.3.0",
+            "digest": "sha256:2a022636965cc82f28904a9c1c8791a89d62ca66b3a69e57b60d9658c618b32a",
+            "lastConfirmed": "2026-12-01T11:59:40Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "inference-api",
+            "state": "DEGRADED",
+            "version": "1.9.1",
+            "digest": "sha256:c0b85948d987e00e1c3f12af4529e99983c25917a85a7708eb4ef1df9e96e2d2",
+            "lastConfirmed": "2026-12-01T11:59:10Z",
+            "errors": {
+              "class": "DEPENDENCY",
+              "count": 3
+            }
+          },
+          {
+            "service": "memory-service",
+            "state": "UNKNOWN",
+            "version": null,
+            "digest": null,
+            "lastConfirmed": null,
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "sandbox-runner",
+            "state": "ABSENT",
+            "version": null,
+            "digest": null,
+            "lastConfirmed": "2026-12-01T11:58:00Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "tool-broker",
+            "state": "STARTING",
+            "version": "3.0.0-rc.1",
+            "digest": "sha256:4dbadf0c4955d3905d4bb855b0e84675911f0e1f9859ef2528d37ca16d5c47e8",
+            "lastConfirmed": "2026-12-01T11:59:55Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "retrieval-service",
+            "state": "FAILED",
+            "version": "0.8.4+build.7",
+            "digest": "sha256:495db69a03fdf26c1498151073db2b72e3baad54cd21847b47ae4a6eff3688ed",
+            "lastConfirmed": "2026-12-01T11:57:30Z",
+            "errors": {
+              "class": "INTERNAL",
+              "count": 0
+            }
+          }
+        ]
+      },
+      "expect": {
+        "refuse": "ERROR_COUNT",
+        "pointer": "/services/5/errors"
+      }
+    },
+    {
+      "id": "PH-N-12",
+      "polarity": "NEGATIVE",
+      "title": "A READY service whose version is a valid version followed by a newline",
+      "refs": [
+        "CONTRACT_305 3d N-12",
+        "SHAPE"
+      ],
+      "input": {
+        "schemaVersion": "harness.planeon.ai/platform-health/v1",
+        "organization": {
+          "id": "org-7f3a2c",
+          "name": "Example Organisation"
+        },
+        "projectedAt": "2026-12-01T12:00:00Z",
+        "services": [
+          {
+            "service": "control-web",
+            "state": "READY",
+            "version": "2.3.0\n",
+            "digest": "sha256:2a022636965cc82f28904a9c1c8791a89d62ca66b3a69e57b60d9658c618b32a",
+            "lastConfirmed": "2026-12-01T11:59:40Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "inference-api",
+            "state": "DEGRADED",
+            "version": "1.9.1",
+            "digest": "sha256:c0b85948d987e00e1c3f12af4529e99983c25917a85a7708eb4ef1df9e96e2d2",
+            "lastConfirmed": "2026-12-01T11:59:10Z",
+            "errors": {
+              "class": "DEPENDENCY",
+              "count": 3
+            }
+          },
+          {
+            "service": "memory-service",
+            "state": "UNKNOWN",
+            "version": null,
+            "digest": null,
+            "lastConfirmed": null,
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "sandbox-runner",
+            "state": "ABSENT",
+            "version": null,
+            "digest": null,
+            "lastConfirmed": "2026-12-01T11:58:00Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "tool-broker",
+            "state": "STARTING",
+            "version": "3.0.0-rc.1",
+            "digest": "sha256:4dbadf0c4955d3905d4bb855b0e84675911f0e1f9859ef2528d37ca16d5c47e8",
+            "lastConfirmed": "2026-12-01T11:59:55Z",
+            "errors": {
+              "class": "NONE",
+              "count": 0
+            }
+          },
+          {
+            "service": "retrieval-service",
+            "state": "FAILED",
+            "version": "0.8.4+build.7",
+            "digest": "sha256:495db69a03fdf26c1498151073db2b72e3baad54cd21847b47ae4a6eff3688ed",
+            "lastConfirmed": "2026-12-01T11:57:30Z",
+            "errors": {
+              "class": "INTERNAL",
+              "count": 1
+            }
+          }
+        ]
+      },
+      "expect": {
+        "refuse": "SHAPE",
+        "pointer": "/services/0/version"
+      }
+    }
+  ]
+}

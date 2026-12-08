@@ -1,0 +1,497 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "harness.planeon.ai/platform-health/v1",
+  "title": "PlatformHealthRead",
+  "$defs": {
+    "organization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[^\\u0000-\\u001f\\u007f]+$"
+        }
+      }
+    },
+    "serviceHealth": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "service",
+        "state",
+        "version",
+        "digest",
+        "lastConfirmed",
+        "errors"
+      ],
+      "properties": {
+        "service": {
+          "enum": [
+            "bundle-verifier",
+            "otel-collector",
+            "operator",
+            "policy-decision",
+            "sandbox-runner",
+            "fleet-sync-agent",
+            "guardrail-service",
+            "usage-ledger",
+            "governance-service",
+            "domain-service",
+            "registry-service",
+            "inference-api",
+            "connector-controller",
+            "memory-service",
+            "control-web",
+            "ingest-worker",
+            "retrieval-service",
+            "protocol-gateway",
+            "evidence-service",
+            "profile-compiler-worker",
+            "index-worker",
+            "orchestration-api",
+            "decision-service",
+            "assurance-worker",
+            "tool-broker",
+            "orchestration-worker",
+            "ai-gateway",
+            "experience-gateway"
+          ]
+        },
+        "state": {
+          "enum": [
+            "UNKNOWN",
+            "ABSENT",
+            "PENDING",
+            "STARTING",
+            "READY",
+            "DEGRADED",
+            "BLOCKED",
+            "STOPPING",
+            "FAILED"
+          ]
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 64,
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-(0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*)(\\.(0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*))*)?(\\+[0-9A-Za-z-]+(\\.[0-9A-Za-z-]+)*)?$"
+        },
+        "digest": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "lastConfirmed": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        },
+        "errors": {
+          "$ref": "#/$defs/errors"
+        }
+      }
+    },
+    "errors": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "class",
+        "count"
+      ],
+      "properties": {
+        "class": {
+          "enum": [
+            "NONE",
+            "DEPENDENCY",
+            "ARTIFACT",
+            "CONFIGURATION",
+            "RESOURCE",
+            "TIMEOUT",
+            "INTERNAL"
+          ]
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        }
+      }
+    },
+    "pin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "polarity",
+        "title",
+        "refs",
+        "input",
+        "expect"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "polarity": {
+          "enum": [
+            "POSITIVE",
+            "NEGATIVE"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "input": {
+          "type": "object"
+        },
+        "expect": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "accept"
+              ],
+              "properties": {
+                "accept": {
+                  "const": true
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "refuse",
+                "pointer"
+              ],
+              "properties": {
+                "refuse": {
+                  "enum": [
+                    "SHAPE",
+                    "UNKNOWN_SERVICE",
+                    "DUPLICATE_SERVICE",
+                    "RELEASE_PAIR",
+                    "CONFIRMATION_TIME",
+                    "ERROR_COUNT"
+                  ]
+                },
+                "pointer": {
+                  "type": "string",
+                  "pattern": "^(/[^/]*)*$"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "vectorsFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "cases"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "harness.planeon.ai/platform-health-vectors/v1"
+        },
+        "cases": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/case"
+          }
+        }
+      }
+    },
+    "record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "item",
+        "packet",
+        "status",
+        "schema",
+        "vectors",
+        "model",
+        "sources",
+        "catalogue",
+        "states",
+        "errorClasses",
+        "codes",
+        "rules",
+        "settlements",
+        "outOfScope"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "harness.planeon.ai/platform-health-record/v1"
+        },
+        "item": {
+          "const": "PLATFORM-HEALTH-READ-001"
+        },
+        "packet": {
+          "const": "MET-023"
+        },
+        "status": {
+          "const": "CONTRACT_CANDIDATE"
+        },
+        "schema": {
+          "$ref": "#/$defs/pin"
+        },
+        "vectors": {
+          "$ref": "#/$defs/pin"
+        },
+        "model": {
+          "$ref": "#/$defs/pin"
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/pin"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "name",
+                  "sha256Prefix"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sha256Prefix": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{8}$"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "catalogue": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "catalogVersion",
+            "services"
+          ],
+          "properties": {
+            "catalogVersion": {
+              "type": "string",
+              "minLength": 1
+            },
+            "services": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "states": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "errorClasses": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "class",
+              "text",
+              "catalogueRules"
+            ],
+            "properties": {
+              "class": {
+                "type": "string",
+                "minLength": 1
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              },
+              "catalogueRules": {
+                "type": "array",
+                "minItems": 0,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "rule",
+                    "reason"
+                  ],
+                  "properties": {
+                    "rule": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "reason": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "codes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "rules": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "code",
+              "clause"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "minLength": 1
+              },
+              "clause": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "settlements": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "text"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "outOfScope": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "organization",
+    "projectedAt",
+    "services"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "harness.planeon.ai/platform-health/v1"
+    },
+    "organization": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/organization"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "projectedAt": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "services": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 28,
+      "items": {
+        "$ref": "#/$defs/serviceHealth"
+      }
+    }
+  }
+}
