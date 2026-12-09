@@ -25,7 +25,7 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parents[1]
 AUTHORITY_PATH = "architecture/platform-health-read-authority.json"
-AUTHORITY_SHA256 = "7e3d133ec31b50a5547f6e2c01d7155e089cd9fbf92c49fbbf807cb8e61288de"
+AUTHORITY_SHA256 = "7e8d711ed159f6335feb96db3ea03ad2aa230c600f92225d78a73b084505cca0"
 VALIDATOR_PATH = "scripts/validate_met_023.py"
 BASE_COMMIT = "aef52653a2d94fa8c28f1a6694785d72e548958a"
 NEW_PACKET = "MET-023"
