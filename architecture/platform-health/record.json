@@ -1,0 +1,251 @@
+{
+  "schemaVersion": "harness.planeon.ai/platform-health-record/v1",
+  "item": "PLATFORM-HEALTH-READ-001",
+  "packet": "MET-023",
+  "status": "CONTRACT_CANDIDATE",
+  "schema": {
+    "path": "architecture/platform-health/schema.json",
+    "sha256": "30b2f62216263c4594148af5cff3d6e00af0e4a630d5b6acf6cea0c0dbe73e9e"
+  },
+  "vectors": {
+    "path": "architecture/platform-health/vectors.json",
+    "sha256": "763372afa721e485bcc7974e7f9fba3489caad615612404c267494a0fab02ffb"
+  },
+  "model": {
+    "path": "scripts/platform_health.py",
+    "sha256": "2f25a918641c39ed9dd96dbae908e32d0a6af9cd78f2be471790f00aca4be794"
+  },
+  "sources": [
+    {
+      "path": "architecture/services.yaml",
+      "sha256": "857376b5e2b10a2a2542124a7d36b770eca531d15e463d68415416b887dd90a6"
+    },
+    {
+      "path": "docs/TENANT_HARNESS_OVERVIEW.md",
+      "sha256": "3855671e04267e774c515b35e8ddc07c3b8a252198f9843da82d2d1aa7996a6d"
+    },
+    {
+      "name": "SCOPE-305 r0, the scope and design note of slot 305",
+      "sha256Prefix": "62e070e3"
+    },
+    {
+      "name": "The owner's answer on the scope's questions S1 to S3",
+      "sha256Prefix": "4649b578"
+    },
+    {
+      "name": "The owner's route for the item: the candidate in this repository",
+      "sha256Prefix": "ba9623ef"
+    }
+  ],
+  "catalogue": {
+    "catalogVersion": "1.1.0",
+    "services": [
+      "bundle-verifier",
+      "otel-collector",
+      "operator",
+      "policy-decision",
+      "sandbox-runner",
+      "fleet-sync-agent",
+      "guardrail-service",
+      "usage-ledger",
+      "governance-service",
+      "domain-service",
+      "registry-service",
+      "inference-api",
+      "connector-controller",
+      "memory-service",
+      "control-web",
+      "ingest-worker",
+      "retrieval-service",
+      "protocol-gateway",
+      "evidence-service",
+      "profile-compiler-worker",
+      "index-worker",
+      "orchestration-api",
+      "decision-service",
+      "assurance-worker",
+      "tool-broker",
+      "orchestration-worker",
+      "ai-gateway",
+      "experience-gateway"
+    ]
+  },
+  "states": [
+    "UNKNOWN",
+    "ABSENT",
+    "PENDING",
+    "STARTING",
+    "READY",
+    "DEGRADED",
+    "BLOCKED",
+    "STOPPING",
+    "FAILED"
+  ],
+  "errorClasses": [
+    {
+      "class": "NONE",
+      "text": "No error since the previous confirmation; the count is 0. The catalogue's restored and recovered reasons and DependencyNotSelected (an unselected optional edge) are not errors.",
+      "catalogueRules": [
+        {
+          "rule": "optional-or-unselected",
+          "reason": "DependencyNotSelected"
+        },
+        {
+          "rule": "required-artifact-restored",
+          "reason": "DependencyArtifactRestored"
+        },
+        {
+          "rule": "required-control-restored",
+          "reason": "DependencyControlRestored"
+        },
+        {
+          "rule": "required-runtime-dependency-restored",
+          "reason": "DependencyRuntimeRestored"
+        },
+        {
+          "rule": "optional-dependency-recovered",
+          "reason": "OptionalDependencyRecovered"
+        },
+        {
+          "rule": "optional-disable-immediately-restored",
+          "reason": "OptionalCapabilityRestored"
+        }
+      ]
+    },
+    {
+      "class": "DEPENDENCY",
+      "text": "A dependency edge failed under the catalogue's propagation rules: a required control, sync or async dependency not ready or lost, a fail-open or optional dependency lost or its budget exhausted, an ephemeral dependency's execution failed, a dependency's release revoked.",
+      "catalogueRules": [
+        {
+          "rule": "required-control-not-ready-before-start",
+          "reason": "DependencyControlNotReady"
+        },
+        {
+          "rule": "required-control-lost-after-ready",
+          "reason": "DependencyControlLost"
+        },
+        {
+          "rule": "required-sync-lost",
+          "reason": "DependencySyncLost"
+        },
+        {
+          "rule": "required-async-lost",
+          "reason": "DependencyAsyncLost"
+        },
+        {
+          "rule": "fail-open-lost",
+          "reason": "DependencyDegraded"
+        },
+        {
+          "rule": "fail-open-budget-exhausted",
+          "reason": "DependencyBudgetExhausted"
+        },
+        {
+          "rule": "optional-disable-immediately-lost",
+          "reason": "DependencyCapabilityDisabled"
+        },
+        {
+          "rule": "dependency-release-revoked",
+          "reason": "DependencyReleaseRevoked"
+        },
+        {
+          "rule": "ephemeral-dependency-failed",
+          "reason": "DependencyExecutionFailed"
+        }
+      ]
+    },
+    {
+      "class": "ARTIFACT",
+      "text": "A required artifact unverified or invalidated.",
+      "catalogueRules": [
+        {
+          "rule": "required-artifact-unverified",
+          "reason": "DependencyArtifactUnverified"
+        },
+        {
+          "rule": "required-artifact-invalidated-after-ready",
+          "reason": "DependencyArtifactInvalidated"
+        }
+      ]
+    },
+    {
+      "class": "CONFIGURATION",
+      "text": "The service's own configuration or profile refused or missing.",
+      "catalogueRules": []
+    },
+    {
+      "class": "RESOURCE",
+      "text": "A resource limit of the service reached: memory, storage, a quota.",
+      "catalogueRules": []
+    },
+    {
+      "class": "TIMEOUT",
+      "text": "A deadline of the service's own work exceeded.",
+      "catalogueRules": []
+    },
+    {
+      "class": "INTERNAL",
+      "text": "Any other error of the service itself.",
+      "catalogueRules": []
+    }
+  ],
+  "codes": [
+    "SHAPE",
+    "UNKNOWN_SERVICE",
+    "DUPLICATE_SERVICE",
+    "RELEASE_PAIR",
+    "CONFIRMATION_TIME",
+    "ERROR_COUNT"
+  ],
+  "rules": [
+    {
+      "code": "SHAPE",
+      "clause": "The read fits the schema: every object closed with every field present, each value of its type, pattern, bound or enum; the result names the JSON pointer of the first refusal in document order."
+    },
+    {
+      "code": "UNKNOWN_SERVICE",
+      "clause": "Every service id is one of the catalogue's 28 ids."
+    },
+    {
+      "code": "DUPLICATE_SERVICE",
+      "clause": "No service appears twice in one read."
+    },
+    {
+      "code": "RELEASE_PAIR",
+      "clause": "version and digest are both set or both null, and null only when the state is UNKNOWN or ABSENT."
+    },
+    {
+      "code": "CONFIRMATION_TIME",
+      "clause": "lastConfirmed is null only when the state is UNKNOWN, and never after projectedAt."
+    },
+    {
+      "code": "ERROR_COUNT",
+      "clause": "The error class is NONE if and only if its count is 0."
+    }
+  ],
+  "settlements": [
+    {
+      "id": "RULING-665ebf52-1",
+      "text": "This head is the candidate in this repository and writes no R01 file (route ba9623ef)."
+    },
+    {
+      "id": "RULING-665ebf52-2",
+      "text": "The item's deliverable 1, the read's schema in the control plane's OpenAPI document in R01 at a pinned digest, is the graduation's; this head delivers deliverables 2 and 3."
+    },
+    {
+      "id": "Q-305-S2",
+      "text": "One error pair per service: the class with the most errors since the previous confirmation and its count, a tie to the earlier class, NONE with 0 when there was none."
+    },
+    {
+      "id": "Q-305-S3",
+      "text": "One organisation field: null in the platform-wide read, else the caller's own organisation by id and name, set by the server, never by the caller."
+    }
+  ],
+  "outOfScope": [
+    "The mock of the read.",
+    "control-web's real read.",
+    "R01's document: the read's schema in the control plane's OpenAPI document.",
+    "The graduation of the candidate.",
+    "ADR-AMEND-0001-0002, the service catalogue's amendment."
+  ]
+}
