@@ -1,0 +1,904 @@
+{
+  "schemaVersion": "harness.planeon.ai/disclosure-data-vectors/v1",
+  "cases": [
+    {
+      "id": "DD-V-1",
+      "check": "SESSION",
+      "polarity": "POSITIVE",
+      "title": "A session whose notice moved once, delivered at t0 with ai-notice/1, then a SYSTEM, an AGENT and a PERSON line after t0",
+      "refs": [
+        "SCOPE-306 2d V1",
+        "SCOPE-306 2a",
+        "SCOPE-306 2b"
+      ],
+      "input": {
+        "notices": [
+          {
+            "state": "NOT_DELIVERED",
+            "deliveredAt": null,
+            "wordingVersion": null
+          },
+          {
+            "state": "DELIVERED",
+            "deliveredAt": "2026-12-11T09:00:00Z",
+            "wordingVersion": {
+              "id": "ai-notice/1",
+              "digest": "sha256:daa3d1623f915045bb06fb342e4a51a006e78d254d6a71b3e0269c82b9d6dbad"
+            }
+          }
+        ],
+        "lines": [
+          {
+            "seq": 1,
+            "at": "2026-12-11T09:00:01Z",
+            "lineOrigin": "SYSTEM"
+          },
+          {
+            "seq": 2,
+            "at": "2026-12-11T09:00:02Z",
+            "lineOrigin": "AGENT"
+          },
+          {
+            "seq": 3,
+            "at": "2026-12-11T09:00:03Z",
+            "lineOrigin": "PERSON"
+          }
+        ]
+      },
+      "expect": {
+        "accept": true,
+        "flags": []
+      }
+    },
+    {
+      "id": "DD-V-2",
+      "check": "SESSION",
+      "polarity": "POSITIVE",
+      "title": "A session not delivered with SYSTEM and PERSON lines only (no flag)",
+      "refs": [
+        "SCOPE-306 2d V2",
+        "SCOPE-306 2b"
+      ],
+      "input": {
+        "notices": [
+          {
+            "state": "NOT_DELIVERED",
+            "deliveredAt": null,
+            "wordingVersion": null
+          }
+        ],
+        "lines": [
+          {
+            "seq": 1,
+            "at": "2026-12-11T09:00:01Z",
+            "lineOrigin": "SYSTEM"
+          },
+          {
+            "seq": 2,
+            "at": "2026-12-11T09:00:02Z",
+            "lineOrigin": "PERSON"
+          }
+        ]
+      },
+      "expect": {
+        "accept": true,
+        "flags": []
+      }
+    },
+    {
+      "id": "DD-V-3",
+      "check": "SESSION",
+      "polarity": "POSITIVE",
+      "title": "V-1 with its AGENT line at exactly t0: the same instant is not flagged",
+      "refs": [
+        "SCOPE-306 2d V3",
+        "AGENT_BEFORE_NOTICE"
+      ],
+      "input": {
+        "notices": [
+          {
+            "state": "NOT_DELIVERED",
+            "deliveredAt": null,
+            "wordingVersion": null
+          },
+          {
+            "state": "DELIVERED",
+            "deliveredAt": "2026-12-11T09:00:00Z",
+            "wordingVersion": {
+              "id": "ai-notice/1",
+              "digest": "sha256:daa3d1623f915045bb06fb342e4a51a006e78d254d6a71b3e0269c82b9d6dbad"
+            }
+          }
+        ],
+        "lines": [
+          {
+            "seq": 1,
+            "at": "2026-12-11T09:00:01Z",
+            "lineOrigin": "SYSTEM"
+          },
+          {
+            "seq": 2,
+            "at": "2026-12-11T09:00:00Z",
+            "lineOrigin": "AGENT"
+          },
+          {
+            "seq": 3,
+            "at": "2026-12-11T09:00:03Z",
+            "lineOrigin": "PERSON"
+          }
+        ]
+      },
+      "expect": {
+        "accept": true,
+        "flags": []
+      }
+    },
+    {
+      "id": "DD-V-4",
+      "check": "CLIENT_BODY",
+      "polarity": "POSITIVE",
+      "title": "A client task body with neither lineOrigin nor notice",
+      "refs": [
+        "SCOPE-306 2d V4",
+        "SCOPE-306 2a"
+      ],
+      "input": {
+        "inputRef": "in-0001"
+      },
+      "expect": {
+        "accept": true,
+        "flags": []
+      }
+    },
+    {
+      "id": "DD-N-1",
+      "check": "CLIENT_BODY",
+      "polarity": "NEGATIVE",
+      "title": "A client task-input body setting lineOrigin AGENT",
+      "refs": [
+        "SCOPE-306 2d N1",
+        "ORIGIN_CLIENT_SET"
+      ],
+      "input": {
+        "inputRef": "in-0001",
+        "lineOrigin": "AGENT"
+      },
+      "expect": {
+        "refuse": "ORIGIN_CLIENT_SET",
+        "pointer": "/lineOrigin"
+      }
+    },
+    {
+      "id": "DD-N-2",
+      "check": "SESSION",
+      "polarity": "NEGATIVE",
+      "title": "V-1 with its AGENT line's lineOrigin removed",
+      "refs": [
+        "SCOPE-306 2d N2",
+        "ORIGIN_MISSING"
+      ],
+      "input": {
+        "notices": [
+          {
+            "state": "NOT_DELIVERED",
+            "deliveredAt": null,
+            "wordingVersion": null
+          },
+          {
+            "state": "DELIVERED",
+            "deliveredAt": "2026-12-11T09:00:00Z",
+            "wordingVersion": {
+              "id": "ai-notice/1",
+              "digest": "sha256:daa3d1623f915045bb06fb342e4a51a006e78d254d6a71b3e0269c82b9d6dbad"
+            }
+          }
+        ],
+        "lines": [
+          {
+            "seq": 1,
+            "at": "2026-12-11T09:00:01Z",
+            "lineOrigin": "SYSTEM"
+          },
+          {
+            "seq": 2,
+            "at": "2026-12-11T09:00:02Z"
+          },
+          {
+            "seq": 3,
+            "at": "2026-12-11T09:00:03Z",
+            "lineOrigin": "PERSON"
+          }
+        ]
+      },
+      "expect": {
+        "refuse": "ORIGIN_MISSING",
+        "pointer": "/lines/1"
+      }
+    },
+    {
+      "id": "DD-N-3a",
+      "check": "SESSION",
+      "polarity": "FLAGGED",
+      "title": "V-1 with its AGENT line at t0 - 1 s: before the delivered notice",
+      "refs": [
+        "SCOPE-306 2d N3",
+        "AGENT_BEFORE_NOTICE"
+      ],
+      "input": {
+        "notices": [
+          {
+            "state": "NOT_DELIVERED",
+            "deliveredAt": null,
+            "wordingVersion": null
+          },
+          {
+            "state": "DELIVERED",
+            "deliveredAt": "2026-12-11T09:00:00Z",
+            "wordingVersion": {
+              "id": "ai-notice/1",
+              "digest": "sha256:daa3d1623f915045bb06fb342e4a51a006e78d254d6a71b3e0269c82b9d6dbad"
+            }
+          }
+        ],
+        "lines": [
+          {
+            "seq": 1,
+            "at": "2026-12-11T09:00:01Z",
+            "lineOrigin": "SYSTEM"
+          },
+          {
+            "seq": 2,
+            "at": "2026-12-11T08:59:59Z",
+            "lineOrigin": "AGENT"
+          },
+          {
+            "seq": 3,
+            "at": "2026-12-11T09:00:03Z",
+            "lineOrigin": "PERSON"
+          }
+        ]
+      },
+      "expect": {
+        "accept": true,
+        "flags": [
+          {
+            "flag": "AGENT_BEFORE_NOTICE",
+            "pointer": "/lines/1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "DD-N-3b",
+      "check": "SESSION",
+      "polarity": "FLAGGED",
+      "title": "V-2 with one AGENT line while the notice is not delivered",
+      "refs": [
+        "SCOPE-306 2d N3",
+        "AGENT_BEFORE_NOTICE"
+      ],
+      "input": {
+        "notices": [
+          {
+            "state": "NOT_DELIVERED",
+            "deliveredAt": null,
+            "wordingVersion": null
+          }
+        ],
+        "lines": [
+          {
+            "seq": 1,
+            "at": "2026-12-11T09:00:01Z",
+            "lineOrigin": "SYSTEM"
+          },
+          {
+            "seq": 2,
+            "at": "2026-12-11T09:00:02Z",
+            "lineOrigin": "PERSON"
+          },
+          {
+            "seq": 3,
+            "at": "2026-12-11T09:00:03Z",
+            "lineOrigin": "AGENT"
+          }
+        ]
+      },
+      "expect": {
+        "accept": true,
+        "flags": [
+          {
+            "flag": "AGENT_BEFORE_NOTICE",
+            "pointer": "/lines/2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "DD-N-4",
+      "check": "SESSION",
+      "polarity": "NEGATIVE",
+      "title": "A line whose lineOrigin is MODEL, outside the enum",
+      "refs": [
+        "SCOPE-306 2d N4",
+        "SHAPE"
+      ],
+      "input": {
+        "notices": [
+          {
+            "state": "NOT_DELIVERED",
+            "deliveredAt": null,
+            "wordingVersion": null
+          },
+          {
+            "state": "DELIVERED",
+            "deliveredAt": "2026-12-11T09:00:00Z",
+            "wordingVersion": {
+              "id": "ai-notice/1",
+              "digest": "sha256:daa3d1623f915045bb06fb342e4a51a006e78d254d6a71b3e0269c82b9d6dbad"
+            }
+          }
+        ],
+        "lines": [
+          {
+            "seq": 1,
+            "at": "2026-12-11T09:00:01Z",
+            "lineOrigin": "SYSTEM"
+          },
+          {
+            "seq": 2,
+            "at": "2026-12-11T09:00:02Z",
+            "lineOrigin": "MODEL"
+          },
+          {
+            "seq": 3,
+            "at": "2026-12-11T09:00:03Z",
+            "lineOrigin": "PERSON"
+          }
+        ]
+      },
+      "expect": {
+        "refuse": "SHAPE",
+        "pointer": "/lines/1/lineOrigin"
+      }
+    },
+    {
+      "id": "DD-N-5a",
+      "check": "SESSION",
+      "polarity": "NEGATIVE",
+      "title": "DELIVERED with deliveredAt null",
+      "refs": [
+        "SCOPE-306 2d N5",
+        "NOTICE_PAIR"
+      ],
+      "input": {
+        "notices": [
+          {
+            "state": "NOT_DELIVERED",
+            "deliveredAt": null,
+            "wordingVersion": null
+          },
+          {
+            "state": "DELIVERED",
+            "deliveredAt": null,
+            "wordingVersion": {
+              "id": "ai-notice/1",
+              "digest": "sha256:daa3d1623f915045bb06fb342e4a51a006e78d254d6a71b3e0269c82b9d6dbad"
+            }
+          }
+        ],
+        "lines": [
+          {
+            "seq": 1,
+            "at": "2026-12-11T09:00:01Z",
+            "lineOrigin": "SYSTEM"
+          },
+          {
+            "seq": 2,
+            "at": "2026-12-11T09:00:02Z",
+            "lineOrigin": "AGENT"
+          },
+          {
+            "seq": 3,
+            "at": "2026-12-11T09:00:03Z",
+            "lineOrigin": "PERSON"
+          }
+        ]
+      },
+      "expect": {
+        "refuse": "NOTICE_PAIR",
+        "pointer": "/notices/1/deliveredAt"
+      }
+    },
+    {
+      "id": "DD-N-5b",
+      "check": "SESSION",
+      "polarity": "NEGATIVE",
+      "title": "DELIVERED with wordingVersion null",
+      "refs": [
+        "SCOPE-306 2b NOTICE_PAIR",
+        "NOTICE_PAIR"
+      ],
+      "input": {
+        "notices": [
+          {
+            "state": "NOT_DELIVERED",
+            "deliveredAt": null,
+            "wordingVersion": null
+          },
+          {
+            "state": "DELIVERED",
+            "deliveredAt": "2026-12-11T09:00:00Z",
+            "wordingVersion": null
+          }
+        ],
+        "lines": [
+          {
+            "seq": 1,
+            "at": "2026-12-11T09:00:01Z",
+            "lineOrigin": "SYSTEM"
+          },
+          {
+            "seq": 2,
+            "at": "2026-12-11T09:00:02Z",
+            "lineOrigin": "AGENT"
+          },
+          {
+            "seq": 3,
+            "at": "2026-12-11T09:00:03Z",
+            "lineOrigin": "PERSON"
+          }
+        ]
+      },
+      "expect": {
+        "refuse": "NOTICE_PAIR",
+        "pointer": "/notices/1/wordingVersion"
+      }
+    },
+    {
+      "id": "DD-N-5c",
+      "check": "SESSION",
+      "polarity": "NEGATIVE",
+      "title": "NOT_DELIVERED with a wordingVersion",
+      "refs": [
+        "SCOPE-306 2d N5",
+        "NOTICE_PAIR"
+      ],
+      "input": {
+        "notices": [
+          {
+            "state": "NOT_DELIVERED",
+            "deliveredAt": null,
+            "wordingVersion": {
+              "id": "ai-notice/1",
+              "digest": "sha256:daa3d1623f915045bb06fb342e4a51a006e78d254d6a71b3e0269c82b9d6dbad"
+            }
+          }
+        ],
+        "lines": [
+          {
+            "seq": 1,
+            "at": "2026-12-11T09:00:01Z",
+            "lineOrigin": "SYSTEM"
+          },
+          {
+            "seq": 2,
+            "at": "2026-12-11T09:00:02Z",
+            "lineOrigin": "PERSON"
+          }
+        ]
+      },
+      "expect": {
+        "refuse": "NOTICE_PAIR",
+        "pointer": "/notices/0/wordingVersion"
+      }
+    },
+    {
+      "id": "DD-N-5d",
+      "check": "SESSION",
+      "polarity": "NEGATIVE",
+      "title": "NOT_DELIVERED with a deliveredAt",
+      "refs": [
+        "SCOPE-306 2b NOTICE_PAIR",
+        "NOTICE_PAIR"
+      ],
+      "input": {
+        "notices": [
+          {
+            "state": "NOT_DELIVERED",
+            "deliveredAt": "2026-12-11T09:00:00Z",
+            "wordingVersion": null
+          }
+        ],
+        "lines": [
+          {
+            "seq": 1,
+            "at": "2026-12-11T09:00:01Z",
+            "lineOrigin": "SYSTEM"
+          },
+          {
+            "seq": 2,
+            "at": "2026-12-11T09:00:02Z",
+            "lineOrigin": "PERSON"
+          }
+        ]
+      },
+      "expect": {
+        "refuse": "NOTICE_PAIR",
+        "pointer": "/notices/0/deliveredAt"
+      }
+    },
+    {
+      "id": "DD-N-6a",
+      "check": "SESSION",
+      "polarity": "NEGATIVE",
+      "title": "V-2 with a DELIVERED record before its NOT_DELIVERED one: a move back",
+      "refs": [
+        "SCOPE-306 2d N6",
+        "NOTICE_MOVE"
+      ],
+      "input": {
+        "notices": [
+          {
+            "state": "DELIVERED",
+            "deliveredAt": "2026-12-11T09:00:00Z",
+            "wordingVersion": {
+              "id": "ai-notice/1",
+              "digest": "sha256:daa3d1623f915045bb06fb342e4a51a006e78d254d6a71b3e0269c82b9d6dbad"
+            }
+          },
+          {
+            "state": "NOT_DELIVERED",
+            "deliveredAt": null,
+            "wordingVersion": null
+          }
+        ],
+        "lines": [
+          {
+            "seq": 1,
+            "at": "2026-12-11T09:00:01Z",
+            "lineOrigin": "SYSTEM"
+          },
+          {
+            "seq": 2,
+            "at": "2026-12-11T09:00:02Z",
+            "lineOrigin": "PERSON"
+          }
+        ]
+      },
+      "expect": {
+        "refuse": "NOTICE_MOVE",
+        "pointer": "/notices/1"
+      }
+    },
+    {
+      "id": "DD-N-6b",
+      "check": "SESSION",
+      "polarity": "NEGATIVE",
+      "title": "V-1 with a second DELIVERED record with a new wording",
+      "refs": [
+        "SCOPE-306 2d N6",
+        "NOTICE_MOVE"
+      ],
+      "input": {
+        "notices": [
+          {
+            "state": "NOT_DELIVERED",
+            "deliveredAt": null,
+            "wordingVersion": null
+          },
+          {
+            "state": "DELIVERED",
+            "deliveredAt": "2026-12-11T09:00:00Z",
+            "wordingVersion": {
+              "id": "ai-notice/1",
+              "digest": "sha256:daa3d1623f915045bb06fb342e4a51a006e78d254d6a71b3e0269c82b9d6dbad"
+            }
+          },
+          {
+            "state": "DELIVERED",
+            "deliveredAt": "2026-12-11T09:00:00Z",
+            "wordingVersion": {
+              "id": "ai-notice/2",
+              "digest": "sha256:e1821e5386f13f1751368ba6ec55c80d52b68d684ab3484fe45ec58256077135"
+            }
+          }
+        ],
+        "lines": [
+          {
+            "seq": 1,
+            "at": "2026-12-11T09:00:01Z",
+            "lineOrigin": "SYSTEM"
+          },
+          {
+            "seq": 2,
+            "at": "2026-12-11T09:00:02Z",
+            "lineOrigin": "AGENT"
+          },
+          {
+            "seq": 3,
+            "at": "2026-12-11T09:00:03Z",
+            "lineOrigin": "PERSON"
+          }
+        ]
+      },
+      "expect": {
+        "refuse": "NOTICE_MOVE",
+        "pointer": "/notices/2"
+      }
+    },
+    {
+      "id": "DD-N-6c",
+      "check": "SESSION",
+      "polarity": "NEGATIVE",
+      "title": "V-1 with a second DELIVERED record with another time",
+      "refs": [
+        "SCOPE-306 2b NOTICE_MOVE",
+        "NOTICE_MOVE"
+      ],
+      "input": {
+        "notices": [
+          {
+            "state": "NOT_DELIVERED",
+            "deliveredAt": null,
+            "wordingVersion": null
+          },
+          {
+            "state": "DELIVERED",
+            "deliveredAt": "2026-12-11T09:00:00Z",
+            "wordingVersion": {
+              "id": "ai-notice/1",
+              "digest": "sha256:daa3d1623f915045bb06fb342e4a51a006e78d254d6a71b3e0269c82b9d6dbad"
+            }
+          },
+          {
+            "state": "DELIVERED",
+            "deliveredAt": "2026-12-11T09:00:01Z",
+            "wordingVersion": {
+              "id": "ai-notice/1",
+              "digest": "sha256:daa3d1623f915045bb06fb342e4a51a006e78d254d6a71b3e0269c82b9d6dbad"
+            }
+          }
+        ],
+        "lines": [
+          {
+            "seq": 1,
+            "at": "2026-12-11T09:00:01Z",
+            "lineOrigin": "SYSTEM"
+          },
+          {
+            "seq": 2,
+            "at": "2026-12-11T09:00:02Z",
+            "lineOrigin": "AGENT"
+          },
+          {
+            "seq": 3,
+            "at": "2026-12-11T09:00:03Z",
+            "lineOrigin": "PERSON"
+          }
+        ]
+      },
+      "expect": {
+        "refuse": "NOTICE_MOVE",
+        "pointer": "/notices/2"
+      }
+    },
+    {
+      "id": "DD-N-7",
+      "check": "CLIENT_BODY",
+      "polarity": "NEGATIVE",
+      "title": "A client body carrying notice",
+      "refs": [
+        "SCOPE-306 2d N7",
+        "NOTICE_CLIENT_SET"
+      ],
+      "input": {
+        "inputRef": "in-0001",
+        "notice": {
+          "state": "DELIVERED",
+          "deliveredAt": "2026-12-11T09:00:00Z",
+          "wordingVersion": {
+            "id": "ai-notice/1",
+            "digest": "sha256:daa3d1623f915045bb06fb342e4a51a006e78d254d6a71b3e0269c82b9d6dbad"
+          }
+        }
+      },
+      "expect": {
+        "refuse": "NOTICE_CLIENT_SET",
+        "pointer": "/notice"
+      }
+    },
+    {
+      "id": "DD-N-8a",
+      "check": "SESSION",
+      "polarity": "NEGATIVE",
+      "title": "wordingVersion.digest not in sha256 form",
+      "refs": [
+        "SCOPE-306 2d N8",
+        "SHAPE"
+      ],
+      "input": {
+        "notices": [
+          {
+            "state": "NOT_DELIVERED",
+            "deliveredAt": null,
+            "wordingVersion": null
+          },
+          {
+            "state": "DELIVERED",
+            "deliveredAt": "2026-12-11T09:00:00Z",
+            "wordingVersion": {
+              "id": "ai-notice/1",
+              "digest": "md5:9c2e0fd3f491a0c7b88ea7aaa1efe456"
+            }
+          }
+        ],
+        "lines": [
+          {
+            "seq": 1,
+            "at": "2026-12-11T09:00:01Z",
+            "lineOrigin": "SYSTEM"
+          },
+          {
+            "seq": 2,
+            "at": "2026-12-11T09:00:02Z",
+            "lineOrigin": "AGENT"
+          },
+          {
+            "seq": 3,
+            "at": "2026-12-11T09:00:03Z",
+            "lineOrigin": "PERSON"
+          }
+        ]
+      },
+      "expect": {
+        "refuse": "SHAPE",
+        "pointer": "/notices/1/wordingVersion/digest"
+      }
+    },
+    {
+      "id": "DD-N-8b",
+      "check": "SESSION",
+      "polarity": "NEGATIVE",
+      "title": "wordingVersion.id holding a sentence",
+      "refs": [
+        "SCOPE-306 2d N8",
+        "SHAPE"
+      ],
+      "input": {
+        "notices": [
+          {
+            "state": "NOT_DELIVERED",
+            "deliveredAt": null,
+            "wordingVersion": null
+          },
+          {
+            "state": "DELIVERED",
+            "deliveredAt": "2026-12-11T09:00:00Z",
+            "wordingVersion": {
+              "id": "The notice we showed at the start of the chat",
+              "digest": "sha256:daa3d1623f915045bb06fb342e4a51a006e78d254d6a71b3e0269c82b9d6dbad"
+            }
+          }
+        ],
+        "lines": [
+          {
+            "seq": 1,
+            "at": "2026-12-11T09:00:01Z",
+            "lineOrigin": "SYSTEM"
+          },
+          {
+            "seq": 2,
+            "at": "2026-12-11T09:00:02Z",
+            "lineOrigin": "AGENT"
+          },
+          {
+            "seq": 3,
+            "at": "2026-12-11T09:00:03Z",
+            "lineOrigin": "PERSON"
+          }
+        ]
+      },
+      "expect": {
+        "refuse": "SHAPE",
+        "pointer": "/notices/1/wordingVersion/id"
+      }
+    },
+    {
+      "id": "DD-N-9",
+      "check": "SESSION",
+      "polarity": "NEGATIVE",
+      "title": "An extra field on the notice holding a wording text",
+      "refs": [
+        "SCOPE-306 2d N9",
+        "SHAPE"
+      ],
+      "input": {
+        "notices": [
+          {
+            "state": "NOT_DELIVERED",
+            "deliveredAt": null,
+            "wordingVersion": null
+          },
+          {
+            "state": "DELIVERED",
+            "deliveredAt": "2026-12-11T09:00:00Z",
+            "wordingVersion": {
+              "id": "ai-notice/1",
+              "digest": "sha256:daa3d1623f915045bb06fb342e4a51a006e78d254d6a71b3e0269c82b9d6dbad"
+            },
+            "text": "You are chatting with an AI system, not a person."
+          }
+        ],
+        "lines": [
+          {
+            "seq": 1,
+            "at": "2026-12-11T09:00:01Z",
+            "lineOrigin": "SYSTEM"
+          },
+          {
+            "seq": 2,
+            "at": "2026-12-11T09:00:02Z",
+            "lineOrigin": "AGENT"
+          },
+          {
+            "seq": 3,
+            "at": "2026-12-11T09:00:03Z",
+            "lineOrigin": "PERSON"
+          }
+        ]
+      },
+      "expect": {
+        "refuse": "SHAPE",
+        "pointer": "/notices/1/text"
+      }
+    },
+    {
+      "id": "DD-N-10",
+      "check": "SESSION",
+      "polarity": "NEGATIVE",
+      "title": "wordingVersion.id a valid id followed by a newline",
+      "refs": [
+        "CONTRACT_306 3d N-10",
+        "SHAPE"
+      ],
+      "input": {
+        "notices": [
+          {
+            "state": "NOT_DELIVERED",
+            "deliveredAt": null,
+            "wordingVersion": null
+          },
+          {
+            "state": "DELIVERED",
+            "deliveredAt": "2026-12-11T09:00:00Z",
+            "wordingVersion": {
+              "id": "ai-notice/1\n",
+              "digest": "sha256:daa3d1623f915045bb06fb342e4a51a006e78d254d6a71b3e0269c82b9d6dbad"
+            }
+          }
+        ],
+        "lines": [
+          {
+            "seq": 1,
+            "at": "2026-12-11T09:00:01Z",
+            "lineOrigin": "SYSTEM"
+          },
+          {
+            "seq": 2,
+            "at": "2026-12-11T09:00:02Z",
+            "lineOrigin": "AGENT"
+          },
+          {
+            "seq": 3,
+            "at": "2026-12-11T09:00:03Z",
+            "lineOrigin": "PERSON"
+          }
+        ]
+      },
+      "expect": {
+        "refuse": "SHAPE",
+        "pointer": "/notices/1/wordingVersion/id"
+      }
+    }
+  ]
+}
