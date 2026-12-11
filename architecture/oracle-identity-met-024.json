@@ -1,0 +1,56 @@
+{
+ "schemaVersion": "planeon.oracle-identity/v1",
+ "file": {
+  "path": "tests/test_met_024_oracle.py",
+  "sha256": "3eb8427826ca490ce144d5a6b2c0a6fc4b9c91e64bd7e1508d87933ef294963f"
+ },
+ "oracle": {
+  "agentId": "a04aaee2a1784cac3",
+  "model": "claude-opus-5-5"
+ },
+ "operator": {
+  "role": "LANE_SESSION",
+  "agentId": "46da241c-ed75-460a-bdea-0330d7e804ce",
+  "lane": "r00"
+ },
+ "author": {
+  "agentIds": [
+   "46da241c-ed75-460a-bdea-0330d7e804ce"
+  ]
+ },
+ "briefSha256": "1818c25c72dd9be30c57cfe9304e593f94f318af2ed88bcc8957816b60cf0760",
+ "candidateCommit": "016dfadeda1fa875a63a16ce01a09871adb2ff07",
+ "launched": "2026-12-11T14:47:47+08:00",
+ "finished": "2026-12-11T14:54:32+08:00",
+ "ruling": {
+  "decision": "KEEP",
+  "by": "LANE_MONITOR",
+  "ref": "ORC-R00-306-H3-VERIFIED-KEEP-GO",
+  "date": "2026-12-11"
+ },
+ "disclosures": [
+  "bound inputs: exactly the D5a file 3eb8427826ca490ce144d5a6b2c0a6fc4b9c91e64bd7e1508d87933ef294963f; this record binds no other digest: not the authority, the head, the YAML or the hunk-class record, which change when it is added",
+  "D5a (CONTRACT_306 r2 c3): this file's author is one fresh non-author agent (C26 category 1), launched once with the filled launch 83b50411 (ORC-R00-306-D5A-GO); no resume; the file accepted as authored (ORC-R00-306-D5A-RULED-C3-GO)",
+  "the kit: brief 1818c25c; CN three files: CONTRACT_306.md (5ed86274), MET-024.masked.yaml (89c5c62d), SCOPE-306.r0.md (3f2ce0d1); line anchors read from the head at the candidate commit (named by the commit, not by its digest, since that digest is the tree's head until the authority line is re-pinned)",
+  "the author is a fresh agent that authored nothing in c1 or c2 and ran the kit's in-memory syntax check 25edeaaf and C18's static live-read scan 1e33cdec on its own file (each once, with one hash of its file, all through the kit's wrapper: author disclosure 3), no test run and no py_compile; its file 3eb84278; its report: 45 tests, 97 parametrized cases, 0 asserts without a cite (the author's own count); its scan: test_met_024_oracle.py: live 0, names 1, era 6, other 0, git 0: PASS | LIVE-READ SCAN PASS: 1 file(s), 0 with live reads",
+  "author disclosure 1: the author's context carried an auto-injected memory index (the memory listing's contents) and account context; it used none of it and opened no memory file",
+  "author disclosure 2: it read the brief (l.1-360) and the three CN files only (CONTRACT_306.md l.1-733, SCOPE-306.r0.md l.1-208, MET-024.masked.yaml l.1-16), with one listing of CN by ls -1",
+  "author disclosure 3: runs on its file: one syntax check, one scan and one hash, all through the kit's wrapper; no py_compile, no pytest, no helper in the work area's aux folder, no git, no network",
+  "author disclosure 4: slips: none",
+  "author disclosure 5: interpretation (not a slip): 3c's NOTICE_MOVE (the record that moves) read as the later of the two consecutive records, /notices/<k> with k >= 1; it fixes the pointer in three Part 3 cases and in the N-6a to N-6c vector cases",
+  "author disclosure 6: construction assumptions an operator run may expose (none loosens an expectation): the V6 context keys are named steps and countPairs; the E3 mutation sets every string leaf of one changed file's classes entry to other; the V4 mutation appends a copy of the list item holding the MET-024/packet rider; validator mutations serve re-serialized JSON; the head is entered in sys.modules under a unique name before it runs (the standard importlib recipe), the model and the validator never",
+  "author disclosure 7: BEYOND, as the author offered it (for drop or deferral): it asserts MET-023 among baselinePackets and MET-024 not, beside the 334 count; section 1 and the YAML's contracts line support it, but the brief says only the 334 ids",
+  "author disclosure 8: expected values found only in a fixture: none; asserts without a cite: 0",
+  "author disclosure 9: closed-token paths skipped while authoring: 0 (it read no path list taken from repository content); at run time the file skips such paths silently, by key, when it picks mutation targets in E2 and E3",
+  "operator note 1: the operator checked the file by hash, line and byte counts only (never decoded or printed): not a link; the syntax check and C18 scan lines are the author's, as copied",
+  "operator note 2: the operator checked the holds just after the launch (0 of 8), not before it: R00's slip, logged by the hub (C32); the hub's own check at the grant was clear (ORC-R00-306-D5A-RULED-C3-GO)",
+  "operator note 3: the hub accepted the file as authored and logged the author's disclosures (no void): it read nothing but CN and the brief, and its memory index and account context are disclosed as unused (ORC-R00-306-D5A-RULED-C3-GO)",
+  "operator note 4: the hub's rulings (ORC-R00-306-D5A-RULED-C3-GO): the NOTICE_MOVE reading stands and the run decides; the head entered in sys.modules under a unique name is within the brief; the BEYOND line is NOT BEYOND and stays in the file",
+  "operator note 5: the construction assumptions of author disclosure 6 rest on operator-stated facts; none loosens an expectation, and the run decides",
+  "operator note 6: no weights row and no ci/ path at c3 (CONTRACT_306 r2 section 6, in OQ-C305-1 (a)'s form): this record binds the D5a file only",
+  "author run 1 (the file, from the filled launch on the kit (ORC-R00-306-D5A-GO)): 2026-12-11T14:47:47+08:00 to 2026-12-11T14:54:32+08:00, 18 tool calls; its file after the run 3eb84278",
+  "the file's run at c3 e9efad49 (tree 22ff472a; c2, the candidate the brief states, with the c3 mechanics in place), on the hub's word (heavy word 3, the runner r1), node counts only: 128 passed of 128, beside the head test's 237 of 237 and the sector catalog test's 116 of 116; the census's 178 live readers, each once whole: 177 PASS (25293 passed), and L01 (tests/linux_runner/test_build_and_predecessors.py, 7 passed of 8) a construction non-pass, ruled not a finding on c3 (ORC-R00-306-H3-VERIFIED-KEEP-GO: its nested re-run of the predecessor suite ran under its own time cap) (summary 604fee55)",
+  "no weights row: the head adds no row to ci/parallel_suite_weights.json (CONTRACT_306 r2 section 6, in OQ-C305-1 (a)'s form), so the file runs unweighted at the suite and this record binds no weights digest",
+  "at run time the file reads repository files only through the head's era reader reviewed_bytes (C18) and runs the head's own checks; ruled KEEP by the lane monitor (ORC-R00-306-H3-VERIFIED-KEEP-GO)"
+ ]
+}

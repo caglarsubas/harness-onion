@@ -1,0 +1,155 @@
+{
+  "schemaVersion": "harness.planeon.ai/disclosure-data-record/v1",
+  "item": "DISCLOSURE-DATA-001",
+  "packet": "MET-024",
+  "status": "CONTRACT_CANDIDATE",
+  "schema": {
+    "path": "architecture/disclosure-data/schema.json",
+    "sha256": "520ea5ea2d28da13c42b04ca62bd660d7fa46b9a840b18afb5010e1a8018e63b"
+  },
+  "vectors": {
+    "path": "architecture/disclosure-data/vectors.json",
+    "sha256": "df1c717956ea399b159fef6ba70373cf9a487ba32757b527a1690213b4cd3435"
+  },
+  "model": {
+    "path": "scripts/disclosure_data.py",
+    "sha256": "48fe2cc4cb1586381aaef3a06fffe3735ccfa55978a7efb61d73fd8489821b3a"
+  },
+  "sources": [
+    {
+      "path": "docs/harnesses/runtime.experience.md",
+      "sha256": "66756f3b6f828c2f3d9332dbd92f2799337965aaab1b62e6123aa33337988779"
+    },
+    {
+      "path": "architecture/services.yaml",
+      "sha256": "857376b5e2b10a2a2542124a7d36b770eca531d15e463d68415416b887dd90a6"
+    },
+    {
+      "name": "SCOPE-306 r0, the scope and design note of slot 306",
+      "sha256Prefix": "3f2ce0d1"
+    },
+    {
+      "name": "The owner's route for the item: the candidate in this repository, on slot 305's route",
+      "sha256Prefix": "fc2cc1d1"
+    },
+    {
+      "name": "The owner's answer on the scope's questions S1 to S3",
+      "sha256Prefix": "6d56e1ee"
+    }
+  ],
+  "origins": [
+    {
+      "origin": "PERSON",
+      "text": "A line a person wrote in the channel."
+    },
+    {
+      "origin": "AGENT",
+      "text": "A line the agent's run produced: set by the server for every such line, whatever its text says, never taken from model output; the machine-readable mark of generated text, part of the payload a client receives."
+    },
+    {
+      "origin": "SYSTEM",
+      "text": "A line the platform wrote itself, neither a person's input nor the agent's output."
+    }
+  ],
+  "noticeStates": [
+    "NOT_DELIVERED",
+    "DELIVERED"
+  ],
+  "move": {
+    "from": "NOT_DELIVERED",
+    "to": "DELIVERED",
+    "text": "Once in a session: delivered means the server delivered the notice in a frame; showing the notice again after a reconnect is a display, not a new record."
+  },
+  "wordingVersion": {
+    "idPattern": "^[a-z0-9][a-z0-9-]{0,31}/[1-9][0-9]{0,5}$",
+    "digestPattern": "^sha256:[0-9a-f]{64}$",
+    "whose": "The platform's reference wording, or a tenant's own where the tenant configures the notice in its own channel; the record names either by its version, the label and the sha256 of the exact wording bytes (UTF-8); it holds no wording text, and neither does this contract."
+  },
+  "codes": [
+    "SHAPE",
+    "ORIGIN_CLIENT_SET",
+    "NOTICE_CLIENT_SET",
+    "ORIGIN_MISSING",
+    "NOTICE_PAIR",
+    "NOTICE_MOVE"
+  ],
+  "flags": [
+    "AGENT_BEFORE_NOTICE"
+  ],
+  "rules": [
+    {
+      "code": "SHAPE",
+      "clause": "The input fits the schema at the definition its check selects: every object of the two values closed with every field present, each value of its type, pattern, bound or enum; the result names the JSON pointer of the first refusal in document order. A client-set lineOrigin or notice and a missing lineOrigin have their own codes."
+    },
+    {
+      "code": "ORIGIN_CLIENT_SET",
+      "clause": "A client-writable request body never carries lineOrigin: the origin is set by the server."
+    },
+    {
+      "code": "NOTICE_CLIENT_SET",
+      "clause": "A client-writable request body never carries notice: the notice is a server record, not a client's claim that it was shown."
+    },
+    {
+      "code": "ORIGIN_MISSING",
+      "clause": "Every line of the stream carries lineOrigin."
+    },
+    {
+      "code": "NOTICE_PAIR",
+      "clause": "deliveredAt and wordingVersion are set if and only if the state is DELIVERED; the pointer names the field that breaks the pair, deliveredAt before wordingVersion."
+    },
+    {
+      "code": "NOTICE_MOVE",
+      "clause": "The notice moves once, NOT_DELIVERED to DELIVERED: never back, and never a second delivery with another time or wording in the same session; two equal consecutive records are no move."
+    },
+    {
+      "code": "AGENT_BEFORE_NOTICE",
+      "clause": "A flag, not a refusal: with N the last record of notices, an AGENT line is flagged when N is NOT_DELIVERED or when its at is before N's deliveredAt; a line at the same instant is not flagged. A refused input carries no flag."
+    }
+  ],
+  "settlements": [
+    {
+      "id": "RULING-43f6dae4-1",
+      "text": "This head is the candidate in this repository and writes no R01 file (route fc2cc1d1)."
+    },
+    {
+      "id": "RULING-43f6dae4-2",
+      "text": "The item's deliverable 1, the two values' schemas in R01, is the graduation's; this head delivers deliverables 2 and 3."
+    },
+    {
+      "id": "Q-306-S2",
+      "text": "The wording version is a short label and the sha256 of the exact wording text; the record holds no text."
+    },
+    {
+      "id": "Q-306-S3",
+      "text": "The wording is the platform's reference wording or a tenant's own where the tenant configures the notice in its own channel; the record names either by its version; the contract holds no wording."
+    },
+    {
+      "id": "OQ-C306-2",
+      "text": "A result is a refusal or an acceptance; an acceptance carries flags, a list in document order, one AGENT_BEFORE_NOTICE flag per flagged line; a refusal precedes the flag."
+    },
+    {
+      "id": "OQ-C306-3",
+      "text": "A line's minimal fields are seq, at and lineOrigin; the order of seq and at is the stream's rule, not checked here; the flag is computed per line from at."
+    },
+    {
+      "id": "OQ-C306-4",
+      "text": "The check unit is the session: the notice record as the server wrote it, oldest first, the last the current record, and the stream's lines."
+    }
+  ],
+  "consumers": [
+    {
+      "item": "CONTRACTS-CHANNEL-ROUTES-001",
+      "text": "Reads lineOrigin, notice with wordingVersion, clientBody and the codes ORIGIN_CLIENT_SET, ORIGIN_MISSING, NOTICE_CLIENT_SET and AGENT_BEFORE_NOTICE by $ref to this candidate's $id, and defines neither value again; this head does not change it."
+    }
+  ],
+  "outOfScope": [
+    "R01's documents and the item's deliverable 1: the two values' schemas in R01.",
+    "The graduation of the candidate.",
+    "ADR-AMEND-0001-0002.",
+    "CONTRACTS-CHANNEL-ROUTES-001's routes and stream schema.",
+    "The stream's order and resume.",
+    "The gateway's code.",
+    "Any wording text.",
+    "EVENT-TRIGGER-001's trigger notion."
+  ]
+}

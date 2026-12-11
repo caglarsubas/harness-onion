@@ -1,0 +1,524 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "harness.planeon.ai/disclosure-data/v1",
+  "title": "DisclosureDataSession",
+  "$ref": "#/$defs/session",
+  "$defs": {
+    "lineOrigin": {
+      "enum": [
+        "PERSON",
+        "AGENT",
+        "SYSTEM"
+      ]
+    },
+    "line": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "seq",
+        "at",
+        "lineOrigin"
+      ],
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "at": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        },
+        "lineOrigin": {
+          "$ref": "#/$defs/lineOrigin"
+        }
+      }
+    },
+    "wordingVersion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "digest"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,31}/[1-9][0-9]{0,5}$"
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        }
+      }
+    },
+    "notice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "deliveredAt",
+        "wordingVersion"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "NOT_DELIVERED",
+            "DELIVERED"
+          ]
+        },
+        "deliveredAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        },
+        "wordingVersion": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/wordingVersion"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "session": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "notices",
+        "lines"
+      ],
+      "properties": {
+        "notices": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/notice"
+          }
+        },
+        "lines": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "$ref": "#/$defs/line"
+          }
+        }
+      }
+    },
+    "clientBody": {
+      "type": "object",
+      "allOf": [
+        {
+          "not": {
+            "required": [
+              "lineOrigin"
+            ]
+          }
+        },
+        {
+          "not": {
+            "required": [
+              "notice"
+            ]
+          }
+        }
+      ]
+    },
+    "pin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "check",
+        "polarity",
+        "title",
+        "refs",
+        "input",
+        "expect"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "check": {
+          "enum": [
+            "SESSION",
+            "CLIENT_BODY"
+          ]
+        },
+        "polarity": {
+          "enum": [
+            "POSITIVE",
+            "NEGATIVE",
+            "FLAGGED"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "input": {
+          "type": "object"
+        },
+        "expect": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "accept",
+                "flags"
+              ],
+              "properties": {
+                "accept": {
+                  "const": true
+                },
+                "flags": {
+                  "type": "array",
+                  "minItems": 0,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "flag",
+                      "pointer"
+                    ],
+                    "properties": {
+                      "flag": {
+                        "enum": [
+                          "AGENT_BEFORE_NOTICE"
+                        ]
+                      },
+                      "pointer": {
+                        "type": "string",
+                        "pattern": "^/lines/(0|[1-9][0-9]*)$"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "refuse",
+                "pointer"
+              ],
+              "properties": {
+                "refuse": {
+                  "enum": [
+                    "SHAPE",
+                    "ORIGIN_CLIENT_SET",
+                    "NOTICE_CLIENT_SET",
+                    "ORIGIN_MISSING",
+                    "NOTICE_PAIR",
+                    "NOTICE_MOVE"
+                  ]
+                },
+                "pointer": {
+                  "type": "string",
+                  "pattern": "^(/[^/]*)*$"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "vectorsFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "cases"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "harness.planeon.ai/disclosure-data-vectors/v1"
+        },
+        "cases": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/case"
+          }
+        }
+      }
+    },
+    "record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "item",
+        "packet",
+        "status",
+        "schema",
+        "vectors",
+        "model",
+        "sources",
+        "origins",
+        "noticeStates",
+        "move",
+        "wordingVersion",
+        "codes",
+        "flags",
+        "rules",
+        "settlements",
+        "consumers",
+        "outOfScope"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "harness.planeon.ai/disclosure-data-record/v1"
+        },
+        "item": {
+          "const": "DISCLOSURE-DATA-001"
+        },
+        "packet": {
+          "const": "MET-024"
+        },
+        "status": {
+          "const": "CONTRACT_CANDIDATE"
+        },
+        "schema": {
+          "$ref": "#/$defs/pin"
+        },
+        "vectors": {
+          "$ref": "#/$defs/pin"
+        },
+        "model": {
+          "$ref": "#/$defs/pin"
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/pin"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "name",
+                  "sha256Prefix"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sha256Prefix": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{8}$"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "origins": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "origin",
+              "text"
+            ],
+            "properties": {
+              "origin": {
+                "type": "string",
+                "minLength": 1
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "noticeStates": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "move": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "from",
+            "to",
+            "text"
+          ],
+          "properties": {
+            "from": {
+              "type": "string",
+              "minLength": 1
+            },
+            "to": {
+              "type": "string",
+              "minLength": 1
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "wordingVersion": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "idPattern",
+            "digestPattern",
+            "whose"
+          ],
+          "properties": {
+            "idPattern": {
+              "type": "string",
+              "minLength": 1
+            },
+            "digestPattern": {
+              "type": "string",
+              "minLength": 1
+            },
+            "whose": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "codes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "flags": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "rules": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "code",
+              "clause"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "minLength": 1
+              },
+              "clause": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "settlements": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "text"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "consumers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "item",
+              "text"
+            ],
+            "properties": {
+              "item": {
+                "type": "string",
+                "minLength": 1
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "outOfScope": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}
