@@ -25,7 +25,7 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parents[1]
 AUTHORITY_PATH = "architecture/disclosure-data-authority.json"
-AUTHORITY_SHA256 = "2b6c82ad649e4e0ac77601e9dd2a25250f2235a0371145b1b32f99e43db47595"
+AUTHORITY_SHA256 = "76af1acc3e84c3b3d79f3b0249ea7d0752dcf0bf89daa4793f3fa8ae3297ae4d"
 VALIDATOR_PATH = "scripts/validate_met_024.py"
 BASE_COMMIT = "f2e7359417b069f2500b43afcefca530b62513c6"
 NEW_PACKET = "MET-024"
