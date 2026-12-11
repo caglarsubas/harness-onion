@@ -1058,12 +1058,12 @@ def validate() -> None:
             == record["validatorNormalizedSha256"], "release evidence repoint validator drift")
     paths = sorted((ROOT / "task-packets").glob("*.yaml"))
     old = set(record["baselinePackets"])
-    require(len(paths) == 334
-            and {path.stem for path in paths} == old | {NEW_PACKET, successor.NEW_PACKET, successor.successor.NEW_PACKET, successor.successor.successor.NEW_PACKET, successor.successor.successor.successor.NEW_PACKET} | set(PRODUCT_PACKETS),
-            "closed 334-packet catalog retaining the 330-packet checkpoint")
+    require(len(paths) == 335
+            and {path.stem for path in paths} == old | {NEW_PACKET, successor.NEW_PACKET, successor.successor.NEW_PACKET, successor.successor.successor.NEW_PACKET, successor.successor.successor.successor.NEW_PACKET, successor.successor.successor.successor.successor.NEW_PACKET} | set(PRODUCT_PACKETS),
+            "closed 335-packet catalog retaining the 330-packet checkpoint")
     packets = {}
     for path in paths:
-        if path.stem in (successor.NEW_PACKET, successor.successor.NEW_PACKET, successor.successor.successor.NEW_PACKET, successor.successor.successor.successor.NEW_PACKET):
+        if path.stem in (successor.NEW_PACKET, successor.successor.NEW_PACKET, successor.successor.successor.NEW_PACKET, successor.successor.successor.successor.NEW_PACKET, successor.successor.successor.successor.successor.NEW_PACKET):
             continue
         raw = regular_bytes("task-packets/" + path.name)
         expected = (record["packetSha256"] if path.stem == NEW_PACKET
@@ -1104,4 +1104,4 @@ def validate() -> None:
 
 if __name__ == "__main__":
     validate()
-    print("Release evidence repoint valid: 334 current specifications at slot 301; 330-packet checkpoint and exact 328-packet predecessor; contract reviewed.")
+    print("Release evidence repoint valid: 335 current specifications at slot 301; 330-packet checkpoint and exact 328-packet predecessor; contract reviewed.")

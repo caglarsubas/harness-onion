@@ -59,7 +59,7 @@ def test_exact_current_source_and_complete_history_chain():
     assert profile.validate() is None
     current = packets()
     accepted = profile.historical_catalog(current)
-    assert len(current) == 334 and len(accepted) == 217
+    assert len(current) == 335 and len(accepted) == 217
     assert set(accepted) == set(current) - {profile.NEW_PACKET, profile.successor.NEW_PACKET,
                                             profile.successor.successor.NEW_PACKET,
                                             profile.successor.successor.successor.NEW_PACKET,
@@ -161,7 +161,8 @@ def test_exact_current_source_and_complete_history_chain():
                                             profile.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.NEW_PACKET,
                                             profile.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.NEW_PACKET,
                                             profile.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.NEW_PACKET,
-                                            profile.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.NEW_PACKET}
+                                            profile.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.NEW_PACKET,
+                                            profile.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.NEW_PACKET}
     assert len(tprofile.historical_catalog(current)) == 216
     assert len(zprofile.historical_catalog(current)) == 215
     assert len(yprofile.historical_catalog(current)) == 214
@@ -778,9 +779,11 @@ LITERAL_READERS = frozenset({
     "scripts/release_profile.py",
     "scripts/sector_catalog.py",
     "scripts/validate_data_correctness.py",
+    "scripts/validate_disclosure_data.py",
     "scripts/validate_met_006.py",
     "scripts/validate_met_007.py",
     "scripts/validate_met_023.py",
+    "scripts/validate_met_024.py",
     "scripts/validate_met_adopt_005.py",
     "scripts/validate_platform_health.py",
     "scripts/validate_provider_adoption.py",
@@ -790,6 +793,7 @@ LITERAL_READERS = frozenset({
     "scripts/validate_service_edges.py",
     "scripts/zero_bill_scan.py",
     "tests/test_architecture.py",
+    "tests/test_disclosure_data.py",
     "tests/test_language_placement.py",
     "tests/test_language_placement_oracle.py",
     "tests/test_met_006.py",
@@ -797,6 +801,7 @@ LITERAL_READERS = frozenset({
     "tests/test_met_007.py",
     "tests/test_met_007_oracle.py",
     "tests/test_met_023.py",
+    "tests/test_met_024.py",
     "tests/test_met_adopt_006_oracle.py",
     "tests/test_met_registry_001_oracle.py",
     "tests/test_platform_health.py",
@@ -854,6 +859,7 @@ PINNING_RECORDS = frozenset({
     "architecture/credential-lifecycle-inputs/before.json",
     "architecture/credential-ordering-amendment.json",
     "architecture/custody-handoff-amendment.json",
+    "architecture/disclosure-data/record.json",
     "architecture/enforcement-integration-authority.json",
     "architecture/host-interface-authority.json",
     "architecture/language-placement.json",
@@ -912,6 +918,7 @@ NAMING_RECORDS = frozenset({
     "architecture/credential-ordering-amendment.json",
     "architecture/credential-ordering-inputs/meta-before.json",
     "architecture/custody-handoff-amendment.json",
+    "architecture/disclosure-data/record.json",
     "architecture/enforcement-integration-authority.json",
     "architecture/host-interface-authority.json",
     "architecture/lab-run-plan/review-round3.json",
