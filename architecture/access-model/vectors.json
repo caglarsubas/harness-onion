@@ -1,0 +1,2799 @@
+{
+  "schemaVersion": "harness.planeon.ai/access-model-vectors/v1",
+  "cases": [
+    {
+      "id": "AM-P-1",
+      "check": "LISTS",
+      "polarity": "POSITIVE",
+      "title": "The published lists",
+      "refs": [
+        "R04 r1 sections 3-6"
+      ],
+      "input": {
+        "schemaVersion": "harness.planeon.ai/access-model-lists/v1",
+        "scopeKinds": [
+          "organization",
+          "department",
+          "workspace",
+          "workflow"
+        ],
+        "permissions": [
+          {
+            "permission": "budget:allocate",
+            "meaning": "hand out the department's token budget to its persons"
+          },
+          {
+            "permission": "budget:view",
+            "meaning": "read budgets given in the department"
+          },
+          {
+            "permission": "usage:view",
+            "meaning": "read usage; for a department admin only given, used, left per person"
+          },
+          {
+            "permission": "settings:edit-department-menu",
+            "meaning": "narrow the menu mapping for one's own department"
+          },
+          {
+            "permission": "rolebinding:manage",
+            "meaning": "grant and revoke bindings of allowed roles"
+          },
+          {
+            "permission": "workspace:break-glass",
+            "meaning": "open one active person's private workspace, audited, read-only"
+          },
+          {
+            "permission": "persona:assign",
+            "meaning": "set a person's persona"
+          },
+          {
+            "permission": "settings:edit-organization-menu",
+            "meaning": "edit the organisation's menu mapping"
+          },
+          {
+            "permission": "workspace:view",
+            "meaning": "read a workspace and its list of workflows"
+          },
+          {
+            "permission": "workspace:share",
+            "meaning": "bind workspace.viewer or a workflow role on one's own workspace"
+          },
+          {
+            "permission": "workflow:view",
+            "meaning": "read a workflow"
+          },
+          {
+            "permission": "workflow:edit",
+            "meaning": "change a workflow"
+          },
+          {
+            "permission": "workflow:run",
+            "meaning": "start a run of a workflow"
+          },
+          {
+            "permission": "workflow:examples:view",
+            "meaning": "read a workflow's confirmed examples and rules"
+          },
+          {
+            "permission": "workflow:examples:confirm",
+            "meaning": "record confirm or reject of a workflow's examples"
+          },
+          {
+            "permission": "approval:view",
+            "meaning": "read an approval request"
+          },
+          {
+            "permission": "approval:act",
+            "meaning": "decide an approval request where policy makes one eligible"
+          }
+        ],
+        "roles": [
+          {
+            "role": "organization.admin",
+            "scopeKind": "organization",
+            "permissions": [
+              "rolebinding:manage",
+              "persona:assign",
+              "settings:edit-organization-menu",
+              "settings:edit-department-menu",
+              "budget:allocate",
+              "budget:view",
+              "usage:view",
+              "workspace:break-glass"
+            ]
+          },
+          {
+            "role": "department.admin",
+            "scopeKind": "department",
+            "permissions": [
+              "budget:allocate",
+              "budget:view",
+              "usage:view",
+              "settings:edit-department-menu",
+              "rolebinding:manage"
+            ]
+          },
+          {
+            "role": "workspace.owner",
+            "scopeKind": "workspace",
+            "permissions": [
+              "workspace:view",
+              "workspace:share",
+              "workflow:view",
+              "workflow:edit",
+              "workflow:run"
+            ]
+          },
+          {
+            "role": "workspace.viewer",
+            "scopeKind": "workspace",
+            "permissions": [
+              "workspace:view",
+              "workflow:view"
+            ]
+          },
+          {
+            "role": "workflow.owner",
+            "scopeKind": "workflow",
+            "permissions": [
+              "workflow:view",
+              "workflow:edit",
+              "workflow:run",
+              "workflow:examples:view"
+            ]
+          },
+          {
+            "role": "workflow.reviewer",
+            "scopeKind": "workflow",
+            "permissions": [
+              "workflow:view",
+              "approval:view",
+              "approval:act"
+            ]
+          },
+          {
+            "role": "workflow.confirmer",
+            "scopeKind": "workflow",
+            "permissions": [
+              "workflow:examples:view",
+              "workflow:examples:confirm"
+            ]
+          }
+        ],
+        "delegableDefault": [
+          "workspace.viewer",
+          "workflow.reviewer",
+          "workflow.confirmer"
+        ],
+        "personaRule": {
+          "assignPermission": "persona:assign",
+          "perPersonPerOrganization": 1,
+          "grantsPermissions": false,
+          "keys": "the persona register (design/data/personas.py), by reference; a new key enters the register first",
+          "default": "from the sign-in provider's group where the organisation admin mapped one",
+          "noPersona": "no default menu; the organisation admin sees the count"
+        }
+      },
+      "expect": {
+        "accept": true
+      }
+    },
+    {
+      "id": "AM-P-2",
+      "check": "NAME",
+      "polarity": "POSITIVE",
+      "title": "A listed permission",
+      "refs": [
+        "R04 r1 section 4"
+      ],
+      "input": {
+        "required": "PERMISSION",
+        "name": "workflow:run"
+      },
+      "expect": {
+        "accept": true
+      }
+    },
+    {
+      "id": "AM-P-3",
+      "check": "NAME",
+      "polarity": "POSITIVE",
+      "title": "A listed role",
+      "refs": [
+        "R04 r1 section 5"
+      ],
+      "input": {
+        "required": "ROLE",
+        "name": "workflow.reviewer"
+      },
+      "expect": {
+        "accept": true
+      }
+    },
+    {
+      "id": "AM-P-4",
+      "check": "BINDINGS",
+      "polarity": "POSITIVE",
+      "title": "A binding set: each admin, a workspace owner, a reviewer and a confirmer",
+      "refs": [
+        "R04 r1 section 2"
+      ],
+      "input": {
+        "bindings": [
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p1"
+            },
+            "role": "organization.admin",
+            "object": "organization/o1"
+          },
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p2"
+            },
+            "role": "department.admin",
+            "object": "organization/o1/department/d1"
+          },
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p3"
+            },
+            "role": "workspace.owner",
+            "object": "organization/o1/department/d1/workspace/w1"
+          },
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p4"
+            },
+            "role": "workflow.reviewer",
+            "object": "organization/o1/department/d1/workspace/w1/workflow/f1"
+          },
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p5"
+            },
+            "role": "workflow.confirmer",
+            "object": "organization/o1/department/d1/workspace/w1/workflow/f1"
+          }
+        ]
+      },
+      "expect": {
+        "accept": true
+      }
+    },
+    {
+      "id": "AM-P-5",
+      "check": "GRANT",
+      "polarity": "POSITIVE",
+      "title": "organization.admin grants department.admin on d1",
+      "refs": [
+        "R04 r1 sections 4-5"
+      ],
+      "input": {
+        "assigner": {
+          "kind": "PERSON",
+          "id": "p1"
+        },
+        "assignerBindings": [
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p1"
+            },
+            "role": "organization.admin",
+            "object": "organization/o1"
+          }
+        ],
+        "allowed": [
+          "workspace.viewer",
+          "workflow.reviewer",
+          "workflow.confirmer"
+        ],
+        "grant": {
+          "principal": {
+            "kind": "PERSON",
+            "id": "p2"
+          },
+          "role": "department.admin",
+          "object": "organization/o1/department/d1"
+        }
+      },
+      "expect": {
+        "accept": true
+      }
+    },
+    {
+      "id": "AM-P-6",
+      "check": "GRANT",
+      "polarity": "POSITIVE",
+      "title": "department.admin grants workflow.reviewer on f1 inside d1",
+      "refs": [
+        "R04 r1 sections 4-5"
+      ],
+      "input": {
+        "assigner": {
+          "kind": "PERSON",
+          "id": "p2"
+        },
+        "assignerBindings": [
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p2"
+            },
+            "role": "department.admin",
+            "object": "organization/o1/department/d1"
+          }
+        ],
+        "allowed": [
+          "workspace.viewer",
+          "workflow.reviewer",
+          "workflow.confirmer"
+        ],
+        "grant": {
+          "principal": {
+            "kind": "PERSON",
+            "id": "p4"
+          },
+          "role": "workflow.reviewer",
+          "object": "organization/o1/department/d1/workspace/w1/workflow/f1"
+        }
+      },
+      "expect": {
+        "accept": true
+      }
+    },
+    {
+      "id": "AM-P-7",
+      "check": "GRANT",
+      "polarity": "POSITIVE",
+      "title": "workspace.owner shares workspace.viewer on its own w1",
+      "refs": [
+        "R04 r1 section 4"
+      ],
+      "input": {
+        "assigner": {
+          "kind": "PERSON",
+          "id": "p3"
+        },
+        "assignerBindings": [
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p3"
+            },
+            "role": "workspace.owner",
+            "object": "organization/o1/department/d1/workspace/w1"
+          }
+        ],
+        "allowed": [
+          "workspace.viewer",
+          "workflow.reviewer",
+          "workflow.confirmer"
+        ],
+        "grant": {
+          "principal": {
+            "kind": "PERSON",
+            "id": "p4"
+          },
+          "role": "workspace.viewer",
+          "object": "organization/o1/department/d1/workspace/w1"
+        }
+      },
+      "expect": {
+        "accept": true
+      }
+    },
+    {
+      "id": "AM-P-8",
+      "check": "ACCESS",
+      "polarity": "POSITIVE",
+      "title": "workflow.owner runs f1",
+      "refs": [
+        "R04 r1 section 5"
+      ],
+      "input": {
+        "actor": {
+          "kind": "PERSON",
+          "id": "p3"
+        },
+        "bindings": [
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p3"
+            },
+            "role": "workflow.owner",
+            "object": "organization/o1/department/d1/workspace/w1/workflow/f1"
+          }
+        ],
+        "persona": null,
+        "permission": "workflow:run",
+        "target": "organization/o1/department/d1/workspace/w1/workflow/f1",
+        "breakGlass": false
+      },
+      "expect": {
+        "accept": true
+      }
+    },
+    {
+      "id": "AM-P-9",
+      "check": "ACCESS",
+      "polarity": "POSITIVE",
+      "title": "organization.admin reads w1 by break-glass",
+      "refs": [
+        "R04 r1 section 5; A6 Q4"
+      ],
+      "input": {
+        "actor": {
+          "kind": "PERSON",
+          "id": "p1"
+        },
+        "bindings": [
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p1"
+            },
+            "role": "organization.admin",
+            "object": "organization/o1"
+          }
+        ],
+        "persona": null,
+        "permission": "workspace:view",
+        "target": "organization/o1/department/d1/workspace/w1",
+        "breakGlass": true
+      },
+      "expect": {
+        "accept": true
+      }
+    },
+    {
+      "id": "AM-P-10",
+      "check": "ACCESS",
+      "polarity": "POSITIVE",
+      "title": "workflow.reviewer decides an approval on f1",
+      "refs": [
+        "R04 r1 section 5"
+      ],
+      "input": {
+        "actor": {
+          "kind": "PERSON",
+          "id": "p4"
+        },
+        "bindings": [
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p4"
+            },
+            "role": "workflow.reviewer",
+            "object": "organization/o1/department/d1/workspace/w1/workflow/f1"
+          }
+        ],
+        "persona": null,
+        "permission": "approval:act",
+        "target": "organization/o1/department/d1/workspace/w1/workflow/f1",
+        "breakGlass": false
+      },
+      "expect": {
+        "accept": true
+      }
+    },
+    {
+      "id": "AM-P-11",
+      "check": "USAGE",
+      "polarity": "POSITIVE",
+      "title": "department.admin reads given, used and left of a person in d1",
+      "refs": [
+        "R04 r1 section 4"
+      ],
+      "input": {
+        "actor": {
+          "kind": "PERSON",
+          "id": "p2"
+        },
+        "bindings": [
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p2"
+            },
+            "role": "department.admin",
+            "object": "organization/o1/department/d1"
+          }
+        ],
+        "person": {
+          "id": "p3",
+          "department": "organization/o1/department/d1"
+        },
+        "fields": [
+          "given",
+          "used",
+          "left"
+        ]
+      },
+      "expect": {
+        "accept": true
+      }
+    },
+    {
+      "id": "AM-P-12",
+      "check": "PERSONAS",
+      "polarity": "POSITIVE",
+      "title": "organization.admin assigns one persona each to two persons",
+      "refs": [
+        "R04 r1 section 6"
+      ],
+      "input": {
+        "organization": "organization/o1",
+        "assigner": {
+          "kind": "PERSON",
+          "id": "p1"
+        },
+        "assignerBindings": [
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p1"
+            },
+            "role": "organization.admin",
+            "object": "organization/o1"
+          }
+        ],
+        "assignments": [
+          {
+            "person": "p2",
+            "persona": "k1"
+          },
+          {
+            "person": "p3",
+            "persona": "k2"
+          }
+        ]
+      },
+      "expect": {
+        "accept": true
+      }
+    },
+    {
+      "id": "AM-P-13",
+      "check": "MENU",
+      "polarity": "POSITIVE",
+      "title": "department.admin narrows d1's menu to a subset of the organisation's",
+      "refs": [
+        "R04 r1 section 4; A8 D1"
+      ],
+      "input": {
+        "editor": {
+          "kind": "PERSON",
+          "id": "p2"
+        },
+        "editorBindings": [
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p2"
+            },
+            "role": "department.admin",
+            "object": "organization/o1/department/d1"
+          }
+        ],
+        "department": "organization/o1/department/d1",
+        "organizationMenu": [
+          "m1",
+          "m2",
+          "m3"
+        ],
+        "departmentMenu": [
+          "m1",
+          "m3"
+        ]
+      },
+      "expect": {
+        "accept": true
+      }
+    },
+    {
+      "id": "AM-V-01a",
+      "check": "NAME",
+      "polarity": "NEGATIVE",
+      "title": "A role where a permission is required",
+      "refs": [
+        "R04 r1 section 7 V-01"
+      ],
+      "input": {
+        "required": "PERMISSION",
+        "name": "workflow.reviewer"
+      },
+      "expect": {
+        "refuse": "KIND_MISMATCH",
+        "pointer": "/name"
+      }
+    },
+    {
+      "id": "AM-V-01b",
+      "check": "NAME",
+      "polarity": "NEGATIVE",
+      "title": "A permission where a role is required",
+      "refs": [
+        "R04 r1 section 7 V-01"
+      ],
+      "input": {
+        "required": "ROLE",
+        "name": "workflow:run"
+      },
+      "expect": {
+        "refuse": "KIND_MISMATCH",
+        "pointer": "/name"
+      }
+    },
+    {
+      "id": "AM-V-02a",
+      "check": "NAME",
+      "polarity": "NEGATIVE",
+      "title": "workflow:delete, not listed",
+      "refs": [
+        "R04 r1 section 7 V-02"
+      ],
+      "input": {
+        "required": "PERMISSION",
+        "name": "workflow:delete"
+      },
+      "expect": {
+        "refuse": "NOT_LISTED",
+        "pointer": "/name"
+      }
+    },
+    {
+      "id": "AM-V-02b",
+      "check": "NAME",
+      "polarity": "NEGATIVE",
+      "title": "workspace.editor, not listed",
+      "refs": [
+        "R04 r1 section 7 V-02"
+      ],
+      "input": {
+        "required": "ROLE",
+        "name": "workspace.editor"
+      },
+      "expect": {
+        "refuse": "NOT_LISTED",
+        "pointer": "/name"
+      }
+    },
+    {
+      "id": "AM-V-03",
+      "check": "NAME",
+      "polarity": "NEGATIVE",
+      "title": "task:*, a wildcard",
+      "refs": [
+        "R04 r1 section 7 V-03"
+      ],
+      "input": {
+        "required": "PERMISSION",
+        "name": "task:*"
+      },
+      "expect": {
+        "refuse": "WILDCARD",
+        "pointer": "/name"
+      }
+    },
+    {
+      "id": "AM-V-04",
+      "check": "BINDINGS",
+      "polarity": "NEGATIVE",
+      "title": "A binding on a person segment",
+      "refs": [
+        "R04 r1 section 7 V-04"
+      ],
+      "input": {
+        "bindings": [
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p1"
+            },
+            "role": "organization.admin",
+            "object": "organization/o1"
+          },
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p2"
+            },
+            "role": "department.admin",
+            "object": "organization/o1/department/d1"
+          },
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p3"
+            },
+            "role": "workspace.owner",
+            "object": "organization/o1/person/p1"
+          },
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p4"
+            },
+            "role": "workflow.reviewer",
+            "object": "organization/o1/department/d1/workspace/w1/workflow/f1"
+          },
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p5"
+            },
+            "role": "workflow.confirmer",
+            "object": "organization/o1/department/d1/workspace/w1/workflow/f1"
+          }
+        ]
+      },
+      "expect": {
+        "refuse": "OBJECT_KIND",
+        "pointer": "/bindings/2/object"
+      }
+    },
+    {
+      "id": "AM-V-05",
+      "check": "BINDINGS",
+      "polarity": "NEGATIVE",
+      "title": "workspace.owner bound on d1",
+      "refs": [
+        "R04 r1 section 7 V-05"
+      ],
+      "input": {
+        "bindings": [
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p1"
+            },
+            "role": "organization.admin",
+            "object": "organization/o1"
+          },
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p2"
+            },
+            "role": "department.admin",
+            "object": "organization/o1/department/d1"
+          },
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p3"
+            },
+            "role": "workspace.owner",
+            "object": "organization/o1/department/d1"
+          },
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p4"
+            },
+            "role": "workflow.reviewer",
+            "object": "organization/o1/department/d1/workspace/w1/workflow/f1"
+          },
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p5"
+            },
+            "role": "workflow.confirmer",
+            "object": "organization/o1/department/d1/workspace/w1/workflow/f1"
+          }
+        ]
+      },
+      "expect": {
+        "refuse": "SCOPE_MISMATCH",
+        "pointer": "/bindings/2/object"
+      }
+    },
+    {
+      "id": "AM-V-06a",
+      "check": "GRANT",
+      "polarity": "NEGATIVE",
+      "title": "A department admin grants department.admin",
+      "refs": [
+        "R04 r1 section 7 V-06"
+      ],
+      "input": {
+        "assigner": {
+          "kind": "PERSON",
+          "id": "p2"
+        },
+        "assignerBindings": [
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p2"
+            },
+            "role": "department.admin",
+            "object": "organization/o1/department/d1"
+          }
+        ],
+        "allowed": [
+          "workspace.viewer",
+          "workflow.reviewer",
+          "workflow.confirmer"
+        ],
+        "grant": {
+          "principal": {
+            "kind": "PERSON",
+            "id": "p4"
+          },
+          "role": "department.admin",
+          "object": "organization/o1/department/d1"
+        }
+      },
+      "expect": {
+        "refuse": "GRANT_REFUSED",
+        "pointer": "/grant/role"
+      }
+    },
+    {
+      "id": "AM-V-06b",
+      "check": "GRANT",
+      "polarity": "NEGATIVE",
+      "title": "A department admin grants organization.admin",
+      "refs": [
+        "R04 r1 section 7 V-06"
+      ],
+      "input": {
+        "assigner": {
+          "kind": "PERSON",
+          "id": "p2"
+        },
+        "assignerBindings": [
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p2"
+            },
+            "role": "department.admin",
+            "object": "organization/o1/department/d1"
+          }
+        ],
+        "allowed": [
+          "workspace.viewer",
+          "workflow.reviewer",
+          "workflow.confirmer"
+        ],
+        "grant": {
+          "principal": {
+            "kind": "PERSON",
+            "id": "p4"
+          },
+          "role": "organization.admin",
+          "object": "organization/o1"
+        }
+      },
+      "expect": {
+        "refuse": "GRANT_REFUSED",
+        "pointer": "/grant/role"
+      }
+    },
+    {
+      "id": "AM-V-06c",
+      "check": "GRANT",
+      "polarity": "NEGATIVE",
+      "title": "A department admin grants workspace.owner, not on the allowed list",
+      "refs": [
+        "R04 r1 section 7 V-06"
+      ],
+      "input": {
+        "assigner": {
+          "kind": "PERSON",
+          "id": "p2"
+        },
+        "assignerBindings": [
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p2"
+            },
+            "role": "department.admin",
+            "object": "organization/o1/department/d1"
+          }
+        ],
+        "allowed": [
+          "workspace.viewer",
+          "workflow.reviewer",
+          "workflow.confirmer"
+        ],
+        "grant": {
+          "principal": {
+            "kind": "PERSON",
+            "id": "p4"
+          },
+          "role": "workspace.owner",
+          "object": "organization/o1/department/d1/workspace/w1"
+        }
+      },
+      "expect": {
+        "refuse": "GRANT_REFUSED",
+        "pointer": "/grant/role"
+      }
+    },
+    {
+      "id": "AM-V-06d",
+      "check": "GRANT",
+      "polarity": "NEGATIVE",
+      "title": "A department admin grants workflow.reviewer on d2's workflow",
+      "refs": [
+        "R04 r1 section 7 V-06"
+      ],
+      "input": {
+        "assigner": {
+          "kind": "PERSON",
+          "id": "p2"
+        },
+        "assignerBindings": [
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p2"
+            },
+            "role": "department.admin",
+            "object": "organization/o1/department/d1"
+          }
+        ],
+        "allowed": [
+          "workspace.viewer",
+          "workflow.reviewer",
+          "workflow.confirmer"
+        ],
+        "grant": {
+          "principal": {
+            "kind": "PERSON",
+            "id": "p4"
+          },
+          "role": "workflow.reviewer",
+          "object": "organization/o1/department/d2/workspace/w1/workflow/f1"
+        }
+      },
+      "expect": {
+        "refuse": "GRANT_REFUSED",
+        "pointer": "/grant/object"
+      }
+    },
+    {
+      "id": "AM-V-07",
+      "check": "BINDINGS",
+      "polarity": "NEGATIVE",
+      "title": "Two department.admin bindings on d1",
+      "refs": [
+        "R04 r1 section 7 V-07"
+      ],
+      "input": {
+        "bindings": [
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p1"
+            },
+            "role": "organization.admin",
+            "object": "organization/o1"
+          },
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p2"
+            },
+            "role": "department.admin",
+            "object": "organization/o1/department/d1"
+          },
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p3"
+            },
+            "role": "department.admin",
+            "object": "organization/o1/department/d1"
+          },
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p4"
+            },
+            "role": "workflow.reviewer",
+            "object": "organization/o1/department/d1/workspace/w1/workflow/f1"
+          },
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p5"
+            },
+            "role": "workflow.confirmer",
+            "object": "organization/o1/department/d1/workspace/w1/workflow/f1"
+          }
+        ]
+      },
+      "expect": {
+        "refuse": "SECOND_DEPARTMENT_ADMIN",
+        "pointer": "/bindings/2"
+      }
+    },
+    {
+      "id": "AM-V-08a",
+      "check": "ACCESS",
+      "polarity": "NEGATIVE",
+      "title": "department.admin asks break-glass",
+      "refs": [
+        "R04 r1 section 7 V-08"
+      ],
+      "input": {
+        "actor": {
+          "kind": "PERSON",
+          "id": "p2"
+        },
+        "bindings": [
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p2"
+            },
+            "role": "department.admin",
+            "object": "organization/o1/department/d1"
+          }
+        ],
+        "persona": null,
+        "permission": "workspace:view",
+        "target": "organization/o1/department/d1/workspace/w1",
+        "breakGlass": true
+      },
+      "expect": {
+        "refuse": "NOT_GRANTED",
+        "pointer": "/breakGlass"
+      }
+    },
+    {
+      "id": "AM-V-08b",
+      "check": "ACCESS",
+      "polarity": "NEGATIVE",
+      "title": "workspace.owner asks break-glass",
+      "refs": [
+        "R04 r1 section 7 V-08"
+      ],
+      "input": {
+        "actor": {
+          "kind": "PERSON",
+          "id": "p3"
+        },
+        "bindings": [
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p3"
+            },
+            "role": "workspace.owner",
+            "object": "organization/o1/department/d1/workspace/w1"
+          }
+        ],
+        "persona": null,
+        "permission": "workspace:view",
+        "target": "organization/o1/department/d1/workspace/w1",
+        "breakGlass": true
+      },
+      "expect": {
+        "refuse": "NOT_GRANTED",
+        "pointer": "/breakGlass"
+      }
+    },
+    {
+      "id": "AM-V-08c",
+      "check": "ACCESS",
+      "polarity": "NEGATIVE",
+      "title": "A delegated principal asks break-glass",
+      "refs": [
+        "R04 r1 section 7 V-08"
+      ],
+      "input": {
+        "actor": {
+          "kind": "DELEGATED",
+          "id": "p1"
+        },
+        "bindings": [
+          {
+            "principal": {
+              "kind": "DELEGATED",
+              "id": "p1"
+            },
+            "role": "organization.admin",
+            "object": "organization/o1"
+          }
+        ],
+        "persona": null,
+        "permission": "workspace:view",
+        "target": "organization/o1/department/d1/workspace/w1",
+        "breakGlass": true
+      },
+      "expect": {
+        "refuse": "DELEGATED_REFUSED",
+        "pointer": "/breakGlass"
+      }
+    },
+    {
+      "id": "AM-V-09a",
+      "check": "ACCESS",
+      "polarity": "NEGATIVE",
+      "title": "A break-glass access asks workflow:edit",
+      "refs": [
+        "R04 r1 section 7 V-09"
+      ],
+      "input": {
+        "actor": {
+          "kind": "PERSON",
+          "id": "p1"
+        },
+        "bindings": [
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p1"
+            },
+            "role": "organization.admin",
+            "object": "organization/o1"
+          }
+        ],
+        "persona": null,
+        "permission": "workflow:edit",
+        "target": "organization/o1/department/d1/workspace/w1",
+        "breakGlass": true
+      },
+      "expect": {
+        "refuse": "BREAK_GLASS_READ_ONLY",
+        "pointer": "/permission"
+      }
+    },
+    {
+      "id": "AM-V-09b",
+      "check": "ACCESS",
+      "polarity": "NEGATIVE",
+      "title": "A break-glass access asks workflow:run",
+      "refs": [
+        "R04 r1 section 7 V-09"
+      ],
+      "input": {
+        "actor": {
+          "kind": "PERSON",
+          "id": "p1"
+        },
+        "bindings": [
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p1"
+            },
+            "role": "organization.admin",
+            "object": "organization/o1"
+          }
+        ],
+        "persona": null,
+        "permission": "workflow:run",
+        "target": "organization/o1/department/d1/workspace/w1",
+        "breakGlass": true
+      },
+      "expect": {
+        "refuse": "BREAK_GLASS_READ_ONLY",
+        "pointer": "/permission"
+      }
+    },
+    {
+      "id": "AM-V-09c",
+      "check": "ACCESS",
+      "polarity": "NEGATIVE",
+      "title": "A break-glass access asks workspace:share",
+      "refs": [
+        "R04 r1 section 7 V-09"
+      ],
+      "input": {
+        "actor": {
+          "kind": "PERSON",
+          "id": "p1"
+        },
+        "bindings": [
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p1"
+            },
+            "role": "organization.admin",
+            "object": "organization/o1"
+          }
+        ],
+        "persona": null,
+        "permission": "workspace:share",
+        "target": "organization/o1/department/d1/workspace/w1",
+        "breakGlass": true
+      },
+      "expect": {
+        "refuse": "BREAK_GLASS_READ_ONLY",
+        "pointer": "/permission"
+      }
+    },
+    {
+      "id": "AM-V-09d",
+      "check": "ACCESS",
+      "polarity": "NEGATIVE",
+      "title": "A break-glass access asks approval:act",
+      "refs": [
+        "R04 r1 section 7 V-09"
+      ],
+      "input": {
+        "actor": {
+          "kind": "PERSON",
+          "id": "p1"
+        },
+        "bindings": [
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p1"
+            },
+            "role": "organization.admin",
+            "object": "organization/o1"
+          }
+        ],
+        "persona": null,
+        "permission": "approval:act",
+        "target": "organization/o1/department/d1/workspace/w1",
+        "breakGlass": true
+      },
+      "expect": {
+        "refuse": "BREAK_GLASS_READ_ONLY",
+        "pointer": "/permission"
+      }
+    },
+    {
+      "id": "AM-V-10a",
+      "check": "USAGE",
+      "polarity": "NEGATIVE",
+      "title": "department.admin reads a person in d2",
+      "refs": [
+        "R04 r1 section 7 V-10"
+      ],
+      "input": {
+        "actor": {
+          "kind": "PERSON",
+          "id": "p2"
+        },
+        "bindings": [
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p2"
+            },
+            "role": "department.admin",
+            "object": "organization/o1/department/d1"
+          }
+        ],
+        "person": {
+          "id": "p3",
+          "department": "organization/o1/department/d2"
+        },
+        "fields": [
+          "given",
+          "used",
+          "left"
+        ]
+      },
+      "expect": {
+        "refuse": "USAGE_SCOPE",
+        "pointer": "/person/department"
+      }
+    },
+    {
+      "id": "AM-V-10b",
+      "check": "USAGE",
+      "polarity": "NEGATIVE",
+      "title": "department.admin reads a field beyond given, used and left",
+      "refs": [
+        "R04 r1 section 7 V-10"
+      ],
+      "input": {
+        "actor": {
+          "kind": "PERSON",
+          "id": "p2"
+        },
+        "bindings": [
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p2"
+            },
+            "role": "department.admin",
+            "object": "organization/o1/department/d1"
+          }
+        ],
+        "person": {
+          "id": "p3",
+          "department": "organization/o1/department/d1"
+        },
+        "fields": [
+          "given",
+          "used",
+          "left",
+          "detail"
+        ]
+      },
+      "expect": {
+        "refuse": "USAGE_SCOPE",
+        "pointer": "/fields/3"
+      }
+    },
+    {
+      "id": "AM-V-11",
+      "check": "ACCESS",
+      "polarity": "NEGATIVE",
+      "title": "department.admin asks workspace:view on w1 in d1",
+      "refs": [
+        "R04 r1 section 7 V-11"
+      ],
+      "input": {
+        "actor": {
+          "kind": "PERSON",
+          "id": "p2"
+        },
+        "bindings": [
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p2"
+            },
+            "role": "department.admin",
+            "object": "organization/o1/department/d1"
+          }
+        ],
+        "persona": null,
+        "permission": "workspace:view",
+        "target": "organization/o1/department/d1/workspace/w1",
+        "breakGlass": false
+      },
+      "expect": {
+        "refuse": "NOT_GRANTED",
+        "pointer": "/permission"
+      }
+    },
+    {
+      "id": "AM-V-12a",
+      "check": "BINDINGS",
+      "polarity": "NEGATIVE",
+      "title": "f1's owner bound confirmer",
+      "refs": [
+        "R04 r1 section 7 V-12"
+      ],
+      "input": {
+        "bindings": [
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p1"
+            },
+            "role": "organization.admin",
+            "object": "organization/o1"
+          },
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p2"
+            },
+            "role": "department.admin",
+            "object": "organization/o1/department/d1"
+          },
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p3"
+            },
+            "role": "workspace.owner",
+            "object": "organization/o1/department/d1/workspace/w1"
+          },
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p4"
+            },
+            "role": "workflow.owner",
+            "object": "organization/o1/department/d1/workspace/w1/workflow/f1"
+          },
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p4"
+            },
+            "role": "workflow.confirmer",
+            "object": "organization/o1/department/d1/workspace/w1/workflow/f1"
+          }
+        ]
+      },
+      "expect": {
+        "refuse": "CONFIRMER_REFUSED",
+        "pointer": "/bindings/4"
+      }
+    },
+    {
+      "id": "AM-V-12b",
+      "check": "BINDINGS",
+      "polarity": "NEGATIVE",
+      "title": "A delegated principal bound confirmer",
+      "refs": [
+        "R04 r1 section 7 V-12"
+      ],
+      "input": {
+        "bindings": [
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p1"
+            },
+            "role": "organization.admin",
+            "object": "organization/o1"
+          },
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p2"
+            },
+            "role": "department.admin",
+            "object": "organization/o1/department/d1"
+          },
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p3"
+            },
+            "role": "workspace.owner",
+            "object": "organization/o1/department/d1/workspace/w1"
+          },
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p4"
+            },
+            "role": "workflow.reviewer",
+            "object": "organization/o1/department/d1/workspace/w1/workflow/f1"
+          },
+          {
+            "principal": {
+              "kind": "DELEGATED",
+              "id": "p5"
+            },
+            "role": "workflow.confirmer",
+            "object": "organization/o1/department/d1/workspace/w1/workflow/f1"
+          }
+        ]
+      },
+      "expect": {
+        "refuse": "DELEGATED_REFUSED",
+        "pointer": "/bindings/4/principal"
+      }
+    },
+    {
+      "id": "AM-V-13a",
+      "check": "ACCESS",
+      "polarity": "NEGATIVE",
+      "title": "A confirmer asks workflow:edit",
+      "refs": [
+        "R04 r1 section 7 V-13 (first half)"
+      ],
+      "input": {
+        "actor": {
+          "kind": "PERSON",
+          "id": "p5"
+        },
+        "bindings": [
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p5"
+            },
+            "role": "workflow.confirmer",
+            "object": "organization/o1/department/d1/workspace/w1/workflow/f1"
+          }
+        ],
+        "persona": null,
+        "permission": "workflow:edit",
+        "target": "organization/o1/department/d1/workspace/w1/workflow/f1",
+        "breakGlass": false
+      },
+      "expect": {
+        "refuse": "NOT_GRANTED",
+        "pointer": "/permission"
+      }
+    },
+    {
+      "id": "AM-V-13b",
+      "check": "ACCESS",
+      "polarity": "NEGATIVE",
+      "title": "A confirmer asks workflow:run",
+      "refs": [
+        "R04 r1 section 7 V-13 (first half)"
+      ],
+      "input": {
+        "actor": {
+          "kind": "PERSON",
+          "id": "p5"
+        },
+        "bindings": [
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p5"
+            },
+            "role": "workflow.confirmer",
+            "object": "organization/o1/department/d1/workspace/w1/workflow/f1"
+          }
+        ],
+        "persona": null,
+        "permission": "workflow:run",
+        "target": "organization/o1/department/d1/workspace/w1/workflow/f1",
+        "breakGlass": false
+      },
+      "expect": {
+        "refuse": "NOT_GRANTED",
+        "pointer": "/permission"
+      }
+    },
+    {
+      "id": "AM-V-13c",
+      "check": "ACCESS",
+      "polarity": "NEGATIVE",
+      "title": "A confirmer asks workspace:share",
+      "refs": [
+        "R04 r1 section 7 V-13 (first half)"
+      ],
+      "input": {
+        "actor": {
+          "kind": "PERSON",
+          "id": "p5"
+        },
+        "bindings": [
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p5"
+            },
+            "role": "workflow.confirmer",
+            "object": "organization/o1/department/d1/workspace/w1/workflow/f1"
+          }
+        ],
+        "persona": null,
+        "permission": "workspace:share",
+        "target": "organization/o1/department/d1/workspace/w1",
+        "breakGlass": false
+      },
+      "expect": {
+        "refuse": "NOT_GRANTED",
+        "pointer": "/permission"
+      }
+    },
+    {
+      "id": "AM-V-14",
+      "check": "PERSONAS",
+      "polarity": "NEGATIVE",
+      "title": "A person with two personas in o1",
+      "refs": [
+        "R04 r1 section 7 V-14"
+      ],
+      "input": {
+        "organization": "organization/o1",
+        "assigner": {
+          "kind": "PERSON",
+          "id": "p1"
+        },
+        "assignerBindings": [
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p1"
+            },
+            "role": "organization.admin",
+            "object": "organization/o1"
+          }
+        ],
+        "assignments": [
+          {
+            "person": "p2",
+            "persona": "k1"
+          },
+          {
+            "person": "p2",
+            "persona": "k2"
+          }
+        ]
+      },
+      "expect": {
+        "refuse": "TWO_PERSONAS",
+        "pointer": "/assignments/1/person"
+      }
+    },
+    {
+      "id": "AM-V-15",
+      "check": "ACCESS",
+      "polarity": "NEGATIVE",
+      "title": "A person with a persona and no binding asks approval:view",
+      "refs": [
+        "R04 r1 section 7 V-15"
+      ],
+      "input": {
+        "actor": {
+          "kind": "PERSON",
+          "id": "p4"
+        },
+        "bindings": [],
+        "persona": "k1",
+        "permission": "approval:view",
+        "target": "organization/o1/department/d1/workspace/w1/workflow/f1",
+        "breakGlass": false
+      },
+      "expect": {
+        "refuse": "NOT_GRANTED",
+        "pointer": "/permission"
+      }
+    },
+    {
+      "id": "AM-V-16",
+      "check": "MENU",
+      "polarity": "NEGATIVE",
+      "title": "d1's menu offers an entry the organisation's does not",
+      "refs": [
+        "R04 r1 section 7 V-16"
+      ],
+      "input": {
+        "editor": {
+          "kind": "PERSON",
+          "id": "p2"
+        },
+        "editorBindings": [
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p2"
+            },
+            "role": "department.admin",
+            "object": "organization/o1/department/d1"
+          }
+        ],
+        "department": "organization/o1/department/d1",
+        "organizationMenu": [
+          "m1",
+          "m2",
+          "m3"
+        ],
+        "departmentMenu": [
+          "m1",
+          "m4"
+        ]
+      },
+      "expect": {
+        "refuse": "MENU_WIDENED",
+        "pointer": "/departmentMenu/1"
+      }
+    },
+    {
+      "id": "AM-V-17a",
+      "check": "LISTS",
+      "polarity": "NEGATIVE",
+      "title": "A listed permission no role holds",
+      "refs": [
+        "R04 r1 section 7 V-17"
+      ],
+      "input": {
+        "schemaVersion": "harness.planeon.ai/access-model-lists/v1",
+        "scopeKinds": [
+          "organization",
+          "department",
+          "workspace",
+          "workflow"
+        ],
+        "permissions": [
+          {
+            "permission": "budget:allocate",
+            "meaning": "hand out the department's token budget to its persons"
+          },
+          {
+            "permission": "budget:view",
+            "meaning": "read budgets given in the department"
+          },
+          {
+            "permission": "usage:view",
+            "meaning": "read usage; for a department admin only given, used, left per person"
+          },
+          {
+            "permission": "settings:edit-department-menu",
+            "meaning": "narrow the menu mapping for one's own department"
+          },
+          {
+            "permission": "rolebinding:manage",
+            "meaning": "grant and revoke bindings of allowed roles"
+          },
+          {
+            "permission": "workspace:break-glass",
+            "meaning": "open one active person's private workspace, audited, read-only"
+          },
+          {
+            "permission": "persona:assign",
+            "meaning": "set a person's persona"
+          },
+          {
+            "permission": "settings:edit-organization-menu",
+            "meaning": "edit the organisation's menu mapping"
+          },
+          {
+            "permission": "workspace:view",
+            "meaning": "read a workspace and its list of workflows"
+          },
+          {
+            "permission": "workspace:share",
+            "meaning": "bind workspace.viewer or a workflow role on one's own workspace"
+          },
+          {
+            "permission": "workflow:view",
+            "meaning": "read a workflow"
+          },
+          {
+            "permission": "workflow:edit",
+            "meaning": "change a workflow"
+          },
+          {
+            "permission": "workflow:run",
+            "meaning": "start a run of a workflow"
+          },
+          {
+            "permission": "workflow:examples:view",
+            "meaning": "read a workflow's confirmed examples and rules"
+          },
+          {
+            "permission": "workflow:examples:confirm",
+            "meaning": "record confirm or reject of a workflow's examples"
+          },
+          {
+            "permission": "approval:view",
+            "meaning": "read an approval request"
+          },
+          {
+            "permission": "approval:act",
+            "meaning": "decide an approval request where policy makes one eligible"
+          },
+          {
+            "permission": "workflow:delete",
+            "meaning": "delete a workflow"
+          }
+        ],
+        "roles": [
+          {
+            "role": "organization.admin",
+            "scopeKind": "organization",
+            "permissions": [
+              "rolebinding:manage",
+              "persona:assign",
+              "settings:edit-organization-menu",
+              "settings:edit-department-menu",
+              "budget:allocate",
+              "budget:view",
+              "usage:view",
+              "workspace:break-glass"
+            ]
+          },
+          {
+            "role": "department.admin",
+            "scopeKind": "department",
+            "permissions": [
+              "budget:allocate",
+              "budget:view",
+              "usage:view",
+              "settings:edit-department-menu",
+              "rolebinding:manage"
+            ]
+          },
+          {
+            "role": "workspace.owner",
+            "scopeKind": "workspace",
+            "permissions": [
+              "workspace:view",
+              "workspace:share",
+              "workflow:view",
+              "workflow:edit",
+              "workflow:run"
+            ]
+          },
+          {
+            "role": "workspace.viewer",
+            "scopeKind": "workspace",
+            "permissions": [
+              "workspace:view",
+              "workflow:view"
+            ]
+          },
+          {
+            "role": "workflow.owner",
+            "scopeKind": "workflow",
+            "permissions": [
+              "workflow:view",
+              "workflow:edit",
+              "workflow:run",
+              "workflow:examples:view"
+            ]
+          },
+          {
+            "role": "workflow.reviewer",
+            "scopeKind": "workflow",
+            "permissions": [
+              "workflow:view",
+              "approval:view",
+              "approval:act"
+            ]
+          },
+          {
+            "role": "workflow.confirmer",
+            "scopeKind": "workflow",
+            "permissions": [
+              "workflow:examples:view",
+              "workflow:examples:confirm"
+            ]
+          }
+        ],
+        "delegableDefault": [
+          "workspace.viewer",
+          "workflow.reviewer",
+          "workflow.confirmer"
+        ],
+        "personaRule": {
+          "assignPermission": "persona:assign",
+          "perPersonPerOrganization": 1,
+          "grantsPermissions": false,
+          "keys": "the persona register (design/data/personas.py), by reference; a new key enters the register first",
+          "default": "from the sign-in provider's group where the organisation admin mapped one",
+          "noPersona": "no default menu; the organisation admin sees the count"
+        }
+      },
+      "expect": {
+        "refuse": "LIST_NOT_CLOSED",
+        "pointer": "/permissions/17/permission"
+      }
+    },
+    {
+      "id": "AM-V-17b",
+      "check": "LISTS",
+      "polarity": "NEGATIVE",
+      "title": "A role holding an unlisted permission",
+      "refs": [
+        "R04 r1 section 7 V-17"
+      ],
+      "input": {
+        "schemaVersion": "harness.planeon.ai/access-model-lists/v1",
+        "scopeKinds": [
+          "organization",
+          "department",
+          "workspace",
+          "workflow"
+        ],
+        "permissions": [
+          {
+            "permission": "budget:allocate",
+            "meaning": "hand out the department's token budget to its persons"
+          },
+          {
+            "permission": "budget:view",
+            "meaning": "read budgets given in the department"
+          },
+          {
+            "permission": "usage:view",
+            "meaning": "read usage; for a department admin only given, used, left per person"
+          },
+          {
+            "permission": "settings:edit-department-menu",
+            "meaning": "narrow the menu mapping for one's own department"
+          },
+          {
+            "permission": "rolebinding:manage",
+            "meaning": "grant and revoke bindings of allowed roles"
+          },
+          {
+            "permission": "workspace:break-glass",
+            "meaning": "open one active person's private workspace, audited, read-only"
+          },
+          {
+            "permission": "persona:assign",
+            "meaning": "set a person's persona"
+          },
+          {
+            "permission": "settings:edit-organization-menu",
+            "meaning": "edit the organisation's menu mapping"
+          },
+          {
+            "permission": "workspace:view",
+            "meaning": "read a workspace and its list of workflows"
+          },
+          {
+            "permission": "workspace:share",
+            "meaning": "bind workspace.viewer or a workflow role on one's own workspace"
+          },
+          {
+            "permission": "workflow:view",
+            "meaning": "read a workflow"
+          },
+          {
+            "permission": "workflow:edit",
+            "meaning": "change a workflow"
+          },
+          {
+            "permission": "workflow:run",
+            "meaning": "start a run of a workflow"
+          },
+          {
+            "permission": "workflow:examples:view",
+            "meaning": "read a workflow's confirmed examples and rules"
+          },
+          {
+            "permission": "workflow:examples:confirm",
+            "meaning": "record confirm or reject of a workflow's examples"
+          },
+          {
+            "permission": "approval:view",
+            "meaning": "read an approval request"
+          },
+          {
+            "permission": "approval:act",
+            "meaning": "decide an approval request where policy makes one eligible"
+          }
+        ],
+        "roles": [
+          {
+            "role": "organization.admin",
+            "scopeKind": "organization",
+            "permissions": [
+              "rolebinding:manage",
+              "persona:assign",
+              "settings:edit-organization-menu",
+              "settings:edit-department-menu",
+              "budget:allocate",
+              "budget:view",
+              "usage:view",
+              "workspace:break-glass"
+            ]
+          },
+          {
+            "role": "department.admin",
+            "scopeKind": "department",
+            "permissions": [
+              "budget:allocate",
+              "budget:view",
+              "usage:view",
+              "settings:edit-department-menu",
+              "rolebinding:manage"
+            ]
+          },
+          {
+            "role": "workspace.owner",
+            "scopeKind": "workspace",
+            "permissions": [
+              "workspace:view",
+              "workspace:share",
+              "workflow:view",
+              "workflow:edit",
+              "workflow:run"
+            ]
+          },
+          {
+            "role": "workspace.viewer",
+            "scopeKind": "workspace",
+            "permissions": [
+              "workspace:view",
+              "workflow:view"
+            ]
+          },
+          {
+            "role": "workflow.owner",
+            "scopeKind": "workflow",
+            "permissions": [
+              "workflow:view",
+              "workflow:edit",
+              "workflow:run",
+              "workflow:examples:view",
+              "workflow:delete"
+            ]
+          },
+          {
+            "role": "workflow.reviewer",
+            "scopeKind": "workflow",
+            "permissions": [
+              "workflow:view",
+              "approval:view",
+              "approval:act"
+            ]
+          },
+          {
+            "role": "workflow.confirmer",
+            "scopeKind": "workflow",
+            "permissions": [
+              "workflow:examples:view",
+              "workflow:examples:confirm"
+            ]
+          }
+        ],
+        "delegableDefault": [
+          "workspace.viewer",
+          "workflow.reviewer",
+          "workflow.confirmer"
+        ],
+        "personaRule": {
+          "assignPermission": "persona:assign",
+          "perPersonPerOrganization": 1,
+          "grantsPermissions": false,
+          "keys": "the persona register (design/data/personas.py), by reference; a new key enters the register first",
+          "default": "from the sign-in provider's group where the organisation admin mapped one",
+          "noPersona": "no default menu; the organisation admin sees the count"
+        }
+      },
+      "expect": {
+        "refuse": "LIST_NOT_CLOSED",
+        "pointer": "/roles/4/permissions/4"
+      }
+    },
+    {
+      "id": "AM-V-18",
+      "check": "PERSONAS",
+      "polarity": "NEGATIVE",
+      "title": "department.admin assigns a persona",
+      "refs": [
+        "R04 r1 section 7 V-18"
+      ],
+      "input": {
+        "organization": "organization/o1",
+        "assigner": {
+          "kind": "PERSON",
+          "id": "p2"
+        },
+        "assignerBindings": [
+          {
+            "principal": {
+              "kind": "PERSON",
+              "id": "p2"
+            },
+            "role": "department.admin",
+            "object": "organization/o1/department/d1"
+          }
+        ],
+        "assignments": [
+          {
+            "person": "p2",
+            "persona": "k1"
+          },
+          {
+            "person": "p3",
+            "persona": "k2"
+          }
+        ]
+      },
+      "expect": {
+        "refuse": "PERSONA_ASSIGNER",
+        "pointer": "/assigner"
+      }
+    },
+    {
+      "id": "AM-N-1",
+      "check": "LISTS",
+      "polarity": "NEGATIVE",
+      "title": "department.admin given workspace:break-glass",
+      "refs": [
+        "A8 D2; O1 (a)"
+      ],
+      "input": {
+        "schemaVersion": "harness.planeon.ai/access-model-lists/v1",
+        "scopeKinds": [
+          "organization",
+          "department",
+          "workspace",
+          "workflow"
+        ],
+        "permissions": [
+          {
+            "permission": "budget:allocate",
+            "meaning": "hand out the department's token budget to its persons"
+          },
+          {
+            "permission": "budget:view",
+            "meaning": "read budgets given in the department"
+          },
+          {
+            "permission": "usage:view",
+            "meaning": "read usage; for a department admin only given, used, left per person"
+          },
+          {
+            "permission": "settings:edit-department-menu",
+            "meaning": "narrow the menu mapping for one's own department"
+          },
+          {
+            "permission": "rolebinding:manage",
+            "meaning": "grant and revoke bindings of allowed roles"
+          },
+          {
+            "permission": "workspace:break-glass",
+            "meaning": "open one active person's private workspace, audited, read-only"
+          },
+          {
+            "permission": "persona:assign",
+            "meaning": "set a person's persona"
+          },
+          {
+            "permission": "settings:edit-organization-menu",
+            "meaning": "edit the organisation's menu mapping"
+          },
+          {
+            "permission": "workspace:view",
+            "meaning": "read a workspace and its list of workflows"
+          },
+          {
+            "permission": "workspace:share",
+            "meaning": "bind workspace.viewer or a workflow role on one's own workspace"
+          },
+          {
+            "permission": "workflow:view",
+            "meaning": "read a workflow"
+          },
+          {
+            "permission": "workflow:edit",
+            "meaning": "change a workflow"
+          },
+          {
+            "permission": "workflow:run",
+            "meaning": "start a run of a workflow"
+          },
+          {
+            "permission": "workflow:examples:view",
+            "meaning": "read a workflow's confirmed examples and rules"
+          },
+          {
+            "permission": "workflow:examples:confirm",
+            "meaning": "record confirm or reject of a workflow's examples"
+          },
+          {
+            "permission": "approval:view",
+            "meaning": "read an approval request"
+          },
+          {
+            "permission": "approval:act",
+            "meaning": "decide an approval request where policy makes one eligible"
+          }
+        ],
+        "roles": [
+          {
+            "role": "organization.admin",
+            "scopeKind": "organization",
+            "permissions": [
+              "rolebinding:manage",
+              "persona:assign",
+              "settings:edit-organization-menu",
+              "settings:edit-department-menu",
+              "budget:allocate",
+              "budget:view",
+              "usage:view",
+              "workspace:break-glass"
+            ]
+          },
+          {
+            "role": "department.admin",
+            "scopeKind": "department",
+            "permissions": [
+              "budget:allocate",
+              "budget:view",
+              "usage:view",
+              "settings:edit-department-menu",
+              "rolebinding:manage",
+              "workspace:break-glass"
+            ]
+          },
+          {
+            "role": "workspace.owner",
+            "scopeKind": "workspace",
+            "permissions": [
+              "workspace:view",
+              "workspace:share",
+              "workflow:view",
+              "workflow:edit",
+              "workflow:run"
+            ]
+          },
+          {
+            "role": "workspace.viewer",
+            "scopeKind": "workspace",
+            "permissions": [
+              "workspace:view",
+              "workflow:view"
+            ]
+          },
+          {
+            "role": "workflow.owner",
+            "scopeKind": "workflow",
+            "permissions": [
+              "workflow:view",
+              "workflow:edit",
+              "workflow:run",
+              "workflow:examples:view"
+            ]
+          },
+          {
+            "role": "workflow.reviewer",
+            "scopeKind": "workflow",
+            "permissions": [
+              "workflow:view",
+              "approval:view",
+              "approval:act"
+            ]
+          },
+          {
+            "role": "workflow.confirmer",
+            "scopeKind": "workflow",
+            "permissions": [
+              "workflow:examples:view",
+              "workflow:examples:confirm"
+            ]
+          }
+        ],
+        "delegableDefault": [
+          "workspace.viewer",
+          "workflow.reviewer",
+          "workflow.confirmer"
+        ],
+        "personaRule": {
+          "assignPermission": "persona:assign",
+          "perPersonPerOrganization": 1,
+          "grantsPermissions": false,
+          "keys": "the persona register (design/data/personas.py), by reference; a new key enters the register first",
+          "default": "from the sign-in provider's group where the organisation admin mapped one",
+          "noPersona": "no default menu; the organisation admin sees the count"
+        }
+      },
+      "expect": {
+        "refuse": "RESERVED_PERMISSION",
+        "pointer": "/roles/1/permissions/5"
+      }
+    },
+    {
+      "id": "AM-N-2",
+      "check": "LISTS",
+      "polarity": "NEGATIVE",
+      "title": "department.admin given persona:assign",
+      "refs": [
+        "A8 D2; O1 (a)"
+      ],
+      "input": {
+        "schemaVersion": "harness.planeon.ai/access-model-lists/v1",
+        "scopeKinds": [
+          "organization",
+          "department",
+          "workspace",
+          "workflow"
+        ],
+        "permissions": [
+          {
+            "permission": "budget:allocate",
+            "meaning": "hand out the department's token budget to its persons"
+          },
+          {
+            "permission": "budget:view",
+            "meaning": "read budgets given in the department"
+          },
+          {
+            "permission": "usage:view",
+            "meaning": "read usage; for a department admin only given, used, left per person"
+          },
+          {
+            "permission": "settings:edit-department-menu",
+            "meaning": "narrow the menu mapping for one's own department"
+          },
+          {
+            "permission": "rolebinding:manage",
+            "meaning": "grant and revoke bindings of allowed roles"
+          },
+          {
+            "permission": "workspace:break-glass",
+            "meaning": "open one active person's private workspace, audited, read-only"
+          },
+          {
+            "permission": "persona:assign",
+            "meaning": "set a person's persona"
+          },
+          {
+            "permission": "settings:edit-organization-menu",
+            "meaning": "edit the organisation's menu mapping"
+          },
+          {
+            "permission": "workspace:view",
+            "meaning": "read a workspace and its list of workflows"
+          },
+          {
+            "permission": "workspace:share",
+            "meaning": "bind workspace.viewer or a workflow role on one's own workspace"
+          },
+          {
+            "permission": "workflow:view",
+            "meaning": "read a workflow"
+          },
+          {
+            "permission": "workflow:edit",
+            "meaning": "change a workflow"
+          },
+          {
+            "permission": "workflow:run",
+            "meaning": "start a run of a workflow"
+          },
+          {
+            "permission": "workflow:examples:view",
+            "meaning": "read a workflow's confirmed examples and rules"
+          },
+          {
+            "permission": "workflow:examples:confirm",
+            "meaning": "record confirm or reject of a workflow's examples"
+          },
+          {
+            "permission": "approval:view",
+            "meaning": "read an approval request"
+          },
+          {
+            "permission": "approval:act",
+            "meaning": "decide an approval request where policy makes one eligible"
+          }
+        ],
+        "roles": [
+          {
+            "role": "organization.admin",
+            "scopeKind": "organization",
+            "permissions": [
+              "rolebinding:manage",
+              "persona:assign",
+              "settings:edit-organization-menu",
+              "settings:edit-department-menu",
+              "budget:allocate",
+              "budget:view",
+              "usage:view",
+              "workspace:break-glass"
+            ]
+          },
+          {
+            "role": "department.admin",
+            "scopeKind": "department",
+            "permissions": [
+              "budget:allocate",
+              "budget:view",
+              "usage:view",
+              "settings:edit-department-menu",
+              "rolebinding:manage",
+              "persona:assign"
+            ]
+          },
+          {
+            "role": "workspace.owner",
+            "scopeKind": "workspace",
+            "permissions": [
+              "workspace:view",
+              "workspace:share",
+              "workflow:view",
+              "workflow:edit",
+              "workflow:run"
+            ]
+          },
+          {
+            "role": "workspace.viewer",
+            "scopeKind": "workspace",
+            "permissions": [
+              "workspace:view",
+              "workflow:view"
+            ]
+          },
+          {
+            "role": "workflow.owner",
+            "scopeKind": "workflow",
+            "permissions": [
+              "workflow:view",
+              "workflow:edit",
+              "workflow:run",
+              "workflow:examples:view"
+            ]
+          },
+          {
+            "role": "workflow.reviewer",
+            "scopeKind": "workflow",
+            "permissions": [
+              "workflow:view",
+              "approval:view",
+              "approval:act"
+            ]
+          },
+          {
+            "role": "workflow.confirmer",
+            "scopeKind": "workflow",
+            "permissions": [
+              "workflow:examples:view",
+              "workflow:examples:confirm"
+            ]
+          }
+        ],
+        "delegableDefault": [
+          "workspace.viewer",
+          "workflow.reviewer",
+          "workflow.confirmer"
+        ],
+        "personaRule": {
+          "assignPermission": "persona:assign",
+          "perPersonPerOrganization": 1,
+          "grantsPermissions": false,
+          "keys": "the persona register (design/data/personas.py), by reference; a new key enters the register first",
+          "default": "from the sign-in provider's group where the organisation admin mapped one",
+          "noPersona": "no default menu; the organisation admin sees the count"
+        }
+      },
+      "expect": {
+        "refuse": "RESERVED_PERMISSION",
+        "pointer": "/roles/1/permissions/5"
+      }
+    },
+    {
+      "id": "AM-N-3",
+      "check": "LISTS",
+      "polarity": "NEGATIVE",
+      "title": "A permission followed by a newline (listed and held so)",
+      "refs": [
+        "L9"
+      ],
+      "input": {
+        "schemaVersion": "harness.planeon.ai/access-model-lists/v1",
+        "scopeKinds": [
+          "organization",
+          "department",
+          "workspace",
+          "workflow"
+        ],
+        "permissions": [
+          {
+            "permission": "budget:allocate",
+            "meaning": "hand out the department's token budget to its persons"
+          },
+          {
+            "permission": "budget:view",
+            "meaning": "read budgets given in the department"
+          },
+          {
+            "permission": "usage:view",
+            "meaning": "read usage; for a department admin only given, used, left per person"
+          },
+          {
+            "permission": "settings:edit-department-menu",
+            "meaning": "narrow the menu mapping for one's own department"
+          },
+          {
+            "permission": "rolebinding:manage",
+            "meaning": "grant and revoke bindings of allowed roles"
+          },
+          {
+            "permission": "workspace:break-glass",
+            "meaning": "open one active person's private workspace, audited, read-only"
+          },
+          {
+            "permission": "persona:assign",
+            "meaning": "set a person's persona"
+          },
+          {
+            "permission": "settings:edit-organization-menu",
+            "meaning": "edit the organisation's menu mapping"
+          },
+          {
+            "permission": "workspace:view",
+            "meaning": "read a workspace and its list of workflows"
+          },
+          {
+            "permission": "workspace:share",
+            "meaning": "bind workspace.viewer or a workflow role on one's own workspace"
+          },
+          {
+            "permission": "workflow:view",
+            "meaning": "read a workflow"
+          },
+          {
+            "permission": "workflow:edit",
+            "meaning": "change a workflow"
+          },
+          {
+            "permission": "workflow:run",
+            "meaning": "start a run of a workflow"
+          },
+          {
+            "permission": "workflow:examples:view",
+            "meaning": "read a workflow's confirmed examples and rules"
+          },
+          {
+            "permission": "workflow:examples:confirm",
+            "meaning": "record confirm or reject of a workflow's examples"
+          },
+          {
+            "permission": "approval:view",
+            "meaning": "read an approval request"
+          },
+          {
+            "permission": "approval:act\n",
+            "meaning": "decide an approval request where policy makes one eligible"
+          }
+        ],
+        "roles": [
+          {
+            "role": "organization.admin",
+            "scopeKind": "organization",
+            "permissions": [
+              "rolebinding:manage",
+              "persona:assign",
+              "settings:edit-organization-menu",
+              "settings:edit-department-menu",
+              "budget:allocate",
+              "budget:view",
+              "usage:view",
+              "workspace:break-glass"
+            ]
+          },
+          {
+            "role": "department.admin",
+            "scopeKind": "department",
+            "permissions": [
+              "budget:allocate",
+              "budget:view",
+              "usage:view",
+              "settings:edit-department-menu",
+              "rolebinding:manage"
+            ]
+          },
+          {
+            "role": "workspace.owner",
+            "scopeKind": "workspace",
+            "permissions": [
+              "workspace:view",
+              "workspace:share",
+              "workflow:view",
+              "workflow:edit",
+              "workflow:run"
+            ]
+          },
+          {
+            "role": "workspace.viewer",
+            "scopeKind": "workspace",
+            "permissions": [
+              "workspace:view",
+              "workflow:view"
+            ]
+          },
+          {
+            "role": "workflow.owner",
+            "scopeKind": "workflow",
+            "permissions": [
+              "workflow:view",
+              "workflow:edit",
+              "workflow:run",
+              "workflow:examples:view"
+            ]
+          },
+          {
+            "role": "workflow.reviewer",
+            "scopeKind": "workflow",
+            "permissions": [
+              "workflow:view",
+              "approval:view",
+              "approval:act\n"
+            ]
+          },
+          {
+            "role": "workflow.confirmer",
+            "scopeKind": "workflow",
+            "permissions": [
+              "workflow:examples:view",
+              "workflow:examples:confirm"
+            ]
+          }
+        ],
+        "delegableDefault": [
+          "workspace.viewer",
+          "workflow.reviewer",
+          "workflow.confirmer"
+        ],
+        "personaRule": {
+          "assignPermission": "persona:assign",
+          "perPersonPerOrganization": 1,
+          "grantsPermissions": false,
+          "keys": "the persona register (design/data/personas.py), by reference; a new key enters the register first",
+          "default": "from the sign-in provider's group where the organisation admin mapped one",
+          "noPersona": "no default menu; the organisation admin sees the count"
+        }
+      },
+      "expect": {
+        "refuse": "SHAPE",
+        "pointer": "/permissions/16/permission"
+      }
+    },
+    {
+      "id": "AM-N-4",
+      "check": "LISTS",
+      "polarity": "NEGATIVE",
+      "title": "A role entry whose scopeKind differs from its prefix",
+      "refs": [
+        "SC-3"
+      ],
+      "input": {
+        "schemaVersion": "harness.planeon.ai/access-model-lists/v1",
+        "scopeKinds": [
+          "organization",
+          "department",
+          "workspace",
+          "workflow"
+        ],
+        "permissions": [
+          {
+            "permission": "budget:allocate",
+            "meaning": "hand out the department's token budget to its persons"
+          },
+          {
+            "permission": "budget:view",
+            "meaning": "read budgets given in the department"
+          },
+          {
+            "permission": "usage:view",
+            "meaning": "read usage; for a department admin only given, used, left per person"
+          },
+          {
+            "permission": "settings:edit-department-menu",
+            "meaning": "narrow the menu mapping for one's own department"
+          },
+          {
+            "permission": "rolebinding:manage",
+            "meaning": "grant and revoke bindings of allowed roles"
+          },
+          {
+            "permission": "workspace:break-glass",
+            "meaning": "open one active person's private workspace, audited, read-only"
+          },
+          {
+            "permission": "persona:assign",
+            "meaning": "set a person's persona"
+          },
+          {
+            "permission": "settings:edit-organization-menu",
+            "meaning": "edit the organisation's menu mapping"
+          },
+          {
+            "permission": "workspace:view",
+            "meaning": "read a workspace and its list of workflows"
+          },
+          {
+            "permission": "workspace:share",
+            "meaning": "bind workspace.viewer or a workflow role on one's own workspace"
+          },
+          {
+            "permission": "workflow:view",
+            "meaning": "read a workflow"
+          },
+          {
+            "permission": "workflow:edit",
+            "meaning": "change a workflow"
+          },
+          {
+            "permission": "workflow:run",
+            "meaning": "start a run of a workflow"
+          },
+          {
+            "permission": "workflow:examples:view",
+            "meaning": "read a workflow's confirmed examples and rules"
+          },
+          {
+            "permission": "workflow:examples:confirm",
+            "meaning": "record confirm or reject of a workflow's examples"
+          },
+          {
+            "permission": "approval:view",
+            "meaning": "read an approval request"
+          },
+          {
+            "permission": "approval:act",
+            "meaning": "decide an approval request where policy makes one eligible"
+          }
+        ],
+        "roles": [
+          {
+            "role": "organization.admin",
+            "scopeKind": "organization",
+            "permissions": [
+              "rolebinding:manage",
+              "persona:assign",
+              "settings:edit-organization-menu",
+              "settings:edit-department-menu",
+              "budget:allocate",
+              "budget:view",
+              "usage:view",
+              "workspace:break-glass"
+            ]
+          },
+          {
+            "role": "department.admin",
+            "scopeKind": "department",
+            "permissions": [
+              "budget:allocate",
+              "budget:view",
+              "usage:view",
+              "settings:edit-department-menu",
+              "rolebinding:manage"
+            ]
+          },
+          {
+            "role": "workspace.owner",
+            "scopeKind": "department",
+            "permissions": [
+              "workspace:view",
+              "workspace:share",
+              "workflow:view",
+              "workflow:edit",
+              "workflow:run"
+            ]
+          },
+          {
+            "role": "workspace.viewer",
+            "scopeKind": "workspace",
+            "permissions": [
+              "workspace:view",
+              "workflow:view"
+            ]
+          },
+          {
+            "role": "workflow.owner",
+            "scopeKind": "workflow",
+            "permissions": [
+              "workflow:view",
+              "workflow:edit",
+              "workflow:run",
+              "workflow:examples:view"
+            ]
+          },
+          {
+            "role": "workflow.reviewer",
+            "scopeKind": "workflow",
+            "permissions": [
+              "workflow:view",
+              "approval:view",
+              "approval:act"
+            ]
+          },
+          {
+            "role": "workflow.confirmer",
+            "scopeKind": "workflow",
+            "permissions": [
+              "workflow:examples:view",
+              "workflow:examples:confirm"
+            ]
+          }
+        ],
+        "delegableDefault": [
+          "workspace.viewer",
+          "workflow.reviewer",
+          "workflow.confirmer"
+        ],
+        "personaRule": {
+          "assignPermission": "persona:assign",
+          "perPersonPerOrganization": 1,
+          "grantsPermissions": false,
+          "keys": "the persona register (design/data/personas.py), by reference; a new key enters the register first",
+          "default": "from the sign-in provider's group where the organisation admin mapped one",
+          "noPersona": "no default menu; the organisation admin sees the count"
+        }
+      },
+      "expect": {
+        "refuse": "SCOPE_MISMATCH",
+        "pointer": "/roles/2/scopeKind"
+      }
+    }
+  ]
+}

@@ -1,0 +1,327 @@
+{
+  "schemaVersion": "harness.planeon.ai/access-model-record/v1",
+  "item": "ACCESS-MODEL-001",
+  "packet": "MET-025",
+  "status": "CONTRACT_ADOPTED",
+  "schema": {
+    "path": "architecture/access-model/schema.json",
+    "sha256": "220b9c500f84b33b657122d3dae1622ebec2ee1dc8537212bd495d0fac8f3943"
+  },
+  "lists": {
+    "path": "architecture/access-model/lists.json",
+    "sha256": "9179f708af74959fb9bcda52e51103c0ff69ab58921ca722d5e83a8ffdafc3e7"
+  },
+  "vectors": {
+    "path": "architecture/access-model/vectors.json",
+    "sha256": "616cbf64a0a2e1b2d71f88455dcdc7bbea386b643b0a833a521562bd9f27d60c"
+  },
+  "model": {
+    "path": "scripts/access_model.py",
+    "sha256": "781d0c29ad7e2c932ca4f087e48fa40d41c921d4ea9b7efb4ac61db3fed9527a"
+  },
+  "sources": [
+    {
+      "path": "architecture/authority-map.json",
+      "sha256": "1a5de06452d7133d90520b4b89670b2b0486e341fb2e20f2bf46a6ea86462440"
+    },
+    {
+      "path": "docs/harnesses/trust.security-safety.md",
+      "sha256": "736f7184d124cdf7804efbe1d5768830662e649b7588b5e8c2d22c82c617323e"
+    },
+    {
+      "name": "SCOPE-307 r1, the scope of slot 307",
+      "sha256Prefix": "fc9f35b2"
+    },
+    {
+      "name": "R04's contract draft r1 for ACCESS-MODEL-001",
+      "sha256Prefix": "efa5e6a5"
+    },
+    {
+      "name": "HEAD-307-IDS r0, the ids of the head",
+      "sha256Prefix": "0a87a837"
+    },
+    {
+      "name": "The hub's ruling on HEAD-307-IDS r0",
+      "sha256Prefix": "4d13acff"
+    },
+    {
+      "name": "The owner's answers on slot 307",
+      "sha256Prefix": "563912f7"
+    },
+    {
+      "name": "The owner's answers on the scope of slot 307",
+      "sha256Prefix": "752a0ed8"
+    },
+    {
+      "name": "The persona register, design/data/personas.py at the bridge commit a02b2b86c",
+      "sha256Prefix": "04b4d3f3"
+    }
+  ],
+  "checks": [
+    {
+      "check": "LISTS",
+      "inputDef": "listsFile",
+      "codes": [
+        "SHAPE",
+        "WILDCARD",
+        "KIND_MISMATCH",
+        "SCOPE_MISMATCH",
+        "LIST_NOT_CLOSED",
+        "RESERVED_PERMISSION"
+      ]
+    },
+    {
+      "check": "NAME",
+      "inputDef": "nameInput",
+      "codes": [
+        "SHAPE",
+        "WILDCARD",
+        "KIND_MISMATCH",
+        "NOT_LISTED"
+      ]
+    },
+    {
+      "check": "BINDINGS",
+      "inputDef": "bindingsInput",
+      "codes": [
+        "SHAPE",
+        "NOT_LISTED",
+        "OBJECT_KIND",
+        "SCOPE_MISMATCH",
+        "SECOND_DEPARTMENT_ADMIN",
+        "CONFIRMER_REFUSED",
+        "DELEGATED_REFUSED"
+      ]
+    },
+    {
+      "check": "GRANT",
+      "inputDef": "grantInput",
+      "codes": [
+        "SHAPE",
+        "NOT_LISTED",
+        "OBJECT_KIND",
+        "SCOPE_MISMATCH",
+        "NOT_GRANTED",
+        "GRANT_REFUSED"
+      ]
+    },
+    {
+      "check": "ACCESS",
+      "inputDef": "accessInput",
+      "codes": [
+        "SHAPE",
+        "NOT_LISTED",
+        "OBJECT_KIND",
+        "DELEGATED_REFUSED",
+        "NOT_GRANTED",
+        "BREAK_GLASS_READ_ONLY"
+      ]
+    },
+    {
+      "check": "USAGE",
+      "inputDef": "usageInput",
+      "codes": [
+        "SHAPE",
+        "OBJECT_KIND",
+        "NOT_GRANTED",
+        "USAGE_SCOPE"
+      ]
+    },
+    {
+      "check": "PERSONAS",
+      "inputDef": "personasInput",
+      "codes": [
+        "SHAPE",
+        "OBJECT_KIND",
+        "TWO_PERSONAS",
+        "PERSONA_ASSIGNER"
+      ]
+    },
+    {
+      "check": "MENU",
+      "inputDef": "menuInput",
+      "codes": [
+        "SHAPE",
+        "OBJECT_KIND",
+        "NOT_GRANTED",
+        "MENU_WIDENED"
+      ]
+    }
+  ],
+  "codes": [
+    "SHAPE",
+    "WILDCARD",
+    "KIND_MISMATCH",
+    "NOT_LISTED",
+    "OBJECT_KIND",
+    "SCOPE_MISMATCH",
+    "LIST_NOT_CLOSED",
+    "RESERVED_PERMISSION",
+    "SECOND_DEPARTMENT_ADMIN",
+    "CONFIRMER_REFUSED",
+    "DELEGATED_REFUSED",
+    "NOT_GRANTED",
+    "GRANT_REFUSED",
+    "BREAK_GLASS_READ_ONLY",
+    "USAGE_SCOPE",
+    "TWO_PERSONAS",
+    "PERSONA_ASSIGNER",
+    "MENU_WIDENED"
+  ],
+  "rules": [
+    {
+      "code": "SHAPE",
+      "trace": "3a",
+      "clause": "The input fits the schema at the definition its check selects: closed objects with every field present, each value of its type, pattern, bound or enum, arrays unique; the result names the JSON pointer of the first refusal in document order. A wildcard, a kind swap and a person segment have their own codes."
+    },
+    {
+      "code": "WILDCARD",
+      "trace": "V-03",
+      "clause": "A permission or role holding * is refused: a closed list has no wildcard."
+    },
+    {
+      "code": "KIND_MISMATCH",
+      "trace": "V-01",
+      "clause": "A role where a permission is required, or a permission where a role is required."
+    },
+    {
+      "code": "NOT_LISTED",
+      "trace": "V-02",
+      "clause": "A well-formed permission or role that the lists do not hold."
+    },
+    {
+      "code": "OBJECT_KIND",
+      "trace": "V-04",
+      "clause": "An object path holding a kind outside organization, department, workspace and workflow."
+    },
+    {
+      "code": "SCOPE_MISMATCH",
+      "trace": "V-05",
+      "clause": "A role bound at, or listed with, another scope kind than its prefix."
+    },
+    {
+      "code": "LIST_NOT_CLOSED",
+      "trace": "V-17",
+      "clause": "A listed permission no role holds, a role holding an unlisted permission, a default-list role not listed or an admin role, or a persona rule naming an unlisted permission."
+    },
+    {
+      "code": "RESERVED_PERMISSION",
+      "trace": "A8 D2",
+      "clause": "workspace:break-glass or persona:assign held by a role other than organization.admin."
+    },
+    {
+      "code": "SECOND_DEPARTMENT_ADMIN",
+      "trace": "V-07",
+      "clause": "A second department.admin binding on one department."
+    },
+    {
+      "code": "CONFIRMER_REFUSED",
+      "trace": "V-12",
+      "clause": "A workflow's owner (a principal bound workflow.owner on it) bound confirmer on it."
+    },
+    {
+      "code": "DELEGATED_REFUSED",
+      "trace": "V-08, V-12",
+      "clause": "A delegated principal using workspace:break-glass or bound confirmer."
+    },
+    {
+      "code": "NOT_GRANTED",
+      "trace": "V-08, V-11, V-13, V-15",
+      "clause": "The bindings on the target's chain (segment-wise descent) do not give the permission (workspace:break-glass for a break-glass access); in GRANT, the assigner holds neither rolebinding:manage nor workspace:share in the target's organisation. A persona gives no permission."
+    },
+    {
+      "code": "GRANT_REFUSED",
+      "trace": "V-06",
+      "clause": "A grant outside the bounds of the granting permission held: through department.admin an admin role, a role off the allowed list or an object outside the department; through workspace:share a role but workspace.viewer or a workflow role, or an object outside the workspace."
+    },
+    {
+      "code": "BREAK_GLASS_READ_ONLY",
+      "trace": "V-09",
+      "clause": "A break-glass access asking a permission other than workspace:view, workflow:view or workflow:examples:view, or on a target above a workspace."
+    },
+    {
+      "code": "USAGE_SCOPE",
+      "trace": "V-10",
+      "clause": "usage:view held only through department.admin read outside that department, or a field beyond given, used and left."
+    },
+    {
+      "code": "TWO_PERSONAS",
+      "trace": "V-14",
+      "clause": "A person with a second persona in one organisation."
+    },
+    {
+      "code": "PERSONA_ASSIGNER",
+      "trace": "V-18",
+      "clause": "An assigner without persona:assign on the organisation."
+    },
+    {
+      "code": "MENU_WIDENED",
+      "trace": "V-16",
+      "clause": "A department's menu offering an entry the organisation's menu does not."
+    }
+  ],
+  "settlements": [
+    {
+      "id": "LINES-1",
+      "text": "This packet is the item's record in harness-onion and writes no R01 file."
+    },
+    {
+      "id": "LINES-2",
+      "text": "The names are those of the hub's ruling 4d13acff on HEAD-307-IDS r0, sections 4a to 4e."
+    },
+    {
+      "id": "LINES-3",
+      "text": "CTRL-AUTHZ-001, TENANT-TREE-001 and BUDGET-CHAIN-001 are its consumers and are not changed."
+    },
+    {
+      "id": "QH-2",
+      "text": "An object is named by its chain path from organization/<id>; descent is segment-wise; no field names the organisation's id as tenantId or organization_id: the path's first id is the organisation's, and its mapping to a store's key is CTRL-AUTHZ-001's."
+    },
+    {
+      "id": "GRANT-SCOPE",
+      "text": "rolebinding:manage through organization.admin grants any role in its organisation; through department.admin a role on the allowed list, never an admin role, inside its department; workspace:share grants workspace.viewer or a workflow role inside the sharer's workspace."
+    },
+    {
+      "id": "BREAK-GLASS",
+      "text": "Break-glass asks workspace:break-glass on the target's chain, on a workspace or below, for a view permission only; its hour, reason and notice are the grant record's."
+    },
+    {
+      "id": "SC-3",
+      "text": "Four scope kinds, in chain order; no self; a person is not a scope kind."
+    },
+    {
+      "id": "SC-4",
+      "text": "The lists are closed under the role table: every listed permission is held by a role and every held permission is listed; the design data's strings no role holds are not published."
+    },
+    {
+      "id": "SC-7",
+      "text": "rolebinding:manage is one permission, grant and revoke."
+    }
+  ],
+  "consumers": [
+    {
+      "item": "CTRL-AUTHZ-001",
+      "text": "Pins lists.json by digest; its role bindings, grant records and decision point are its own; not changed by this head."
+    },
+    {
+      "item": "TENANT-TREE-001",
+      "text": "Pins lists.json by digest; the tree and whether a level may be absent are its own; not changed by this head."
+    },
+    {
+      "item": "BUDGET-CHAIN-001",
+      "text": "Pins lists.json by digest; budget amounts are its own; not changed by this head."
+    }
+  ],
+  "outOfScope": [
+    "Role-binding records and the decision point (CTRL-AUTHZ-001).",
+    "The mapping of a path's first id to a store's key (CTRL-AUTHZ-001).",
+    "V-09's hour and V-13's lapse: a grant record and a time (CTRL-AUTHZ-001).",
+    "The co-owner naming flow (QH-1; CTRL-AUTHZ-001).",
+    "The tree, transfers and the audited break-glass flow.",
+    "The settings stores.",
+    "Budget amounts.",
+    "The 15 design-data rows no role holds (HEAD-307-IDS r0 4d).",
+    "domain-expert and any persona key list.",
+    "Any R01 document."
+  ]
+}
