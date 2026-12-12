@@ -1276,7 +1276,7 @@ def test_the_era_holds_the_packet_files_the_base_files_and_the_fixed_reads():
     assert not hasattr(profile, "PRODUCT_PACKETS") and not hasattr(profile, "PRODUCT_FACTS")
     assert not hasattr(profile, "MEMBERS")
     record = profile.authority()
-    assert profile.PACKET_FILES == MEMBERS and len(profile.PACKET_FILES) == 6 and CASCADE in MEMBERS
+    assert profile.PACKET_FILES == MEMBERS and len(profile.PACKET_FILES) == 7 and CASCADE in MEMBERS
     assert set(profile.PACKET_FILES) <= set(record["newFiles"])
     assert not set(profile.PACKET_FILES) & (set(record["changedFiles"]) | set(profile.BASE_FILES))
     assert tuple(profile.INDEX_BEFORE_SHA256) == tuple(profile.INDEX_AFTER_SHA256) == INDEX_DOCS

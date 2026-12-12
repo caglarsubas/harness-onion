@@ -25,7 +25,7 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parents[1]
 AUTHORITY_PATH = "architecture/access-model-authority.json"
-AUTHORITY_SHA256 = "4b2a3a6a7b2445290928acac00c1f458bd461ad6b1fa5b47ae1896d271b869f0"
+AUTHORITY_SHA256 = "9e7ed95a4b276f76aa9f80632d3e317f3da5c966fa901c08253d4633efc79105"
 VALIDATOR_PATH = "scripts/validate_met_025.py"
 BASE_COMMIT = "533d91e1dde5571cb14fbc6c97a519b6898a7c8c"
 NEW_PACKET = "MET-025"
