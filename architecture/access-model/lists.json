@@ -1,0 +1,165 @@
+{
+  "schemaVersion": "harness.planeon.ai/access-model-lists/v1",
+  "scopeKinds": [
+    "organization",
+    "department",
+    "workspace",
+    "workflow"
+  ],
+  "permissions": [
+    {
+      "permission": "budget:allocate",
+      "meaning": "hand out the department's token budget to its persons"
+    },
+    {
+      "permission": "budget:view",
+      "meaning": "read budgets given in the department"
+    },
+    {
+      "permission": "usage:view",
+      "meaning": "read usage; for a department admin only given, used, left per person"
+    },
+    {
+      "permission": "settings:edit-department-menu",
+      "meaning": "narrow the menu mapping for one's own department"
+    },
+    {
+      "permission": "rolebinding:manage",
+      "meaning": "grant and revoke bindings of allowed roles"
+    },
+    {
+      "permission": "workspace:break-glass",
+      "meaning": "open one active person's private workspace, audited, read-only"
+    },
+    {
+      "permission": "persona:assign",
+      "meaning": "set a person's persona"
+    },
+    {
+      "permission": "settings:edit-organization-menu",
+      "meaning": "edit the organisation's menu mapping"
+    },
+    {
+      "permission": "workspace:view",
+      "meaning": "read a workspace and its list of workflows"
+    },
+    {
+      "permission": "workspace:share",
+      "meaning": "bind workspace.viewer or a workflow role on one's own workspace"
+    },
+    {
+      "permission": "workflow:view",
+      "meaning": "read a workflow"
+    },
+    {
+      "permission": "workflow:edit",
+      "meaning": "change a workflow"
+    },
+    {
+      "permission": "workflow:run",
+      "meaning": "start a run of a workflow"
+    },
+    {
+      "permission": "workflow:examples:view",
+      "meaning": "read a workflow's confirmed examples and rules"
+    },
+    {
+      "permission": "workflow:examples:confirm",
+      "meaning": "record confirm or reject of a workflow's examples"
+    },
+    {
+      "permission": "approval:view",
+      "meaning": "read an approval request"
+    },
+    {
+      "permission": "approval:act",
+      "meaning": "decide an approval request where policy makes one eligible"
+    }
+  ],
+  "roles": [
+    {
+      "role": "organization.admin",
+      "scopeKind": "organization",
+      "permissions": [
+        "rolebinding:manage",
+        "persona:assign",
+        "settings:edit-organization-menu",
+        "settings:edit-department-menu",
+        "budget:allocate",
+        "budget:view",
+        "usage:view",
+        "workspace:break-glass"
+      ]
+    },
+    {
+      "role": "department.admin",
+      "scopeKind": "department",
+      "permissions": [
+        "budget:allocate",
+        "budget:view",
+        "usage:view",
+        "settings:edit-department-menu",
+        "rolebinding:manage"
+      ]
+    },
+    {
+      "role": "workspace.owner",
+      "scopeKind": "workspace",
+      "permissions": [
+        "workspace:view",
+        "workspace:share",
+        "workflow:view",
+        "workflow:edit",
+        "workflow:run"
+      ]
+    },
+    {
+      "role": "workspace.viewer",
+      "scopeKind": "workspace",
+      "permissions": [
+        "workspace:view",
+        "workflow:view"
+      ]
+    },
+    {
+      "role": "workflow.owner",
+      "scopeKind": "workflow",
+      "permissions": [
+        "workflow:view",
+        "workflow:edit",
+        "workflow:run",
+        "workflow:examples:view"
+      ]
+    },
+    {
+      "role": "workflow.reviewer",
+      "scopeKind": "workflow",
+      "permissions": [
+        "workflow:view",
+        "approval:view",
+        "approval:act"
+      ]
+    },
+    {
+      "role": "workflow.confirmer",
+      "scopeKind": "workflow",
+      "permissions": [
+        "workflow:examples:view",
+        "workflow:examples:confirm"
+      ]
+    }
+  ],
+  "delegableDefault": [
+    "workspace.viewer",
+    "workflow.reviewer",
+    "workflow.confirmer"
+  ],
+  "personaRule": {
+    "assignPermission": "persona:assign",
+    "perPersonPerOrganization": 1,
+    "grantsPermissions": false,
+    "keys": "the persona register (design/data/personas.py), by reference; a new key enters the register first",
+    "default": "from the sign-in provider's group where the organisation admin mapped one",
+    "noPersona": "no default menu; the organisation admin sees the count"
+  }
+}

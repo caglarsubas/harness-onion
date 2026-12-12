@@ -827,12 +827,12 @@ def validate() -> None:
             == record["validatorNormalizedSha256"], "platform health read validator drift")
     paths = sorted((ROOT / "task-packets").glob("*.yaml"))
     old = set(record["baselinePackets"])
-    require(len(paths) == 335
-            and {path.stem for path in paths} == old | {NEW_PACKET, successor.NEW_PACKET},
-            "closed 335-packet catalog retaining the 334-packet checkpoint")
+    require(len(paths) == 336
+            and {path.stem for path in paths} == old | {NEW_PACKET, successor.NEW_PACKET, successor.successor.NEW_PACKET},
+            "closed 336-packet catalog retaining the 334-packet checkpoint")
     packets = {}
     for path in paths:
-        if path.stem == successor.NEW_PACKET:
+        if path.stem in (successor.NEW_PACKET, successor.successor.NEW_PACKET):
             continue
         raw = regular_bytes("task-packets/" + path.name)
         expected = (record["packetSha256"] if path.stem == NEW_PACKET
@@ -871,4 +871,4 @@ def validate() -> None:
 
 if __name__ == "__main__":
     validate()
-    print("Platform health read valid: 335 current specifications at slot 305; 334-packet checkpoint and exact 333-packet predecessor; contract reviewed.")
+    print("Platform health read valid: 336 current specifications at slot 305; 334-packet checkpoint and exact 333-packet predecessor; contract reviewed.")

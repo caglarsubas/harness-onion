@@ -1,0 +1,816 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "harness.planeon.ai/access-model/v1",
+  "title": "ACCESS-MODEL-001: permissions, roles, scope kinds and persona assignment (MET-025)",
+  "$ref": "#/$defs/listsFile",
+  "$defs": {
+    "scopeKind": {
+      "enum": [
+        "organization",
+        "department",
+        "workspace",
+        "workflow"
+      ]
+    },
+    "permission": {
+      "type": "string",
+      "pattern": "^[a-z]+(-[a-z]+)*(:[a-z]+(-[a-z]+)*){1,2}$"
+    },
+    "role": {
+      "type": "string",
+      "pattern": "^(organization|department|workspace|workflow)\\.[a-z]+(-[a-z]+)*$"
+    },
+    "permissionEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "permission",
+        "meaning"
+      ],
+      "properties": {
+        "permission": {
+          "$ref": "#/$defs/permission"
+        },
+        "meaning": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        }
+      }
+    },
+    "roleEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role",
+        "scopeKind",
+        "permissions"
+      ],
+      "properties": {
+        "role": {
+          "$ref": "#/$defs/role"
+        },
+        "scopeKind": {
+          "$ref": "#/$defs/scopeKind"
+        },
+        "permissions": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/permission"
+          }
+        }
+      }
+    },
+    "personaRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assignPermission",
+        "perPersonPerOrganization",
+        "grantsPermissions",
+        "keys",
+        "default",
+        "noPersona"
+      ],
+      "properties": {
+        "assignPermission": {
+          "$ref": "#/$defs/permission"
+        },
+        "perPersonPerOrganization": {
+          "const": 1
+        },
+        "grantsPermissions": {
+          "const": false
+        },
+        "keys": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "default": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "noPersona": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        }
+      }
+    },
+    "listsFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "scopeKinds",
+        "permissions",
+        "roles",
+        "delegableDefault",
+        "personaRule"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "harness.planeon.ai/access-model-lists/v1"
+        },
+        "scopeKinds": {
+          "const": [
+            "organization",
+            "department",
+            "workspace",
+            "workflow"
+          ]
+        },
+        "permissions": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/permissionEntry"
+          }
+        },
+        "roles": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/roleEntry"
+          }
+        },
+        "delegableDefault": {
+          "type": "array",
+          "minItems": 0,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/role"
+          }
+        },
+        "personaRule": {
+          "$ref": "#/$defs/personaRule"
+        }
+      }
+    },
+    "objectRef": {
+      "type": "string",
+      "pattern": "^organization/[a-z0-9][a-z0-9-]{0,62}(/department/[a-z0-9][a-z0-9-]{0,62})?(/workspace/[a-z0-9][a-z0-9-]{0,62})?(/workflow/[a-z0-9][a-z0-9-]{0,62})?$"
+    },
+    "principal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "PERSON",
+            "DELEGATED"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"
+        }
+      }
+    },
+    "binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "principal",
+        "role",
+        "object"
+      ],
+      "properties": {
+        "principal": {
+          "$ref": "#/$defs/principal"
+        },
+        "role": {
+          "$ref": "#/$defs/role"
+        },
+        "object": {
+          "$ref": "#/$defs/objectRef"
+        }
+      }
+    },
+    "personaKey": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,62}$"
+    },
+    "menuEntry": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,62}$"
+    },
+    "nameInput": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "required",
+            "name"
+          ],
+          "properties": {
+            "required": {
+              "const": "PERMISSION"
+            },
+            "name": {
+              "$ref": "#/$defs/permission"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "required",
+            "name"
+          ],
+          "properties": {
+            "required": {
+              "const": "ROLE"
+            },
+            "name": {
+              "$ref": "#/$defs/role"
+            }
+          }
+        }
+      ]
+    },
+    "bindingsInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bindings"
+      ],
+      "properties": {
+        "bindings": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/binding"
+          }
+        }
+      }
+    },
+    "grantInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assigner",
+        "assignerBindings",
+        "allowed",
+        "grant"
+      ],
+      "properties": {
+        "assigner": {
+          "$ref": "#/$defs/principal"
+        },
+        "assignerBindings": {
+          "type": "array",
+          "minItems": 0,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/binding"
+          }
+        },
+        "allowed": {
+          "type": "array",
+          "minItems": 0,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/role"
+          }
+        },
+        "grant": {
+          "$ref": "#/$defs/binding"
+        }
+      }
+    },
+    "accessInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "actor",
+        "bindings",
+        "persona",
+        "permission",
+        "target",
+        "breakGlass"
+      ],
+      "properties": {
+        "actor": {
+          "$ref": "#/$defs/principal"
+        },
+        "bindings": {
+          "type": "array",
+          "minItems": 0,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/binding"
+          }
+        },
+        "persona": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/personaKey"
+            }
+          ]
+        },
+        "permission": {
+          "$ref": "#/$defs/permission"
+        },
+        "target": {
+          "$ref": "#/$defs/objectRef"
+        },
+        "breakGlass": {
+          "type": "boolean"
+        }
+      }
+    },
+    "usageInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "actor",
+        "bindings",
+        "person",
+        "fields"
+      ],
+      "properties": {
+        "actor": {
+          "$ref": "#/$defs/principal"
+        },
+        "bindings": {
+          "type": "array",
+          "minItems": 0,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/binding"
+          }
+        },
+        "person": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "department"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"
+            },
+            "department": {
+              "$ref": "#/$defs/objectRef"
+            }
+          }
+        },
+        "fields": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,62}$"
+          }
+        }
+      }
+    },
+    "personasInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "organization",
+        "assigner",
+        "assignerBindings",
+        "assignments"
+      ],
+      "properties": {
+        "organization": {
+          "$ref": "#/$defs/objectRef"
+        },
+        "assigner": {
+          "$ref": "#/$defs/principal"
+        },
+        "assignerBindings": {
+          "type": "array",
+          "minItems": 0,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/binding"
+          }
+        },
+        "assignments": {
+          "type": "array",
+          "minItems": 0,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "person",
+              "persona"
+            ],
+            "properties": {
+              "person": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"
+              },
+              "persona": {
+                "$ref": "#/$defs/personaKey"
+              }
+            }
+          }
+        }
+      }
+    },
+    "menuInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "editor",
+        "editorBindings",
+        "department",
+        "organizationMenu",
+        "departmentMenu"
+      ],
+      "properties": {
+        "editor": {
+          "$ref": "#/$defs/principal"
+        },
+        "editorBindings": {
+          "type": "array",
+          "minItems": 0,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/binding"
+          }
+        },
+        "department": {
+          "$ref": "#/$defs/objectRef"
+        },
+        "organizationMenu": {
+          "type": "array",
+          "minItems": 0,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/menuEntry"
+          }
+        },
+        "departmentMenu": {
+          "type": "array",
+          "minItems": 0,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/menuEntry"
+          }
+        }
+      }
+    },
+    "pin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "check",
+        "polarity",
+        "title",
+        "refs",
+        "input",
+        "expect"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "check": {
+          "enum": [
+            "LISTS",
+            "NAME",
+            "BINDINGS",
+            "GRANT",
+            "ACCESS",
+            "USAGE",
+            "PERSONAS",
+            "MENU"
+          ]
+        },
+        "polarity": {
+          "enum": [
+            "POSITIVE",
+            "NEGATIVE"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "input": {
+          "type": "object"
+        },
+        "expect": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "accept"
+              ],
+              "properties": {
+                "accept": {
+                  "const": true
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "refuse",
+                "pointer"
+              ],
+              "properties": {
+                "refuse": {
+                  "enum": [
+                    "SHAPE",
+                    "WILDCARD",
+                    "KIND_MISMATCH",
+                    "NOT_LISTED",
+                    "OBJECT_KIND",
+                    "SCOPE_MISMATCH",
+                    "LIST_NOT_CLOSED",
+                    "RESERVED_PERMISSION",
+                    "SECOND_DEPARTMENT_ADMIN",
+                    "CONFIRMER_REFUSED",
+                    "DELEGATED_REFUSED",
+                    "NOT_GRANTED",
+                    "GRANT_REFUSED",
+                    "BREAK_GLASS_READ_ONLY",
+                    "USAGE_SCOPE",
+                    "TWO_PERSONAS",
+                    "PERSONA_ASSIGNER",
+                    "MENU_WIDENED"
+                  ]
+                },
+                "pointer": {
+                  "type": "string",
+                  "pattern": "^(/[^/]*)*$"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "vectorsFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "cases"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "harness.planeon.ai/access-model-vectors/v1"
+        },
+        "cases": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/case"
+          }
+        }
+      }
+    },
+    "record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "item",
+        "packet",
+        "status",
+        "schema",
+        "lists",
+        "vectors",
+        "model",
+        "sources",
+        "checks",
+        "codes",
+        "rules",
+        "settlements",
+        "consumers",
+        "outOfScope"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "harness.planeon.ai/access-model-record/v1"
+        },
+        "item": {
+          "const": "ACCESS-MODEL-001"
+        },
+        "packet": {
+          "const": "MET-025"
+        },
+        "status": {
+          "const": "CONTRACT_ADOPTED"
+        },
+        "schema": {
+          "$ref": "#/$defs/pin"
+        },
+        "lists": {
+          "$ref": "#/$defs/pin"
+        },
+        "vectors": {
+          "$ref": "#/$defs/pin"
+        },
+        "model": {
+          "$ref": "#/$defs/pin"
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/pin"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "name",
+                  "sha256Prefix"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "sha256Prefix": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{8}$"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "checks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "check",
+              "inputDef",
+              "codes"
+            ],
+            "properties": {
+              "check": {
+                "type": "string",
+                "minLength": 1
+              },
+              "inputDef": {
+                "type": "string",
+                "minLength": 1
+              },
+              "codes": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        },
+        "codes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "rules": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "code",
+              "trace",
+              "clause"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "minLength": 1
+              },
+              "trace": {
+                "type": "string",
+                "minLength": 1
+              },
+              "clause": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "settlements": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "text"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "consumers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "item",
+              "text"
+            ],
+            "properties": {
+              "item": {
+                "type": "string",
+                "minLength": 1
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "outOfScope": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}
