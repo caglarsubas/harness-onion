@@ -328,3 +328,15 @@ def test_sources_unchanged_their_pins_hold():
         "architecture/authority-map.json", "docs/harnesses/trust.security-safety.md"]
     for row in pins:
         assert hashlib.sha256(READ(row["path"])).hexdigest() == row["sha256"]
+
+
+def test_the_count_cascade_reaches_this_head():
+    """The count cascade reaches this head (CONTRACT_307 r3 section 3h; OQ-C306-5 (a)'s form): the YAML catalog
+    under task-packets/ counts C, and the two count-literal lines read C (C = C(306) + 1 + K, K = 0; L4)."""
+    count = 336
+    assert len(list((ROOT / "task-packets").glob("*.yaml"))) == count
+    packets_test = (ROOT / "tests/test_task_packets.py").read_text(encoding="utf-8")
+    readiness = (ROOT / "scripts/validate_readiness.py").read_text(encoding="utf-8")
+    line = r"(?m)^    assert len\(files\) == EXPECTED_PACKET_COUNT == (\d+)$"
+    assert re.findall(line, packets_test) == [str(count)]
+    assert re.findall(r"(?m)^EXPECTED_PACKET_COUNT = (\d+)$", readiness) == [str(count)]

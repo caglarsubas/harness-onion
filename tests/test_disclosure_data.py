@@ -359,7 +359,7 @@ def test_each_checker_code_has_failing_cases(run, code):
 def test_the_count_cascade_reaches_this_head():
     """The count cascade reaches this head (CONTRACT_306 r2 section 3g; Q-C2-305-1 (a)'s form): the YAML catalog
     under task-packets/ counts C, and the two count-literal lines read C (C = C(305) + 1 + K, K = 0; L4)."""
-    count = 335
+    count = 336
     assert len(list((ROOT / "task-packets").glob("*.yaml"))) == count
     packets_test = (ROOT / "tests/test_task_packets.py").read_text(encoding="utf-8")
     readiness = (ROOT / "scripts/validate_readiness.py").read_text(encoding="utf-8")
