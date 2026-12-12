@@ -1,0 +1,57 @@
+{
+ "schemaVersion": "planeon.oracle-identity/v1",
+ "file": {
+  "path": "tests/test_met_025_oracle.py",
+  "sha256": "4525b692fc841eee0b58b5a428e579ac374e447624d3fc4a8263abe8a971f3d8"
+ },
+ "oracle": {
+  "agentId": "ad3942cc0dc9e8e84",
+  "model": "claude-opus-5-5"
+ },
+ "operator": {
+  "role": "LANE_SESSION",
+  "agentId": "d00c09ef-6a30-41ec-a3bd-1f3a3b32b66a",
+  "lane": "r00"
+ },
+ "author": {
+  "agentIds": [
+   "d00c09ef-6a30-41ec-a3bd-1f3a3b32b66a"
+  ]
+ },
+ "briefSha256": "5e620c7eb3d04a22ae4ba57d6cd68ffb1b6c849a3a4ea5c65998033035a02adf",
+ "candidateCommit": "b7572872be3e3acb814bb2a9bc5605ba86f0ee48",
+ "launched": "2026-12-12T21:21:16+08:00",
+ "finished": "2026-12-12T21:29:19+08:00",
+ "ruling": {
+  "decision": "KEEP",
+  "by": "LANE_MONITOR",
+  "ref": "ORC-R00-307-C3-GO",
+  "date": "2026-12-12"
+ },
+ "disclosures": [
+  "bound inputs: exactly the D5a file 4525b692fc841eee0b58b5a428e579ac374e447624d3fc4a8263abe8a971f3d8; this record binds no other digest: not the authority, the head, the YAML or the hunk-class record, which change when it is added",
+  "D5a (CONTRACT_307 r3 c3): this file's author is one fresh non-author agent (C26 category 1), launched once with the filled launch 25f6695f (ORC-R00-307-D5A-GRANT); no resume; the file accepted as authored (ORC-R00-307-C3-GO)",
+  "the kit: brief 5e620c7e; CN three files: CONTRACT_307.md (b34dd90c), MET-025.masked.yaml (897a7b9b), SCOPE-307.r1.md (fc9f35b2); line anchors read from the head at the candidate commit (named by the commit, not by its digest, since that digest is the tree's head until the authority line is re-pinned)",
+  "the author is a fresh agent that authored nothing in c1 or c2 and ran the kit's in-memory syntax check 25edeaaf and C18's static live-read scan 1e33cdec on its own file (each twice, each time with a hash of its file: on a first draft and on the final file, all through the kit's wrapper: author disclosure 3), no test run and no py_compile; its file 4525b692; its report: 46 tests, 199 parametrized cases, 0 asserts without a cite (the author's own count); its scan: test_met_025_oracle.py: live 0, names 1, era 6, other 0, git 0: PASS | LIVE-READ SCAN PASS: 1 file(s), 0 with live reads",
+  "author disclosure 1: the author's context carried an auto-injected memory index (a memory listing) and a commit-attribution reminder; it used none of it and read no memory file",
+  "author disclosure 2: slip: one wc -l on the three CN files for their line counts (read-only, but not one of the brief's named helpers)",
+  "author disclosure 3: slip: the syntax check, the scan and the hash ran once on an earlier draft (syntax OK: 1010 lines; scan PASS, live 0, names 1) and again on the final file, so the file was hashed twice, not once; the figures here are the final file's",
+  "author disclosure 4: slip: one message held three Edit calls (edits to its own file only), against the one-call-per-message rule",
+  "author disclosure 5: slip: the first draft held extra items, removed before the final checks: a PACKET_FILES set test, cross-pattern asserts, the usageInput type/minItems/uniqueItems asserts, a plain-accept control in the L9 test, the closed defs' type assert, and live check_* baseline calls before the V1, E1, E2, E3 and V4 mutations",
+  "author disclosure 6: inference (construction): the schema's references as the JSON pointers #/$defs/listsFile, #/$defs/permission and #/$defs/role, its reading of 3a's \"$ref to listsFile\" and \"$ref permission/role\"",
+  "author disclosure 7: inference: in the two precedence cases the pointer starts at the lower-index binding, its reading of 3d's \"first in document order\"",
+  "author disclosure 8: inference (construction): the E3 mutation rewrites a changed file's class entries to other, and V4 appends a copy of the entry whose value is MET-025/packet; both guess at the shape of the hunk-class record and of the registry, which no CN text gives",
+  "author disclosure 9: BEYOND: none (the extra items dropped, not kept); expected values found only in a fixture: 0; asserts without a cite: 0",
+  "author disclosure 10: closed-token paths skipped by the author or its helpers: 0 (it opened, hashed and printed no path taken from file content); skips at run time are counted inside the test, never printed",
+  "operator note 1: the operator checked the file by hash, line and byte counts only (never decoded or printed): not a link; the syntax check and C18 scan lines are the author's, as copied",
+  "operator note 2: the operator checked the holds (0 of 8) and the work area (its two folders, empty) before the launch",
+  "operator note 3: the hub parsed the author's call log itself (35 calls): every command through the kit's wrapper; reads only of the brief and the three CN files; its edits and its one write on its own file only; the syntax check, the scan and its hash on its own file only; it accepted the file as authored and logged the author's slips (ORC-R00-307-C3-GO)",
+  "operator note 4: the author's report names its earlier draft only by a short prefix, so authorRevisions lists the final file alone; the draft never left the work area",
+  "operator note 5: the construction inferences of author disclosures 6 to 8 rest on the author's reading; none loosens an expectation, and the run decides (ORC-R00-307-C3-GO)",
+  "operator note 6: no weights row and no ci/ path at c3 (CONTRACT_307 r3 section 6): this record binds the D5a file only",
+  "author run 1 (the file, from the filled launch on the kit (ORC-R00-307-D5A-GRANT)): 2026-12-12T21:21:16+08:00 to 2026-12-12T21:29:19+08:00, 35 tool calls; its file after the run 4525b692",
+  "the D5a file has not been run: its run is step 3 (heavy) of the KEEP word, on c3 (c2, the candidate the brief states, with the c3 mechanics in place), node counts only",
+  "no weights row: the head adds no row to ci/parallel_suite_weights.json (CONTRACT_307 r3 section 6), so the file runs unweighted at the suite and this record binds no weights digest",
+  "at run time the file reads repository files only through the head's era reader reviewed_bytes (C18) and runs the head's own checks; ruled KEEP by the lane monitor (ORC-R00-307-C3-GO)"
+ ]
+}
