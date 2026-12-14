@@ -2,7 +2,8 @@
 
 Weights v2 sits beside 297's pinned v1 files (`architecture/model-weights/`, `scripts/validate_model_weights.py`,
 `tests/test_model_weights.py`), which stay byte-equal. The checker is `scripts/validate_model_weights_v2.py`; the test
-is `tests/test_model_weights_v2.py`. The record is v1's twelve rows in record version 2.
+is `tests/test_model_weights_v2.py`. The record holds v1's twelve rows; since MET-026 it is record version 3 and
+carries the weights values, which v1 does not.
 
 ## What v2 adds
 
@@ -27,9 +28,31 @@ is `tests/test_model_weights_v2.py`. The record is v1's twelve rows in record ve
   its own: the #268 bars still apply. Record values: qwen3-8b `Apache-2.0`, deepseek-r1 `MIT`, kimi-k2-instruct null
   (a modified MIT text; its exception comes from its restriction fields), and every W-1 row null.
 
+## Values written by MET-026
+
+- `quantization.outputDigest` is the sha256 of the weights file that the quantization produced, the file the row
+  lists in `weights.files`. For qwen3-8b-gguf-cpu it is the GGUF file's sha256, as the repository declares it at the
+  pinned commit.
+- `quantization.inputDigest` stays null, kind READ_NOT_STATED: the model card names the base model and no input
+  digest. The checker asks 64 hex of a set digest and does not compare outputDigest with the listed file.
+- Each `weights.files` entry's `sha256` and `bytes` are the values its repository declares for the file at the row's
+  pinned commit (`release.commit`).
+- mistral-small-3.2-24b-instruct-2506 and mistral-large-instruct-2411 publish their weights in two layouts,
+  consolidated files and sharded model files; `weights.files` lists both layouts whole.
+
 ## Gaps stated
 
 - **T2 (licensor termination) has no bar.** Telling termination on breach or on patent suit from a licensor's
   discretionary termination needs the free text; discretionary ending is caught structurally by T3 (revocation).
 - **T10 (indemnity) has no bar.** The overlay has no indemnity field, so the guard is the DEFAULT text gate (W-1,
   W-2a, W-3). A structured member would be a schema change in a successor overlay.
+- **gemma-3-4b-it: `modelCard.sha256`, `trainingDataStatement`, `languages` and `contextTokens` are UNREAD.** The
+  model card is gated: reading it needs its terms accepted with an account, which is the owner's act. Kept empty on
+  the owner's answer.
+- **nvidia-nemotron-nano-9b-v2: `licence.restrictions.useRestrictions` is UNREAD.** Its terms stand on a linked page,
+  and that page was not read. Kept empty on the owner's answer.
+- **mistral-small-3.2-24b-instruct-2506: the eight `licence.restrictions` fields are UNREAD.** The repository holds
+  no licence file, a licence tag only. Kept empty on the owner's answer.
+
+An empty value is never cleared: a null restriction field yields no allowing outcome, and a served row holds no null
+(the schema's candidateNullRule).
