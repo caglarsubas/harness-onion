@@ -1,0 +1,29 @@
+{
+  "admission": {
+    "records": [
+      {
+        "path": "architecture/admission-semantics-v4/status.json",
+        "sha256": "f2557234c7cb48f6b36c206a0730e6c7bf501fb6cc3d444e323afb9b6e2e78d4"
+      },
+      {
+        "path": "architecture/admission-semantics-v4/admission-manifests/planeon-a2.json",
+        "sha256": "92c21612304cb704d13b506c1ae885d62a47c01f0ed0d284affe563aa1868e32"
+      }
+    ],
+    "version": 4
+  },
+  "profile": {
+    "records": [
+      {
+        "path": "architecture/proxy-profile-v2/status.json",
+        "sha256": "950810f369e10e89224cd712d7eba2864b664ef5184152fe886a6b9351d9f685"
+      },
+      {
+        "path": "architecture/proxy-profile-v2/profile.schema.json",
+        "sha256": "e5ef3c3d112bce97d94da4b465b52feb69935a144f26dd711440acd6c67ad592"
+      }
+    ],
+    "version": 2
+  },
+  "schemaVersion": "planeon.internal.linux-probe-kit-admission-ref/v1"
+}

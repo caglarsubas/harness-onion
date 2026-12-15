@@ -1,0 +1,17 @@
+{
+  "airGapped": true,
+  "distribution": "upstream Kubernetes",
+  "imagePullPolicy": "Never",
+  "nodes": 1,
+  "preload": {
+    "fromRole": "REGISTRY",
+    "images": {
+      "slot": "preloadImages"
+    },
+    "runbookStep": 7
+  },
+  "schemaVersion": "planeon.internal.linux-probe-kit-target/v1",
+  "sealed": true,
+  "sealedChanges": "only at a maintenance boot",
+  "version": "v1.37.1"
+}

@@ -1,0 +1,177 @@
+{
+  "enabled": [
+    "HOST_ISOLATION_NEGATIVES",
+    "LINUX_TARGET_BUILD",
+    "FULL_PREDECESSOR_REGRESSION"
+  ],
+  "files": [
+    {
+      "bytes": 1963,
+      "path": "README.md",
+      "sha256": "ded4bd3ecd685a0b1aaeab07acc2fc5ec974155da32285174aa766510ca5cff5"
+    },
+    {
+      "bytes": 893,
+      "path": "cluster/admission.json",
+      "sha256": "0f932f0e0a78c45b2ede64a128f782a6a5b271c10380a7e6880542f7296ea108"
+    },
+    {
+      "bytes": 491,
+      "path": "cluster/limit-range.json",
+      "sha256": "dbdf996bc925f75446eaf1978c3ab5f5d5355c6c8987bb71490143077cba17e6"
+    },
+    {
+      "bytes": 205,
+      "path": "cluster/namespace.json",
+      "sha256": "4d10d02b7a00313a535ad51588e97357c62253465cbd451d7955b040b09ef350"
+    },
+    {
+      "bytes": 543,
+      "path": "cluster/network-policy.json",
+      "sha256": "8b9f4d0847b26782f852d622ab70fc04a02ee2697273f2ba4fee71504380bf77"
+    },
+    {
+      "bytes": 457,
+      "path": "cluster/resource-quota.json",
+      "sha256": "106a51074eda122f4b2fa7e3bb2190e9b19dd9ec374f2eab45df531c781970f8"
+    },
+    {
+      "bytes": 197,
+      "path": "cluster/service-account.json",
+      "sha256": "38109507ff474021b07febc092e7e2739ca50f381322adbb7814334afbfe625d"
+    },
+    {
+      "bytes": 2100,
+      "path": "cluster/workloads/postgres-fixture.json",
+      "sha256": "2039d6c54e6fd3adbbc92a4653d15acdfa535fc4c7143512bc9ea248818e770b"
+    },
+    {
+      "bytes": 484,
+      "path": "fixtures/postgres/fixture.json",
+      "sha256": "a9052f232b85dcc04a5a6fbb5951dc1074ea6a93af4e9433268febf65168c259"
+    },
+    {
+      "bytes": 977,
+      "path": "helpers/arbitrary_non_root_uid.py",
+      "sha256": "798a956bf55fc3075a36583a0bb898437c29d0a90b40c8396e26daffe4b89919"
+    },
+    {
+      "bytes": 966,
+      "path": "helpers/control_container_startup.py",
+      "sha256": "aa7bd27675fd6ff6aaba6fc867f398ece00e121124c283183c1975778a63f7c6"
+    },
+    {
+      "bytes": 971,
+      "path": "helpers/default_deny_network.py",
+      "sha256": "ab459dd7917550fe03ea6f0ff6d90db6d0fd9be592e483f62afd323454877adc"
+    },
+    {
+      "bytes": 917,
+      "path": "helpers/durable_restart.py",
+      "sha256": "7f16de586e967aaf1318c684342c44654c8da032bd8eb9cbc70145707deb949e"
+    },
+    {
+      "bytes": 1512,
+      "path": "helpers/full_predecessor_regression.py",
+      "sha256": "05789494968f353266188ff53a69e8fdc59c58201e65d49fdc639c66057304e3"
+    },
+    {
+      "bytes": 1669,
+      "path": "helpers/host_isolation_negatives.py",
+      "sha256": "629d92edb9deee805364473d9dbbafdae442c53ec88cb6f916f6cd5c9ec4caa7"
+    },
+    {
+      "bytes": 1037,
+      "path": "helpers/kubernetes_smoke.py",
+      "sha256": "a45629df24521d9c3bd713e016e534e8be050409ff3480b73e43795f9c7b7434"
+    },
+    {
+      "bytes": 1593,
+      "path": "helpers/linux_target_build.py",
+      "sha256": "099bcdb5435d2b6014d37fee152d8b445f42dfa56328c7b0e73e622ff4c41b6f"
+    },
+    {
+      "bytes": 2296,
+      "path": "helpers/manifest.json",
+      "sha256": "90206a14f5f923412bb0fa68a5dc7e02bcee5a128e658a05f17e1d6f73ee7850"
+    },
+    {
+      "bytes": 1003,
+      "path": "helpers/postgres_migration_and_rls.py",
+      "sha256": "a79f3f0f25253fe23f56a40e7830fe93f90620f63a5bb348f9797ab188c9c954"
+    },
+    {
+      "bytes": 14421,
+      "path": "helpers/probe_frame.py",
+      "sha256": "6cb154eceaee2168b801215c892c9bce7408253c8f43e0ef12c2f08f704f8ebb"
+    },
+    {
+      "bytes": 935,
+      "path": "helpers/read_only_root_filesystem.py",
+      "sha256": "1e39f7819a0ca238bfb75e629b57f1d7d52476d5ff752adbf38d5a395fffacb4"
+    },
+    {
+      "bytes": 387,
+      "path": "kubernetes-target/target.json",
+      "sha256": "5b3e51ffb6e55232857b257d3dbf2aa70a96d4eb220ce00da5f13bf4a62728e8"
+    },
+    {
+      "bytes": 2180,
+      "path": "rules/ARBITRARY_NON_ROOT_UID.json",
+      "sha256": "f9641240fe2a7b2f47430a68e0533ad72609c36c9be26cfad6a9461db07204db"
+    },
+    {
+      "bytes": 2196,
+      "path": "rules/CONTROL_CONTAINER_STARTUP.json",
+      "sha256": "07364b20930981b31655fe0c3096b795007a0e6c08138197b30a7f7c1577baf3"
+    },
+    {
+      "bytes": 2168,
+      "path": "rules/DEFAULT_DENY_NETWORK.json",
+      "sha256": "c8012fa45a245586c6983a3b03fb32a08ff17f60610f1d54348f7c0097c3d5a6"
+    },
+    {
+      "bytes": 2120,
+      "path": "rules/DURABLE_RESTART.json",
+      "sha256": "46006a1a0bdd2428a22ce9a3b6ec6c79298c174e5b7cd8b56f40cb34c6f16aee"
+    },
+    {
+      "bytes": 2772,
+      "path": "rules/FULL_PREDECESSOR_REGRESSION.json",
+      "sha256": "e59ebca6b122e4e6b1e4d13d46ead36609ca147b4356be8795256e1138e9f9ba"
+    },
+    {
+      "bytes": 3670,
+      "path": "rules/HOST_ISOLATION_NEGATIVES.json",
+      "sha256": "6bebea7efda6766cd7303f53a7860f48e6e9d5f3851caf3898ffd7f823915c37"
+    },
+    {
+      "bytes": 2180,
+      "path": "rules/KUBERNETES_SMOKE.json",
+      "sha256": "ebc32786f840e4e8526d5588fe45588325b118bcb2f03f8cc24ddb9717add5db"
+    },
+    {
+      "bytes": 2835,
+      "path": "rules/LINUX_TARGET_BUILD.json",
+      "sha256": "ad912f7406a2c9e31c42bdeee8589c0124c09d028460e6a3e028ac8d45fdefb8"
+    },
+    {
+      "bytes": 2201,
+      "path": "rules/POSTGRES_MIGRATION_AND_RLS.json",
+      "sha256": "48f248ba41f9f5ba0dde1e1307694f2e64967ac83b14110d18a6e2f8818cc2e7"
+    },
+    {
+      "bytes": 2178,
+      "path": "rules/READ_ONLY_ROOT_FILESYSTEM.json",
+      "sha256": "500ecb25a861ae83cc42be46525b093aeae09eea02887aa6197747f9be2554e7"
+    },
+    {
+      "bytes": 21991,
+      "path": "slots.json",
+      "sha256": "5d29336154d53330a1049b06db2a001df3c124ada4e714c928a7b202536fee8e"
+    }
+  ],
+  "ruleSetDigest": "sha256:455d10290394d9d4cd8952360a106680002652bdb8518de98c0a7f657be15239",
+  "schemaVersion": "planeon.internal.linux-probe-kit-manifest/v1",
+  "slotCount": 63
+}

@@ -1,0 +1,30 @@
+{
+  "policy": {
+    "apiVersion": "networking.k8s.io/v1",
+    "kind": "NetworkPolicy",
+    "metadata": {
+      "name": "default-deny",
+      "namespace": {
+        "slot": "namespace"
+      }
+    },
+    "spec": {
+      "egress": [],
+      "ingress": [],
+      "podSelector": {},
+      "policyTypes": [
+        "Ingress",
+        "Egress"
+      ]
+    }
+  },
+  "refusedEgress": [
+    {
+      "cidr": {
+        "slot": "metadataCidr"
+      },
+      "name": "metadata"
+    }
+  ],
+  "schemaVersion": "planeon.internal.linux-probe-kit-network/v1"
+}

@@ -1,0 +1,94 @@
+{
+  "apiVersion": "v1",
+  "kind": "Pod",
+  "metadata": {
+    "annotations": {
+      "planeon.ai/a2-containers": {
+        "slot": "postgresContainersEcho"
+      },
+      "planeon.ai/a2-init-containers": "",
+      "planeon.ai/a2-volumes": "data"
+    },
+    "labels": {
+      "planeon.ai/run-nonce": {
+        "slot": "bindingRunNonce"
+      },
+      "planeon.ai/tenant-id": {
+        "slot": "bindingTenantId"
+      }
+    },
+    "name": "postgres-fixture",
+    "namespace": {
+      "slot": "namespace"
+    }
+  },
+  "spec": {
+    "automountServiceAccountToken": false,
+    "containers": [
+      {
+        "image": {
+          "slot": "postgresImage"
+        },
+        "imagePullPolicy": "Never",
+        "name": "probe",
+        "resources": {
+          "limits": {
+            "cpu": {
+              "slot": "limitCpu"
+            },
+            "ephemeral-storage": {
+              "slot": "limitEphemeralStorage"
+            },
+            "memory": {
+              "slot": "limitMemory"
+            }
+          },
+          "requests": {
+            "cpu": {
+              "slot": "limitCpu"
+            },
+            "ephemeral-storage": {
+              "slot": "limitEphemeralStorage"
+            },
+            "memory": {
+              "slot": "limitMemory"
+            }
+          }
+        },
+        "securityContext": {
+          "allowPrivilegeEscalation": false,
+          "capabilities": {
+            "drop": [
+              "ALL"
+            ]
+          },
+          "readOnlyRootFilesystem": true,
+          "runAsNonRoot": true,
+          "runAsUser": 10001,
+          "seccompProfile": {
+            "type": "RuntimeDefault"
+          }
+        },
+        "volumeMounts": [
+          {
+            "mountPath": "/work/data",
+            "name": "data"
+          }
+        ]
+      }
+    ],
+    "enableServiceLinks": false,
+    "restartPolicy": "Never",
+    "serviceAccountName": "linux-probe-kit",
+    "volumes": [
+      {
+        "emptyDir": {
+          "sizeLimit": {
+            "slot": "fixtureVolumeSizeLimit"
+          }
+        },
+        "name": "data"
+      }
+    ]
+  }
+}

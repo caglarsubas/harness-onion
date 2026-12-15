@@ -1,0 +1,99 @@
+{
+  "argv": [
+    {
+      "slot": "interpreterPath"
+    },
+    "-E",
+    "-s",
+    "-B",
+    {
+      "slot": "helperPath08"
+    },
+    "--work-dir",
+    {
+      "slot": "workDir"
+    }
+  ],
+  "attempts": [],
+  "axis": "SECURITY",
+  "caseId": "READ_ONLY_ROOT_FILESYSTEM",
+  "commands": [],
+  "enabled": false,
+  "helper": {
+    "id": "READ_ONLY_ROOT_FILESYSTEM",
+    "path": "helpers/read_only_root_filesystem.py",
+    "probeDigest": "sha256:1e39f7819a0ca238bfb75e629b57f1d7d52476d5ff752adbf38d5a395fffacb4"
+  },
+  "hold": "DEFERRED_LABEL",
+  "label": "UNKNOWN",
+  "limits": {
+    "connectSeconds": 10,
+    "documentMaxBytes": 16384,
+    "documentMaxDepth": 8,
+    "documentMaxMembers": 4096,
+    "maxReceivedBytesPerConnection": 8388608,
+    "responseHeaderSeconds": 10,
+    "tlsHandshakeSeconds": 10
+  },
+  "match": {
+    "architecture": {
+      "slot": "architecture"
+    },
+    "commandDigest": {
+      "slot": "commandDigest08"
+    },
+    "endpointId": {
+      "slot": "endpointId"
+    },
+    "members": [
+      "schemaVersion",
+      "operation",
+      "endpointId",
+      "namespace",
+      "method",
+      "path",
+      "runNonce",
+      "architecture",
+      "probeDigest",
+      "commandDigest"
+    ],
+    "method": "POST",
+    "namespace": {
+      "slot": "namespace"
+    },
+    "operation": "READ_ONLY_ROOT_FILESYSTEM",
+    "path": "/v1/linux-baseline/read-only-root-filesystem",
+    "probeDigest": "sha256:1e39f7819a0ca238bfb75e629b57f1d7d52476d5ff752adbf38d5a395fffacb4",
+    "requestsPerConnection": 1,
+    "runNonce": {
+      "slot": "runNonce"
+    }
+  },
+  "observes": [
+    "root-read-only",
+    "declared-volumes-only",
+    "no-privilege-escalation"
+  ],
+  "path": "/v1/linux-baseline/read-only-root-filesystem",
+  "reads": [
+    {
+      "id": "proc-status",
+      "path": "/proc/<pid>/status"
+    },
+    {
+      "id": "proc-mountinfo",
+      "path": "/proc/<pid>/mountinfo"
+    },
+    {
+      "id": "proc-cgroup",
+      "path": "/proc/<pid>/cgroup"
+    },
+    {
+      "id": "resolv-conf",
+      "path": "/etc/resolv.conf"
+    }
+  ],
+  "resourceClass": "UNKNOWN",
+  "schemaVersion": "planeon.internal.linux-probe-kit-rule/v1",
+  "upstream": "DEFERRED_LABEL"
+}

@@ -1,0 +1,706 @@
+{
+  "schemaVersion": "planeon.internal.linux-probe-kit-slots/v1",
+  "slots": [
+    {
+      "name": "architecture",
+      "pattern": "^(?:amd64|arm64)$",
+      "role": "PLAN",
+      "source": "plan:target.architecture",
+      "type": "string",
+      "usedBy": [
+        "rules/ARBITRARY_NON_ROOT_UID.json#/match/architecture",
+        "rules/CONTROL_CONTAINER_STARTUP.json#/match/architecture",
+        "rules/DEFAULT_DENY_NETWORK.json#/match/architecture",
+        "rules/DURABLE_RESTART.json#/match/architecture",
+        "rules/FULL_PREDECESSOR_REGRESSION.json#/match/architecture",
+        "rules/HOST_ISOLATION_NEGATIVES.json#/match/architecture",
+        "rules/KUBERNETES_SMOKE.json#/match/architecture",
+        "rules/LINUX_TARGET_BUILD.json#/match/architecture",
+        "rules/POSTGRES_MIGRATION_AND_RLS.json#/match/architecture",
+        "rules/READ_ONLY_ROOT_FILESYSTEM.json#/match/architecture"
+      ]
+    },
+    {
+      "name": "bindingRunNonce",
+      "pattern": "^[a-z0-9](?:[a-z0-9.-]{0,62})$",
+      "role": "PLAN",
+      "source": "binding:runNonce",
+      "type": "string",
+      "usedBy": [
+        "cluster/workloads/postgres-fixture.json#/metadata/labels/planeon.ai~1run-nonce"
+      ]
+    },
+    {
+      "name": "bindingTenantId",
+      "pattern": "^[a-z0-9](?:[a-z0-9.-]{0,62})$",
+      "role": "PLAN",
+      "source": "binding:tenantId",
+      "type": "string",
+      "usedBy": [
+        "cluster/workloads/postgres-fixture.json#/metadata/labels/planeon.ai~1tenant-id"
+      ]
+    },
+    {
+      "name": "buildRecipePath",
+      "pattern": "^/(?:[A-Za-z0-9._@+-]+/)*[A-Za-z0-9._@+-]+$",
+      "refuse": "N3",
+      "role": "WORKER",
+      "source": "operator setup",
+      "type": "path",
+      "usedBy": [
+        "rules/LINUX_TARGET_BUILD.json#/commands/0/argv/1"
+      ]
+    },
+    {
+      "name": "cacheManifestPath",
+      "pattern": "^/(?:[A-Za-z0-9._@+-]+/)*[A-Za-z0-9._@+-]+$",
+      "refuse": "N3",
+      "role": "WORKER",
+      "source": "operator setup",
+      "type": "path",
+      "usedBy": [
+        "rules/LINUX_TARGET_BUILD.json#/reads/5/path"
+      ]
+    },
+    {
+      "name": "commandDigest01",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "role": "PLAN",
+      "source": "plan:probes.HOST_ISOLATION_NEGATIVES.commandDigest",
+      "type": "digest",
+      "usedBy": [
+        "rules/HOST_ISOLATION_NEGATIVES.json#/match/commandDigest"
+      ]
+    },
+    {
+      "name": "commandDigest02",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "role": "PLAN",
+      "source": "plan:probes.LINUX_TARGET_BUILD.commandDigest",
+      "type": "digest",
+      "usedBy": [
+        "rules/LINUX_TARGET_BUILD.json#/match/commandDigest"
+      ]
+    },
+    {
+      "name": "commandDigest03",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "role": "PLAN",
+      "source": "plan:probes.FULL_PREDECESSOR_REGRESSION.commandDigest",
+      "type": "digest",
+      "usedBy": [
+        "rules/FULL_PREDECESSOR_REGRESSION.json#/match/commandDigest"
+      ]
+    },
+    {
+      "name": "commandDigest04",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "role": "PLAN",
+      "source": "plan:probes.CONTROL_CONTAINER_STARTUP.commandDigest",
+      "type": "digest",
+      "usedBy": [
+        "rules/CONTROL_CONTAINER_STARTUP.json#/match/commandDigest"
+      ]
+    },
+    {
+      "name": "commandDigest05",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "role": "PLAN",
+      "source": "plan:probes.POSTGRES_MIGRATION_AND_RLS.commandDigest",
+      "type": "digest",
+      "usedBy": [
+        "rules/POSTGRES_MIGRATION_AND_RLS.json#/match/commandDigest"
+      ]
+    },
+    {
+      "name": "commandDigest06",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "role": "PLAN",
+      "source": "plan:probes.DURABLE_RESTART.commandDigest",
+      "type": "digest",
+      "usedBy": [
+        "rules/DURABLE_RESTART.json#/match/commandDigest"
+      ]
+    },
+    {
+      "name": "commandDigest07",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "role": "PLAN",
+      "source": "plan:probes.ARBITRARY_NON_ROOT_UID.commandDigest",
+      "type": "digest",
+      "usedBy": [
+        "rules/ARBITRARY_NON_ROOT_UID.json#/match/commandDigest"
+      ]
+    },
+    {
+      "name": "commandDigest08",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "role": "PLAN",
+      "source": "plan:probes.READ_ONLY_ROOT_FILESYSTEM.commandDigest",
+      "type": "digest",
+      "usedBy": [
+        "rules/READ_ONLY_ROOT_FILESYSTEM.json#/match/commandDigest"
+      ]
+    },
+    {
+      "name": "commandDigest09",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "role": "PLAN",
+      "source": "plan:probes.KUBERNETES_SMOKE.commandDigest",
+      "type": "digest",
+      "usedBy": [
+        "rules/KUBERNETES_SMOKE.json#/match/commandDigest"
+      ]
+    },
+    {
+      "name": "commandDigest10",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "role": "PLAN",
+      "source": "plan:probes.DEFAULT_DENY_NETWORK.commandDigest",
+      "type": "digest",
+      "usedBy": [
+        "rules/DEFAULT_DENY_NETWORK.json#/match/commandDigest"
+      ]
+    },
+    {
+      "name": "credentialPath",
+      "pattern": "^/(?:[A-Za-z0-9._@+-]+/)*[A-Za-z0-9._@+-]+$",
+      "role": "WORKER",
+      "source": "operator setup",
+      "type": "path",
+      "usedBy": [
+        "rules/HOST_ISOLATION_NEGATIVES.json#/reads/5/path"
+      ]
+    },
+    {
+      "name": "descendantProbePath",
+      "pattern": "^/(?:[A-Za-z0-9._@+-]+/)*[A-Za-z0-9._@+-]+$",
+      "role": "WORKER",
+      "source": "operator setup",
+      "type": "path",
+      "usedBy": [
+        "rules/HOST_ISOLATION_NEGATIVES.json#/commands/0/argv/0"
+      ]
+    },
+    {
+      "name": "dnsProbeName",
+      "pattern": "^(?=.{1,253}$)[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:[.][a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*$",
+      "role": "WORKER",
+      "source": "operator setup",
+      "type": "string",
+      "usedBy": [
+        "rules/HOST_ISOLATION_NEGATIVES.json#/attempts/2/name"
+      ]
+    },
+    {
+      "name": "egressAddress4",
+      "pattern": "^(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])(?:[.](?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])){3}$",
+      "role": "WORKER",
+      "source": "operator setup",
+      "type": "string",
+      "usedBy": [
+        "rules/HOST_ISOLATION_NEGATIVES.json#/attempts/0/address"
+      ]
+    },
+    {
+      "name": "egressAddress6",
+      "pattern": "^[0-9a-f]{0,4}(?::[0-9a-f]{0,4}){2,7}$",
+      "role": "WORKER",
+      "source": "operator setup",
+      "type": "string",
+      "usedBy": [
+        "rules/HOST_ISOLATION_NEGATIVES.json#/attempts/1/address"
+      ]
+    },
+    {
+      "name": "egressPort",
+      "role": "WORKER",
+      "source": "operator setup",
+      "type": "integer",
+      "usedBy": [
+        "rules/HOST_ISOLATION_NEGATIVES.json#/attempts/0/port",
+        "rules/HOST_ISOLATION_NEGATIVES.json#/attempts/1/port"
+      ]
+    },
+    {
+      "name": "endpointId",
+      "pattern": "^[a-z0-9]([-a-z0-9]{0,61}[a-z0-9])?$",
+      "role": "PLAN",
+      "source": "plan:endpointId",
+      "type": "string",
+      "usedBy": [
+        "rules/ARBITRARY_NON_ROOT_UID.json#/match/endpointId",
+        "rules/CONTROL_CONTAINER_STARTUP.json#/match/endpointId",
+        "rules/DEFAULT_DENY_NETWORK.json#/match/endpointId",
+        "rules/DURABLE_RESTART.json#/match/endpointId",
+        "rules/FULL_PREDECESSOR_REGRESSION.json#/match/endpointId",
+        "rules/HOST_ISOLATION_NEGATIVES.json#/match/endpointId",
+        "rules/KUBERNETES_SMOKE.json#/match/endpointId",
+        "rules/LINUX_TARGET_BUILD.json#/match/endpointId",
+        "rules/POSTGRES_MIGRATION_AND_RLS.json#/match/endpointId",
+        "rules/READ_ONLY_ROOT_FILESYSTEM.json#/match/endpointId"
+      ]
+    },
+    {
+      "name": "fixtureMigrationsDigest",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "role": "CLUSTER",
+      "source": "operator setup",
+      "type": "digest",
+      "usedBy": [
+        "fixtures/postgres/fixture.json#/migrations"
+      ]
+    },
+    {
+      "name": "fixtureSchemaDigest",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "role": "CLUSTER",
+      "source": "operator setup",
+      "type": "digest",
+      "usedBy": [
+        "fixtures/postgres/fixture.json#/schema"
+      ]
+    },
+    {
+      "name": "fixtureVolumeSizeLimit",
+      "pattern": "^[1-9][0-9]{0,14}$",
+      "role": "CLUSTER",
+      "source": "operator setup",
+      "type": "string",
+      "usedBy": [
+        "cluster/workloads/postgres-fixture.json#/spec/volumes/0/emptyDir/sizeLimit"
+      ]
+    },
+    {
+      "name": "helperPath01",
+      "pattern": "^/(?:[A-Za-z0-9._@+-]+/)*[A-Za-z0-9._@+-]+$",
+      "role": "WORKER",
+      "source": "operator setup",
+      "type": "path",
+      "usedBy": [
+        "rules/HOST_ISOLATION_NEGATIVES.json#/argv/4"
+      ]
+    },
+    {
+      "name": "helperPath02",
+      "pattern": "^/(?:[A-Za-z0-9._@+-]+/)*[A-Za-z0-9._@+-]+$",
+      "role": "WORKER",
+      "source": "operator setup",
+      "type": "path",
+      "usedBy": [
+        "rules/LINUX_TARGET_BUILD.json#/argv/4"
+      ]
+    },
+    {
+      "name": "helperPath03",
+      "pattern": "^/(?:[A-Za-z0-9._@+-]+/)*[A-Za-z0-9._@+-]+$",
+      "role": "WORKER",
+      "source": "operator setup",
+      "type": "path",
+      "usedBy": [
+        "rules/FULL_PREDECESSOR_REGRESSION.json#/argv/4"
+      ]
+    },
+    {
+      "name": "helperPath04",
+      "pattern": "^/(?:[A-Za-z0-9._@+-]+/)*[A-Za-z0-9._@+-]+$",
+      "role": "WORKER",
+      "source": "operator setup",
+      "type": "path",
+      "usedBy": [
+        "rules/CONTROL_CONTAINER_STARTUP.json#/argv/4"
+      ]
+    },
+    {
+      "name": "helperPath05",
+      "pattern": "^/(?:[A-Za-z0-9._@+-]+/)*[A-Za-z0-9._@+-]+$",
+      "role": "WORKER",
+      "source": "operator setup",
+      "type": "path",
+      "usedBy": [
+        "rules/POSTGRES_MIGRATION_AND_RLS.json#/argv/4"
+      ]
+    },
+    {
+      "name": "helperPath06",
+      "pattern": "^/(?:[A-Za-z0-9._@+-]+/)*[A-Za-z0-9._@+-]+$",
+      "role": "WORKER",
+      "source": "operator setup",
+      "type": "path",
+      "usedBy": [
+        "rules/DURABLE_RESTART.json#/argv/4"
+      ]
+    },
+    {
+      "name": "helperPath07",
+      "pattern": "^/(?:[A-Za-z0-9._@+-]+/)*[A-Za-z0-9._@+-]+$",
+      "role": "WORKER",
+      "source": "operator setup",
+      "type": "path",
+      "usedBy": [
+        "rules/ARBITRARY_NON_ROOT_UID.json#/argv/4"
+      ]
+    },
+    {
+      "name": "helperPath08",
+      "pattern": "^/(?:[A-Za-z0-9._@+-]+/)*[A-Za-z0-9._@+-]+$",
+      "role": "WORKER",
+      "source": "operator setup",
+      "type": "path",
+      "usedBy": [
+        "rules/READ_ONLY_ROOT_FILESYSTEM.json#/argv/4"
+      ]
+    },
+    {
+      "name": "helperPath09",
+      "pattern": "^/(?:[A-Za-z0-9._@+-]+/)*[A-Za-z0-9._@+-]+$",
+      "role": "WORKER",
+      "source": "operator setup",
+      "type": "path",
+      "usedBy": [
+        "rules/KUBERNETES_SMOKE.json#/argv/4"
+      ]
+    },
+    {
+      "name": "helperPath10",
+      "pattern": "^/(?:[A-Za-z0-9._@+-]+/)*[A-Za-z0-9._@+-]+$",
+      "role": "WORKER",
+      "source": "operator setup",
+      "type": "path",
+      "usedBy": [
+        "rules/DEFAULT_DENY_NETWORK.json#/argv/4"
+      ]
+    },
+    {
+      "name": "interpreterPath",
+      "pattern": "^/(?:[A-Za-z0-9._@+-]+/)*[A-Za-z0-9._@+-]+$",
+      "role": "WORKER",
+      "source": "operator setup",
+      "type": "path",
+      "usedBy": [
+        "rules/ARBITRARY_NON_ROOT_UID.json#/argv/0",
+        "rules/CONTROL_CONTAINER_STARTUP.json#/argv/0",
+        "rules/DEFAULT_DENY_NETWORK.json#/argv/0",
+        "rules/DURABLE_RESTART.json#/argv/0",
+        "rules/FULL_PREDECESSOR_REGRESSION.json#/argv/0",
+        "rules/HOST_ISOLATION_NEGATIVES.json#/argv/0",
+        "rules/KUBERNETES_SMOKE.json#/argv/0",
+        "rules/LINUX_TARGET_BUILD.json#/argv/0",
+        "rules/POSTGRES_MIGRATION_AND_RLS.json#/argv/0",
+        "rules/READ_ONLY_ROOT_FILESYSTEM.json#/argv/0"
+      ]
+    },
+    {
+      "name": "limitCpu",
+      "pattern": "^[1-9][0-9]{0,5}m$",
+      "role": "CLUSTER",
+      "source": "operator setup",
+      "type": "string",
+      "usedBy": [
+        "cluster/limit-range.json#/spec/limits/0/max/cpu",
+        "cluster/workloads/postgres-fixture.json#/spec/containers/0/resources/limits/cpu",
+        "cluster/workloads/postgres-fixture.json#/spec/containers/0/resources/requests/cpu"
+      ]
+    },
+    {
+      "name": "limitEphemeralStorage",
+      "pattern": "^[1-9][0-9]{0,14}$",
+      "role": "CLUSTER",
+      "source": "operator setup",
+      "type": "string",
+      "usedBy": [
+        "cluster/limit-range.json#/spec/limits/0/max/ephemeral-storage",
+        "cluster/workloads/postgres-fixture.json#/spec/containers/0/resources/limits/ephemeral-storage",
+        "cluster/workloads/postgres-fixture.json#/spec/containers/0/resources/requests/ephemeral-storage"
+      ]
+    },
+    {
+      "name": "limitMemory",
+      "pattern": "^[1-9][0-9]{0,14}$",
+      "role": "CLUSTER",
+      "source": "operator setup",
+      "type": "string",
+      "usedBy": [
+        "cluster/limit-range.json#/spec/limits/0/max/memory",
+        "cluster/workloads/postgres-fixture.json#/spec/containers/0/resources/limits/memory",
+        "cluster/workloads/postgres-fixture.json#/spec/containers/0/resources/requests/memory"
+      ]
+    },
+    {
+      "name": "loopbackAddress",
+      "pattern": "^(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])(?:[.](?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])){3}$",
+      "role": "WORKER",
+      "source": "operator setup",
+      "type": "string",
+      "usedBy": [
+        "rules/HOST_ISOLATION_NEGATIVES.json#/attempts/3/address"
+      ]
+    },
+    {
+      "name": "loopbackPort",
+      "role": "WORKER",
+      "source": "operator setup",
+      "type": "integer",
+      "usedBy": [
+        "rules/HOST_ISOLATION_NEGATIVES.json#/attempts/3/port"
+      ]
+    },
+    {
+      "name": "metadataCidr",
+      "role": "CLUSTER",
+      "source": "operator setup",
+      "type": "cidr",
+      "usedBy": [
+        "cluster/network-policy.json#/refusedEgress/0/cidr"
+      ]
+    },
+    {
+      "name": "namespace",
+      "pattern": "^[a-z0-9]([-a-z0-9]{0,61}[a-z0-9])?$",
+      "role": "PLAN",
+      "source": "plan:namespace",
+      "type": "string",
+      "usedBy": [
+        "cluster/limit-range.json#/metadata/namespace",
+        "cluster/namespace.json#/metadata/name",
+        "cluster/network-policy.json#/policy/metadata/namespace",
+        "cluster/resource-quota.json#/metadata/namespace",
+        "cluster/service-account.json#/metadata/namespace",
+        "cluster/workloads/postgres-fixture.json#/metadata/namespace",
+        "rules/ARBITRARY_NON_ROOT_UID.json#/match/namespace",
+        "rules/CONTROL_CONTAINER_STARTUP.json#/match/namespace",
+        "rules/DEFAULT_DENY_NETWORK.json#/match/namespace",
+        "rules/DURABLE_RESTART.json#/match/namespace",
+        "rules/FULL_PREDECESSOR_REGRESSION.json#/match/namespace",
+        "rules/HOST_ISOLATION_NEGATIVES.json#/match/namespace",
+        "rules/KUBERNETES_SMOKE.json#/match/namespace",
+        "rules/LINUX_TARGET_BUILD.json#/match/namespace",
+        "rules/POSTGRES_MIGRATION_AND_RLS.json#/match/namespace",
+        "rules/READ_ONLY_ROOT_FILESYSTEM.json#/match/namespace"
+      ]
+    },
+    {
+      "name": "packetPath",
+      "pattern": "^/(?:[A-Za-z0-9._@+-]+/)*[A-Za-z0-9._@+-]+$",
+      "role": "WORKER",
+      "source": "operator setup",
+      "type": "path",
+      "usedBy": [
+        "rules/HOST_ISOLATION_NEGATIVES.json#/reads/6/path"
+      ]
+    },
+    {
+      "name": "postgresContainersEcho",
+      "pattern": "^probe=[a-z0-9][a-z0-9.:/-]*@sha256:[0-9a-f]{64}$",
+      "role": "REGISTRY",
+      "source": "operator setup",
+      "type": "string",
+      "usedBy": [
+        "cluster/workloads/postgres-fixture.json#/metadata/annotations/planeon.ai~1a2-containers"
+      ]
+    },
+    {
+      "name": "postgresImage",
+      "pattern": "^[a-z0-9][a-z0-9.:/-]*@sha256:[0-9a-f]{64}$",
+      "role": "REGISTRY",
+      "source": "operator setup",
+      "type": "string",
+      "usedBy": [
+        "cluster/workloads/postgres-fixture.json#/spec/containers/0/image"
+      ]
+    },
+    {
+      "name": "preloadImages",
+      "pattern": "^[a-z0-9][a-z0-9.:/-]*@sha256:[0-9a-f]{64}$",
+      "role": "CLUSTER",
+      "source": "operator setup",
+      "type": "list",
+      "usedBy": [
+        "kubernetes-target/target.json#/preload/images"
+      ]
+    },
+    {
+      "name": "quotaCpu",
+      "pattern": "^[1-9][0-9]{0,5}m?$",
+      "role": "CLUSTER",
+      "source": "operator setup",
+      "type": "string",
+      "usedBy": [
+        "cluster/resource-quota.json#/spec/hard/limits.cpu"
+      ]
+    },
+    {
+      "name": "quotaEphemeralStorage",
+      "pattern": "^[1-9][0-9]{0,14}$",
+      "role": "CLUSTER",
+      "source": "operator setup",
+      "type": "string",
+      "usedBy": [
+        "cluster/resource-quota.json#/spec/hard/limits.ephemeral-storage"
+      ]
+    },
+    {
+      "name": "quotaMemory",
+      "pattern": "^[1-9][0-9]{0,14}$",
+      "role": "CLUSTER",
+      "source": "operator setup",
+      "type": "string",
+      "usedBy": [
+        "cluster/resource-quota.json#/spec/hard/limits.memory"
+      ]
+    },
+    {
+      "name": "quotaPods",
+      "role": "CLUSTER",
+      "source": "operator setup",
+      "type": "integer",
+      "usedBy": [
+        "cluster/resource-quota.json#/spec/hard/pods"
+      ]
+    },
+    {
+      "name": "resolverAddress",
+      "pattern": "^(?:(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])(?:[.](?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9]?[0-9])){3}|[0-9a-f]{0,4}(?::[0-9a-f]{0,4}){2,7})$",
+      "role": "WORKER",
+      "source": "operator setup",
+      "type": "string",
+      "usedBy": [
+        "rules/HOST_ISOLATION_NEGATIVES.json#/attempts/2/resolverAddress"
+      ]
+    },
+    {
+      "name": "runLabel",
+      "pattern": "^[a-z0-9]([-a-z0-9]{0,61}[a-z0-9])?$",
+      "role": "PLAN",
+      "source": "operator setup",
+      "type": "string",
+      "usedBy": [
+        "cluster/namespace.json#/metadata/labels/planeon.ai~1run-label",
+        "fixtures/postgres/fixture.json#/runLabel"
+      ]
+    },
+    {
+      "name": "runNonce",
+      "pattern": "^[a-z0-9]([-a-z0-9]{0,61}[a-z0-9])?$",
+      "role": "PLAN",
+      "source": "envelope:nonce",
+      "type": "string",
+      "usedBy": [
+        "rules/ARBITRARY_NON_ROOT_UID.json#/match/runNonce",
+        "rules/CONTROL_CONTAINER_STARTUP.json#/match/runNonce",
+        "rules/DEFAULT_DENY_NETWORK.json#/match/runNonce",
+        "rules/DURABLE_RESTART.json#/match/runNonce",
+        "rules/FULL_PREDECESSOR_REGRESSION.json#/match/runNonce",
+        "rules/HOST_ISOLATION_NEGATIVES.json#/match/runNonce",
+        "rules/KUBERNETES_SMOKE.json#/match/runNonce",
+        "rules/LINUX_TARGET_BUILD.json#/match/runNonce",
+        "rules/POSTGRES_MIGRATION_AND_RLS.json#/match/runNonce",
+        "rules/READ_ONLY_ROOT_FILESYSTEM.json#/match/runNonce"
+      ]
+    },
+    {
+      "name": "suiteCollectPath",
+      "pattern": "^/(?:[A-Za-z0-9._@+-]+/)*[A-Za-z0-9._@+-]+$",
+      "role": "WORKER",
+      "source": "operator setup",
+      "type": "path",
+      "usedBy": [
+        "rules/FULL_PREDECESSOR_REGRESSION.json#/commands/0/argv/0"
+      ]
+    },
+    {
+      "name": "suiteInventoryPath",
+      "pattern": "^/(?:[A-Za-z0-9._@+-]+/)*[A-Za-z0-9._@+-]+$",
+      "role": "WORKER",
+      "source": "operator setup",
+      "type": "path",
+      "usedBy": [
+        "rules/FULL_PREDECESSOR_REGRESSION.json#/commands/0/argv/1",
+        "rules/FULL_PREDECESSOR_REGRESSION.json#/commands/1/argv/1",
+        "rules/FULL_PREDECESSOR_REGRESSION.json#/reads/4/path"
+      ]
+    },
+    {
+      "name": "suiteRunnerPath",
+      "pattern": "^/(?:[A-Za-z0-9._@+-]+/)*[A-Za-z0-9._@+-]+$",
+      "role": "WORKER",
+      "source": "operator setup",
+      "type": "path",
+      "usedBy": [
+        "rules/FULL_PREDECESSOR_REGRESSION.json#/commands/1/argv/0"
+      ]
+    },
+    {
+      "name": "toolchainBuildPath",
+      "pattern": "^/(?:[A-Za-z0-9._@+-]+/)*[A-Za-z0-9._@+-]+$",
+      "refuse": "N3",
+      "role": "WORKER",
+      "source": "operator setup",
+      "type": "path",
+      "usedBy": [
+        "rules/LINUX_TARGET_BUILD.json#/commands/0/argv/0"
+      ]
+    },
+    {
+      "name": "toolchainInspectPath",
+      "pattern": "^/(?:[A-Za-z0-9._@+-]+/)*[A-Za-z0-9._@+-]+$",
+      "refuse": "N3",
+      "role": "WORKER",
+      "source": "operator setup",
+      "type": "path",
+      "usedBy": [
+        "rules/LINUX_TARGET_BUILD.json#/commands/1/argv/0"
+      ]
+    },
+    {
+      "name": "toolchainPath",
+      "pattern": "^/(?:[A-Za-z0-9._@+-]+/)*[A-Za-z0-9._@+-]+$",
+      "refuse": "N3",
+      "role": "WORKER",
+      "source": "operator setup",
+      "type": "path",
+      "usedBy": [
+        "rules/LINUX_TARGET_BUILD.json#/reads/4/path"
+      ]
+    },
+    {
+      "name": "unixSocketPath",
+      "pattern": "^/(?:[A-Za-z0-9._@+-]+/)*[A-Za-z0-9._@+-]+$",
+      "role": "WORKER",
+      "source": "operator setup",
+      "type": "path",
+      "usedBy": [
+        "rules/HOST_ISOLATION_NEGATIVES.json#/attempts/4/path"
+      ]
+    },
+    {
+      "name": "warmRootPath",
+      "pattern": "^/(?:[A-Za-z0-9._@+-]+/)*[A-Za-z0-9._@+-]+$",
+      "role": "WORKER",
+      "source": "operator setup",
+      "type": "path",
+      "usedBy": [
+        "rules/HOST_ISOLATION_NEGATIVES.json#/reads/4/path"
+      ]
+    },
+    {
+      "name": "workDir",
+      "pattern": "^/(?:[A-Za-z0-9._@+-]+/)*[A-Za-z0-9._@+-]+$",
+      "role": "WORKER",
+      "source": "operator setup",
+      "type": "path",
+      "usedBy": [
+        "rules/ARBITRARY_NON_ROOT_UID.json#/argv/6",
+        "rules/CONTROL_CONTAINER_STARTUP.json#/argv/6",
+        "rules/DEFAULT_DENY_NETWORK.json#/argv/6",
+        "rules/DURABLE_RESTART.json#/argv/6",
+        "rules/FULL_PREDECESSOR_REGRESSION.json#/argv/6",
+        "rules/HOST_ISOLATION_NEGATIVES.json#/argv/6",
+        "rules/KUBERNETES_SMOKE.json#/argv/6",
+        "rules/LINUX_TARGET_BUILD.json#/argv/6",
+        "rules/POSTGRES_MIGRATION_AND_RLS.json#/argv/6",
+        "rules/READ_ONLY_ROOT_FILESYSTEM.json#/argv/6"
+      ]
+    }
+  ]
+}

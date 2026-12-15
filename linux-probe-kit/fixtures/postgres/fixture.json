@@ -1,0 +1,23 @@
+{
+  "destructiveReversal": false,
+  "disposable": true,
+  "engine": "postgres",
+  "existingTenantData": false,
+  "local": true,
+  "migrations": {
+    "slot": "fixtureMigrationsDigest"
+  },
+  "runLabel": {
+    "slot": "runLabel"
+  },
+  "schema": {
+    "slot": "fixtureSchemaDigest"
+  },
+  "schemaVersion": "planeon.internal.linux-probe-kit-fixture/v1",
+  "tenantData": "run-labelled only",
+  "tenants": [
+    "A",
+    "B"
+  ],
+  "workload": "cluster/workloads/postgres-fixture.json"
+}

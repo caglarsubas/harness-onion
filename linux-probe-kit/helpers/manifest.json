@@ -1,0 +1,70 @@
+{
+  "frame": {
+    "bytes": 14421,
+    "path": "helpers/probe_frame.py",
+    "sha256": "6cb154eceaee2168b801215c892c9bce7408253c8f43e0ef12c2f08f704f8ebb"
+  },
+  "helpers": [
+    {
+      "bytes": 1669,
+      "id": "HOST_ISOLATION_NEGATIVES",
+      "path": "helpers/host_isolation_negatives.py",
+      "sha256": "629d92edb9deee805364473d9dbbafdae442c53ec88cb6f916f6cd5c9ec4caa7"
+    },
+    {
+      "bytes": 1593,
+      "id": "LINUX_TARGET_BUILD",
+      "path": "helpers/linux_target_build.py",
+      "sha256": "099bcdb5435d2b6014d37fee152d8b445f42dfa56328c7b0e73e622ff4c41b6f"
+    },
+    {
+      "bytes": 1512,
+      "id": "FULL_PREDECESSOR_REGRESSION",
+      "path": "helpers/full_predecessor_regression.py",
+      "sha256": "05789494968f353266188ff53a69e8fdc59c58201e65d49fdc639c66057304e3"
+    },
+    {
+      "bytes": 966,
+      "id": "CONTROL_CONTAINER_STARTUP",
+      "path": "helpers/control_container_startup.py",
+      "sha256": "aa7bd27675fd6ff6aaba6fc867f398ece00e121124c283183c1975778a63f7c6"
+    },
+    {
+      "bytes": 1003,
+      "id": "POSTGRES_MIGRATION_AND_RLS",
+      "path": "helpers/postgres_migration_and_rls.py",
+      "sha256": "a79f3f0f25253fe23f56a40e7830fe93f90620f63a5bb348f9797ab188c9c954"
+    },
+    {
+      "bytes": 917,
+      "id": "DURABLE_RESTART",
+      "path": "helpers/durable_restart.py",
+      "sha256": "7f16de586e967aaf1318c684342c44654c8da032bd8eb9cbc70145707deb949e"
+    },
+    {
+      "bytes": 977,
+      "id": "ARBITRARY_NON_ROOT_UID",
+      "path": "helpers/arbitrary_non_root_uid.py",
+      "sha256": "798a956bf55fc3075a36583a0bb898437c29d0a90b40c8396e26daffe4b89919"
+    },
+    {
+      "bytes": 935,
+      "id": "READ_ONLY_ROOT_FILESYSTEM",
+      "path": "helpers/read_only_root_filesystem.py",
+      "sha256": "1e39f7819a0ca238bfb75e629b57f1d7d52476d5ff752adbf38d5a395fffacb4"
+    },
+    {
+      "bytes": 1037,
+      "id": "KUBERNETES_SMOKE",
+      "path": "helpers/kubernetes_smoke.py",
+      "sha256": "a45629df24521d9c3bd713e016e534e8be050409ff3480b73e43795f9c7b7434"
+    },
+    {
+      "bytes": 971,
+      "id": "DEFAULT_DENY_NETWORK",
+      "path": "helpers/default_deny_network.py",
+      "sha256": "ab459dd7917550fe03ea6f0ff6d90db6d0fd9be592e483f62afd323454877adc"
+    }
+  ],
+  "schemaVersion": "planeon.internal.linux-probe-kit-helpers/v1"
+}
