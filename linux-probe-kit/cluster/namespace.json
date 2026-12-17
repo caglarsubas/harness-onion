@@ -1,0 +1,14 @@
+{
+  "apiVersion": "v1",
+  "kind": "Namespace",
+  "metadata": {
+    "labels": {
+      "planeon.ai/run-label": {
+        "slot": "runLabel"
+      }
+    },
+    "name": {
+      "slot": "namespace"
+    }
+  }
+}

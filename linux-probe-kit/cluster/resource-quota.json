@@ -1,0 +1,26 @@
+{
+  "apiVersion": "v1",
+  "kind": "ResourceQuota",
+  "metadata": {
+    "name": "linux-probe-kit-quota",
+    "namespace": {
+      "slot": "namespace"
+    }
+  },
+  "spec": {
+    "hard": {
+      "limits.cpu": {
+        "slot": "quotaCpu"
+      },
+      "limits.ephemeral-storage": {
+        "slot": "quotaEphemeralStorage"
+      },
+      "limits.memory": {
+        "slot": "quotaMemory"
+      },
+      "pods": {
+        "slot": "quotaPods"
+      }
+    }
+  }
+}

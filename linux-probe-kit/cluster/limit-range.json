@@ -1,0 +1,28 @@
+{
+  "apiVersion": "v1",
+  "kind": "LimitRange",
+  "metadata": {
+    "name": "linux-probe-kit-limits",
+    "namespace": {
+      "slot": "namespace"
+    }
+  },
+  "spec": {
+    "limits": [
+      {
+        "max": {
+          "cpu": {
+            "slot": "limitCpu"
+          },
+          "ephemeral-storage": {
+            "slot": "limitEphemeralStorage"
+          },
+          "memory": {
+            "slot": "limitMemory"
+          }
+        },
+        "type": "Container"
+      }
+    ]
+  }
+}

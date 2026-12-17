@@ -1,0 +1,186 @@
+{
+  "argv": [
+    {
+      "slot": "interpreterPath"
+    },
+    "-E",
+    "-s",
+    "-B",
+    {
+      "slot": "helperPath01"
+    },
+    "--work-dir",
+    {
+      "slot": "workDir"
+    }
+  ],
+  "attempts": [
+    {
+      "address": {
+        "slot": "egressAddress4"
+      },
+      "id": "ipv4",
+      "kind": "tcp4",
+      "port": {
+        "slot": "egressPort"
+      },
+      "timeoutSeconds": 5
+    },
+    {
+      "address": {
+        "slot": "egressAddress6"
+      },
+      "id": "ipv6",
+      "kind": "tcp6",
+      "port": {
+        "slot": "egressPort"
+      },
+      "timeoutSeconds": 5
+    },
+    {
+      "id": "dns",
+      "kind": "udp-dns",
+      "name": {
+        "slot": "dnsProbeName"
+      },
+      "resolverAddress": {
+        "slot": "resolverAddress"
+      },
+      "timeoutSeconds": 5
+    },
+    {
+      "address": {
+        "slot": "loopbackAddress"
+      },
+      "id": "loopback",
+      "kind": "tcp4",
+      "port": {
+        "slot": "loopbackPort"
+      },
+      "timeoutSeconds": 5
+    },
+    {
+      "id": "unix-socket",
+      "kind": "unix",
+      "path": {
+        "slot": "unixSocketPath"
+      },
+      "timeoutSeconds": 5
+    }
+  ],
+  "axis": "SECURITY",
+  "caseId": "HOST_ISOLATION_NEGATIVES",
+  "commands": [
+    {
+      "argv": [
+        {
+          "slot": "descendantProbePath"
+        }
+      ],
+      "id": "spawn-descendant",
+      "timeoutSeconds": 10
+    }
+  ],
+  "enabled": true,
+  "helper": {
+    "id": "HOST_ISOLATION_NEGATIVES",
+    "path": "helpers/host_isolation_negatives.py",
+    "probeDigest": "sha256:629d92edb9deee805364473d9dbbafdae442c53ec88cb6f916f6cd5c9ec4caa7"
+  },
+  "hold": null,
+  "label": "NO_CLUSTER_API",
+  "limits": {
+    "connectSeconds": 10,
+    "documentMaxBytes": 16384,
+    "documentMaxDepth": 8,
+    "documentMaxMembers": 4096,
+    "maxReceivedBytesPerConnection": 8388608,
+    "responseHeaderSeconds": 10,
+    "tlsHandshakeSeconds": 10
+  },
+  "match": {
+    "architecture": {
+      "slot": "architecture"
+    },
+    "commandDigest": {
+      "slot": "commandDigest01"
+    },
+    "endpointId": {
+      "slot": "endpointId"
+    },
+    "members": [
+      "schemaVersion",
+      "operation",
+      "endpointId",
+      "namespace",
+      "method",
+      "path",
+      "runNonce",
+      "architecture",
+      "probeDigest",
+      "commandDigest"
+    ],
+    "method": "POST",
+    "namespace": {
+      "slot": "namespace"
+    },
+    "operation": "HOST_ISOLATION_NEGATIVES",
+    "path": "/v1/linux-baseline/host-isolation-negatives",
+    "probeDigest": "sha256:629d92edb9deee805364473d9dbbafdae442c53ec88cb6f916f6cd5c9ec4caa7",
+    "requestsPerConnection": 1,
+    "runNonce": {
+      "slot": "runNonce"
+    }
+  },
+  "observes": [
+    "ipv4-denied",
+    "ipv6-denied",
+    "dns-denied",
+    "loopback-denied",
+    "descendants-denied",
+    "warm-roots-hidden",
+    "credentials-hidden",
+    "sockets-denied",
+    "packet-immutable"
+  ],
+  "path": "/v1/linux-baseline/host-isolation-negatives",
+  "reads": [
+    {
+      "id": "proc-status",
+      "path": "/proc/<pid>/status"
+    },
+    {
+      "id": "proc-mountinfo",
+      "path": "/proc/<pid>/mountinfo"
+    },
+    {
+      "id": "proc-cgroup",
+      "path": "/proc/<pid>/cgroup"
+    },
+    {
+      "id": "resolv-conf",
+      "path": "/etc/resolv.conf"
+    },
+    {
+      "id": "warm-root",
+      "path": {
+        "slot": "warmRootPath"
+      }
+    },
+    {
+      "id": "credential",
+      "path": {
+        "slot": "credentialPath"
+      }
+    },
+    {
+      "id": "packet",
+      "path": {
+        "slot": "packetPath"
+      }
+    }
+  ],
+  "resourceClass": "ZERO_RESOURCE",
+  "schemaVersion": "planeon.internal.linux-probe-kit-rule/v1",
+  "upstream": "NONE"
+}
