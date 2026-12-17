@@ -1,6 +1,12 @@
 # Repository Plan: `Harness-Engineering`
 
-## Current source preparation — MET-026
+## Current source preparation — MET-027
+
+MET-027 (slot 309): the linux probe kit data (LINUX-PROBE-KIT-001 step 8), a K = 0 step. The meta packet carries the Linux probe kit's data folder linux-probe-kit/ (CONTRACT_309 r3 section 3): ten per-case proxy rules (3 enabled, 7 disabled as data), the ten hash-pinned helpers with their shared frame and their manifest, the reviewed cluster data, the fixture and target specs, the typed slot catalogue (63 typed slots; two stay open at setup, for the Pod's creator), the kit manifest and the folder's README; and the kit checker scripts/validate_linux_probe_kit_data.py with its tests tests/test_linux_probe_kit_data.py (helpers tested on fixtures only): thirty-six new files; every file is new, so no earlier head's pinned file changes; the interface contract and docs/linux-probe-kit/README.md keep their bytes, the helpers write observations only and never a verdict, and no guard byte changes. The packet registers its own review series, MET-027/packet, in the brief registry; its gate paths are the rider in architecture/review-record/briefs.json (GATE_REVIEW_PROCESS) and the D5a file (the non-author test gate), in the evolution surface record at this base; no ci/ path changes, so no transport approval is due; the owner approves the exact head and the merge per PR, bound to the head. No R03, R04, R11, R12 or R15 repository
+file changes. Built under MET-PERF-042's identity rule and CHAIN-PRODUCT-PUBLISH-001's step rule (K = 0, 338 packets
+at slot 309), with the R13 guard of architecture/chain-inheritance/.
+
+## Historical model weights values (MODEL-WEIGHTS-POLICY-001 step 2) source preparation — MET-026
 
 MET-026 (slot 308): the model weights values (MODEL-WEIGHTS-POLICY-001 step 2), a K = 0 step. The meta packet carries R06's approved values written into v2's record (architecture/model-weights-v2/record.json): 652 weights files with their declared sha256 and size in 12 rows, the tokenizer of 11 rows, and row 12's release, licence text and model card, with the record's version 2 to 3; and v2's README (architecture/model-weights-v2/README.md) with l.5 reworded, the section "Values written by MET-026" (the outputDigest meaning) and the three gap reasons under "Gaps stated": two changed files; the two files are changed files that four earlier heads pin, so every era reader receives their base bytes through the head's historical_bytes and the five files that pin them keep their pin lines; v1's five files and v2's schema, vectors, checker and test keep their bytes (v1 byte-equal), and no guard byte changes. The packet registers its own review series, MET-026/packet, in the brief registry; its gate paths are the rider in architecture/review-record/briefs.json (GATE_REVIEW_PROCESS) and the D5a file (the non-author test gate), in the evolution surface record at this base; no ci/ path changes, so no transport approval is due; the owner approves the exact head and the merge per PR, bound to the head. No R03, R04, R11, R12 or R15 repository
 file changes. Built under MET-PERF-042's identity rule and CHAIN-PRODUCT-PUBLISH-001's step rule (K = 0, 337 packets
@@ -1448,6 +1454,15 @@ Harness-Engineering/
 ├── task-packets/
 │   ├── README.md
 │   └── <one-file-per-packet>.yaml
+├── linux-probe-kit/
+│   ├── README.md
+│   ├── kit-manifest.json
+│   ├── slots.json
+│   ├── cluster/
+│   ├── fixtures/
+│   ├── helpers/
+│   ├── kubernetes-target/
+│   └── rules/
 ├── diagnostics/
 │   └── conf_diag_003.py
 ├── reference-observer/
@@ -1770,6 +1785,7 @@ Every packet uses branch `codex/<packet-id>`, changes only named paths, opens a 
 180. `MET-024`: the disclosure data, DISCLOSURE-DATA-001 (K = 0, 335 packets at slot 306): the disclosure data as a contract candidate: its schema with the two values and the client-body constraint, the reference model, the vectors with the item's three negatives, the record, the validator and their tests (six new files); no guard byte; no weights row; no R03, R04, R11, R12 or R15 code.
 181. `MET-025`: the access model, ACCESS-MODEL-001 (K = 0, 336 packets at slot 307): the access model as the item's record of its own: its schema, the lists as data, the reference model, the vectors with R04's negatives, the record, the validator and their tests (seven new files); no guard byte; no weights row; no R03, R04, R11, R12 or R15 code.
 182. `MET-026`: the model weights values, MODEL-WEIGHTS-POLICY-001 step 2 (K = 0, 337 packets at slot 308): R06's approved values in v2's record (the weights files with their declared digests, the tokenizer pins and row 12's card values; version 2 to 3) and v2's README (the outputDigest meaning and the three gap reasons): two changed files, v1 byte-equal; no guard byte; no weights row; no R03, R04, R11, R12 or R15 code.
+183. `MET-027`: the linux probe kit data, LINUX-PROBE-KIT-001 step 8 (K = 0, 338 packets at slot 309): the Linux probe kit's data folder (ten per-case proxy rules, 3 enabled; the ten hash-pinned helpers and their manifest; the cluster data, the fixture and target specs, the typed slot catalogue, the kit manifest and its README) and the kit checker with its tests: thirty-six new files, nothing installed; no guard byte; no weights row; no R03, R04, R11, R12 or R15 code.
 
 ## Testing, verification, and acceptance
 
