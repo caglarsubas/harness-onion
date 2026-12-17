@@ -25,7 +25,7 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parents[1]
 AUTHORITY_PATH = "architecture/linux-probe-kit-data-authority.json"
-AUTHORITY_SHA256 = "a2420a5251a3f6879965ff05f92e1969d28be66c4b431b3f1f859634e08807a6"
+AUTHORITY_SHA256 = "5ef90d8980dac69bd8ad48e0733bb6372c1a12682b2a178cd7bbda541f3f5bdf"
 VALIDATOR_PATH = "scripts/validate_met_027.py"
 BASE_COMMIT = "c12d0134b8c1a7712d2d9c6fdec016be1ede4a09"
 NEW_PACKET = "MET-027"
