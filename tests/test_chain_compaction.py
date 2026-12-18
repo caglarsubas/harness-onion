@@ -111,7 +111,7 @@ def test_exact_current_source_and_complete_history_chain():
     assert profile.validate() is None
     current = packets()
     accepted = profile.historical_catalog(current)
-    assert len(current) == 338 and len(accepted) == 254
+    assert len(current) == 341 and len(accepted) == 254
     assert set(accepted) == set(current) - {profile.NEW_PACKET, profile.successor.NEW_PACKET,
                                             profile.successor.successor.NEW_PACKET,
                                             profile.successor.successor.successor.NEW_PACKET,
@@ -180,7 +180,9 @@ def test_exact_current_source_and_complete_history_chain():
                                             profile.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.NEW_PACKET,
                                             profile.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.NEW_PACKET,
                                             profile.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.NEW_PACKET,
-                                            profile.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.NEW_PACKET}
+                                            profile.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.NEW_PACKET,
+                                            profile.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.NEW_PACKET,
+                                            *profile.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.PRODUCT_PACKETS}
     assert len(i6v4.historical_catalog(current)) == 253
     assert len(dcap.historical_catalog(current)) == 252
     assert len(np5.historical_catalog(current)) == 251
@@ -1298,6 +1300,7 @@ V2_PINS = {
 V3_RECORD_DIR = "architecture/chain-inheritance"
 V3_PINS = {
     V3_RECORD_DIR + "/README.md": "d1c8916bf8024f319770d1ab93e5f3f001928bbb041ed2319e47e28356a3e48e",
+    V3_RECORD_DIR + "/base-tie.json": "9e536eac01affe8e174e2da09d905beb289812c2cf487dfad0d25f95bb482647",
     V3_RECORD_DIR + "/decisions.md": "c0d334380200f7de008de31fbd7268cd6a154cda19dfedf4bb9e8a53db9a3f9d",
     V3_RECORD_DIR + "/rule.json": "ed2a4d41df9a3624ee4c0d835bd1586b075dfe32feffd7eb0d09cce9731a9b10",
     V3_RECORD_DIR + "/vectors.json": "3c197ee5634cba2c7c353be960c92f363c7b523b214b6e8088b2c6c2e9b58105",
@@ -1348,7 +1351,7 @@ def _v3():
     for path, expected in V3_PINS.items():
         assert hashlib.sha256(profile.regular_bytes(path)).hexdigest() == expected, path
     assert sorted(entry.name for entry in (profile.ROOT / V3_RECORD_DIR).iterdir()) == [
-        "README.md", "decisions.md", "rule.json", "vectors.json"]
+        "README.md", "base-tie.json", "decisions.md", "rule.json", "vectors.json"]
     v2 = identity_v3.pin_v2(identity_v2, profile.regular_bytes("scripts/chain_identity_v2.py"))
     _, ext3 = identity_v3.check_rules(profile.regular_bytes(V2_RECORD_DIR + "/rule.json"),
                                       profile.regular_bytes(V3_RECORD_DIR + "/rule.json"), v2)
@@ -1491,13 +1494,70 @@ def _annex_scope(listed, catalogs):
     return scoped, shells
 
 
+BASE_TIE_PATH = V3_RECORD_DIR + "/base-tie.json"
+
+
+def _base_tie_scope(listed, catalogs, read_packet):
+    """MET-028 (CONTRACT_310 r7e1 4d; e6febd1f point 1): R13's scoped base-tie item, recorded in
+    architecture/chain-inheritance/base-tie.json: each listed (slot, product) from the cut on whose step-2 candidates
+    (the YAMLs of its repository first catalogued before its slot) are more than one and all in the base (first slot
+    -1), and which names exactly one predecessor, one of them. A tie the item does not cover still refuses at step 3."""
+    first = identity_v3.first_slots(catalogs)
+    path = lambda pid: "task-packets/%s.yaml" % pid
+    repos = {y: identity_v2.line_repository(read_packet(path(y))) for y in sorted(first)}
+    scoped = set()
+    for slot, ids in listed.items():
+        for product in ids:
+            if slot < identity_v3.CUT_SLOT:
+                continue
+            candidates = [y for y, f in first.items() if f < slot and y != product and repos[y] == repos[product]]
+            doc = safe_load(read_packet(path(product)))
+            preds = (doc.get("predecessors") if type(doc) is dict else None) or []
+            if (len(candidates) > 1 and all(first[y] == -1 for y in candidates) and len(preds) == 1
+                    and preds[0] in candidates):
+                scoped.add((slot, product))
+    return scoped
+
+
+def _base_tie_judge(slot, product, catalogs, pins, read_packet):
+    """MET-028 (CONTRACT_310 r7e1 4d): the item's judge, v3's steps 4 to 6 (scripts/chain_identity_v3.py l.294-311) as
+    written, with the comparator fixed to the product's one named predecessor; its refusals are v3's own texts."""
+    need = identity_v3.need
+    first = identity_v3.first_slots(catalogs)
+    path = lambda pid: "task-packets/%s.yaml" % pid
+    view = sorted(y for y, f in first.items() if f < slot and y != product)
+    repos = {y: identity_v2.line_repository(read_packet(path(y))) for y in view}
+    repo = identity_v2.line_repository(read_packet(path(product)))
+    doc = safe_load(read_packet(path(product)))
+    comparator = doc["predecessors"][0]
+    pin = (pins.get(slot) or {}).get(product)
+    need(pin is not None, "R13", "missing comparator pin: %s" % product)                         # step 4
+    packet = pin.get("packet") if type(pin) is dict else None
+    need(not (packet in repos and repos[packet] != repo), "R13", "foreign comparator pin: %s" % product)
+    need(packet == comparator, "R13", "stale comparator pin: %s (the newest is %s)" % (product, comparator))
+    need(pin.get("sha256") == hashlib.sha256(read_packet(path(comparator))).hexdigest(), "R13",
+         "comparator pin digest: %s" % product)
+    preds = doc.get("predecessors") if type(doc) is dict else None                              # step 5
+    if preds:
+        present = [x for x in preds if x in first and first[x] < slot]
+        need(present, "R13", "comparator is not the newest predecessor: %s lists none in the catalog" % product)
+        ptop = max(first[x] for x in present)
+        pnew = [x for x in present if first[x] == ptop]
+        need(len(pnew) == 1, "R13", "ambiguous newest predecessor: %s" % product)
+        need(pnew[0] == comparator, "R13", "comparator is not the newest predecessor: %s" % product)
+    old = safe_load(read_packet(path(comparator)))["offlineAcceptanceCommands"]                 # step 6
+    need(identity_v3.supersequence(old, doc["offlineAcceptanceCommands"]), "R13",
+         "drops or reorders commands inherited from %s" % comparator)
+
+
 def test_every_listed_product_keeps_its_inherited_commands():
     """MET-SECTOR-005 R13 (architecture/chain-inheritance): every product listed at a slot from the cut on keeps every
     acceptance command of its repository's newest earlier catalog YAML, pinned in its layer's productComparators;
     slots below the cut are not judged. Argv 63 runs it at every later PR. MET-009 (MON-291-C13-OPTION-RULE, option 1;
     Q-291-D1 (a)): a plane shell in the annex scope (_annex_scope) has no comparator, so its layer pins nothing for it
     and it is judged with no pin; every other product goes to R13 unchanged; the scope is exactly the annex's shells,
-    all at slot 291."""
+    all at slot 291. MET-028 (CONTRACT_310 r7e1 4d): a product the scoped base-tie item covers (_base_tie_scope)
+    is judged by _base_tie_judge, every other one as above; the closing count adds both."""
     rule = _rule()
     v2, ext3 = _v3()
     chain = identity.walk_layers(profile.regular_bytes, rule)
@@ -1506,11 +1566,44 @@ def test_every_listed_product_keeps_its_inherited_commands():
     scoped, shells = _annex_scope(listed, catalogs)
     for slot, product in sorted(scoped):
         assert product not in (pins.get(slot) or {}), "a comparator pin for the annex shell %s" % product
-    rest = {slot: tuple(p for p in ids if (slot, p) not in scoped) for slot, ids in listed.items()}
+    outside = {slot: tuple(p for p in ids if (slot, p) not in scoped) for slot, ids in listed.items()}
+    tied = _base_tie_scope(outside, catalogs, profile.regular_bytes)
+    for slot, product in sorted(tied):
+        _base_tie_judge(slot, product, catalogs, pins, profile.regular_bytes)
+    rest = {slot: tuple(p for p in ids if (slot, p) not in scoped | tied) for slot, ids in listed.items()}
     judged = identity_v3.check_inheritance(ext3, rest, catalogs, pins, profile.regular_bytes, safe_load, v2)
     assert {product for _, product in scoped} == shells and len(scoped) == len(shells)
     assert {slot for slot, _ in scoped} == {291}
-    assert judged + len(scoped) == sum(len(ids) for slot, ids in listed.items() if slot >= identity_v3.CUT_SLOT)
+    assert judged + len(scoped) + len(tied) == sum(len(ids) for slot, ids in listed.items()
+                            if slot >= identity_v3.CUT_SLOT)
+
+
+def test_every_base_tie_vector_holds():
+    """MET-028 (CONTRACT_310 r7e1 4d; F-R3-1): every vector of architecture/chain-inheritance/base-tie.json goes through
+    the live test's selection (_base_tie_scope) and then its judge (_base_tie_judge where the item applies,
+    check_inheritance where it does not); each gives its named outcome, clause and refusal text, and the selection
+    its "covered"."""
+    v2, ext3 = _v3()
+    record = json.loads(profile.regular_bytes(BASE_TIE_PATH))
+    wrong = {}
+    for case in record["vectors"]:
+        listed = {int(k): tuple(v) for k, v in case["listed"].items()}
+        catalogs = {(k if k == identity_v3.BASE else int(k)): set(v) for k, v in case["catalogs"].items()}
+        pins = {int(k): v for k, v in case["pins"].items()}
+        files = {"task-packets/%s.yaml" % k: v.encode("utf-8") for k, v in case["files"].items()}
+        tied = _base_tie_scope(listed, catalogs, files.__getitem__)
+        if bool(tied) != case["covered"]:
+            wrong[case["id"]] = ("covered", sorted(tied))
+            continue
+        if tied:
+            run = lambda tied=tied, catalogs=catalogs, pins=pins, files=files: [
+                _base_tie_judge(s, p, catalogs, pins, files.__getitem__) for s, p in sorted(tied)]
+        else:
+            run = lambda case=case: identity_v3.check_inheritance_vector(case, ext3, safe_load, v2)
+        outcome, clause, message = _vector_outcome(run)
+        if (outcome, clause) != (case["expect"], case["clause"]) or (case["detail"] and case["detail"] not in message):
+            wrong[case["id"]] = (outcome, clause, message)
+    assert record["vectors"] and not wrong, wrong
 
 
 def test_v3_pins_v2_and_equals_it_below_the_cut():

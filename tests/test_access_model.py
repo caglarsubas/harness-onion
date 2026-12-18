@@ -333,7 +333,7 @@ def test_sources_unchanged_their_pins_hold():
 def test_the_count_cascade_reaches_this_head():
     """The count cascade reaches this head (CONTRACT_307 r3 section 3h; OQ-C306-5 (a)'s form): the YAML catalog
     under task-packets/ counts C, and the two count-literal lines read C (C = C(306) + 1 + K, K = 0; L4)."""
-    count = 338
+    count = 341
     assert len(list((ROOT / "task-packets").glob("*.yaml"))) == count
     packets_test = (ROOT / "tests/test_task_packets.py").read_text(encoding="utf-8")
     readiness = (ROOT / "scripts/validate_readiness.py").read_text(encoding="utf-8")
