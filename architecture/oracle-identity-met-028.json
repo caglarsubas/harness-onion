@@ -1,0 +1,64 @@
+{
+ "schemaVersion": "planeon.oracle-identity/v1",
+ "file": {
+  "path": "tests/test_met_028_oracle.py",
+  "sha256": "d2f54ae0c2f74a90fa0d34ca5902dad7ee4a1badf915dd330b4d6f768a654d0d"
+ },
+ "oracle": {
+  "agentId": "a5dc1ea97bf15c916",
+  "model": "claude-opus-5-5"
+ },
+ "operator": {
+  "role": "LANE_SESSION",
+  "agentId": "cdb67fa4-3efd-47e1-9a2f-2f0096c49395",
+  "lane": "r00"
+ },
+ "author": {
+  "agentIds": [
+   "cdb67fa4-3efd-47e1-9a2f-2f0096c49395"
+  ]
+ },
+ "briefSha256": "2898ce1e4a2d19b3f40fab6fd07f355cb048db1d53f2f1b95858f0754dfad452",
+ "candidateCommit": "046fd4818bae97f8be812e67e1a9fc65f4017ebb",
+ "launched": "2026-12-18T12:16:35+03:00",
+ "finished": "2026-12-18T14:01:14+03:00",
+ "ruling": {
+  "decision": "KEEP",
+  "by": "LANE_MONITOR",
+  "ref": "ORC-310-C3-OPCHECK-GO",
+  "date": "2026-12-18"
+ },
+ "disclosures": [
+  "bound inputs: exactly the non-author file d2f54ae0c2f74a90fa0d34ca5902dad7ee4a1badf915dd330b4d6f768a654d0d; this record binds no other digest: not the authority, the head, the YAML or the hunk-class record, which change when it is added",
+  "the non-author file (CONTRACT_310 r7e1, section 7 step 8): its author is one fresh blind non-author agent (C26 category 1), launched once with the filled launch 28dc4482 (ORC-310-C3NA-SLOT-B-GO), then resumed once for node 2 (ORC-310-C3-RESUME-SLOT-B-GO); the file kept as authored (ORC-310-C3-KEEP, then 310c3b)",
+  "the kit: brief 2898ce1e; CN three files: CONTRACT_310.r7e1.md (d584d1c7), MET-028.masked.yaml (83073c70), SCOPE-310.r0.md (7474baa6); line anchors read from the head at the candidate commit (named by the commit, not by its digest, since that digest is the tree's head until the authority line is re-pinned)",
+  "the author is a fresh agent that authored nothing in c1 or c2 and ran the kit's in-memory syntax check 25edeaaf and C18's static live-read scan 1e33cdec on its own file (twice each, before and after its last edit, then one hash of its file, all through the kit's wrapper: author disclosure 3), no test run and no py_compile; its file f22fbaf5 -> d2f54ae0; its report: 34 tests, 20 parametrized cases, 0 asserts without a cite (the author's own count); its scan: test_met_028_oracle.py: live 0, names 1, era 5, other 0, git 0: PASS | LIVE-READ SCAN PASS: 1 file(s), 0 with live reads",
+  "author disclosure 1: memory and account context: its context carried an auto-injected memory index and a project rules file; it used neither",
+  "author disclosure 2: sources: the brief and the three CN files only; each operator-stated fact from the brief is cited in the file",
+  "author disclosure 3: SLIP: it ran the syntax check and the scan once before its last edit (one assert removed), then both again after the edit, then the hash once",
+  "author disclosure 4: asserts without a cite 0; expected values found only in a fixture 0; closed-token paths skipped while authoring 0; it opened no path taken from a file's content, and the file skips and counts any closed-token hit at run time without naming it",
+  "author disclosure 5: LIMIT: five argument shapes are built generically (the pair record, the registry's extra rider, the hunk record's classes value, the closer's packets argument, V6's context argument); they are the first places to look if a node fails",
+  "author disclosure 6: LIMIT: section 5's allowedPaths rule is checked one way only (allowedPaths within the allowed union), since at c3 the authority also holds this slot's own keys for the non-author file",
+  "author disclosure 7: LIMIT: DIST-005B's full digest (section 3b) is not pinned, since the brief forbids pinning any product's digest",
+  "author disclosure 8: BEYOND, deferred and not written: section 4h's order of the head's PAIR_STRINGS",
+  "author disclosure 9: BEYOND, deferred and not written: section 4d's statement that DIST-005B keeps all of its comparator's commands with one inserted",
+  "author disclosure 10: BEYOND, deferred and not written: section 4d's (and 4b P8's) statement that the chain-inheritance files and the ownership validator are absent from changedFiles and newFiles",
+  "author disclosure 11: BEYOND, deferred and not written: that section 4h's authored files are among the head's ERRATA_LINES",
+  "author disclosure 12: RESUME: it changed only test_part5_v6_context's argument shape (the record's own rule digest; the refusal case edits a re-serialized copy of the record); both expected steps and count pairs, the refusal message and every cite unchanged; test_part2_authority_members left as it was",
+  "author disclosure 13: RESUME: it read only its own file and the resume message, ran the syntax check and the scan once each after the edit, then the one hash; counts unchanged (34 tests, 20 cases, 48 nodes)",
+  "operator note 1: the operator re-ran the kit's syntax check and C18's scan once each through the kit's wrapper on the file only (ORC-310-C3NA-SLOT-B-GO): syntax OK, 936 lines; scan PASS, live 0; the file's digest the same before and after",
+  "operator note 2: the privacy scan of the file: names 0, legacyTerm 0, absolutePaths 0, emails 0",
+  "operator note 3: the hub searched the memory index and the project rules file in the author's context for the head's test text and outcomes: none found (ORC-310-C3-KEEP point 2)",
+  "operator note 4: launched and finished are the operator's logged bracket: the last logged instant before the launch and the first after the agent's end notification, which gives a run of 999.471 s (ORC-310-Q-C3-9-RULED)",
+  "operator note 5: slot B was granted and released through the factory CLI (release RESULT OK 0); the operator never opened the file, and the node count waits c3's heavy run",
+  "operator note 6: round 2: c3's heavy run failed two nodes; the hub's diagnosis (no transcript read) found node 2 a test defect and ruled the build to meet node 1; the operator resumed the same agent once, for node 2 only, by the filled resume prompt (ORC-310-C3-RESUME-SLOT-B-GO); slot B was granted and released through the factory CLI (release RESULT OK 0)",
+  "operator note 7: round 2's launched and finished are the operator's logged bracket, the same rule as round 1's (ORC-310-D-SCOPE-RULED)",
+  "operator note 8: the operator's checks on the new file (ORC-310-C3-OPCHECK-GO): syntax OK, 941 lines; scan PASS, live 0; the brief's catalog strings 0; the privacy scan names 0, legacyTerm 0, absolutePaths 0, emails 0; the operator never opened the file",
+  "operator note 9: the new file is kept beside the first (310c3b, cmp-equal with the author's copy); the first file's keep is unchanged; the new file's node count waits c3's heavy run",
+  "author run 1 (the authoring run from the filled launch on the kit (ORC-310-C3NA-SLOT-B-GO)): 2026-12-18T12:16:35+03:00 to 2026-12-18T12:33:39+03:00, 22 tool calls; its file after the run f22fbaf5",
+  "author run 2 (the one resume, for node 2 only, from the filled resume prompt (ORC-310-C3-RESUME-SLOT-B-GO); no expectation changed; node 1 untouched): 2026-12-18T14:00:10+03:00 to 2026-12-18T14:01:14+03:00, 4 tool calls; its file after the run d2f54ae0",
+  "the non-author file has not been run: its run is c3's heavy run (its own word, ORC-310-C3-KEEP point 5), on c3 (c2, the candidate the brief states, with the c3 mechanics in place), node counts only",
+  "no weights row: the head adds no row to ci/parallel_suite_weights.json (CONTRACT_310 r7e1 section 6), so the file runs unweighted at the suite and this record binds no weights digest",
+  "at run time the file reads repository files only through the head's era reader reviewed_bytes (C18) and runs the head's own checks; ruled KEEP by the lane monitor (ORC-310-C3-OPCHECK-GO)"
+ ]
+}
