@@ -206,6 +206,7 @@ Public source provenance is recorded only in `architecture/reuse-map.yaml`, `arc
 5. `OP-005-upgrade-rollback`: compatibility/preflight, generation-scoped inventory, one-wave upgrade, automatic current-generation rollback, previous-ready retention, and migration coordination.
 6. `OP-006-uninstall-fleet`: safe uninstall, PVC/evidence retain-by-default, explicit destructive token, optional fleet sync, and manual air-gap path.
 7. `OP-007-platform-security`: Kubernetes/OpenShift/K3s render/live matrices, arbitrary UID/SCC, default-deny/RBAC, controller compromise boundaries, and outage drills.
+8. `OP-002A-signature-bundle-v03`: published by MET-028 as the successor of OP-002: the release verifier accepts only the v0.3 key form of a signature bundle, gives Cosign only bytes it has already read and judged, and runs inside its own Job (one read of each file, a temporary folder that exists, and Cosign's digest computed without loading the whole program into memory); OP-002's four offline acceptance commands are kept, in order.
 
 ## Testing, verification, and acceptance
 
