@@ -124,7 +124,7 @@ def test_exact_current_source_and_complete_history_chain():
     assert profile.validate() is None
     current = packets()
     accepted = profile.historical_catalog(current)
-    assert len(current) == 338 and len(accepted) == 283
+    assert len(current) == 341 and len(accepted) == 283
     assert set(accepted) == set(current) - {profile.NEW_PACKET, *profile.PRODUCT_PACKETS, profile.successor.NEW_PACKET,
                                             profile.successor.successor.NEW_PACKET,
                                             profile.successor.successor.successor.NEW_PACKET,
@@ -164,7 +164,9 @@ def test_exact_current_source_and_complete_history_chain():
                                             profile.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.NEW_PACKET,
                                             profile.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.NEW_PACKET,
                                             profile.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.NEW_PACKET,
-                                            profile.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.NEW_PACKET}
+                                            profile.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.NEW_PACKET,
+                                            profile.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.NEW_PACKET,
+                                            *profile.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.PRODUCT_PACKETS}
     assert len(sec5.historical_catalog(current)) == 281
     assert len(perf45.historical_catalog(current)) == 280
     assert len(sec4.historical_catalog(current)) == 278
@@ -1104,6 +1106,12 @@ def _packets():
             for path in sorted((profile.ROOT / "task-packets").glob("*.yaml"))}
 
 
+def _era_packets():
+    """MET-028's era bridge (CONTRACT_310 r7e1 4h (ii)): this layer's ownership check reads the live
+    catalog without 310's two products, OP-002A and DIST-005B, by name, as its head reads it."""
+    return {name: packet for name, packet in _packets().items() if name not in ("OP-002A", "DIST-005B")}
+
+
 def _one_byte(raw):
     """raw with its last byte changed."""
     return raw[:-1] + (b"\n" if raw[-1:] != b"\n" else b" ")
@@ -1519,7 +1527,7 @@ def test_v4_the_pair_list_keys_20_exact_messages(change):
 
 
 def _ownership_mutant(change):
-    diagnostics, messages = _ownership()(_packets()), profile.pair_messages()
+    diagnostics, messages = _ownership()(_era_packets()), profile.pair_messages()
     if change == "listed_missing":
         return [item for item in diagnostics if item != messages[0]], messages
     if change == "listed_twice":
@@ -1537,7 +1545,7 @@ def _ownership_mutant(change):
 
 @pytest.mark.parametrize("change", OWNERSHIP_CHANGES)
 def test_v4_the_products_add_exactly_the_20_listed_diagnostics(change):
-    live, messages = _ownership()(_packets()), profile.pair_messages()
+    live, messages = _ownership()(_era_packets()), profile.pair_messages()
     assert len(live) == profile.OWNERSHIP_COUNT == 139 and len(messages) == 20
     assert len([item for item in live if item not in messages]) == 119
     assert profile.check_ownership(live, messages) is None
@@ -1606,7 +1614,7 @@ def test_v4_the_closer_is_the_outermost_call_of_the_dispatch_chain(change):
 
 
 def test_v4_the_closer_removes_exactly_the_20():
-    packets, live = _packets(), _ownership()(_packets())
+    packets, live = _era_packets(), _ownership()(_era_packets())
     closed = profile.close_superseded_successor_overlaps(packets, live)
     assert len(closed) == 119 and not set(closed) & set(profile.pair_messages())
     assert closed == [item for item in live if item not in profile.pair_messages()]

@@ -1,0 +1,277 @@
+{
+ "baseDiagnostics": 139,
+ "closes": 12,
+ "counts": {
+  "DIST-005 x DIST-005B": 11,
+  "OP-002A x OP-007": 1
+ },
+ "liveDiagnosticsWithProducts": 151,
+ "noPredecessorSemantics": "no entry states that a product supersedes or succeeds its overlap partner; each reason names only the product, its overlap partner and the ruling",
+ "pairs": [
+  {
+   "message": "unordered same-repository packets DIST-005 and DIST-005B overlap at 'tests/security/' and 'tests/security/test_races.py'",
+   "overlap": [
+    "tests/security/",
+    "tests/security/test_races.py"
+   ],
+   "packets": [
+    {
+     "id": "DIST-005",
+     "sha256": "1cf1826b8c69c2030112899344577e0c5ea761b528eb978655cb098b29434d4f"
+    },
+    {
+     "id": "DIST-005B",
+     "sha256": "bf4cfabd26a700a8eacec623018be88b06a49fa16fe17399d6c5c3b74b2db62c"
+    }
+   ],
+   "reason": {
+    "overlapPartner": "DIST-005",
+    "product": "DIST-005B",
+    "ruling": "Q-C310-3 (a)"
+   }
+  },
+  {
+   "message": "unordered same-repository packets DIST-005 and DIST-005B overlap at 'tests/airgap/' and 'tests/airgap/test_airgap.py'",
+   "overlap": [
+    "tests/airgap/",
+    "tests/airgap/test_airgap.py"
+   ],
+   "packets": [
+    {
+     "id": "DIST-005",
+     "sha256": "1cf1826b8c69c2030112899344577e0c5ea761b528eb978655cb098b29434d4f"
+    },
+    {
+     "id": "DIST-005B",
+     "sha256": "bf4cfabd26a700a8eacec623018be88b06a49fa16fe17399d6c5c3b74b2db62c"
+    }
+   ],
+   "reason": {
+    "overlapPartner": "DIST-005",
+    "product": "DIST-005B",
+    "ruling": "Q-C310-3 (a)"
+   }
+  },
+  {
+   "message": "unordered same-repository packets DIST-005 and DIST-005B overlap at 'tests/airgap/' and 'tests/airgap/helpers.py'",
+   "overlap": [
+    "tests/airgap/",
+    "tests/airgap/helpers.py"
+   ],
+   "packets": [
+    {
+     "id": "DIST-005",
+     "sha256": "1cf1826b8c69c2030112899344577e0c5ea761b528eb978655cb098b29434d4f"
+    },
+    {
+     "id": "DIST-005B",
+     "sha256": "bf4cfabd26a700a8eacec623018be88b06a49fa16fe17399d6c5c3b74b2db62c"
+    }
+   ],
+   "reason": {
+    "overlapPartner": "DIST-005",
+    "product": "DIST-005B",
+    "ruling": "Q-C310-3 (a)"
+   }
+  },
+  {
+   "message": "unordered same-repository packets DIST-005 and DIST-005B overlap at 'tests/airgap/' and 'tests/airgap/test_relocation.py'",
+   "overlap": [
+    "tests/airgap/",
+    "tests/airgap/test_relocation.py"
+   ],
+   "packets": [
+    {
+     "id": "DIST-005",
+     "sha256": "1cf1826b8c69c2030112899344577e0c5ea761b528eb978655cb098b29434d4f"
+    },
+    {
+     "id": "DIST-005B",
+     "sha256": "bf4cfabd26a700a8eacec623018be88b06a49fa16fe17399d6c5c3b74b2db62c"
+    }
+   ],
+   "reason": {
+    "overlapPartner": "DIST-005",
+    "product": "DIST-005B",
+    "ruling": "Q-C310-3 (a)"
+   }
+  },
+  {
+   "message": "unordered same-repository packets DIST-005 and DIST-005B overlap at 'tests/airgap/' and 'tests/airgap/test_runtime.py'",
+   "overlap": [
+    "tests/airgap/",
+    "tests/airgap/test_runtime.py"
+   ],
+   "packets": [
+    {
+     "id": "DIST-005",
+     "sha256": "1cf1826b8c69c2030112899344577e0c5ea761b528eb978655cb098b29434d4f"
+    },
+    {
+     "id": "DIST-005B",
+     "sha256": "bf4cfabd26a700a8eacec623018be88b06a49fa16fe17399d6c5c3b74b2db62c"
+    }
+   ],
+   "reason": {
+    "overlapPartner": "DIST-005",
+    "product": "DIST-005B",
+    "ruling": "Q-C310-3 (a)"
+   }
+  },
+  {
+   "message": "unordered same-repository packets DIST-005 and DIST-005B overlap at 'tests/airgap/' and 'tests/airgap/test_security.py'",
+   "overlap": [
+    "tests/airgap/",
+    "tests/airgap/test_security.py"
+   ],
+   "packets": [
+    {
+     "id": "DIST-005",
+     "sha256": "1cf1826b8c69c2030112899344577e0c5ea761b528eb978655cb098b29434d4f"
+    },
+    {
+     "id": "DIST-005B",
+     "sha256": "bf4cfabd26a700a8eacec623018be88b06a49fa16fe17399d6c5c3b74b2db62c"
+    }
+   ],
+   "reason": {
+    "overlapPartner": "DIST-005",
+    "product": "DIST-005B",
+    "ruling": "Q-C310-3 (a)"
+   }
+  },
+  {
+   "message": "unordered same-repository packets DIST-005 and DIST-005B overlap at 'scripts/run_supply_chain_campaign.py' and 'scripts/run_supply_chain_campaign.py'",
+   "overlap": [
+    "scripts/run_supply_chain_campaign.py",
+    "scripts/run_supply_chain_campaign.py"
+   ],
+   "packets": [
+    {
+     "id": "DIST-005",
+     "sha256": "1cf1826b8c69c2030112899344577e0c5ea761b528eb978655cb098b29434d4f"
+    },
+    {
+     "id": "DIST-005B",
+     "sha256": "bf4cfabd26a700a8eacec623018be88b06a49fa16fe17399d6c5c3b74b2db62c"
+    }
+   ],
+   "reason": {
+    "overlapPartner": "DIST-005",
+    "product": "DIST-005B",
+    "ruling": "Q-C310-3 (a)"
+   }
+  },
+  {
+   "message": "unordered same-repository packets DIST-005 and DIST-005B overlap at 'docs/runbooks/' and 'docs/runbooks/key-revocation-drill.md'",
+   "overlap": [
+    "docs/runbooks/",
+    "docs/runbooks/key-revocation-drill.md"
+   ],
+   "packets": [
+    {
+     "id": "DIST-005",
+     "sha256": "1cf1826b8c69c2030112899344577e0c5ea761b528eb978655cb098b29434d4f"
+    },
+    {
+     "id": "DIST-005B",
+     "sha256": "bf4cfabd26a700a8eacec623018be88b06a49fa16fe17399d6c5c3b74b2db62c"
+    }
+   ],
+   "reason": {
+    "overlapPartner": "DIST-005",
+    "product": "DIST-005B",
+    "ruling": "Q-C310-3 (a)"
+   }
+  },
+  {
+   "message": "unordered same-repository packets DIST-005 and DIST-005B overlap at 'src/planeon_distribution/' and 'src/planeon_distribution/signing.py'",
+   "overlap": [
+    "src/planeon_distribution/",
+    "src/planeon_distribution/signing.py"
+   ],
+   "packets": [
+    {
+     "id": "DIST-005",
+     "sha256": "1cf1826b8c69c2030112899344577e0c5ea761b528eb978655cb098b29434d4f"
+    },
+    {
+     "id": "DIST-005B",
+     "sha256": "bf4cfabd26a700a8eacec623018be88b06a49fa16fe17399d6c5c3b74b2db62c"
+    }
+   ],
+   "reason": {
+    "overlapPartner": "DIST-005",
+    "product": "DIST-005B",
+    "ruling": "Q-C310-3 (a)"
+   }
+  },
+  {
+   "message": "unordered same-repository packets DIST-005 and DIST-005B overlap at 'src/planeon_distribution/' and 'src/planeon_distribution/airgap.py'",
+   "overlap": [
+    "src/planeon_distribution/",
+    "src/planeon_distribution/airgap.py"
+   ],
+   "packets": [
+    {
+     "id": "DIST-005",
+     "sha256": "1cf1826b8c69c2030112899344577e0c5ea761b528eb978655cb098b29434d4f"
+    },
+    {
+     "id": "DIST-005B",
+     "sha256": "bf4cfabd26a700a8eacec623018be88b06a49fa16fe17399d6c5c3b74b2db62c"
+    }
+   ],
+   "reason": {
+    "overlapPartner": "DIST-005",
+    "product": "DIST-005B",
+    "ruling": "Q-C310-3 (a)"
+   }
+  },
+  {
+   "message": "unordered same-repository packets DIST-005 and DIST-005B overlap at 'src/planeon_distribution/' and 'src/planeon_distribution/promotion.py'",
+   "overlap": [
+    "src/planeon_distribution/",
+    "src/planeon_distribution/promotion.py"
+   ],
+   "packets": [
+    {
+     "id": "DIST-005",
+     "sha256": "1cf1826b8c69c2030112899344577e0c5ea761b528eb978655cb098b29434d4f"
+    },
+    {
+     "id": "DIST-005B",
+     "sha256": "bf4cfabd26a700a8eacec623018be88b06a49fa16fe17399d6c5c3b74b2db62c"
+    }
+   ],
+   "reason": {
+    "overlapPartner": "DIST-005",
+    "product": "DIST-005B",
+    "ruling": "Q-C310-3 (a)"
+   }
+  },
+  {
+   "message": "unordered same-repository packets OP-002A and OP-007 overlap at 'deploy/helm/bundle-verifier/templates/resources.yaml' and 'deploy/helm/'",
+   "overlap": [
+    "deploy/helm/bundle-verifier/templates/resources.yaml",
+    "deploy/helm/"
+   ],
+   "packets": [
+    {
+     "id": "OP-002A",
+     "sha256": "b5d638b56f21f686695b7fb77b1a590298b0f49433d76f427d18ef717d2a3333"
+    },
+    {
+     "id": "OP-007",
+     "sha256": "f4508ad47659315581d551939576d2307aa0043de4b71eabf99878de126b2548"
+    }
+   ],
+   "reason": {
+    "overlapPartner": "OP-007",
+    "product": "OP-002A",
+    "ruling": "Q-C310-3 (a)"
+   }
+  }
+ ],
+ "rule": "remove exactly these messages, each present exactly once, only while the four listed packets' YAML bytes equal the pinned sha256; any other message, or a changed byte, stays a diagnostic"
+}

@@ -1,0 +1,428 @@
+{
+ "schemaVersion": "harness.planeon.ai/chain-inheritance-base-tie/v1",
+ "item": "When every earlier YAML of a product's repository ties in the base, its comparator is its one named predecessor, pinned in productComparators.",
+ "conditions": [
+  "the candidates of step 2 are more than one and all in the base (first slot -1)",
+  "the product names exactly one predecessor, and it is one of them",
+  "then v3's steps 4 to 6 (scripts/chain_identity_v3.py l.294-311) apply as written with that comparator"
+ ],
+ "uncovered": "A tie the item does not cover (no named predecessor, two, or one that is not among the candidates) still refuses at step 3, as Q278-5 ruled; for a covered product the item replaces that refusal.",
+ "extends": {
+  "path": "architecture/chain-inheritance/rule.json",
+  "sha256": "ed2a4d41df9a3624ee4c0d835bd1586b075dfe32feffd7eb0d09cce9731a9b10",
+  "clause": "R13",
+  "step": 3,
+  "model": {
+   "path": "scripts/chain_identity_v3.py",
+   "sha256": "29483ec356f0d2b10f778fc5c4fe642df94795f8249daa088e7a06c995c67fb9",
+   "lines": "294-311"
+  }
+ },
+ "rulings": [
+  {
+   "id": "e6febd1f",
+   "point": "Q-C310-R1-1 (a): the item, one scoped R13 rule item, FULL, recorded in architecture/chain-inheritance/"
+  },
+  {
+   "id": "1b1f1afc",
+   "point": "OP-002's four commands still run at R10 126c3a46, their meaning unchanged"
+  },
+  {
+   "id": "1242472c",
+   "point": "Q-C310-R2-2 (a): this record's name"
+  },
+  {
+   "path": "architecture/signature-bundle-v03-decisions.md",
+   "point": "310's decisions record"
+  }
+ ],
+ "firstUse": {
+  "product": "OP-002A",
+  "slot": 310,
+  "comparator": "OP-002",
+  "sha256": "caeea13c1efffc147fd0ca2d4c270916ca12e61c2a7122962eff4b024d2bf2f4"
+ },
+ "limits": [
+  "The choice among tied base YAMLs: base YAMLs have no slot order, so the rule cannot see whether a product names its repository's newest or an older, weaker YAML. That choice rests on the hub's ruling of each product's predecessors; for OP-002A, cb8c9185 (predecessors [\"OP-002\"], read at a0941840).",
+  "General, not pinned to a slot: the item covers any later product of a base-tied repository; its first use is OP-002A at slot 310.",
+  "A repository with a YAML published after the cut is no base tie, so the item does not apply and step 5 judges as today.",
+  "v3's foreign-pin refusal (l.296) is applied as written by the routine; no vector is ruled for it.",
+  "Approximation: a YAML's first slot is taken from the slot named by the commit that added it."
+ ],
+ "supersedes": {
+  "path": "architecture/chain-inheritance/decisions.md",
+  "sha256": "c0d334380200f7de008de31fbd7268cd6a154cda19dfedf4bb9e8a53db9a3f9d",
+  "line": 86,
+  "text": "R13 refuses its product (ambiguous comparator)",
+  "scope": "superseded for the products the item covers and kept for a tie the item does not cover: a covered product with no pin refuses at step 4 (missing comparator pin, vector BT-a-missing-pin), not with l.86's refusal; decisions.md stays byte-identical"
+ },
+ "keeps": {
+  "path": "architecture/chain-inheritance/vectors.json",
+  "sha256": "3c197ee5634cba2c7c353be960c92f363c7b523b214b6e8088b2c6c2e9b58105",
+  "case": "I-base-tie",
+  "judgement": "v3's unchanged judgement by check_inheritance alone: refuse, ambiguous comparator; its exact input meets every condition of the item and passes under it (BT-I-base-tie)"
+ },
+ "vectors": [
+  {
+   "id": "BT-pass-named",
+   "listed": {
+    "310": [
+     "OPR-X"
+    ]
+   },
+   "files": {
+    "OPR-A": "id: OPR-A\nrepository: mas-harness-operator\npredecessors: []\nofflineAcceptanceCommands: [[\"make\", \"a\"], [\"make\", \"b\"], [\"make\", \"c\"]]\n",
+    "OPR-B": "id: OPR-B\nrepository: mas-harness-operator\npredecessors: []\nofflineAcceptanceCommands: [[\"make\", \"a\"], [\"make\", \"d\"]]\n",
+    "OTH-A": "id: OTH-A\nrepository: mas-harness-distribution\npredecessors: []\nofflineAcceptanceCommands: [[\"make\", \"a\"], [\"make\", \"b\"], [\"make\", \"c\"]]\n",
+    "OPR-X": "id: OPR-X\nrepository: mas-harness-operator\npredecessors: [\"OPR-A\"]\nofflineAcceptanceCommands: [[\"make\", \"a\"], [\"make\", \"b\"], [\"make\", \"x\"], [\"make\", \"c\"]]\n"
+   },
+   "catalogs": {
+    "base": [
+     "OPR-A",
+     "OPR-B",
+     "OTH-A"
+    ],
+    "310": [
+     "OPR-X"
+    ]
+   },
+   "pins": {
+    "310": {
+     "OPR-X": {
+      "packet": "OPR-A",
+      "sha256": "b9ae839ead6813214824c5de128f154988727ebea2c810bb1673f3a00b2d47c4"
+     }
+    }
+   },
+   "covered": true,
+   "expect": "OK",
+   "refusal": null,
+   "clause": null,
+   "detail": null
+  },
+  {
+   "id": "BT-I-base-tie",
+   "listed": {
+    "278": [
+     "RUN-X"
+    ]
+   },
+   "files": {
+    "RUN-A": "id: RUN-A\nrepository: mas-harness-runtime-plane\npredecessors: []\nofflineAcceptanceCommands: [[\"make\", \"a\"], [\"make\", \"b\"], [\"make\", \"c\"]]\n",
+    "RUN-B": "id: RUN-B\nrepository: mas-harness-runtime-plane\npredecessors: []\nofflineAcceptanceCommands: [[\"make\", \"a\"], [\"make\", \"b\"], [\"make\", \"c\"]]\n",
+    "RUN-X": "id: RUN-X\nrepository: mas-harness-runtime-plane\npredecessors: [\"RUN-A\"]\nofflineAcceptanceCommands: [[\"make\", \"a\"], [\"make\", \"b\"], [\"make\", \"c\"]]\n"
+   },
+   "catalogs": {
+    "base": [
+     "RUN-A",
+     "RUN-B"
+    ],
+    "278": [
+     "RUN-X"
+    ]
+   },
+   "pins": {
+    "278": {
+     "RUN-X": {
+      "packet": "RUN-A",
+      "sha256": "8ca2da1c407e99a2c69825471089156d9ffd45097268adc5ad8051421ccb9cbe"
+     }
+    }
+   },
+   "covered": true,
+   "expect": "OK",
+   "refusal": null,
+   "clause": null,
+   "detail": null
+  },
+  {
+   "id": "BT-none",
+   "listed": {
+    "310": [
+     "OPR-X"
+    ]
+   },
+   "files": {
+    "OPR-A": "id: OPR-A\nrepository: mas-harness-operator\npredecessors: []\nofflineAcceptanceCommands: [[\"make\", \"a\"], [\"make\", \"b\"], [\"make\", \"c\"]]\n",
+    "OPR-B": "id: OPR-B\nrepository: mas-harness-operator\npredecessors: []\nofflineAcceptanceCommands: [[\"make\", \"a\"], [\"make\", \"d\"]]\n",
+    "OTH-A": "id: OTH-A\nrepository: mas-harness-distribution\npredecessors: []\nofflineAcceptanceCommands: [[\"make\", \"a\"], [\"make\", \"b\"], [\"make\", \"c\"]]\n",
+    "OPR-X": "id: OPR-X\nrepository: mas-harness-operator\npredecessors: []\nofflineAcceptanceCommands: [[\"make\", \"a\"], [\"make\", \"b\"], [\"make\", \"x\"], [\"make\", \"c\"]]\n"
+   },
+   "catalogs": {
+    "base": [
+     "OPR-A",
+     "OPR-B",
+     "OTH-A"
+    ],
+    "310": [
+     "OPR-X"
+    ]
+   },
+   "pins": {
+    "310": {
+     "OPR-X": {
+      "packet": "OPR-A",
+      "sha256": "b9ae839ead6813214824c5de128f154988727ebea2c810bb1673f3a00b2d47c4"
+     }
+    }
+   },
+   "covered": false,
+   "expect": "refuse",
+   "refusal": "R13",
+   "clause": "R13",
+   "detail": "ambiguous comparator for OPR-X: 2 YAMLs in its newest slot"
+  },
+  {
+   "id": "BT-two",
+   "listed": {
+    "310": [
+     "OPR-X"
+    ]
+   },
+   "files": {
+    "OPR-A": "id: OPR-A\nrepository: mas-harness-operator\npredecessors: []\nofflineAcceptanceCommands: [[\"make\", \"a\"], [\"make\", \"b\"], [\"make\", \"c\"]]\n",
+    "OPR-B": "id: OPR-B\nrepository: mas-harness-operator\npredecessors: []\nofflineAcceptanceCommands: [[\"make\", \"a\"], [\"make\", \"d\"]]\n",
+    "OTH-A": "id: OTH-A\nrepository: mas-harness-distribution\npredecessors: []\nofflineAcceptanceCommands: [[\"make\", \"a\"], [\"make\", \"b\"], [\"make\", \"c\"]]\n",
+    "OPR-X": "id: OPR-X\nrepository: mas-harness-operator\npredecessors: [\"OPR-A\", \"OPR-B\"]\nofflineAcceptanceCommands: [[\"make\", \"a\"], [\"make\", \"b\"], [\"make\", \"x\"], [\"make\", \"c\"]]\n"
+   },
+   "catalogs": {
+    "base": [
+     "OPR-A",
+     "OPR-B",
+     "OTH-A"
+    ],
+    "310": [
+     "OPR-X"
+    ]
+   },
+   "pins": {
+    "310": {
+     "OPR-X": {
+      "packet": "OPR-A",
+      "sha256": "b9ae839ead6813214824c5de128f154988727ebea2c810bb1673f3a00b2d47c4"
+     }
+    }
+   },
+   "covered": false,
+   "expect": "refuse",
+   "refusal": "R13",
+   "clause": "R13",
+   "detail": "ambiguous comparator for OPR-X: 2 YAMLs in its newest slot"
+  },
+  {
+   "id": "BT-d-foreign",
+   "listed": {
+    "310": [
+     "OPR-X"
+    ]
+   },
+   "files": {
+    "OPR-A": "id: OPR-A\nrepository: mas-harness-operator\npredecessors: []\nofflineAcceptanceCommands: [[\"make\", \"a\"], [\"make\", \"b\"], [\"make\", \"c\"]]\n",
+    "OPR-B": "id: OPR-B\nrepository: mas-harness-operator\npredecessors: []\nofflineAcceptanceCommands: [[\"make\", \"a\"], [\"make\", \"d\"]]\n",
+    "OTH-A": "id: OTH-A\nrepository: mas-harness-distribution\npredecessors: []\nofflineAcceptanceCommands: [[\"make\", \"a\"], [\"make\", \"b\"], [\"make\", \"c\"]]\n",
+    "OPR-X": "id: OPR-X\nrepository: mas-harness-operator\npredecessors: [\"OTH-A\"]\nofflineAcceptanceCommands: [[\"make\", \"a\"], [\"make\", \"b\"], [\"make\", \"x\"], [\"make\", \"c\"]]\n"
+   },
+   "catalogs": {
+    "base": [
+     "OPR-A",
+     "OPR-B",
+     "OTH-A"
+    ],
+    "310": [
+     "OPR-X"
+    ]
+   },
+   "pins": {
+    "310": {
+     "OPR-X": {
+      "packet": "OTH-A",
+      "sha256": "b8ec791f096a7a4bedac6846bd0a14d555d14d35fbcd4ee4b6d19b95916f17ea"
+     }
+    }
+   },
+   "covered": false,
+   "expect": "refuse",
+   "refusal": "R13",
+   "clause": "R13",
+   "detail": "ambiguous comparator for OPR-X: 2 YAMLs in its newest slot"
+  },
+  {
+   "id": "BT-a-missing-pin",
+   "listed": {
+    "310": [
+     "OPR-X"
+    ]
+   },
+   "files": {
+    "OPR-A": "id: OPR-A\nrepository: mas-harness-operator\npredecessors: []\nofflineAcceptanceCommands: [[\"make\", \"a\"], [\"make\", \"b\"], [\"make\", \"c\"]]\n",
+    "OPR-B": "id: OPR-B\nrepository: mas-harness-operator\npredecessors: []\nofflineAcceptanceCommands: [[\"make\", \"a\"], [\"make\", \"d\"]]\n",
+    "OTH-A": "id: OTH-A\nrepository: mas-harness-distribution\npredecessors: []\nofflineAcceptanceCommands: [[\"make\", \"a\"], [\"make\", \"b\"], [\"make\", \"c\"]]\n",
+    "OPR-X": "id: OPR-X\nrepository: mas-harness-operator\npredecessors: [\"OPR-A\"]\nofflineAcceptanceCommands: [[\"make\", \"a\"], [\"make\", \"b\"], [\"make\", \"x\"], [\"make\", \"c\"]]\n"
+   },
+   "catalogs": {
+    "base": [
+     "OPR-A",
+     "OPR-B",
+     "OTH-A"
+    ],
+    "310": [
+     "OPR-X"
+    ]
+   },
+   "pins": {},
+   "covered": true,
+   "expect": "refuse",
+   "refusal": "R13",
+   "clause": "R13",
+   "detail": "missing comparator pin: OPR-X"
+  },
+  {
+   "id": "BT-b-stale-pin",
+   "listed": {
+    "310": [
+     "OPR-X"
+    ]
+   },
+   "files": {
+    "OPR-A": "id: OPR-A\nrepository: mas-harness-operator\npredecessors: []\nofflineAcceptanceCommands: [[\"make\", \"a\"], [\"make\", \"b\"], [\"make\", \"c\"]]\n",
+    "OPR-B": "id: OPR-B\nrepository: mas-harness-operator\npredecessors: []\nofflineAcceptanceCommands: [[\"make\", \"a\"], [\"make\", \"d\"]]\n",
+    "OTH-A": "id: OTH-A\nrepository: mas-harness-distribution\npredecessors: []\nofflineAcceptanceCommands: [[\"make\", \"a\"], [\"make\", \"b\"], [\"make\", \"c\"]]\n",
+    "OPR-X": "id: OPR-X\nrepository: mas-harness-operator\npredecessors: [\"OPR-A\"]\nofflineAcceptanceCommands: [[\"make\", \"a\"], [\"make\", \"b\"], [\"make\", \"x\"], [\"make\", \"c\"]]\n"
+   },
+   "catalogs": {
+    "base": [
+     "OPR-A",
+     "OPR-B",
+     "OTH-A"
+    ],
+    "310": [
+     "OPR-X"
+    ]
+   },
+   "pins": {
+    "310": {
+     "OPR-X": {
+      "packet": "OPR-B",
+      "sha256": "39404f2ebe0df90b791481d5ffbd230ae1fd76e77a3ce934eff3b10c01d08dd8"
+     }
+    }
+   },
+   "covered": true,
+   "expect": "refuse",
+   "refusal": "R13",
+   "clause": "R13",
+   "detail": "stale comparator pin: OPR-X (the newest is OPR-A)"
+  },
+  {
+   "id": "BT-c-pin-digest",
+   "listed": {
+    "310": [
+     "OPR-X"
+    ]
+   },
+   "files": {
+    "OPR-A": "id: OPR-A\nrepository: mas-harness-operator\npredecessors: []\nofflineAcceptanceCommands: [[\"make\", \"a\"], [\"make\", \"b\"], [\"make\", \"c\"]]\n",
+    "OPR-B": "id: OPR-B\nrepository: mas-harness-operator\npredecessors: []\nofflineAcceptanceCommands: [[\"make\", \"a\"], [\"make\", \"d\"]]\n",
+    "OTH-A": "id: OTH-A\nrepository: mas-harness-distribution\npredecessors: []\nofflineAcceptanceCommands: [[\"make\", \"a\"], [\"make\", \"b\"], [\"make\", \"c\"]]\n",
+    "OPR-X": "id: OPR-X\nrepository: mas-harness-operator\npredecessors: [\"OPR-A\"]\nofflineAcceptanceCommands: [[\"make\", \"a\"], [\"make\", \"b\"], [\"make\", \"x\"], [\"make\", \"c\"]]\n"
+   },
+   "catalogs": {
+    "base": [
+     "OPR-A",
+     "OPR-B",
+     "OTH-A"
+    ],
+    "310": [
+     "OPR-X"
+    ]
+   },
+   "pins": {
+    "310": {
+     "OPR-X": {
+      "packet": "OPR-A",
+      "sha256": "39404f2ebe0df90b791481d5ffbd230ae1fd76e77a3ce934eff3b10c01d08dd8"
+     }
+    }
+   },
+   "covered": true,
+   "expect": "refuse",
+   "refusal": "R13",
+   "clause": "R13",
+   "detail": "comparator pin digest: OPR-X"
+  },
+  {
+   "id": "BT-drop",
+   "listed": {
+    "310": [
+     "OPR-X"
+    ]
+   },
+   "files": {
+    "OPR-A": "id: OPR-A\nrepository: mas-harness-operator\npredecessors: []\nofflineAcceptanceCommands: [[\"make\", \"a\"], [\"make\", \"b\"], [\"make\", \"c\"]]\n",
+    "OPR-B": "id: OPR-B\nrepository: mas-harness-operator\npredecessors: []\nofflineAcceptanceCommands: [[\"make\", \"a\"], [\"make\", \"d\"]]\n",
+    "OTH-A": "id: OTH-A\nrepository: mas-harness-distribution\npredecessors: []\nofflineAcceptanceCommands: [[\"make\", \"a\"], [\"make\", \"b\"], [\"make\", \"c\"]]\n",
+    "OPR-X": "id: OPR-X\nrepository: mas-harness-operator\npredecessors: [\"OPR-A\"]\nofflineAcceptanceCommands: [[\"make\", \"a\"], [\"make\", \"c\"]]\n"
+   },
+   "catalogs": {
+    "base": [
+     "OPR-A",
+     "OPR-B",
+     "OTH-A"
+    ],
+    "310": [
+     "OPR-X"
+    ]
+   },
+   "pins": {
+    "310": {
+     "OPR-X": {
+      "packet": "OPR-A",
+      "sha256": "b9ae839ead6813214824c5de128f154988727ebea2c810bb1673f3a00b2d47c4"
+     }
+    }
+   },
+   "covered": true,
+   "expect": "refuse",
+   "refusal": "R13",
+   "clause": "R13",
+   "detail": "drops or reorders commands inherited from OPR-A"
+  },
+  {
+   "id": "BT-e-reorder",
+   "listed": {
+    "310": [
+     "OPR-X"
+    ]
+   },
+   "files": {
+    "OPR-A": "id: OPR-A\nrepository: mas-harness-operator\npredecessors: []\nofflineAcceptanceCommands: [[\"make\", \"a\"], [\"make\", \"b\"], [\"make\", \"c\"]]\n",
+    "OPR-B": "id: OPR-B\nrepository: mas-harness-operator\npredecessors: []\nofflineAcceptanceCommands: [[\"make\", \"a\"], [\"make\", \"d\"]]\n",
+    "OTH-A": "id: OTH-A\nrepository: mas-harness-distribution\npredecessors: []\nofflineAcceptanceCommands: [[\"make\", \"a\"], [\"make\", \"b\"], [\"make\", \"c\"]]\n",
+    "OPR-X": "id: OPR-X\nrepository: mas-harness-operator\npredecessors: [\"OPR-A\"]\nofflineAcceptanceCommands: [[\"make\", \"b\"], [\"make\", \"a\"], [\"make\", \"c\"]]\n"
+   },
+   "catalogs": {
+    "base": [
+     "OPR-A",
+     "OPR-B",
+     "OTH-A"
+    ],
+    "310": [
+     "OPR-X"
+    ]
+   },
+   "pins": {
+    "310": {
+     "OPR-X": {
+      "packet": "OPR-A",
+      "sha256": "b9ae839ead6813214824c5de128f154988727ebea2c810bb1673f3a00b2d47c4"
+     }
+    }
+   },
+   "covered": true,
+   "expect": "refuse",
+   "refusal": "R13",
+   "clause": "R13",
+   "detail": "drops or reorders commands inherited from OPR-A"
+  }
+ ]
+}
