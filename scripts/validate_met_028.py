@@ -25,7 +25,7 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parents[1]
 AUTHORITY_PATH = "architecture/signature-bundle-v03-authority.json"
-AUTHORITY_SHA256 = "e9867065b8bf8cebb8e87b473603a75b38ad77a3100b2da932c366824ab18059"
+AUTHORITY_SHA256 = "9e7c273b45997274a9dfa78f7bdeb14f149e4bdda910725bea5e82577eb07918"
 VALIDATOR_PATH = "scripts/validate_met_028.py"
 BASE_COMMIT = "a0941840ab0b96d1e668c9413faee6e63717f568"
 NEW_PACKET = "MET-028"
