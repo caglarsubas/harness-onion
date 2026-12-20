@@ -154,6 +154,7 @@ mas-harness-distribution/
 │   ├── release-ceremony.md
 │   ├── supply-chain.md
 │   └── runbooks/
+├── evidence/closure/
 └── tests/{airgap,bootstrap,build,helm,reproducibility,resolve,security,signing,supply-chain}/
 ```
 
@@ -235,6 +236,7 @@ Public source provenance is recorded only in `architecture/reuse-map.yaml`, `arc
 11. `DIST-TRANSPORT-002-raw-byte-digest`: transport successor of DIST-TRANSPORT-001 adopting harness-onion's raw-byte packet digest (issue 9): the exact harness-onion argv runner, which reads the hash-pinned packet once as bytes, refuses a byte order mark, carriage returns or non-strict UTF-8, and digests exactly those bytes; the packet owns its exact make-target descriptor, which re-lists the transport-bootstrap target and adds no target name; the other three transport copies stay unchanged; the 22 merged DIST offline lines pass unchanged under it, verifiable only once the verifier bundle pinning the raw-byte transport is installed.
 12. `DIST-TRANSPORT-002A-runner-v9`: transport successor of DIST-TRANSPORT-002 (published by MET-009): re-copy harness-onion's offline runner ci/run_packet_argv.py at verifier bundle v9's pin byte for byte (283's raw-byte digest and refusals, plus slot 288's posix_spawn child start and its inheritable-descriptor refusal), without changing any other transport file, test, descriptor, make target, product source, dependency, dispatch rule or public contract. Verifiable only once the owner installs verifier bundle v9.
 13. `DIST-005B-revocation-reach`: published by MET-028 as the successor of DIST-TRANSPORT-002A: a release import depends on the tenant's own trusted keys and is refused when the release's signing or approval key is absent from the tenant's current trust set, when a key held in both sets has a different public-key digest, or when the tenant's set revokes either key, whatever the dates; each bundle file must be one regular file with exactly one link. Closes finding F-005A-1 in the signing and air-gap paths.
+14. `DIST-CLOSURE-001-verified-reruns`: verified re-runs over DIST-005B (published by MET-029): re-run, under the owner-operated verifier on R11's route and at one head, the published readiness commands of the seven pre-verifier packets DIST-001, DIST-FIX-001, DIST-OCI-001, DIST-002, DIST-003, DIST-AIR-001 and DIST-004, and commit, before the run, a declaration that names each original handler once, without changing any product source, test, descriptor, make target, handler, transport file, dependency, dispatch rule or public contract.
 
 ## Testing, verification, and acceptance
 
