@@ -888,12 +888,12 @@ def validate() -> None:
             == record["validatorNormalizedSha256"], "linux probe kit data validator drift")
     paths = sorted((ROOT / "task-packets").glob("*.yaml"))
     old = set(record["baselinePackets"])
-    require(len(paths) == 341
-            and {path.stem for path in paths} == old | {NEW_PACKET, successor.NEW_PACKET, *successor.PRODUCT_PACKETS},
-            "closed 341-packet catalog retaining the 338-packet checkpoint")
+    require(len(paths) == 343
+            and {path.stem for path in paths} == old | {NEW_PACKET, successor.NEW_PACKET, *successor.PRODUCT_PACKETS, successor.successor.NEW_PACKET, *successor.successor.PRODUCT_PACKETS},
+            "closed 343-packet catalog retaining the 338-packet checkpoint")
     packets = {}
     for path in paths:
-        if path.stem == successor.NEW_PACKET:
+        if path.stem in (successor.NEW_PACKET, successor.successor.NEW_PACKET, *successor.successor.PRODUCT_PACKETS):
             continue
         if path.stem in successor.PRODUCT_PACKETS:
             continue
@@ -934,4 +934,4 @@ def validate() -> None:
 
 if __name__ == "__main__":
     validate()
-    print("Linux probe kit data valid: 341 current specifications at slot 309; 338-packet checkpoint and exact 337-packet predecessor; contract reviewed.")
+    print("Linux probe kit data valid: 343 current specifications at slot 309; 338-packet checkpoint and exact 337-packet predecessor; contract reviewed.")

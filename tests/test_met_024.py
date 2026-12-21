@@ -158,12 +158,14 @@ def test_exact_current_source_and_complete_history_chain():
     assert profile.validate() is None
     current = packets()
     accepted = profile.historical_catalog(current)
-    assert len(current) == 341 and len(accepted) == 334
+    assert len(current) == 343 and len(accepted) == 334
     assert set(accepted) == set(current) - {profile.NEW_PACKET, profile.successor.NEW_PACKET,
                                             profile.successor.successor.NEW_PACKET,
                                             profile.successor.successor.successor.NEW_PACKET,
                                             profile.successor.successor.successor.successor.NEW_PACKET,
-                                            *profile.successor.successor.successor.successor.PRODUCT_PACKETS}
+                                            *profile.successor.successor.successor.successor.PRODUCT_PACKETS,
+                                            profile.successor.successor.successor.successor.successor.NEW_PACKET,
+                                            *profile.successor.successor.successor.successor.successor.PRODUCT_PACKETS}
     assert len(m023.historical_catalog(current)) == 333
     assert len(m022.historical_catalog(current)) == 332
     assert len(m021.historical_catalog(current)) == 331
