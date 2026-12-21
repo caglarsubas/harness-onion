@@ -1,0 +1,71 @@
+{
+ "schemaVersion": "planeon.oracle-identity/v1",
+ "file": {
+  "path": "tests/test_met_029_oracle.py",
+  "sha256": "add96dba6f89f560d932a93dcdb2197034f9868589e955a523f034b9f1ffaf03"
+ },
+ "oracle": {
+  "agentId": "aa4f0496e7cbda6c7",
+  "model": "none named: no model field (C26); the operator session's own, effort category 1"
+ },
+ "operator": {
+  "role": "LANE_SESSION",
+  "agentId": "68836b33-a0b8-4562-9ec6-2771cf78d648",
+  "lane": "r00"
+ },
+ "author": {
+  "agentIds": [
+   "68836b33-a0b8-4562-9ec6-2771cf78d648"
+  ]
+ },
+ "briefSha256": "625987cd983bb3ab94fdc68cb90b1cb775436cedfbe22e605d63ee6677d5a017",
+ "candidateCommit": "b5446cc066cc6a3c6a1b3b98baa76000a811ec86",
+ "launched": "2026-12-21T09:35:21+03:00",
+ "finished": "2026-12-21T11:17:25+03:00",
+ "ruling": {
+  "decision": "KEEP",
+  "by": "LANE_MONITOR",
+  "ref": "ORC-R00-311-RESUME-KEEP",
+  "date": "2026-12-21"
+ },
+ "disclosures": [
+  "bound inputs: exactly the non-author file add96dba6f89f560d932a93dcdb2197034f9868589e955a523f034b9f1ffaf03; this record binds no other digest: not the authority, the head, the YAML or the hunk-class record, which change when it is added",
+  "the non-author file (STEPS-311 r0 step 9, CONTRACT_311 r1e2): its author is one fresh blind non-author agent (C26 category 1), launched with the filled launch ead70126, in 2 runs (the first the launch, each further one a resume, each on the hub's word as the operator notes name it); the file kept as authored (the ruling below)",
+  "the kit: brief 625987cd; CN three files at the launch: CONTRACT_311.r1e1.md (2e196a30), MET-029.masked.yaml (725d0d0b), SCOPE-311.r0.md (cdc2dc65); line anchors read from the head at the candidate commit (named by the commit, not by its digest, since that digest is the tree's head until the authority line is re-pinned)",
+  "the one resume (erratum E2, section 4a amended): the resume prompt b4906c4e, sent whole on the hub's word; CN's fourth file for it, CONTRACT_311.E2-4a.md (24598a08), holds only section 4a's amended bullet; nothing else was added",
+  "the author is a fresh agent that authored nothing in c1 or c2 and ran the kit's in-memory syntax check 25edeaaf and C18's static live-read scan 1e33cdec on its own file, then one hash of its file, all through the kit's wrapper (its report), no test run and no py_compile; its file a1e60a8f -> add96dba; its report: 49 tests, 38 parametrized cases, 0 asserts without a cite (the author's own count); its scan: test_met_029_oracle.py: live 0, names 1, era 3, other 0, git 0: PASS | LIVE-READ SCAN PASS: 1 file(s), 0 with live reads",
+  "c1 8ee7ce22 was built 2026-12-20 by the earlier R00 session (before the handover-24 switch; id not held); c2 b5446cc0 and c3 by this session.",
+  "author disclosure 1: Memory and account context: my context did carry an auto-injected memory index (MEMORY.md) and project rules files. I used none of it and opened no memory file.",
+  "author disclosure 2: Facts used: everything I marked \"operator-stated\" comes from the brief's facts section. That covers the head's names, line numbers and messages, the authority's ten members, the 151 count, the K = 1 context steps [1, 2] and countPairs [], and the 16-key line form of MET-029.yaml.",
+  "author disclosure 3: Slips: none known. I ran exactly the allowed commands: three `sed -n` reads of the brief, one extra `sed -n` past its end (no output), the one `ls -1` of CN, the CN reads, SYN, SCAN and one hash. I wrote no helper in WORK/aux.",
+  "author disclosure 4: Expected values found only in a fixture: none.",
+  "author disclosure 5: Asserts without a cite: 0.",
+  "author disclosure 6: Closed-token paths skipped by my own reads: 0. My only inputs were the three CN files. The masked YAML's `<closed>` entries were never resolved.",
+  "author disclosure 7: Assumption 1: I pass the product id `DIST-CLOSURE-001` as `name` to `check_product_bytes`, `check_product_facts` and `check_inheritance`. If the head expects a path, that is a construction slip.",
+  "author disclosure 8: Assumption 2: in E3, I take the hunk-class record's `classes` values to be lists of class entries (strings, or dicts with a `class` member).",
+  "author disclosure 9: Assumption 3: for V4, I add a copy of the list element that carries `MET-029/packet`. If no list holds it, the test falls back to a single-line bytes duplicate, and otherwise fails as a construction error.",
+  "author disclosure 10: Assumption 4: for the V6 refusal, I pass `afters={}`, `classify=None`, and the record's own `hunkClassContext` as `context`. This relies on the operator-stated order, where the context check refuses before any after is read.",
+  "author disclosure 11: Not asserted (newFiles): I left out `scripts/validate_met_029.py` and the product YAML, because section 4a does not plainly put them there and the head's own digest would be circular.",
+  "author disclosure 12: Not asserted (product line count and size): section 3's 28 L and 7,302 B are outside the list part 1 names, and the bytes are covered by P1.",
+  "author disclosure 13: BEYOND: none.",
+  "author disclosure 14: Resume: `test_part2_new_files_hold`, lines 385-400. This was the one newFiles expectation that differed from the E2 bullet. Its meta-yaml case for `task-packets/MET-029.yaml` now expects the file to be absent from newFiles, citing CONTRACT_311.E2-4a.md l.5-6 and l.8-9.",
+  "author disclosure 15: Resume: The other two cases (the hunk-class record and the head's test file) still expect the file to be present. Their cite is now CONTRACT_311.E2-4a.md l.5-6.",
+  "author disclosure 16: Resume: Each case now carries the expected membership, and the assert compares against it, cited CONTRACT_311.E2-4a.md l.5-9. The docstring names E2.",
+  "author disclosure 17: Resume: No case, test, case id or other expectation changed.",
+  "author disclosure 18: Resume: Part 3's newFiles expectation for `tests/test_dist_closure_ownership.py` already agrees with the bullet, so it is unchanged.",
+  "author disclosure 19: Resume, not done: I added no asserts for the authority, the product YAML or `scripts/validate_met_029.py` being absent from newFiles. The bullet decides those too, but my file had no expectation about them, and the resume allowed changes only where an expectation differed. Asserts without a cite: still 0.",
+  "operator note 1: the launch: on the hub's word ORC-R00-311-C3NA-GRANT (slot B granted 2026-12-21 09:34:04 +03:00 for 45 minutes, category 1), one fresh general-purpose agent with no model field and the session's effort; its prompt the filled launch whole (the sent copy cmp-equal to it)",
+  "operator note 2: the bracket: LAUNCHED and FINISHED are the operator's logged instants, one pair per run (RUNLOG c706 and c709; c795 and c797); the launch counted 685 s and 19 tool calls, the resume 39.9 s and 6; slot B released at 09:47:25 and at 11:17:29 +03:00",
+  "operator note 3: the author's count: 49 test functions, 9 of them parametrized with 38 cases between them, the other 40 run once each, 78 collected; the parametrized cases named in this record are the 38",
+  "operator note 4: the operator's own syntax check and scan on each revision (c711 on the first: syntax OK, 839 lines; c797 on the second: syntax OK, 845 lines); live 0, PASS each time; each revision hashed only, never opened; the agent's transcript hashed only, never read",
+  "operator note 5: the KEEP of the first revision: the hub's word ORC-R00-311-C3NA-KEEP; the KEEP of this revision: the hub's word ORC-R00-311-RESUME-KEEP, bound to its bytes only; the four assumptions stay open as construction risks for c3's heavy run",
+  "operator note 6: the author disclosed an auto-injected memory index and project rules in its context; the hub accepted it as disclosed (the harness's automatic context, holding no MET-029 test text, used for nothing)",
+  "operator note 7: the first revision ran once, in the own run on the first c3 (never pushed, replaced from c2 under Q-28-1): 78 cases, 77 passed, 1 failed; the hub's diagnosis classed the failure CONTRACT, and erratum E2 (CONTRACT_311 r1e2) amended section 4a",
+  "operator note 8: the one resume, on the hub's word ORC-R00-311-RESUME-GRANT (slot B granted 2026-12-21 11:14:48 +03:00 for 45 minutes): the same agent, by SendMessage with the resume prompt whole; its only new input CN's fourth file, section 4a's amended bullet; the prompt carried no node, outcome or diagnosis text",
+  "author run 1 (the launch on ORC-R00-311-C3NA-GRANT): 2026-12-21T09:35:21+03:00 to 2026-12-21T09:47:25+03:00, 19 tool calls; its file after the run a1e60a8f",
+  "author run 2 (the one resume on ORC-R00-311-RESUME-GRANT (erratum E2: section 4a amended)): 2026-12-21T11:16:21+03:00 to 2026-12-21T11:17:25+03:00, 6 tool calls; its file after the run add96dba",
+  "the non-author file's last revision has not been run: its run is c3's heavy run (its own word), on c3 (c2, the candidate the brief states, with the c3 mechanics in place), node counts only; the first revision's one run is in the operator notes",
+  "no weights row: the head adds no row to ci/parallel_suite_weights.json (CONTRACT_311 r1e2, Q-311-2 (a)), so the file runs unweighted at the suite and this record binds no weights digest",
+  "at run time the file reads repository files only through the head's era reader reviewed_bytes (C18) and runs the head's own checks; ruled KEEP by the lane monitor (ORC-R00-311-RESUME-KEEP)"
+ ]
+}
