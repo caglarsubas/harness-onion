@@ -84,3 +84,28 @@ implication.
   and release cadences.
 - Treat research or warm-source files as executable authority: rejected because
   it violates user precedence, clean-room implementation, and reproducibility.
+
+## Amendment 1: internal-contract authority in R00; graduation to R01
+
+- Status: Accepted
+- Owner decisions: PA-D7 (D7a), 2026-10-19; what "stable" means, and that a stable candidate may graduate, not
+  that it must, 2026-12-22
+- Packet: `MET-030` (ADR-AMEND-0001-0002)
+
+Internal-contract authority. `Harness-Engineering` (R00, harness-onion) is the authority for the platform's
+internal contract candidates: a contract that an R00 packet publishes in harness-onion with its schema,
+constraints and vectors, checked by R00's verifier. A candidate is not a released contract version in the sense
+of step 3 of the change flow above, and `mas-harness-contracts` does not hold it until it graduates.
+
+Graduation. A stable candidate moves to `mas-harness-contracts` (R01) as a released, digest-pinned version:
+1. A candidate is stable when its packet is merged in harness-onion, the roadmap item's contract step is done,
+   and no open packet changes it. Stable means that it may graduate, not that it must: a candidate that no
+   graduation packet names stays in R00.
+2. The graduation is a packet of its own in R01, opened on the owner's pick. It carries the candidate's bytes, or
+   a translation that its vectors prove equal, and releases them under steps 2 and 3 of the change flow above.
+3. From the release on, R01 is the authority for that contract. R01's release record names the candidate's packet
+   and digest. The candidate's schema, record and vectors stay in R00 as history: no packet edits them again,
+   and none keeps them as a competing copy.
+4. Consumers move to the release through their own packets (step 4 of the change flow).
+
+This amendment changes no other authority of this record.
