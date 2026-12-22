@@ -124,7 +124,7 @@ def test_exact_current_source_and_complete_history_chain():
     assert profile.validate() is None
     current = packets()
     accepted = profile.historical_catalog(current)
-    assert len(current) == 341 and len(accepted) == 283
+    assert len(current) == 343 and len(accepted) == 283
     assert set(accepted) == set(current) - {profile.NEW_PACKET, *profile.PRODUCT_PACKETS, profile.successor.NEW_PACKET,
                                             profile.successor.successor.NEW_PACKET,
                                             profile.successor.successor.successor.NEW_PACKET,
@@ -166,7 +166,9 @@ def test_exact_current_source_and_complete_history_chain():
                                             profile.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.NEW_PACKET,
                                             profile.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.NEW_PACKET,
                                             profile.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.NEW_PACKET,
-                                            *profile.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.PRODUCT_PACKETS}
+                                            *profile.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.PRODUCT_PACKETS,
+                                            profile.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.NEW_PACKET,
+                                            *profile.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.PRODUCT_PACKETS}
     assert len(sec5.historical_catalog(current)) == 281
     assert len(perf45.historical_catalog(current)) == 280
     assert len(sec4.historical_catalog(current)) == 278
@@ -1108,8 +1110,10 @@ def _packets():
 
 def _era_packets():
     """MET-028's era bridge (CONTRACT_310 r7e1 4h (ii)): this layer's ownership check reads the live
-    catalog without 310's two products, OP-002A and DIST-005B, by name, as its head reads it."""
-    return {name: packet for name, packet in _packets().items() if name not in ("OP-002A", "DIST-005B")}
+    catalog without 310's two products, OP-002A and DIST-005B, and 311's DIST-CLOSURE-001 (CONTRACT_311 r1e1 4f),
+    by name, as its head reads it."""
+    return {name: packet for name, packet in _packets().items()
+            if name not in ("OP-002A", "DIST-005B", "DIST-CLOSURE-001")}
 
 
 def _one_byte(raw):

@@ -413,7 +413,7 @@ def validate_packet_ownership(packets: dict[str, dict[str, Any]]) -> list[str]:
                     f"generic conformance packet {packet_id} must depend transitively on CONF-001"
                 )
         elif packet_id == "CTRL-CLOSURE-001":
-            # MET-018 (slot 300, R00-300-F2 as ruled, CTRL-FIX-001's form): the one closed exact exemption from the
+            # MET-018 (slot 300, R00-300-F2 as ruled, CTRL-FIX-001's form): the first of two closed exact exemptions from the
             # exact-descriptor rule below. A verified re-run that adds its declaration only owns no descriptor; its
             # Make targets are exactly transport-bootstrap plus the union of the acceptance targets of the seven closed
             # packets and CTRL-TRANSPORT-002A (R00-300-F3 (a)), read over the whole catalog, never the in-loop make_targets.
@@ -438,6 +438,32 @@ def validate_packet_ownership(packets: dict[str, dict[str, Any]]) -> list[str]:
                         closure_targets.add(closure_target)
             if targets != closure_targets:
                 errors.append("CTRL-CLOSURE-001 Make targets are not the closed verified re-run set")
+        elif packet_id == "DIST-CLOSURE-001":
+            # MET-029 (slot 311, CONTRACT_311 section 4b): the second closed exact exemption from the exact-descriptor
+            # rule below. A verified re-run that adds its declaration only owns no descriptor; its Make targets are
+            # exactly transport-bootstrap plus the union of the acceptance targets of the seven closed packets and
+            # DIST-005B, read over the whole catalog, never the in-loop make_targets.
+            closure_sources = ("DIST-001", "DIST-FIX-001", "DIST-OCI-001", "DIST-002", "DIST-003", "DIST-AIR-001",
+                               "DIST-004", "DIST-005B")
+            if repository != "mas-harness-distribution":
+                errors.append("DIST-CLOSURE-001 must target mas-harness-distribution")
+            if packet.get("predecessors") != ["DIST-005B"]:
+                errors.append("DIST-CLOSURE-001 must depend only on DIST-005B")
+            if allowed_paths != ["evidence/closure/dist-closure-001.json"]:
+                errors.append("DIST-CLOSURE-001 path authority is not the closed re-run declaration")
+            if any(packets.get(source, {}).get("repository") != "mas-harness-distribution"
+                   for source in closure_sources):
+                errors.append(
+                    "DIST-CLOSURE-001 closed re-run packets are not in the catalog for mas-harness-distribution"
+                )
+            closure_targets = {"transport-bootstrap"}
+            for source in closure_sources:
+                for command in packets.get(source, {}).get("offlineAcceptanceCommands", []):
+                    closure_target, _ = parse_make_command(source, command)
+                    if closure_target is not None:
+                        closure_targets.add(closure_target)
+            if targets != closure_targets:
+                errors.append("DIST-CLOSURE-001 Make targets are not the closed verified re-run set")
         elif targets and not is_product_bootstrap and repository in PRODUCT_BOOTSTRAP_PACKETS:
             if not owns_descriptor:
                 errors.append(
