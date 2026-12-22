@@ -1,6 +1,11 @@
 # Sol-High Task Packet Catalog
 
-## Current source preparation — MET-029
+## Current source preparation — MET-030
+
+MET-030 (slot 312): the ADR amendments (ADR-AMEND-0001-0002 step 3), a K = 0 step (344 packets at slot 312): it appends one section to each of two ADRs, docs/adr/0001-repository-boundaries.md (management-plane is a label inside the four planes; evolution is a cross-plane loop, not a fifth plane) and docs/adr/0002-contract-authority.md (R00 is the authority for the platform's internal contract candidates; the graduation rule by which a stable candidate may move to mas-harness-contracts); no earlier line of either ADR changes, no contract graduates here, and no guard byte changes; gate material (the registry rider in architecture/review-record/briefs.json (GATE_REVIEW_PROCESS) and the non-author test file (the non-author test gate); no ci/ path).
+Alpha2 OPEN; 343 accepted (the catalog at slot 311) plus MET-030 only.
+
+## Historical distribution closure proof (DIST-CLOSURE-001) source preparation — MET-029
 
 MET-029 (slot 311): the distribution closure proof (DIST-CLOSURE-001), a K = 1 step (343 packets at slot 311): it publishes one product packet, DIST-CLOSURE-001 (mas-harness-distribution, R11's closure proof of the seven pre-verifier packets after DIST-005B, R11's r7 7b461cff without its comment lines and with the hub's N4 wording), and adds to scripts/validate_packet_ownership.py a second closed exact ownership exemption from the exact-descriptor rule, for DIST-CLOSURE-001 alone, beside CTRL-CLOSURE-001's (its repository, predecessors, path authority and Make targets closed), with its test file tests/test_dist_closure_ownership.py; it changes no product repository; architecture/release-evidence.json and scripts/release_evidence.py keep their bytes, and no guard byte changes; gate material (the registry rider in architecture/review-record/briefs.json (GATE_REVIEW_PROCESS) and the non-author test file (the non-author test gate); no ci/ path).
 Alpha2 OPEN; 341 accepted (the catalog at slot 310) plus MET-029 and its product packet.
@@ -1966,3 +1971,4 @@ acceptance is claimed. Alpha2 ONGOING; model-effort transition NOT_DUE.
 | 341 | `DIST-005B` | `mas-harness-distribution` | R11's revocation reach, after DIST-TRANSPORT-002A (product, published by MET-028) |
 | 342 | `MET-029` | `Harness-Engineering` | The distribution closure proof, DIST-CLOSURE-001 (K = 1, 343 packets at slot 311): publishes DIST-CLOSURE-001 and adds its closed exact ownership exemption with its test file; gate material (the registry rider in architecture/review-record/briefs.json (GATE_REVIEW_PROCESS) and the non-author test file (the non-author test gate); no ci/ path) |
 | 343 | `DIST-CLOSURE-001` | `mas-harness-distribution` | R11's closure proof of the seven pre-verifier packets, after DIST-005B (product, published by MET-029) |
+| 344 | `MET-030` | `Harness-Engineering` | The ADR amendments, ADR-AMEND-0001-0002 step 3 (K = 0, 344 packets at slot 312): one appended section in each of ADR 0001 and ADR 0002; no contract graduates; gate material (the registry rider in architecture/review-record/briefs.json (GATE_REVIEW_PROCESS) and the non-author test file (the non-author test gate); no ci/ path) |

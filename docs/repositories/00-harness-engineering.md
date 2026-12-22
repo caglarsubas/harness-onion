@@ -1,6 +1,12 @@
 # Repository Plan: `Harness-Engineering`
 
-## Current source preparation — MET-029
+## Current source preparation — MET-030
+
+MET-030 (slot 312): the ADR amendments (ADR-AMEND-0001-0002 step 3), a K = 0 step. It appends one section to each of two ADRs: docs/adr/0001-repository-boundaries.md says that management-plane is a label inside the four planes and that evolution is a cross-plane loop, not a fifth plane; docs/adr/0002-contract-authority.md records Harness-Engineering (R00) as the authority for the platform's internal contract candidates and gives the graduation rule by which a stable candidate may move to mas-harness-contracts (R01). No earlier line of either ADR changes, no contract graduates here, and no guard byte changes. The packet registers its own review series, MET-030/packet, in the brief registry; its gate paths are the rider in architecture/review-record/briefs.json (GATE_REVIEW_PROCESS) and the non-author test file (the non-author test gate), in the evolution surface record at this base; no ci/ path changes, so no transport approval is due; the owner approves the exact head and the merge per PR, bound to the head. No product repository
+file changes. Built under MET-PERF-042's identity rule and CHAIN-PRODUCT-PUBLISH-001's step rule (K = 0, 344 packets
+at slot 312).
+
+## Historical distribution closure proof (DIST-CLOSURE-001) source preparation — MET-029
 
 MET-029 (slot 311): the distribution closure proof (DIST-CLOSURE-001), a K = 1 step. The meta packet publishes one product packet, DIST-CLOSURE-001 (mas-harness-distribution, R11's closure proof of the seven pre-verifier packets after DIST-005B, R11's r7 7b461cff without its comment lines and with the hub's N4 wording), and adds to scripts/validate_packet_ownership.py a second closed exact ownership exemption from the exact-descriptor rule, for DIST-CLOSURE-001 alone, beside CTRL-CLOSURE-001's (its repository, predecessors, path authority and Make targets closed), with its test file tests/test_dist_closure_ownership.py; it changes no product repository; architecture/release-evidence.json and scripts/release_evidence.py keep their bytes, and no guard byte changes. The packet registers its own review series, MET-029/packet, in the brief registry; its gate paths are the rider in architecture/review-record/briefs.json (GATE_REVIEW_PROCESS) and the non-author test file (the non-author test gate), in the evolution surface record at this base; no ci/ path changes, so no transport approval is due; the owner approves the exact head and the merge per PR, bound to the head. No product repository
 file changes. Built under MET-PERF-042's identity rule and CHAIN-PRODUCT-PUBLISH-001's step rule (K = 1, 343 packets
@@ -1800,6 +1806,7 @@ Every packet uses branch `codex/<packet-id>`, changes only named paths, opens a 
 183. `MET-027`: the linux probe kit data, LINUX-PROBE-KIT-001 step 8 (K = 0, 338 packets at slot 309): the Linux probe kit's data folder (ten per-case proxy rules, 3 enabled; the ten hash-pinned helpers and their manifest; the cluster data, the fixture and target specs, the typed slot catalogue, the kit manifest and its README) and the kit checker with its tests: thirty-six new files, nothing installed; no guard byte; no weights row; no R03, R04, R11, R12 or R15 code.
 184. `MET-028`: the signature bundle v03 and the revocation reach, OP-002A and DIST-005B (K = 2, 341 packets at slot 310): publishes OP-002A and DIST-005B and adds the closer for the 12 listed overlap diagnostics with its pair list, R13's scoped base-tie item and 310's decisions record; no guard byte; no weights row; no product repository code.
 185. `MET-029`: the distribution closure proof, DIST-CLOSURE-001 (K = 1, 343 packets at slot 311): publishes DIST-CLOSURE-001 and adds its closed exact ownership exemption with its test file; no guard byte; no weights row; no product repository code.
+186. `MET-030`: the ADR amendments, ADR-AMEND-0001-0002 step 3 (K = 0, 344 packets at slot 312): one appended section in each of ADR 0001 (management-plane is a label; evolution is a cross-plane loop) and ADR 0002 (the internal-contract authority and the graduation rule); no contract graduates; no guard byte; no weights row; no product repository code.
 
 ## Testing, verification, and acceptance
 
