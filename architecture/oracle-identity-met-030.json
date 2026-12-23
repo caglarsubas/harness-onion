@@ -1,0 +1,55 @@
+{
+ "schemaVersion": "planeon.oracle-identity/v1",
+ "file": {
+  "path": "tests/test_met_030_oracle.py",
+  "sha256": "507eb5a9f56283d1f1f7b0da8078dd3982972a85ace32965a4dc5a3d324f1aa2"
+ },
+ "oracle": {
+  "agentId": "aae3a371491b82bfd",
+  "model": "claude-opus-5-6"
+ },
+ "operator": {
+  "role": "LANE_SESSION",
+  "agentId": "52156177-1b5a-436c-9ab8-5de9b2b9d21f",
+  "lane": "r00"
+ },
+ "author": {
+  "agentIds": [
+   "52156177-1b5a-436c-9ab8-5de9b2b9d21f"
+  ]
+ },
+ "briefSha256": "11bad2908f62402a021c10d02778e6906c2243d102c05fb011081057595628ae",
+ "candidateCommit": "d508462f4d4a95bdbbef54c617b25ae6a25a8fb7",
+ "launched": "2026-12-22T21:59:53+08:00",
+ "finished": "2026-12-22T22:05:27+08:00",
+ "ruling": {
+  "decision": "KEEP",
+  "by": "LANE_MONITOR",
+  "ref": "ORC-R00N-312-C3-KEEP-AND-BUILD",
+  "date": "2026-12-22"
+ },
+ "disclosures": [
+  "bound inputs: exactly the non-author file 507eb5a9f56283d1f1f7b0da8078dd3982972a85ace32965a4dc5a3d324f1aa2; this record binds no other digest: not the authority, the head, the YAML or the hunk-class record, which change when it is added",
+  "the non-author file (CONTRACT_312 r3 with E1, section 7 step 5): its author is one fresh blind non-author agent (C26 category 1), launched with the filled launch bc1b8476, in 1 run (the first the launch, each further one a resume, each on the hub's word as the operator notes name it); the file kept as authored (the ruling below)",
+  "the kit: brief 11bad290; CN three files: CONTRACT_312.r3.md (43cdebcd), ERRATUM-312-R3-E1.r0.md (e0800b7e), MET-030.masked.yaml (6d883864); line anchors read from the head at the candidate commit (named by the commit, not by its digest, since that digest is the tree's head until the authority line is re-pinned)",
+  "the author is a fresh agent that authored nothing in c1 or c2 and ran the kit's in-memory syntax check 25edeaaf and C18's static live-read scan 1e33cdec on its own file, then one hash of its file, all through the kit's wrapper (its report), no test run and no py_compile; its file 507eb5a9; its report: 41 tests, 36 parametrized cases, 0 asserts without a cite (the author's own count); its scan: test_met_030_oracle.py: live 0, names 1, era 5, other 0, git 0: PASS | LIVE-READ SCAN PASS: 1 file(s), 0 with live reads",
+  "c1 e97b7dbc, c2 d508462f and c3 are built by this session (Build-R00-Next); the hub reviews their steps.",
+  "author disclosure 1: one early message carried two tool calls, the permitted listing of the kit's CN folder and the first read of the contract; every later message carried one",
+  "author disclosure 2: its context held an auto-injected memory index and two project rule files; it says that it used none of it and opened no memory file",
+  "author disclosure 3: it ran one more read of its own, a search of the contract's section text for trailing blanks and characters outside ASCII: none",
+  "author disclosure 4: shapes that it assumed because the kit does not fix them: the errata lines hold one span or a list of spans for each path; the kept digests are keyed by path; the hunk-class check takes the record as bytes; the registry holds its rider as a row of a list, with the rider's name as a value of the row",
+  "author disclosure 5: its own weak spot: the registry's refusal case writes the JSON again, so its layout may differ too",
+  "author disclosure 6: the file reads the services catalog through the head's constant and says so in the comment that the hub ruled",
+  "operator note 1: the grant of the kit build, the slot and the one launch: ORC-R00N-312-C3NA-GRANT",
+  "operator note 2: the author reports one digest, its last; no earlier revision is known to the operator, so one is listed",
+  "operator note 3: 41 tests are 27 plain and 14 parametrized with 36 cases, 63 nodes by the author's own count; nothing was collected",
+  "operator note 4: a first launch call was refused before any agent started, because it named no effort; the call was then sent once with the effort named, and one agent ran",
+  "operator note 5: the launch instant is the operator's log line right before the call; the end is the operator's log line after the notice, and the tool gives 293 s and 14 calls for the run",
+  "operator note 6: the model is the session's own, inherited; the launch named none",
+  "operator note 7: the operator ran the syntax check and the scan again on the hashed file: the same lines",
+  "author run 1 (the launch): 2026-12-22T21:59:53+08:00 to 2026-12-22T22:05:27+08:00, 14 tool calls; its file after the run 507eb5a9",
+  "the non-author file has not been run: its run is c3's heavy run (its own word), on c3 (c2, the candidate the brief states, with the c3 mechanics in place), node counts only",
+  "no weights row: the head adds no row to ci/parallel_suite_weights.json (CONTRACT_312 r3), so the file runs unweighted at the suite and this record binds no weights digest",
+  "at run time the file reads repository files only through the head's era reader reviewed_bytes (C18) and runs the head's own checks; ruled KEEP by the lane monitor (ORC-R00N-312-C3-KEEP-AND-BUILD)"
+ ]
+}

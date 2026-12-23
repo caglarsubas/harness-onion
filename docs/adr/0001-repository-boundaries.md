@@ -91,3 +91,20 @@ not mount or read them, and no direct copy is authorized by this decision.
   ownership, blast-radius, and air-gap distribution boundaries.
 - Runtime Git composition: rejected because it is mutable, network-dependent,
   and incompatible with deterministic offline installation.
+
+## Amendment 1: four planes; `management-plane` is a label
+
+- Status: Accepted
+- Owner decision: PA-D7 (D7a), 2026-10-19
+- Packet: `MET-030` (ADR-AMEND-0001-0002)
+
+The architecture has exactly four planes: runtime, execution, knowledge and trust. `architecture/taxonomy.yaml`
+places the sixteen harness IDs in them, four in each.
+
+`management-plane`, which `architecture/services.yaml` sets in the field `harness` of the deployables
+`control-web` and `profile-compiler-worker`, is a label inside the four planes. It is not a fifth plane and not a
+harness ID: it names no plane, adds no harness and draws no plane boundary.
+
+Evolution is a cross-plane loop, not a fifth plane.
+
+This amendment changes no harness ID, plane, repository row, service row or dependency of this record.
