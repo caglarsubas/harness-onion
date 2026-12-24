@@ -104,7 +104,7 @@ Repositories, rendered from `architecture/language-placement.json` by `scripts/l
 
 | R | Repository | Id | Languages | Toolchain | Sources |
 |---|---|---|---|---|---|
-| R00 | `Harness-Engineering` | `harness-engineering` | PYTHON | Python 3.12.14 | `docs/repositories/00-harness-engineering.md:1542` |
+| R00 | `Harness-Engineering` | `harness-engineering` | PYTHON | Python 3.12.14 | `docs/repositories/00-harness-engineering.md:1549` |
 | R01 | `mas-harness-contracts` | `contracts` | PYTHON | Python 3.12.14 | `docs/repositories/01-mas-harness-contracts.md:125` |
 | R02 | `mas-harness-sdks` | `sdks` | PYTHON, TYPESCRIPT | Python 3.10-3.13 with development baseline 3.12.14 | `docs/repositories/02-mas-harness-sdks.md:92-94` |
 | R03 | `mas-harness-industry-packs` | `industry-packs` | PYTHON | Python 3.12.14 | `docs/repositories/03-mas-harness-industry-packs.md:100-105` |

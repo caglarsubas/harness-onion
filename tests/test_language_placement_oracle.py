@@ -69,6 +69,7 @@ CATALOGUES_ORDER = [SERVICES, REPOSITORIES, PROVIDERS]
 
 ADR10_ID = "docs/adr/0010-language-placement.md"
 ADR11_ID = "docs/adr/0011-h10-execution-authority.md"
+ADR12_ID = "docs/adr/0012-hot-path-language.md"  # ADR paper, part C
 HOTPATH = "LANG-HOTPATH-DECISION-001"
 KN_DATA = "KN-DATA-001"
 
@@ -95,18 +96,29 @@ F_R08_101 = ["FastAPI", "Pydantic v2", "psycopg 3", "jsonschema", "cryptography"
 F_R07_119 = ["FastAPI", "Pydantic v2", "psycopg 3", "PostgreSQL/pgvector", "RDFLib", "pySHACL", "jsonschema", "HTTPX",
              "cryptography", "OpenTelemetry"]
 F_R06_99 = ["FastAPI", "Pydantic v2", "Uvicorn", "HTTPX", "cryptography", "structlog", "SSE", "OpenTelemetry"]
-F_R05_88 = ["FastAPI/Starlette", "Pydantic v2", "HTTPX", "psycopg 3", "cryptography", "OpenTelemetry", "SSE support"]
+F_R05_88 = ["OpenTelemetry", "SSE support"]  # ADR paper, part C
+F_R08_PROTOCOL = ["OpenTelemetry", "MCP 2026-07-28 plus 2025-11-25", "A2A v1"]  # ADR paper, part C
+F_R08_BROKER = ["OpenTelemetry"]  # ADR paper, part C
 F_R04_102 = ["Next.js 16.3.3 Active LTS with the App Router", "React 19.2", "TypeScript 5", "Prisma 6.19.3", "PostgreSQL",
              "AJV 8.20.0", "Vitest", "Playwright"]
 
 # CONTRACT_294 erratum E5 (D2): slot 294's exact-tree lines (section 3a) moved these cited lines of docs 06 and 08;
 # no cited text or sha256 changed, only line numbers. Key: (plan, the located line the brief 267 gives: ORACLE_BRIEF,
-# the design's Appendix A and the h10 source fact); value: the same block's line in 294's tree. Used only by the seven
-# Appendix A rows below that cite doc 06 or 08 and by the h10 source fact; each keeps every other value the brief 267
+# the design's Appendix A and the h10 source fact); value: the same block's line in 294's tree. Used only by the five
+# Appendix A rows below that cite doc 06 or 08 by line; each keeps every other value the brief 267
 # gives and still locates its block by section, sha256 and evidence (ORACLE_BRIEF_C4).
-E5_MOVED = {(P06, 99): 102, (P08, 101): 103, (P08, 103): 105}
+E5_MOVED = {(P06, 99): 102, (P08, 101): 103}
 
-# Appendix A: id -> (runtime, frameworks, [(plan, located line)], packaging, upstream, implementationStatus, decision)
+# MET-032: the rows that ADR 0012 decides, and the h10 source fact whose line the decision moves, type no line number.
+# They hold the sha256 of the cited line's text (its newline included), and the block is still located as above.
+DECIDED = ("ai-gateway", "experience-gateway", "protocol-gateway", "tool-broker")  # ADR paper, part C
+SHA_P05_AI = "d98dc0f861715ea3a9f398495d6def63c5bbaee3c0bccc5476707001193f7fe4"  # plan lines
+SHA_P05_EXP = "c4849a9d5e12e082d318ed648993ad9cc00b65eed5764dea1a5b70d96e4482d7"  # plan lines
+SHA_P08_GO = "c386b4ca9e1d5c532d174606b52e3390d627749fb8036812b63b5c2e9bffe096"  # plan lines
+SHA_P08_DURABLE = "89b886667a28895e0e39caa5c6c8786c3a8754af8474ba1751d676d662ea22ae"  # plan lines, and base plan 08
+
+# Appendix A: id -> (runtime, frameworks, [(plan, located line)], packaging, upstream, implementationStatus, decision);
+# a DECIDED row holds (plan, sha256 of the located text) in the third place.
 APPENDIX_A = {
     "bundle-verifier": (GO, F_R10_152, [(P10, 152)], OCI, None, "PLANNED", ADR10_ID),
     "otel-collector": (None, [], [], CHART, "otel/opentelemetry-collector-contrib", "UPSTREAM_MANAGED", ADR10_ID),
@@ -125,17 +137,21 @@ APPENDIX_A = {
     "control-web": (NODE, F_R04_102, [(P04, 102)], CHART, None, "PLANNED", ADR10_ID),
     "ingest-worker": (PY, F_R07_119, [(P07, 119)], OCI, None, "PLANNED", ADR10_ID),
     "retrieval-service": (PY, F_R07_119, [(P07, 119)], OCI, None, "PLANNED", ADR10_ID),
-    "protocol-gateway": (PY, F_R08_101, [(P08, E5_MOVED[P08, 101])], OCI, None, "PLANNED", HOTPATH),
+    # ADR paper, part C
+    "protocol-gateway": (GO, F_R08_PROTOCOL, [(P08, SHA_P08_GO)], OCI, None, "PLANNED", ADR12_ID),
     "evidence-service": (PY, F_R09_90, [(P09, 90)], OCI, None, "PLANNED", ADR10_ID),
     "profile-compiler-worker": (PY, ["`uv` 0.12.7"], [(P04, 103)], OCI, None, "PLANNED", ADR10_ID),
     "index-worker": (PY, F_R07_119, [(P07, 119)], OCI, None, "PLANNED", ADR10_ID),
     "orchestration-api": (PY, F_R08_101, [(P08, E5_MOVED[P08, 101])], OCI, None, "PLANNED", ADR11_ID),
     "decision-service": (PY, F_R08_101, [(P08, E5_MOVED[P08, 101])], OCI, None, "PLANNED", ADR10_ID),
     "assurance-worker": (PY, F_R09_90, [(P09, 90)], OCI, None, "PLANNED", ADR10_ID),
-    "tool-broker": (PY, F_R08_101, [(P08, E5_MOVED[P08, 101])], OCI, None, "PLANNED", HOTPATH),
+    # ADR paper, part C
+    "tool-broker": (GO, F_R08_BROKER, [(P08, SHA_P08_GO)], OCI, None, "PLANNED", ADR12_ID),
     "orchestration-worker": (PY, F_R08_101, [(P08, E5_MOVED[P08, 101])], OCI, None, "PLANNED", ADR11_ID),
-    "ai-gateway": (PY, F_R05_88, [(P05, 88)], OCI, None, "PLANNED", HOTPATH),
-    "experience-gateway": (PY, F_R05_88, [(P05, 88), (P05, 89)], OCI, None, "PLANNED", HOTPATH),
+    # ADR paper, part C
+    "ai-gateway": (GO, F_R05_88, [(P05, SHA_P05_AI)], OCI, None, "PLANNED", ADR12_ID),
+    # ADR paper, part C
+    "experience-gateway": (GO, F_R05_88, [(P05, SHA_P05_AI), (P05, SHA_P05_EXP)], OCI, None, "PLANNED", ADR12_ID),
 }
 NATIVE_VALUES = {"runtime": "Rust", "frameworks": [], "packaging": ["NATIVE_BINARY"], "upstream": None,
                  "implementationStatus": "PLANNED", "decision": ADR10_ID}
@@ -190,7 +206,8 @@ DIVERGENCE_HOLDER = ("runtime.ai-gateway", "BerriAI/litellm")
 DIVERGENCE = {"roadmapSelection": "Agent Router", "decisions": ["OW-D3", "H3-D1"], "deferral": "RUN-GATEWAY-ADOPT-001"}
 H10_EVIDENCE = ["PostgreSQL leases/outbox", "Temporal is a separate optional provider module"]
 
-SPAN_TOTAL = 112  # 49 v1 + 29 frameworks + 32 harness + 1 plan-library + 1 R08
+# ADR paper, part C, and the base register: each of the two repository rows goes from one span to two.
+SPAN_TOTAL = 114  # 51 v1 + 29 frameworks + 32 harness + 1 plan-library + 1 R08
 R00_LINE, R00_SECTION = 1252, "## Packages, toolchain, and owned interfaces"
 
 # Anchors in R08's plan for the section-anchoring rows (12-18): the durable-executor bullet, h10Sources.r08's block.
@@ -922,7 +939,7 @@ def test_fact_every_span_is_located_in_its_own_section():
 
 
 def test_fact_v1_spans_are_located_by_enclosing_heading():
-    """The design's census claim for v1's 49 spans, computed without the section member (holds on v1 data too)."""
+    """The design's census claim for v1's 49 spans, 51 since ADR 0012, computed without the section member."""
     data = _data()
     v1 = []
     for row in data["repositories"]:
@@ -931,7 +948,7 @@ def test_fact_v1_spans_are_located_by_enclosing_heading():
         v1.append(row["source"])
     for row in data["outsideCatalogue"]:
         v1.extend(row["sources"])
-    assert len(v1) == 49
+    assert len(v1) == 51  # ADR paper, part C, and the base register: 49 and one more for each of two repositories
     problems = []
     for span in v1:
         bare = {k: v for k, v in span.items() if k != "section"}
@@ -1006,6 +1023,8 @@ def test_appendix_a_row(ident):
         text, line = _block_text(_root_reader, span)
         located.append((span["path"], line))
         texts.append(text)
+    if ident in DECIDED:  # plan lines: the cited text's sha256 stands where the other rows hold its line number
+        located = [(path, hashlib.sha256(text.encode("utf-8")).hexdigest()) for (path, _), text in zip(located, texts)]
     assert located == sources
     for item in frameworks:
         assert any(_whole_word(item, text) for text in texts), item
@@ -1112,9 +1131,10 @@ def test_fact_h10_sources():
     assert set(data["h10Sources"]) == {"r08"}
     span = data["h10Sources"]["r08"]
     assert span["evidence"] == H10_EVIDENCE
-    text, line = _block_text(_root_reader, span)
-    # CONTRACT_294 erratum E5: doc 08 [103, 103] -> [105, 105], text and sha256 unchanged (key: the brief 267's line).
-    assert (span["path"], line, span["section"]) == (P08, E5_MOVED[P08, 103], TOOLCHAIN_HEADING)
+    text, _ = _block_text(_root_reader, span)
+    digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
+    # ADR paper, part C, and plan lines: the block's line moves again, its text does not, so the text's sha256 is held.
+    assert (span["path"], digest, span["section"]) == (P08, SHA_P08_DURABLE, TOOLCHAIN_HEADING)
     assert text.startswith(DURABLE)
 
 
@@ -1786,7 +1806,9 @@ def test_v1_r6_outside_row_owner_changed_is_r6(tree):
 
 def test_v1_r7_exception_default_language_changed_is_r7(tree):
     def change(d):
-        row_value = _one((r for r in d["exceptions"] if r.get("deployable") == "ai-gateway"), "exception ai-gateway")
+        # ADR paper, part C: the one exception row that is left
+        row_value = _one((r for r in d["exceptions"] if r.get("deployable") == "connector-controller"),
+                         "exception connector-controller")
         row_value["defaultLanguage"] = "PYTHON"
     tree.edit_data(change)
     _expect(tree, "R7")
@@ -1802,6 +1824,48 @@ def test_v1_r8_repositories_table_cell_drift_is_r8(tree):
     tree.write(ADR10, _drift_cell(tree.read(ADR10), "<!-- language-placement:repositories:begin -->",
                                   "<!-- language-placement:repositories:end -->"))
     _expect(tree, "R8")
+
+
+# =========================================== the state before ADR 0012 is refused (MET-032; ADR paper, part C)
+
+def test_adr12_the_old_language_of_a_decided_service_is_r3(tree):
+    tree.edit_data(lambda d: dep(d, "ai-gateway").__setitem__("plannedLanguage", "PYTHON"))  # ADR paper, part C
+    _expect(tree, "R3")  # checker header, R3
+
+
+def test_adr12_the_old_status_of_a_decided_service_is_r3(tree):
+    # ADR paper, part C
+    tree.edit_data(lambda d: dep(d, "protocol-gateway").__setitem__("status", "PENDING_HOTPATH_DECISION"))
+    _expect(tree, "R3")  # checker header, R3
+
+
+def test_adr12_the_old_decision_reference_of_a_decided_service_is_r9(tree):
+    tree.edit_data(lambda d: dep(d, "experience-gateway").__setitem__("decision", HOTPATH))  # ADR paper, part C
+    _expect(tree, "R9")  # checker header, R9
+
+
+def test_adr12_an_exception_row_for_a_decided_service_is_r7(tree):
+    # ADR paper, part C, and the base register: the row that the decision takes out, as it stood in first place
+    old = {"deployable": "ai-gateway", "status": "PENDING_HOTPATH_DECISION", "defaultLanguage": "GO",
+           "plannedLanguage": "PYTHON", "owner": {"repository": "mas-harness-runtime-plane", "packet": "RUN-001"},
+           "evidence": "PENDING: LANG-HOTPATH-DECISION-001's measured boundary decision and benchmark against the "
+                       "production SLO",
+           "reviewTrigger": "the first packet that fixes `ai-gateway`'s implementation language, or "
+                            "LANG-HOTPATH-DECISION-001's decision, whichever comes first"}
+    tree.edit_data(lambda d: d["exceptions"].insert(0, old))
+    _expect(tree, "R7")  # checker header, R7
+
+
+def test_adr12_a_repository_row_without_its_new_language_is_r4(tree):
+    # ADR paper, part C
+    tree.edit_data(lambda d: repo(d, "runtime-plane").__setitem__("languages", ["PYTHON", "TYPESCRIPT"]))
+    _expect(tree, "R4")  # checker header, R4
+
+
+def test_adr12_the_old_frameworks_of_a_decided_service_are_r11(tree):
+    # ADR paper, part C, and the base register: the nine that the row held
+    tree.edit_data(lambda d: dep(d, "tool-broker").__setitem__("frameworks", list(F_R08_101)))
+    _expect(tree, "R11")  # checker header, R11
 
 
 # ====================================================================================================== H3, last
