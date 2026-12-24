@@ -75,12 +75,12 @@ mas-harness-runtime-plane/
 ├── reference-client/
 │   └── src/app/
 ├── fixtures/{failures,interactions,routing,streaming}/
-├── scripts/run_failure_campaign.py
+├── scripts/{adoption_check,run_failure_campaign}.py
+├── adoption/ag-ui/{NOTICE,README.md,licences.json,lock.json,review.json,sbom.cdx.json}
 ├── docs/
-│   ├── experience.md
-│   ├── streaming.md
+│   ├── {experience,streaming}.md
 │   └── runbooks/
-└── tests/{airgap,common,resilience,security}/
+└── tests/{adoption,airgap,common,resilience,security}/
 ```
 
 ## Deployables and toolchain
@@ -163,6 +163,7 @@ Public source provenance is recorded only in `architecture/reuse-map.yaml`, `arc
 4. `RUN-EXP-001-interactions`: interaction lifecycle, event replay, input-required/resume/cancel, retention, and reference web client.
 5. `RUN-002-security-resilience`: tenant isolation, duplicate calls, upstream outages, last-known-good route, audit correlation, and offline egress tests.
 6. `PLANE-BOOTSTRAP-R05-health-shell`: Bootstrap R05 mas-harness-runtime-plane as a health-only shell over its empty initial commit (owner PA-D1 (D1a), the KN-001 pattern): exact CPython 3.12.14, standard library only, one health module with its unittest, and harness-onion's four offline transport files at verifier bundle v9's pins; no image, database, deployment, hosted workflow, model server, Makefile, porting ledger or runtime code (published by MET-009). It precedes RUN-001 by harness-onion's plane-shell ordering annex and is verifiable only once the owner installs verifier bundle v9.
+7. `RUN-UI-ADOPT-PINS-001-ag-ui-dossier`: G1, and G2 in part, for H4's AG-UI baseline: a records-only dossier with exact pins of AG-UI's own event definitions (three protobuf files at the commit of the release tag @ag-ui/proto@1.0.4) and, as records, of six npm tarballs; a declared-licence inventory, a CycloneDX SBOM, NOTICE, a release-age review and a stdlib checker with its test. Signatures, known vulnerabilities and licence texts are recorded as open, never as passed. No runtime code, no service, no JavaScript toolchain, no artifact bytes. Published by MET-033 at slot 315 (K = 1); it follows PLANE-BOOTSTRAP-R05, its predecessor. The adapter is a later packet.
 
 ## Testing, verification, and acceptance
 

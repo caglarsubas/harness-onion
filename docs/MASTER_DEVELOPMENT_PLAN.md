@@ -1,6 +1,34 @@
 # Harness-Onion — unified development roadmap
 
-## Current checkpoint — MET-032 source preparation, December 24, 2026
+## Current checkpoint — MET-033 source preparation, December 25, 2026
+
+Alpha2 OPEN; 347 accepted (the catalog at slot 314) plus MET-033 and its product packet. MET-032 passed required verify and merged as main b8827089102efc59fa47f11e317093954dd38220
+(the language of the four request-path services).
+MET-033 (rulings: CONTRACT_315 section 2) is the durable-execution parity vectors, PI-DURABLE-PARITY-001, a K = 1 step. The meta packet publishes RUN-UI-ADOPT-PINS-001 (mas-harness-runtime-plane, the records-only dossier of AG-UI's event definitions for H4: exact pins, declared licences, an SBOM and the release age; signatures, known vulnerabilities and licence texts stay open in it; after PLANE-BOOTSTRAP-R05), and it adds the vectors as a contract candidate: the schema (architecture/durable-parity/schema.json), the vectors (architecture/durable-parity/vectors.json), the record with its rules, sources and open points (architecture/durable-parity/record.json), the judge (scripts/durable_parity.py), its validator (scripts/validate_durable_parity.py) and tests/test_durable_parity.py, six new files; the six files are new, so no era reader's bytes move with them. The vectors are the parity set that ADR 0011 names for the PostgreSQL executor; the optional Temporal provider is to be held to the same set by EXEC-TEMPORAL-001's own acceptance. docs/harnesses/execution.orchestration.md, ADR 0011, architecture/agent-loop/ and architecture/data-correctness/ keep their bytes, and no guard byte changes: every era guard receives the base bytes through the head's historical_bytes. The packet registers its own review series, MET-033/packet, in the brief registry; its gate paths are the rider in architecture/review-record/briefs.json (GATE_REVIEW_PROCESS) and the non-author test file (the non-author test gate), in the evolution surface record at this base; no ci/ path changes, so no transport approval is due; the owner approves the exact head and the merge per PR, bound to the head.
+It is built under MET-PERF-042's identity rule and CHAIN-PRODUCT-PUBLISH-001's step rule at K = 1,
+with the R13 guard of architecture/chain-inheritance/: every older chain validator
+changes only by the bump vocabulary, 314's layer by the bridge vocabulary, and the new head's test keeps the
+full fan-in. MET-033 is the 315th specification (349 packets at slot 315).
+
+| Phase | ID | Status | Description / gate |
+|---|---|---|---|
+| Alpha2A | MET-033 | SOURCE_PREPARED | The durable-execution parity vectors, PI-DURABLE-PARITY-001 (K = 1, 349 packets at slot 315) (315th packet): the six new files; publishes RUN-UI-ADOPT-PINS-001 |
+| Alpha2A | MET-032 | VERIFY_PASSED_MERGED | Merged as main b882708 |
+| Alpha2A | W03 | IN_PROGRESS | R10 enforcement packets (primary lane) |
+| Alpha2A | W04 | IN_PROGRESS | R12 test source (parallel lane); W04-4b, W04-4c and W04-5 stopped pending a human author or a later decision |
+| Alpha2A | MAS-RA-009 | WAITING_PACKET_PUBLICATION | Proposed contract packet |
+| Alpha2A | MAS-RA-005 | WAITING_PACKET_PUBLICATION | Ready (MAS-RA-001 and MAS-RA-002 both done) |
+| Alpha2A | MAS-RA-006 | WAITING_PACKET_PUBLICATION | Consumer of MAS-RA-003, now merged |
+| Alpha2A | W02-PROD | BLOCKED | Production backend profile and the I06 successor (primary lane), after W05 |
+| Alpha2 | IND-BANK-001 to IND-BANK-005, KN-BANK-001, CTRL-BANK-001, DIST-BANK-001, CONF-BANK-001 | WAITING_PACKET_PUBLICATION | Banking pack, inputs and journey |
+| Alpha2 qualification | CONF-LINUX-001 / CONF-A2-001 | WAITING_PREREQUISITES | Linux verification only when mandatory |
+
+Keep the inherited 64 argv unchanged (the new layer validator adds no argv and runs inside the outer pytest) and 32 MiB.
+No product repository file changes, and nothing is installed by this packet; bundle v11 (cap 3,000 s) is the owner's host install,
+outside the tree (VERIFY-HEADROOM-301's step 4).
+Phase-end effort transition NOT_DUE. Prior checkpoints below are history only.
+
+## Historical language of the four request-path services (LANG-HOTPATH-DECISION-001) source checkpoint — MET-032 source preparation, December 24, 2026
 
 Alpha2 OPEN; 346 accepted (the catalog at slot 313) plus MET-032. MET-031 passed required verify and merged as main 3b92b405dad68765429257a3437cbbccb6da7972
 (the H13 safety dossiers).
@@ -4113,7 +4141,8 @@ These checkboxes count only the named deliverable at the stated evidence level. 
 - [x] Alpha 2A · the distribution closure proof (DIST-CLOSURE-001) / MET-029 · Publish DIST-CLOSURE-001 and add its closed exact ownership exemption with its test file (K = 1, 343 packets at slot 311); gate material (the registry rider in architecture/review-record/briefs.json (GATE_REVIEW_PROCESS), the non-author test file); pass the C13 rule at the final head, then required verify through the owner's App and the owner's per-PR approval of the exact head.
 - [x] Alpha 2A · the ADR amendments (ADR-AMEND-0001-0002 step 3) / MET-030 · Append one section to each of ADR 0001 (management-plane is a label; evolution is a cross-plane loop) and ADR 0002 (the internal-contract authority and the graduation rule) (K = 0, 344 packets at slot 312); gate material (the registry rider in architecture/review-record/briefs.json (GATE_REVIEW_PROCESS), the non-author test file); pass the C13 rule at the final head, then required verify through the owner's App and the owner's per-PR approval of the exact head.
 - [x] Alpha 2A · the H13 safety dossiers (TRUST-SAFE-ADOPT-PINS-001) / MET-031 · Publish TRUST-SAFE-ADOPT-PINS-001 and repair #301 with its regression file (K = 1, 346 packets at slot 313); gate material (the registry rider in architecture/review-record/briefs.json (GATE_REVIEW_PROCESS), the non-author test file); pass the C13 rule at the final head, then required verify through the owner's App and the owner's per-PR approval of the exact head.
-- [ ] Alpha 2A · the language of the four request-path services (LANG-HOTPATH-DECISION-001) / MET-032 · Add ADR 0012, amend ADR 0010 and move its register, checker and tables (K = 0, 347 packets at slot 314); gate material (the registry rider in architecture/review-record/briefs.json (GATE_REVIEW_PROCESS), the re-issued placement test and the slot's non-author test file); pass the C13 rule at the final head, then required verify through the owner's App and the owner's per-PR approval of the exact head.
+- [x] Alpha 2A · the language of the four request-path services (LANG-HOTPATH-DECISION-001) / MET-032 · Add ADR 0012, amend ADR 0010 and move its register, checker and tables (K = 0, 347 packets at slot 314); gate material (the registry rider in architecture/review-record/briefs.json (GATE_REVIEW_PROCESS), the re-issued placement test and the slot's non-author test file); pass the C13 rule at the final head, then required verify through the owner's App and the owner's per-PR approval of the exact head.
+- [ ] Alpha 2A · the durable-execution parity vectors (PI-DURABLE-PARITY-001) / MET-033 · Add the schema, the vectors, the record, the judge, the validator and their tests (six new files), and publish RUN-UI-ADOPT-PINS-001 (K = 1, 349 packets at slot 315); gate material (the registry rider in architecture/review-record/briefs.json (GATE_REVIEW_PROCESS), the non-author test file); pass the C13 rule at the final head, then required verify through the owner's App and the owner's per-PR approval of the exact head.
 - [ ] Alpha 2A · CONF-FIX-010 · Complete safe design and exact authority before any product attempt. (NON_DISPATCHABLE_RETAINED_HISTORY by MET-LIVE-002)
 - [ ] Alpha 2A · CONF-LIVE-004 · Produce the exact native-probe source implementation and separately qualify it. (not dispatchable as written; moved scope to LINUX-PROBE-KIT-001; narrowed R12 successor pending)
 - [ ] Alpha 2A · CONF-LIVE-005 · Produce a reproducible selected package and operator handoff. (not dispatchable as written; moved scope to LINUX-PROBE-KIT-001; narrowed R12 successor pending)

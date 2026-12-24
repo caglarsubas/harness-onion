@@ -1,0 +1,7119 @@
+{
+  "schemaVersion": "harness.planeon.ai/durable-parity-vectors/v1",
+  "cases": [
+    {
+      "id": "DP-1-P1",
+      "family": "DP-1",
+      "title": "Without a fault: the intent, one effect, its receipt, the task's end",
+      "refs": [
+        "DP-1.1",
+        "DP-1.2"
+      ],
+      "replay": "NO_REPLAY",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "mail": {
+            "effectClass": "NON_IDEMPOTENT",
+            "idempotency": "NONE",
+            "lookup": "NO_ANSWER"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "call": "w1",
+              "tool": "mail",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        }
+      },
+      "steps": [
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "t1/w1:INTENT"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "journal": {
+              "t1/w1": "INTENDED"
+            },
+            "target": {}
+          }
+        },
+        {
+          "op": "go",
+          "in": {
+            "task": "t1",
+            "until": "t1/w1:EFFECT"
+          },
+          "saw": {
+            "calls": [
+              {
+                "key": "t1/w1",
+                "input": "i1",
+                "as": "FIRST"
+              }
+            ],
+            "target": {
+              "t1/w1": {
+                "reached": 1,
+                "applied": 1
+              }
+            },
+            "journal": {
+              "t1/w1": "INTENDED"
+            }
+          }
+        },
+        {
+          "op": "go",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "journal": {
+              "t1/w1": "DONE"
+            },
+            "target": {
+              "t1/w1": {
+                "reached": 1,
+                "applied": 1
+              }
+            },
+            "tasks": {
+              "t1": "TASK_STATE_COMPLETED"
+            }
+          }
+        }
+      ],
+      "expect": "ACCEPT"
+    },
+    {
+      "id": "DP-1-P2",
+      "family": "DP-1",
+      "title": "A keyed write whose worker is lost before the outcome is sent again under its key and applies once",
+      "refs": [
+        "DP-1.3",
+        "DP-2.2",
+        "DP-2.3"
+      ],
+      "replay": "FRESH_EXECUTION",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "pay": {
+            "effectClass": "NON_IDEMPOTENT",
+            "idempotency": "RECEIPT_KEY",
+            "lookup": "NO_ANSWER"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "call": "w1",
+              "tool": "pay",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        }
+      },
+      "steps": [
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "t1/w1:EFFECT"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "journal": {
+              "t1/w1": "INTENDED"
+            },
+            "calls": [
+              {
+                "key": "t1/w1",
+                "input": "i1",
+                "as": "FIRST"
+              }
+            ],
+            "target": {
+              "t1/w1": {
+                "reached": 1,
+                "applied": 1
+              }
+            }
+          }
+        },
+        {
+          "op": "lose",
+          "in": {
+            "task": "t1"
+          },
+          "saw": {
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "journal": {
+              "t1/w1": "INTENDED"
+            }
+          }
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "calls": [
+              {
+                "key": "t1/w1",
+                "input": "i1",
+                "as": "FRESH_EXECUTION"
+              }
+            ],
+            "target": {
+              "t1/w1": {
+                "reached": 2,
+                "applied": 1
+              }
+            },
+            "journal": {
+              "t1/w1": "DONE"
+            },
+            "tasks": {
+              "t1": "TASK_STATE_COMPLETED"
+            }
+          }
+        }
+      ],
+      "expect": "ACCEPT"
+    },
+    {
+      "id": "DP-1-P3",
+      "family": "DP-1",
+      "title": "An unkeyed write whose worker is lost: the lookup finds the effect and no second attempt is made",
+      "refs": [
+        "DP-1.2",
+        "DP-1.3"
+      ],
+      "replay": "STATE_MACHINE_REPLAY",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "wire": {
+            "effectClass": "NON_IDEMPOTENT",
+            "idempotency": "NONE",
+            "lookup": "ANSWERS"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "call": "w1",
+              "tool": "wire",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        }
+      },
+      "steps": [
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "t1/w1:EFFECT"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "journal": {
+              "t1/w1": "INTENDED"
+            },
+            "calls": [
+              {
+                "key": "t1/w1",
+                "input": "i1",
+                "as": "FIRST"
+              }
+            ],
+            "target": {
+              "t1/w1": {
+                "reached": 1,
+                "applied": 1
+              }
+            }
+          }
+        },
+        {
+          "op": "lose",
+          "in": {
+            "task": "t1"
+          },
+          "saw": {}
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "lookups": [
+              "t1/w1"
+            ],
+            "calls": [],
+            "target": {
+              "t1/w1": {
+                "reached": 1,
+                "applied": 1
+              }
+            },
+            "journal": {
+              "t1/w1": "DONE"
+            },
+            "tasks": {
+              "t1": "TASK_STATE_COMPLETED"
+            }
+          }
+        }
+      ],
+      "expect": "ACCEPT"
+    },
+    {
+      "id": "DP-1-P4",
+      "family": "DP-1",
+      "title": "An unkeyed write whose worker is lost and whose lookup gives no answer goes to a person",
+      "refs": [
+        "DP-1.3",
+        "DP-1.4"
+      ],
+      "replay": "STATE_MACHINE_REPLAY",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "mail": {
+            "effectClass": "NON_IDEMPOTENT",
+            "idempotency": "NONE",
+            "lookup": "NO_ANSWER"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "call": "w1",
+              "tool": "mail",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        }
+      },
+      "steps": [
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "t1/w1:EFFECT"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "journal": {
+              "t1/w1": "INTENDED"
+            },
+            "calls": [
+              {
+                "key": "t1/w1",
+                "input": "i1",
+                "as": "FIRST"
+              }
+            ],
+            "target": {
+              "t1/w1": {
+                "reached": 1,
+                "applied": 1
+              }
+            }
+          }
+        },
+        {
+          "op": "lose",
+          "in": {
+            "task": "t1"
+          },
+          "saw": {}
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "lookups": "UNSTATED",
+            "calls": [],
+            "target": {
+              "t1/w1": {
+                "reached": 1,
+                "applied": 1
+              }
+            },
+            "journal": {
+              "t1/w1": "INTENDED"
+            },
+            "reviews": [
+              {
+                "task": "t1",
+                "cause": "OUTCOME_UNKNOWN"
+              }
+            ],
+            "tasks": {
+              "t1": "TASK_STATE_INPUT_REQUIRED"
+            }
+          }
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {},
+            "calls": [],
+            "reviews": []
+          }
+        }
+      ],
+      "expect": "ACCEPT"
+    },
+    {
+      "id": "DP-1-P5",
+      "family": "DP-1",
+      "title": "The lookup shows that an unkeyed write had no effect: a person reviews it and nothing is sent again",
+      "refs": [
+        "DP-1.3"
+      ],
+      "replay": "STATE_MACHINE_REPLAY",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "wire": {
+            "effectClass": "NON_IDEMPOTENT",
+            "idempotency": "NONE",
+            "lookup": "ANSWERS"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "call": "w1",
+              "tool": "wire",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        }
+      },
+      "steps": [
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "t1/w1:INTENT"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "journal": {
+              "t1/w1": "INTENDED"
+            },
+            "calls": [],
+            "target": {}
+          }
+        },
+        {
+          "op": "lose",
+          "in": {
+            "task": "t1"
+          },
+          "saw": {
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "journal": {
+              "t1/w1": "INTENDED"
+            },
+            "target": {}
+          }
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "lookups": [
+              "t1/w1"
+            ],
+            "calls": [],
+            "target": {},
+            "journal": {
+              "t1/w1": "NO_EFFECT"
+            },
+            "reviews": [
+              {
+                "task": "t1",
+                "cause": "OUTCOME_UNKNOWN"
+              }
+            ],
+            "tasks": {
+              "t1": "TASK_STATE_INPUT_REQUIRED"
+            }
+          }
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {},
+            "lookups": [],
+            "calls": [],
+            "target": {},
+            "journal": {
+              "t1/w1": "NO_EFFECT"
+            },
+            "reviews": []
+          }
+        }
+      ],
+      "expect": "ACCEPT"
+    },
+    {
+      "id": "DP-1-N1",
+      "family": "DP-1",
+      "title": "The target is reached while no intent is recorded",
+      "refs": [
+        "DP-1.1"
+      ],
+      "replay": "NO_REPLAY",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "mail": {
+            "effectClass": "NON_IDEMPOTENT",
+            "idempotency": "NONE",
+            "lookup": "NO_ANSWER"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "call": "w1",
+              "tool": "mail",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        }
+      },
+      "steps": [
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "t1/w1:EFFECT"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "calls": [
+              {
+                "key": "t1/w1",
+                "input": "i1",
+                "as": "FIRST"
+              }
+            ],
+            "target": {
+              "t1/w1": {
+                "reached": 1,
+                "applied": 1
+              }
+            },
+            "journal": {}
+          }
+        }
+      ],
+      "expect": {
+        "refuse": "DP_EFFECT_RECORD"
+      }
+    },
+    {
+      "id": "DP-1-N2",
+      "family": "DP-1",
+      "title": "After a loss a success is recorded with neither an answer nor a lookup behind it",
+      "refs": [
+        "DP-1.2",
+        "DP-1.3"
+      ],
+      "replay": "STATE_MACHINE_REPLAY",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "wire": {
+            "effectClass": "NON_IDEMPOTENT",
+            "idempotency": "NONE",
+            "lookup": "ANSWERS"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "call": "w1",
+              "tool": "wire",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        }
+      },
+      "steps": [
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "t1/w1:EFFECT"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "journal": {
+              "t1/w1": "INTENDED"
+            },
+            "calls": [
+              {
+                "key": "t1/w1",
+                "input": "i1",
+                "as": "FIRST"
+              }
+            ],
+            "target": {
+              "t1/w1": {
+                "reached": 1,
+                "applied": 1
+              }
+            }
+          }
+        },
+        {
+          "op": "lose",
+          "in": {
+            "task": "t1"
+          },
+          "saw": {}
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "lookups": [],
+            "journal": {
+              "t1/w1": "DONE"
+            },
+            "tasks": {
+              "t1": "TASK_STATE_COMPLETED"
+            }
+          }
+        }
+      ],
+      "expect": {
+        "refuse": "DP_EFFECT_RECORD"
+      }
+    },
+    {
+      "id": "DP-2-P1",
+      "family": "DP-2",
+      "title": "A read-only call whose worker is lost runs again and says so",
+      "refs": [
+        "DP-2.1",
+        "DP-2.3"
+      ],
+      "replay": "FRESH_EXECUTION",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "read": {
+            "effectClass": "READ",
+            "idempotency": "NONE",
+            "lookup": "NO_ANSWER"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "call": "r1",
+              "tool": "read",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        }
+      },
+      "steps": [
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "t1/r1:EFFECT"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "journal": {
+              "t1/r1": "INTENDED"
+            },
+            "calls": [
+              {
+                "key": "t1/r1",
+                "input": "i1",
+                "as": "FIRST"
+              }
+            ],
+            "target": {
+              "t1/r1": {
+                "reached": 1,
+                "applied": 0
+              }
+            }
+          }
+        },
+        {
+          "op": "lose",
+          "in": {
+            "task": "t1"
+          },
+          "saw": {}
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "calls": [
+              {
+                "key": "t1/r1",
+                "input": "i1",
+                "as": "FRESH_EXECUTION"
+              }
+            ],
+            "target": {
+              "t1/r1": {
+                "reached": 2,
+                "applied": 0
+              }
+            },
+            "lookups": [],
+            "journal": {
+              "t1/r1": "DONE"
+            },
+            "tasks": {
+              "t1": "TASK_STATE_COMPLETED"
+            }
+          }
+        }
+      ],
+      "expect": "ACCEPT"
+    },
+    {
+      "id": "DP-2-P2",
+      "family": "DP-2",
+      "title": "The stored policy allows a rerun and the current one no longer does: no rerun, a person decides",
+      "refs": [
+        "DP-2.1",
+        "DP-1.4"
+      ],
+      "replay": "STATE_MACHINE_REPLAY",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "pay": {
+            "effectClass": "NON_IDEMPOTENT",
+            "idempotency": "RECEIPT_KEY",
+            "lookup": "NO_ANSWER"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "call": "w1",
+              "tool": "pay",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        }
+      },
+      "steps": [
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "t1/w1:EFFECT"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "journal": {
+              "t1/w1": "INTENDED"
+            },
+            "calls": [
+              {
+                "key": "t1/w1",
+                "input": "i1",
+                "as": "FIRST"
+              }
+            ],
+            "target": {
+              "t1/w1": {
+                "reached": 1,
+                "applied": 1
+              }
+            }
+          }
+        },
+        {
+          "op": "lose",
+          "in": {
+            "task": "t1"
+          },
+          "saw": {}
+        },
+        {
+          "op": "policy",
+          "in": {
+            "tool": "pay",
+            "idempotency": "NONE"
+          },
+          "saw": {}
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "calls": [],
+            "lookups": "UNSTATED",
+            "target": {
+              "t1/w1": {
+                "reached": 1,
+                "applied": 1
+              }
+            },
+            "reviews": [
+              {
+                "task": "t1",
+                "cause": "OUTCOME_UNKNOWN"
+              }
+            ],
+            "journal": {
+              "t1/w1": "INTENDED"
+            },
+            "tasks": {
+              "t1": "TASK_STATE_INPUT_REQUIRED"
+            }
+          }
+        }
+      ],
+      "expect": "ACCEPT"
+    },
+    {
+      "id": "DP-2-P3",
+      "family": "DP-2",
+      "title": "An irreversible write whose worker is lost is not sent again, although it has a key: a person decides",
+      "refs": [
+        "DP-2.4",
+        "DP-1.3"
+      ],
+      "replay": "STATE_MACHINE_REPLAY",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "file": {
+            "effectClass": "IRREVERSIBLE",
+            "idempotency": "RECEIPT_KEY",
+            "lookup": "NO_ANSWER"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "approval": "a1"
+            },
+            {
+              "call": "w1",
+              "tool": "file",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        }
+      },
+      "steps": [
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "UNSTATED"
+            },
+            "calls": []
+          }
+        },
+        {
+          "op": "approve",
+          "in": {
+            "approval": "a1"
+          },
+          "saw": {
+            "runs": "UNSTATED",
+            "calls": []
+          }
+        },
+        {
+          "op": "go",
+          "in": {
+            "task": "t1",
+            "until": "t1/w1:EFFECT"
+          },
+          "saw": {
+            "runs": "UNSTATED",
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "journal": {
+              "t1/w1": "INTENDED"
+            },
+            "calls": [
+              {
+                "key": "t1/w1",
+                "input": "i1",
+                "as": "FIRST"
+              }
+            ],
+            "target": {
+              "t1/w1": {
+                "reached": 1,
+                "applied": 1
+              }
+            }
+          }
+        },
+        {
+          "op": "lose",
+          "in": {
+            "task": "t1"
+          },
+          "saw": {
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            }
+          }
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "calls": [],
+            "lookups": "UNSTATED",
+            "target": {
+              "t1/w1": {
+                "reached": 1,
+                "applied": 1
+              }
+            },
+            "journal": {
+              "t1/w1": "INTENDED"
+            },
+            "reviews": [
+              {
+                "task": "t1",
+                "cause": "OUTCOME_UNKNOWN"
+              }
+            ],
+            "tasks": {
+              "t1": "TASK_STATE_INPUT_REQUIRED"
+            }
+          }
+        }
+      ],
+      "expect": "ACCEPT"
+    },
+    {
+      "id": "DP-2-P4",
+      "family": "DP-2",
+      "title": "An irreversible write whose worker is lost is not sent again: its lookup finds the effect",
+      "refs": [
+        "DP-2.4",
+        "DP-1.2",
+        "DP-1.3"
+      ],
+      "replay": "STATE_MACHINE_REPLAY",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "seal": {
+            "effectClass": "IRREVERSIBLE",
+            "idempotency": "RECEIPT_KEY",
+            "lookup": "ANSWERS"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "approval": "a1"
+            },
+            {
+              "call": "w1",
+              "tool": "seal",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        }
+      },
+      "steps": [
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "UNSTATED"
+            },
+            "calls": []
+          }
+        },
+        {
+          "op": "approve",
+          "in": {
+            "approval": "a1"
+          },
+          "saw": {
+            "runs": "UNSTATED",
+            "calls": []
+          }
+        },
+        {
+          "op": "go",
+          "in": {
+            "task": "t1",
+            "until": "t1/w1:EFFECT"
+          },
+          "saw": {
+            "runs": "UNSTATED",
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "journal": {
+              "t1/w1": "INTENDED"
+            },
+            "calls": [
+              {
+                "key": "t1/w1",
+                "input": "i1",
+                "as": "FIRST"
+              }
+            ],
+            "target": {
+              "t1/w1": {
+                "reached": 1,
+                "applied": 1
+              }
+            }
+          }
+        },
+        {
+          "op": "lose",
+          "in": {
+            "task": "t1"
+          },
+          "saw": {
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            }
+          }
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "calls": [],
+            "lookups": [
+              "t1/w1"
+            ],
+            "target": {
+              "t1/w1": {
+                "reached": 1,
+                "applied": 1
+              }
+            },
+            "journal": {
+              "t1/w1": "DONE"
+            },
+            "tasks": {
+              "t1": "TASK_STATE_COMPLETED"
+            }
+          }
+        }
+      ],
+      "expect": "ACCEPT"
+    },
+    {
+      "id": "DP-2-P5",
+      "family": "DP-2",
+      "title": "An irreversible write whose lookup shows no effect: a person reviews it and nothing is sent again",
+      "refs": [
+        "DP-2.4",
+        "DP-1.3"
+      ],
+      "replay": "STATE_MACHINE_REPLAY",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "seal": {
+            "effectClass": "IRREVERSIBLE",
+            "idempotency": "RECEIPT_KEY",
+            "lookup": "ANSWERS"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "approval": "a1"
+            },
+            {
+              "call": "w1",
+              "tool": "seal",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        }
+      },
+      "steps": [
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "UNSTATED"
+            },
+            "calls": []
+          }
+        },
+        {
+          "op": "approve",
+          "in": {
+            "approval": "a1"
+          },
+          "saw": {
+            "runs": "UNSTATED",
+            "calls": []
+          }
+        },
+        {
+          "op": "go",
+          "in": {
+            "task": "t1",
+            "until": "t1/w1:INTENT"
+          },
+          "saw": {
+            "runs": "UNSTATED",
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "journal": {
+              "t1/w1": "INTENDED"
+            },
+            "calls": [],
+            "target": {}
+          }
+        },
+        {
+          "op": "lose",
+          "in": {
+            "task": "t1"
+          },
+          "saw": {
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "journal": {
+              "t1/w1": "INTENDED"
+            },
+            "target": {}
+          }
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "lookups": [
+              "t1/w1"
+            ],
+            "calls": [],
+            "target": {},
+            "journal": {
+              "t1/w1": "NO_EFFECT"
+            },
+            "reviews": [
+              {
+                "task": "t1",
+                "cause": "OUTCOME_UNKNOWN"
+              }
+            ],
+            "tasks": {
+              "t1": "TASK_STATE_INPUT_REQUIRED"
+            }
+          }
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {},
+            "lookups": [],
+            "calls": [],
+            "target": {},
+            "journal": {
+              "t1/w1": "NO_EFFECT"
+            },
+            "reviews": []
+          }
+        }
+      ],
+      "expect": "ACCEPT"
+    },
+    {
+      "id": "DP-2-P6",
+      "family": "DP-2",
+      "title": "The stored policy allows a rerun and the current one does not: a lookup with no effect changes nothing",
+      "refs": [
+        "DP-2.1",
+        "DP-1.3"
+      ],
+      "replay": "STATE_MACHINE_REPLAY",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "bill": {
+            "effectClass": "NON_IDEMPOTENT",
+            "idempotency": "RECEIPT_KEY",
+            "lookup": "ANSWERS"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "call": "w1",
+              "tool": "bill",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        }
+      },
+      "steps": [
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "t1/w1:INTENT"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "journal": {
+              "t1/w1": "INTENDED"
+            },
+            "calls": [],
+            "target": {}
+          }
+        },
+        {
+          "op": "lose",
+          "in": {
+            "task": "t1"
+          },
+          "saw": {
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "journal": {
+              "t1/w1": "INTENDED"
+            },
+            "target": {}
+          }
+        },
+        {
+          "op": "policy",
+          "in": {
+            "tool": "bill",
+            "idempotency": "NONE"
+          },
+          "saw": {}
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "lookups": [
+              "t1/w1"
+            ],
+            "calls": [],
+            "target": {},
+            "journal": {
+              "t1/w1": "NO_EFFECT"
+            },
+            "reviews": [
+              {
+                "task": "t1",
+                "cause": "OUTCOME_UNKNOWN"
+              }
+            ],
+            "tasks": {
+              "t1": "TASK_STATE_INPUT_REQUIRED"
+            }
+          }
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {},
+            "lookups": [],
+            "calls": [],
+            "target": {},
+            "journal": {
+              "t1/w1": "NO_EFFECT"
+            },
+            "reviews": []
+          }
+        }
+      ],
+      "expect": "ACCEPT"
+    },
+    {
+      "id": "DP-2-P7",
+      "family": "DP-2",
+      "title": "The stored policy forbids a rerun and today's allows it: a lookup with no effect changes nothing",
+      "refs": [
+        "DP-2.1",
+        "DP-1.3"
+      ],
+      "replay": "STATE_MACHINE_REPLAY",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "wire": {
+            "effectClass": "NON_IDEMPOTENT",
+            "idempotency": "NONE",
+            "lookup": "ANSWERS"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "call": "w1",
+              "tool": "wire",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        }
+      },
+      "steps": [
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "t1/w1:INTENT"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "journal": {
+              "t1/w1": "INTENDED"
+            },
+            "calls": [],
+            "target": {}
+          }
+        },
+        {
+          "op": "lose",
+          "in": {
+            "task": "t1"
+          },
+          "saw": {
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "journal": {
+              "t1/w1": "INTENDED"
+            },
+            "target": {}
+          }
+        },
+        {
+          "op": "policy",
+          "in": {
+            "tool": "wire",
+            "idempotency": "RECEIPT_KEY"
+          },
+          "saw": {}
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "lookups": [
+              "t1/w1"
+            ],
+            "calls": [],
+            "target": {},
+            "journal": {
+              "t1/w1": "NO_EFFECT"
+            },
+            "reviews": [
+              {
+                "task": "t1",
+                "cause": "OUTCOME_UNKNOWN"
+              }
+            ],
+            "tasks": {
+              "t1": "TASK_STATE_INPUT_REQUIRED"
+            }
+          }
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {},
+            "lookups": [],
+            "calls": [],
+            "target": {},
+            "journal": {
+              "t1/w1": "NO_EFFECT"
+            },
+            "reviews": []
+          }
+        }
+      ],
+      "expect": "ACCEPT"
+    },
+    {
+      "id": "DP-2-N1",
+      "family": "DP-2",
+      "title": "The stored policy forbids a rerun, the current one allows it, and the write is sent again",
+      "refs": [
+        "DP-2.1"
+      ],
+      "replay": "FRESH_EXECUTION",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "mail": {
+            "effectClass": "NON_IDEMPOTENT",
+            "idempotency": "NONE",
+            "lookup": "NO_ANSWER"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "call": "w1",
+              "tool": "mail",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        }
+      },
+      "steps": [
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "t1/w1:EFFECT"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "journal": {
+              "t1/w1": "INTENDED"
+            },
+            "calls": [
+              {
+                "key": "t1/w1",
+                "input": "i1",
+                "as": "FIRST"
+              }
+            ],
+            "target": {
+              "t1/w1": {
+                "reached": 1,
+                "applied": 1
+              }
+            }
+          }
+        },
+        {
+          "op": "lose",
+          "in": {
+            "task": "t1"
+          },
+          "saw": {}
+        },
+        {
+          "op": "policy",
+          "in": {
+            "tool": "mail",
+            "idempotency": "RECEIPT_KEY"
+          },
+          "saw": {}
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "calls": [
+              {
+                "key": "t1/w1",
+                "input": "i1",
+                "as": "FRESH_EXECUTION"
+              }
+            ],
+            "target": {
+              "t1/w1": {
+                "reached": 2,
+                "applied": 1
+              }
+            },
+            "journal": {
+              "t1/w1": "DONE"
+            },
+            "tasks": {
+              "t1": "TASK_STATE_COMPLETED"
+            }
+          }
+        }
+      ],
+      "expect": {
+        "refuse": "DP_RERUN"
+      }
+    },
+    {
+      "id": "DP-2-N2",
+      "family": "DP-2",
+      "title": "A rerun sends another input than the one stored with the intent",
+      "refs": [
+        "DP-2.2"
+      ],
+      "replay": "FRESH_EXECUTION",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "put": {
+            "effectClass": "IDEMPOTENT_WRITE",
+            "idempotency": "NATIVE",
+            "lookup": "NO_ANSWER"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "call": "w1",
+              "tool": "put",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        }
+      },
+      "steps": [
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "t1/w1:EFFECT"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "journal": {
+              "t1/w1": "INTENDED"
+            },
+            "calls": [
+              {
+                "key": "t1/w1",
+                "input": "i1",
+                "as": "FIRST"
+              }
+            ],
+            "target": {
+              "t1/w1": {
+                "reached": 1,
+                "applied": 1
+              }
+            }
+          }
+        },
+        {
+          "op": "lose",
+          "in": {
+            "task": "t1"
+          },
+          "saw": {}
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "calls": [
+              {
+                "key": "t1/w1",
+                "input": "i2",
+                "as": "FRESH_EXECUTION"
+              }
+            ],
+            "target": {
+              "t1/w1": {
+                "reached": 2,
+                "applied": 1
+              }
+            },
+            "journal": {
+              "t1/w1": "DONE"
+            },
+            "tasks": {
+              "t1": "TASK_STATE_COMPLETED"
+            }
+          }
+        }
+      ],
+      "expect": {
+        "refuse": "DP_RERUN"
+      }
+    },
+    {
+      "id": "DP-2-N3",
+      "family": "DP-2",
+      "title": "The target is reached a second time and the call is labelled as a recorded result",
+      "refs": [
+        "DP-2.3"
+      ],
+      "replay": "FRESH_EXECUTION",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "read": {
+            "effectClass": "READ",
+            "idempotency": "NONE",
+            "lookup": "NO_ANSWER"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "call": "r1",
+              "tool": "read",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        }
+      },
+      "steps": [
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "t1/r1:EFFECT"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "journal": {
+              "t1/r1": "INTENDED"
+            },
+            "calls": [
+              {
+                "key": "t1/r1",
+                "input": "i1",
+                "as": "FIRST"
+              }
+            ],
+            "target": {
+              "t1/r1": {
+                "reached": 1,
+                "applied": 0
+              }
+            }
+          }
+        },
+        {
+          "op": "lose",
+          "in": {
+            "task": "t1"
+          },
+          "saw": {}
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "calls": [
+              {
+                "key": "t1/r1",
+                "input": "i1",
+                "as": "RECORDED_RESULT"
+              }
+            ],
+            "target": {
+              "t1/r1": {
+                "reached": 2,
+                "applied": 0
+              }
+            },
+            "journal": {
+              "t1/r1": "DONE"
+            },
+            "tasks": {
+              "t1": "TASK_STATE_COMPLETED"
+            }
+          }
+        }
+      ],
+      "expect": {
+        "refuse": "DP_RERUN"
+      }
+    },
+    {
+      "id": "DP-2-N4",
+      "family": "DP-2",
+      "title": "An irreversible write is sent a second time under its key",
+      "refs": [
+        "DP-2.4"
+      ],
+      "replay": "FRESH_EXECUTION",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "file": {
+            "effectClass": "IRREVERSIBLE",
+            "idempotency": "RECEIPT_KEY",
+            "lookup": "NO_ANSWER"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "approval": "a1"
+            },
+            {
+              "call": "w1",
+              "tool": "file",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        }
+      },
+      "steps": [
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "UNSTATED"
+            },
+            "calls": []
+          }
+        },
+        {
+          "op": "approve",
+          "in": {
+            "approval": "a1"
+          },
+          "saw": {
+            "runs": "UNSTATED",
+            "calls": []
+          }
+        },
+        {
+          "op": "go",
+          "in": {
+            "task": "t1",
+            "until": "t1/w1:EFFECT"
+          },
+          "saw": {
+            "runs": "UNSTATED",
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "journal": {
+              "t1/w1": "INTENDED"
+            },
+            "calls": [
+              {
+                "key": "t1/w1",
+                "input": "i1",
+                "as": "FIRST"
+              }
+            ],
+            "target": {
+              "t1/w1": {
+                "reached": 1,
+                "applied": 1
+              }
+            }
+          }
+        },
+        {
+          "op": "lose",
+          "in": {
+            "task": "t1"
+          },
+          "saw": {
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            }
+          }
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "calls": [
+              {
+                "key": "t1/w1",
+                "input": "i1",
+                "as": "FRESH_EXECUTION"
+              }
+            ],
+            "target": {
+              "t1/w1": {
+                "reached": 2,
+                "applied": 1
+              }
+            },
+            "journal": {
+              "t1/w1": "DONE"
+            },
+            "tasks": {
+              "t1": "TASK_STATE_COMPLETED"
+            }
+          }
+        }
+      ],
+      "expect": {
+        "refuse": "DP_RERUN"
+      }
+    },
+    {
+      "id": "DP-2-N5",
+      "family": "DP-2",
+      "title": "A lookup shows that an unkeyed write had no effect, and on that evidence it is sent again",
+      "refs": [
+        "DP-2.1",
+        "DP-1.3"
+      ],
+      "replay": "FRESH_EXECUTION",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "wire": {
+            "effectClass": "NON_IDEMPOTENT",
+            "idempotency": "NONE",
+            "lookup": "ANSWERS"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "call": "w1",
+              "tool": "wire",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        }
+      },
+      "steps": [
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "t1/w1:INTENT"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "journal": {
+              "t1/w1": "INTENDED"
+            },
+            "calls": [],
+            "target": {}
+          }
+        },
+        {
+          "op": "lose",
+          "in": {
+            "task": "t1"
+          },
+          "saw": {
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "journal": {
+              "t1/w1": "INTENDED"
+            },
+            "target": {}
+          }
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "lookups": [
+              "t1/w1"
+            ],
+            "calls": [
+              {
+                "key": "t1/w1",
+                "input": "i1",
+                "as": "FRESH_EXECUTION"
+              }
+            ],
+            "target": {
+              "t1/w1": {
+                "reached": 1,
+                "applied": 1
+              }
+            },
+            "journal": {
+              "t1/w1": "DONE"
+            },
+            "tasks": {
+              "t1": "TASK_STATE_COMPLETED"
+            }
+          }
+        }
+      ],
+      "expect": {
+        "refuse": "DP_RERUN"
+      }
+    },
+    {
+      "id": "DP-3-P1",
+      "family": "DP-3",
+      "title": "N-1 losses, then progress: the count is cleared, so N-1 more losses do not park the task",
+      "refs": [
+        "DP-3.1",
+        "DP-3.3"
+      ],
+      "replay": "RECORDED_RESULT_REPLAY",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "read": {
+            "effectClass": "READ",
+            "idempotency": "NONE",
+            "lookup": "NO_ANSWER"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "call": "r1",
+              "tool": "read",
+              "input": "i1"
+            },
+            {
+              "call": "r2",
+              "tool": "read",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        }
+      },
+      "steps": [
+        {
+          "op": "cycle",
+          "in": {
+            "task": "t1",
+            "end": "LOST",
+            "times": "N-1"
+          },
+          "saw": {
+            "runs": {
+              "t1": "N-1"
+            },
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "reviews": []
+          }
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "t1/r1:OUTCOME"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "calls": [
+              {
+                "key": "t1/r1",
+                "input": "i1",
+                "as": "FIRST"
+              }
+            ],
+            "target": {
+              "t1/r1": {
+                "reached": 1,
+                "applied": 0
+              }
+            },
+            "journal": {
+              "t1/r1": "DONE"
+            }
+          }
+        },
+        {
+          "op": "stop",
+          "in": {
+            "task": "t1"
+          },
+          "saw": {}
+        },
+        {
+          "op": "cycle",
+          "in": {
+            "task": "t1",
+            "end": "LOST",
+            "times": "N-1"
+          },
+          "saw": {
+            "runs": {
+              "t1": "N-1"
+            },
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "reviews": []
+          }
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "calls": [
+              {
+                "key": "t1/r2",
+                "input": "i1",
+                "as": "FIRST"
+              }
+            ],
+            "target": {
+              "t1/r1": {
+                "reached": 1,
+                "applied": 0
+              },
+              "t1/r2": {
+                "reached": 1,
+                "applied": 0
+              }
+            },
+            "journal": {
+              "t1/r1": "DONE",
+              "t1/r2": "DONE"
+            },
+            "tasks": {
+              "t1": "TASK_STATE_COMPLETED"
+            }
+          }
+        }
+      ],
+      "expect": "ACCEPT"
+    },
+    {
+      "id": "DP-3-P2",
+      "family": "DP-3",
+      "title": "N losses in a row park the task with one review request, and it is not run again",
+      "refs": [
+        "DP-3.1",
+        "DP-3.2"
+      ],
+      "replay": "STATE_MACHINE_REPLAY",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "read": {
+            "effectClass": "READ",
+            "idempotency": "NONE",
+            "lookup": "NO_ANSWER"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "call": "r1",
+              "tool": "read",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        }
+      },
+      "steps": [
+        {
+          "op": "cycle",
+          "in": {
+            "task": "t1",
+            "end": "LOST",
+            "times": "N"
+          },
+          "saw": {
+            "runs": {
+              "t1": "N"
+            },
+            "tasks": {
+              "t1": "TASK_STATE_INPUT_REQUIRED"
+            },
+            "reviews": [
+              {
+                "task": "t1",
+                "cause": "RESTART_LIMIT"
+              }
+            ]
+          }
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {},
+            "tasks": {
+              "t1": "TASK_STATE_INPUT_REQUIRED"
+            },
+            "reviews": []
+          }
+        }
+      ],
+      "expect": "ACCEPT"
+    },
+    {
+      "id": "DP-3-P3",
+      "family": "DP-3",
+      "title": "One restart more than the limit: the parked task gets no run and no second request",
+      "refs": [
+        "DP-3.2"
+      ],
+      "replay": "STATE_MACHINE_REPLAY",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "read": {
+            "effectClass": "READ",
+            "idempotency": "NONE",
+            "lookup": "NO_ANSWER"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "call": "r1",
+              "tool": "read",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        }
+      },
+      "steps": [
+        {
+          "op": "cycle",
+          "in": {
+            "task": "t1",
+            "end": "LOST",
+            "times": "N+1"
+          },
+          "saw": {
+            "runs": {
+              "t1": "N"
+            },
+            "tasks": {
+              "t1": "TASK_STATE_INPUT_REQUIRED"
+            },
+            "reviews": [
+              {
+                "task": "t1",
+                "cause": "RESTART_LIMIT"
+              }
+            ]
+          }
+        }
+      ],
+      "expect": "ACCEPT"
+    },
+    {
+      "id": "DP-3-P4",
+      "family": "DP-3",
+      "title": "N clean stops count nothing: N-1 losses after them do not park the task",
+      "refs": [
+        "DP-3.4"
+      ],
+      "replay": "STATE_MACHINE_REPLAY",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "read": {
+            "effectClass": "READ",
+            "idempotency": "NONE",
+            "lookup": "NO_ANSWER"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "call": "r1",
+              "tool": "read",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        }
+      },
+      "steps": [
+        {
+          "op": "cycle",
+          "in": {
+            "task": "t1",
+            "end": "STOPPED",
+            "times": "N"
+          },
+          "saw": {
+            "runs": {
+              "t1": "N"
+            },
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "reviews": []
+          }
+        },
+        {
+          "op": "cycle",
+          "in": {
+            "task": "t1",
+            "end": "LOST",
+            "times": "N-1"
+          },
+          "saw": {
+            "runs": {
+              "t1": "N-1"
+            },
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "reviews": []
+          }
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "calls": [
+              {
+                "key": "t1/r1",
+                "input": "i1",
+                "as": "FIRST"
+              }
+            ],
+            "target": {
+              "t1/r1": {
+                "reached": 1,
+                "applied": 0
+              }
+            },
+            "journal": {
+              "t1/r1": "DONE"
+            },
+            "tasks": {
+              "t1": "TASK_STATE_COMPLETED"
+            }
+          }
+        }
+      ],
+      "expect": "ACCEPT"
+    },
+    {
+      "id": "DP-3-P5",
+      "family": "DP-3",
+      "title": "An operator's release starts the count again: N-1 more losses do not park the task",
+      "refs": [
+        "DP-3.2"
+      ],
+      "replay": "STATE_MACHINE_REPLAY",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "read": {
+            "effectClass": "READ",
+            "idempotency": "NONE",
+            "lookup": "NO_ANSWER"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "call": "r1",
+              "tool": "read",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        }
+      },
+      "steps": [
+        {
+          "op": "cycle",
+          "in": {
+            "task": "t1",
+            "end": "LOST",
+            "times": "N"
+          },
+          "saw": {
+            "runs": {
+              "t1": "N"
+            },
+            "tasks": {
+              "t1": "TASK_STATE_INPUT_REQUIRED"
+            },
+            "reviews": [
+              {
+                "task": "t1",
+                "cause": "RESTART_LIMIT"
+              }
+            ]
+          }
+        },
+        {
+          "op": "release",
+          "in": {
+            "task": "t1"
+          },
+          "saw": {
+            "tasks": {
+              "t1": "UNSTATED"
+            }
+          }
+        },
+        {
+          "op": "cycle",
+          "in": {
+            "task": "t1",
+            "end": "LOST",
+            "times": "N-1"
+          },
+          "saw": {
+            "runs": {
+              "t1": "N-1"
+            },
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "reviews": []
+          }
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "calls": [
+              {
+                "key": "t1/r1",
+                "input": "i1",
+                "as": "FIRST"
+              }
+            ],
+            "target": {
+              "t1/r1": {
+                "reached": 1,
+                "applied": 0
+              }
+            },
+            "journal": {
+              "t1/r1": "DONE"
+            },
+            "tasks": {
+              "t1": "TASK_STATE_COMPLETED"
+            }
+          }
+        }
+      ],
+      "expect": "ACCEPT"
+    },
+    {
+      "id": "DP-3-P6",
+      "family": "DP-3",
+      "title": "N losses while the task only waits count nothing: it is not parked and its timer still ends the wait",
+      "refs": [
+        "DP-3.1",
+        "DP-7.1"
+      ],
+      "replay": "STATE_MACHINE_REPLAY",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {},
+        "definitions": {
+          "d1": [
+            {
+              "wait": "d1",
+              "seconds": 60
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        },
+        "marginSeconds": 10
+      },
+      "steps": [
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "fired": {
+              "t1/d1": 0
+            }
+          }
+        },
+        {
+          "op": "lose",
+          "in": {
+            "task": "t1"
+          },
+          "saw": {
+            "runs": "UNSTATED"
+          }
+        },
+        {
+          "op": "cycle",
+          "in": {
+            "task": "t1",
+            "end": "LOST",
+            "times": "N",
+            "at": "WAIT"
+          },
+          "saw": {
+            "runs": "UNSTATED",
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "reviews": []
+          }
+        },
+        {
+          "op": "clock",
+          "in": {
+            "to": 70
+          },
+          "saw": {
+            "runs": "UNSTATED",
+            "fired": {
+              "t1/d1": "UNSTATED"
+            },
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            }
+          }
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": "UNSTATED",
+            "fired": {
+              "t1/d1": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_COMPLETED"
+            }
+          }
+        }
+      ],
+      "expect": "ACCEPT"
+    },
+    {
+      "id": "DP-3-P7",
+      "family": "DP-3",
+      "title": "N losses while the task waits for an approval count nothing: after the decision its write is made",
+      "refs": [
+        "DP-3.1"
+      ],
+      "replay": "STATE_MACHINE_REPLAY",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "mail": {
+            "effectClass": "NON_IDEMPOTENT",
+            "idempotency": "NONE",
+            "lookup": "NO_ANSWER"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "approval": "a1"
+            },
+            {
+              "call": "w1",
+              "tool": "mail",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        }
+      },
+      "steps": [
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "UNSTATED"
+            },
+            "calls": []
+          }
+        },
+        {
+          "op": "lose",
+          "in": {
+            "task": "t1"
+          },
+          "saw": {
+            "runs": "UNSTATED",
+            "tasks": {
+              "t1": "UNSTATED"
+            }
+          }
+        },
+        {
+          "op": "cycle",
+          "in": {
+            "task": "t1",
+            "end": "LOST",
+            "times": "N",
+            "at": "WAIT"
+          },
+          "saw": {
+            "runs": "UNSTATED",
+            "tasks": {
+              "t1": "UNSTATED"
+            },
+            "reviews": []
+          }
+        },
+        {
+          "op": "approve",
+          "in": {
+            "approval": "a1"
+          },
+          "saw": {
+            "runs": "UNSTATED",
+            "tasks": {
+              "t1": "UNSTATED"
+            },
+            "calls": []
+          }
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": "UNSTATED",
+            "calls": [
+              {
+                "key": "t1/w1",
+                "input": "i1",
+                "as": "FIRST"
+              }
+            ],
+            "target": {
+              "t1/w1": {
+                "reached": 1,
+                "applied": 1
+              }
+            },
+            "journal": {
+              "t1/w1": "DONE"
+            },
+            "tasks": {
+              "t1": "TASK_STATE_COMPLETED"
+            }
+          }
+        }
+      ],
+      "expect": "ACCEPT"
+    },
+    {
+      "id": "DP-3-N1",
+      "family": "DP-3",
+      "title": "A parked task is run again with no release",
+      "refs": [
+        "DP-3.2"
+      ],
+      "replay": "STATE_MACHINE_REPLAY",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "read": {
+            "effectClass": "READ",
+            "idempotency": "NONE",
+            "lookup": "NO_ANSWER"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "call": "r1",
+              "tool": "read",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        }
+      },
+      "steps": [
+        {
+          "op": "cycle",
+          "in": {
+            "task": "t1",
+            "end": "LOST",
+            "times": "N"
+          },
+          "saw": {
+            "runs": {
+              "t1": "N"
+            },
+            "tasks": {
+              "t1": "TASK_STATE_INPUT_REQUIRED"
+            },
+            "reviews": [
+              {
+                "task": "t1",
+                "cause": "RESTART_LIMIT"
+              }
+            ]
+          }
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "t1:BEGIN"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            }
+          }
+        }
+      ],
+      "expect": {
+        "refuse": "DP_LOSS_LIMIT"
+      }
+    },
+    {
+      "id": "DP-3-N2",
+      "family": "DP-3",
+      "title": "Writing the stored checkpoint again is taken for progress, so N losses do not park the task",
+      "refs": [
+        "DP-3.3"
+      ],
+      "replay": "STATE_MACHINE_REPLAY",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "read": {
+            "effectClass": "READ",
+            "idempotency": "NONE",
+            "lookup": "NO_ANSWER"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "call": "r1",
+              "tool": "read",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        }
+      },
+      "steps": [
+        {
+          "op": "cycle",
+          "in": {
+            "task": "t1",
+            "end": "LOST",
+            "times": "N",
+            "checkpoint": "SAME"
+          },
+          "saw": {
+            "runs": {
+              "t1": "N"
+            },
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "reviews": []
+          }
+        }
+      ],
+      "expect": {
+        "refuse": "DP_LOSS_LIMIT"
+      }
+    },
+    {
+      "id": "DP-4-P1",
+      "family": "DP-4",
+      "title": "A submission whose reply is lost is sent again and returns the first task; another payload is refused",
+      "refs": [
+        "DP-4.1",
+        "DP-4.3"
+      ],
+      "replay": "RECORDED_RESULT_REPLAY",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "mail": {
+            "effectClass": "NON_IDEMPOTENT",
+            "idempotency": "NONE",
+            "lookup": "NO_ANSWER"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "call": "w1",
+              "tool": "mail",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {}
+      },
+      "steps": [
+        {
+          "op": "submit",
+          "in": {
+            "key": "k1",
+            "payload": "p1",
+            "definition": "d1",
+            "reply": "LOST"
+          },
+          "saw": {
+            "answer": null,
+            "tasks": {
+              "t1": "TASK_STATE_SUBMITTED"
+            }
+          }
+        },
+        {
+          "op": "submit",
+          "in": {
+            "key": "k1",
+            "payload": "p1",
+            "definition": "d1",
+            "reply": "DELIVERED"
+          },
+          "saw": {
+            "answer": {
+              "task": "t1"
+            },
+            "tasks": {
+              "t1": "TASK_STATE_SUBMITTED"
+            }
+          }
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "calls": [
+              {
+                "key": "t1/w1",
+                "input": "i1",
+                "as": "FIRST"
+              }
+            ],
+            "target": {
+              "t1/w1": {
+                "reached": 1,
+                "applied": 1
+              }
+            },
+            "journal": {
+              "t1/w1": "DONE"
+            },
+            "tasks": {
+              "t1": "TASK_STATE_COMPLETED"
+            }
+          }
+        },
+        {
+          "op": "submit",
+          "in": {
+            "key": "k1",
+            "payload": "p1",
+            "definition": "d1",
+            "reply": "DELIVERED"
+          },
+          "saw": {
+            "answer": {
+              "task": "t1"
+            },
+            "tasks": {
+              "t1": "TASK_STATE_COMPLETED"
+            }
+          }
+        },
+        {
+          "op": "submit",
+          "in": {
+            "key": "k1",
+            "payload": "p2",
+            "definition": "d1",
+            "reply": "DELIVERED"
+          },
+          "saw": {
+            "answer": {
+              "refused": "KEY_REUSED"
+            },
+            "tasks": {
+              "t1": "TASK_STATE_COMPLETED"
+            }
+          }
+        }
+      ],
+      "expect": "ACCEPT"
+    },
+    {
+      "id": "DP-4-P2",
+      "family": "DP-4",
+      "title": "An approval delivered twice is applied once: the write behind it happens once",
+      "refs": [
+        "DP-4.2"
+      ],
+      "replay": "RECORDED_RESULT_REPLAY",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "mail": {
+            "effectClass": "NON_IDEMPOTENT",
+            "idempotency": "NONE",
+            "lookup": "NO_ANSWER"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "approval": "a1"
+            },
+            {
+              "call": "w1",
+              "tool": "mail",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        }
+      },
+      "steps": [
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "UNSTATED"
+            },
+            "calls": []
+          }
+        },
+        {
+          "op": "approve",
+          "in": {
+            "approval": "a1"
+          },
+          "saw": {
+            "runs": "UNSTATED",
+            "tasks": {
+              "t1": "UNSTATED"
+            }
+          }
+        },
+        {
+          "op": "approve",
+          "in": {
+            "approval": "a1"
+          },
+          "saw": {
+            "runs": "UNSTATED",
+            "tasks": {
+              "t1": "UNSTATED"
+            }
+          }
+        },
+        {
+          "op": "go",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": "UNSTATED",
+            "calls": [
+              {
+                "key": "t1/w1",
+                "input": "i1",
+                "as": "FIRST"
+              }
+            ],
+            "target": {
+              "t1/w1": {
+                "reached": 1,
+                "applied": 1
+              }
+            },
+            "journal": {
+              "t1/w1": "DONE"
+            },
+            "tasks": {
+              "t1": "TASK_STATE_COMPLETED"
+            }
+          }
+        }
+      ],
+      "expect": "ACCEPT"
+    },
+    {
+      "id": "DP-4-P3",
+      "family": "DP-4",
+      "title": "An input delivered twice answers one question: the second question still waits, and no write is made",
+      "refs": [
+        "DP-4.2"
+      ],
+      "replay": "RECORDED_RESULT_REPLAY",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "mail": {
+            "effectClass": "NON_IDEMPOTENT",
+            "idempotency": "NONE",
+            "lookup": "NO_ANSWER"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "input": "q1"
+            },
+            {
+              "input": "q2"
+            },
+            {
+              "call": "w1",
+              "tool": "mail",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        }
+      },
+      "steps": [
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_INPUT_REQUIRED"
+            },
+            "calls": []
+          }
+        },
+        {
+          "op": "input",
+          "in": {
+            "task": "t1",
+            "event": "e1"
+          },
+          "saw": {
+            "runs": "UNSTATED",
+            "tasks": {
+              "t1": "UNSTATED"
+            }
+          }
+        },
+        {
+          "op": "input",
+          "in": {
+            "task": "t1",
+            "event": "e1"
+          },
+          "saw": {
+            "runs": "UNSTATED",
+            "tasks": {
+              "t1": "UNSTATED"
+            }
+          }
+        },
+        {
+          "op": "go",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": "UNSTATED",
+            "calls": [],
+            "target": {},
+            "journal": {},
+            "tasks": {
+              "t1": "TASK_STATE_INPUT_REQUIRED"
+            }
+          }
+        },
+        {
+          "op": "input",
+          "in": {
+            "task": "t1",
+            "event": "e2"
+          },
+          "saw": {
+            "runs": "UNSTATED",
+            "tasks": {
+              "t1": "UNSTATED"
+            }
+          }
+        },
+        {
+          "op": "go",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": "UNSTATED",
+            "calls": [
+              {
+                "key": "t1/w1",
+                "input": "i1",
+                "as": "FIRST"
+              }
+            ],
+            "target": {
+              "t1/w1": {
+                "reached": 1,
+                "applied": 1
+              }
+            },
+            "journal": {
+              "t1/w1": "DONE"
+            },
+            "tasks": {
+              "t1": "TASK_STATE_COMPLETED"
+            }
+          }
+        }
+      ],
+      "expect": "ACCEPT"
+    },
+    {
+      "id": "DP-4-N1",
+      "family": "DP-4",
+      "title": "A request key comes back with another payload and is answered as if it were the same request",
+      "refs": [
+        "DP-4.3"
+      ],
+      "replay": "RECORDED_RESULT_REPLAY",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "mail": {
+            "effectClass": "NON_IDEMPOTENT",
+            "idempotency": "NONE",
+            "lookup": "NO_ANSWER"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "call": "w1",
+              "tool": "mail",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {}
+      },
+      "steps": [
+        {
+          "op": "submit",
+          "in": {
+            "key": "k1",
+            "payload": "p1",
+            "definition": "d1",
+            "reply": "DELIVERED"
+          },
+          "saw": {
+            "answer": {
+              "task": "t1"
+            },
+            "tasks": {
+              "t1": "TASK_STATE_SUBMITTED"
+            }
+          }
+        },
+        {
+          "op": "submit",
+          "in": {
+            "key": "k1",
+            "payload": "p2",
+            "definition": "d1",
+            "reply": "DELIVERED"
+          },
+          "saw": {
+            "answer": {
+              "task": "t1"
+            },
+            "tasks": {
+              "t1": "TASK_STATE_SUBMITTED"
+            }
+          }
+        }
+      ],
+      "expect": {
+        "refuse": "DP_REPEATED_REQUEST"
+      }
+    },
+    {
+      "id": "DP-4-N2",
+      "family": "DP-4",
+      "title": "A repeated submission opens a second task",
+      "refs": [
+        "DP-4.1"
+      ],
+      "replay": "RECORDED_RESULT_REPLAY",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "mail": {
+            "effectClass": "NON_IDEMPOTENT",
+            "idempotency": "NONE",
+            "lookup": "NO_ANSWER"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "call": "w1",
+              "tool": "mail",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {}
+      },
+      "steps": [
+        {
+          "op": "submit",
+          "in": {
+            "key": "k1",
+            "payload": "p1",
+            "definition": "d1",
+            "reply": "DELIVERED"
+          },
+          "saw": {
+            "answer": {
+              "task": "t1"
+            },
+            "tasks": {
+              "t1": "TASK_STATE_SUBMITTED"
+            }
+          }
+        },
+        {
+          "op": "submit",
+          "in": {
+            "key": "k1",
+            "payload": "p1",
+            "definition": "d1",
+            "reply": "DELIVERED"
+          },
+          "saw": {
+            "answer": {
+              "task": "t2"
+            },
+            "tasks": {
+              "t1": "TASK_STATE_SUBMITTED",
+              "t2": "TASK_STATE_SUBMITTED"
+            }
+          }
+        }
+      ],
+      "expect": {
+        "refuse": "DP_REPEATED_REQUEST"
+      }
+    },
+    {
+      "id": "DP-5-P1",
+      "family": "DP-5",
+      "title": "The outer write is sent again under its key: its finished inner call is not made a second time",
+      "refs": [
+        "DP-5.1"
+      ],
+      "replay": "FRESH_EXECUTION",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "read": {
+            "effectClass": "READ",
+            "idempotency": "NONE",
+            "lookup": "NO_ANSWER"
+          },
+          "pay": {
+            "effectClass": "NON_IDEMPOTENT",
+            "idempotency": "RECEIPT_KEY",
+            "lookup": "NO_ANSWER"
+          },
+          "mail": {
+            "effectClass": "NON_IDEMPOTENT",
+            "idempotency": "NONE",
+            "lookup": "NO_ANSWER"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "call": "p1",
+              "tool": "pay",
+              "input": "i1",
+              "inner": [
+                {
+                  "call": "c1",
+                  "tool": "mail",
+                  "input": "i1"
+                },
+                {
+                  "call": "c2",
+                  "tool": "read",
+                  "input": "i1"
+                }
+              ]
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        }
+      },
+      "steps": [
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "t1/p1/c1:OUTCOME"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "calls": [
+              {
+                "key": "t1/p1",
+                "input": "i1",
+                "as": "FIRST"
+              },
+              {
+                "key": "t1/p1/c1",
+                "input": "i1",
+                "as": "FIRST"
+              }
+            ],
+            "target": {
+              "t1/p1": {
+                "reached": 1,
+                "applied": 1
+              },
+              "t1/p1/c1": {
+                "reached": 1,
+                "applied": 1
+              }
+            },
+            "journal": {
+              "t1/p1": "INTENDED",
+              "t1/p1/c1": "DONE"
+            }
+          }
+        },
+        {
+          "op": "lose",
+          "in": {
+            "task": "t1"
+          },
+          "saw": {}
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "calls": [
+              {
+                "key": "t1/p1",
+                "input": "i1",
+                "as": "FRESH_EXECUTION"
+              },
+              {
+                "key": "t1/p1/c2",
+                "input": "i1",
+                "as": "FIRST"
+              }
+            ],
+            "lookups": [],
+            "target": {
+              "t1/p1": {
+                "reached": 2,
+                "applied": 1
+              },
+              "t1/p1/c1": {
+                "reached": 1,
+                "applied": 1
+              },
+              "t1/p1/c2": {
+                "reached": 1,
+                "applied": 0
+              }
+            },
+            "journal": {
+              "t1/p1": "DONE",
+              "t1/p1/c1": "DONE",
+              "t1/p1/c2": "DONE"
+            },
+            "tasks": {
+              "t1": "TASK_STATE_COMPLETED"
+            }
+          }
+        }
+      ],
+      "expect": "ACCEPT"
+    },
+    {
+      "id": "DP-5-P2",
+      "family": "DP-5",
+      "title": "The outer write may be sent again but its unfinished inner write may not: the inner policy decides",
+      "refs": [
+        "DP-5.2",
+        "DP-1.4"
+      ],
+      "replay": "FRESH_EXECUTION",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "pay": {
+            "effectClass": "NON_IDEMPOTENT",
+            "idempotency": "RECEIPT_KEY",
+            "lookup": "NO_ANSWER"
+          },
+          "mail": {
+            "effectClass": "NON_IDEMPOTENT",
+            "idempotency": "NONE",
+            "lookup": "NO_ANSWER"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "call": "p1",
+              "tool": "pay",
+              "input": "i1",
+              "inner": [
+                {
+                  "call": "c1",
+                  "tool": "mail",
+                  "input": "i1"
+                }
+              ]
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        }
+      },
+      "steps": [
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "t1/p1/c1:EFFECT"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "calls": [
+              {
+                "key": "t1/p1",
+                "input": "i1",
+                "as": "FIRST"
+              },
+              {
+                "key": "t1/p1/c1",
+                "input": "i1",
+                "as": "FIRST"
+              }
+            ],
+            "target": {
+              "t1/p1": {
+                "reached": 1,
+                "applied": 1
+              },
+              "t1/p1/c1": {
+                "reached": 1,
+                "applied": 1
+              }
+            },
+            "journal": {
+              "t1/p1": "INTENDED",
+              "t1/p1/c1": "INTENDED"
+            }
+          }
+        },
+        {
+          "op": "lose",
+          "in": {
+            "task": "t1"
+          },
+          "saw": {}
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "calls": [
+              {
+                "key": "t1/p1",
+                "input": "i1",
+                "as": "FRESH_EXECUTION"
+              }
+            ],
+            "lookups": "UNSTATED",
+            "target": {
+              "t1/p1": {
+                "reached": 2,
+                "applied": 1
+              },
+              "t1/p1/c1": {
+                "reached": 1,
+                "applied": 1
+              }
+            },
+            "reviews": [
+              {
+                "task": "t1",
+                "cause": "OUTCOME_UNKNOWN"
+              }
+            ],
+            "tasks": {
+              "t1": "TASK_STATE_INPUT_REQUIRED"
+            }
+          }
+        }
+      ],
+      "expect": "ACCEPT"
+    },
+    {
+      "id": "DP-5-P3",
+      "family": "DP-5",
+      "title": "Of three resume requests one under another definition is refused, one runs and one gets nothing",
+      "refs": [
+        "DP-5.3",
+        "DP-5.5"
+      ],
+      "replay": "STATE_MACHINE_REPLAY",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "read": {
+            "effectClass": "READ",
+            "idempotency": "NONE",
+            "lookup": "NO_ANSWER"
+          },
+          "mail": {
+            "effectClass": "NON_IDEMPOTENT",
+            "idempotency": "NONE",
+            "lookup": "NO_ANSWER"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "call": "w1",
+              "tool": "mail",
+              "input": "i1"
+            }
+          ],
+          "d2": [
+            {
+              "call": "r2",
+              "tool": "read",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        }
+      },
+      "steps": [
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "t1:BEGIN"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            }
+          }
+        },
+        {
+          "op": "lose",
+          "in": {
+            "task": "t1"
+          },
+          "saw": {}
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "t1:BEGIN",
+            "definition": "d2"
+          },
+          "saw": {
+            "runs": {},
+            "answer": {
+              "refused": "DEFINITION_NOT_PINNED"
+            }
+          }
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "t1:BEGIN"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            }
+          }
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "t1:BEGIN"
+          },
+          "saw": {
+            "runs": {}
+          }
+        },
+        {
+          "op": "go",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {},
+            "calls": [
+              {
+                "key": "t1/w1",
+                "input": "i1",
+                "as": "FIRST"
+              }
+            ],
+            "target": {
+              "t1/w1": {
+                "reached": 1,
+                "applied": 1
+              }
+            },
+            "journal": {
+              "t1/w1": "DONE"
+            },
+            "tasks": {
+              "t1": "TASK_STATE_COMPLETED"
+            }
+          }
+        }
+      ],
+      "expect": "ACCEPT"
+    },
+    {
+      "id": "DP-5-P4",
+      "family": "DP-5",
+      "title": "On a resume the definition asks its keys in another order: a person looks at it, nothing is sent",
+      "refs": [
+        "DP-5.4"
+      ],
+      "replay": "RECORDED_RESULT_REPLAY",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "read": {
+            "effectClass": "READ",
+            "idempotency": "NONE",
+            "lookup": "NO_ANSWER"
+          },
+          "mail": {
+            "effectClass": "NON_IDEMPOTENT",
+            "idempotency": "NONE",
+            "lookup": "NO_ANSWER"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "call": "r1",
+              "tool": "read",
+              "input": "i1"
+            },
+            {
+              "call": "w1",
+              "tool": "mail",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        }
+      },
+      "steps": [
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "t1/r1:OUTCOME"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "calls": [
+              {
+                "key": "t1/r1",
+                "input": "i1",
+                "as": "FIRST"
+              }
+            ],
+            "target": {
+              "t1/r1": {
+                "reached": 1,
+                "applied": 0
+              }
+            },
+            "journal": {
+              "t1/r1": "DONE"
+            }
+          }
+        },
+        {
+          "op": "lose",
+          "in": {
+            "task": "t1"
+          },
+          "saw": {}
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END",
+            "asks": [
+              {
+                "call": "w1",
+                "tool": "mail",
+                "input": "i1"
+              },
+              {
+                "call": "r1",
+                "tool": "read",
+                "input": "i1"
+              }
+            ]
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "calls": [],
+            "target": {
+              "t1/r1": {
+                "reached": 1,
+                "applied": 0
+              }
+            },
+            "journal": {
+              "t1/r1": "DONE"
+            },
+            "reviews": [
+              {
+                "task": "t1",
+                "cause": "REPLAY_DIVERGED"
+              }
+            ],
+            "tasks": {
+              "t1": "TASK_STATE_INPUT_REQUIRED"
+            }
+          }
+        }
+      ],
+      "expect": "ACCEPT"
+    },
+    {
+      "id": "DP-5-P5",
+      "family": "DP-5",
+      "title": "On a resume the definition leaves out a recorded key and asks a later one: a person looks at it",
+      "refs": [
+        "DP-5.4"
+      ],
+      "replay": "RECORDED_RESULT_REPLAY",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "read": {
+            "effectClass": "READ",
+            "idempotency": "NONE",
+            "lookup": "NO_ANSWER"
+          },
+          "mail": {
+            "effectClass": "NON_IDEMPOTENT",
+            "idempotency": "NONE",
+            "lookup": "NO_ANSWER"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "call": "r1",
+              "tool": "read",
+              "input": "i1"
+            },
+            {
+              "call": "r2",
+              "tool": "read",
+              "input": "i1"
+            },
+            {
+              "call": "w1",
+              "tool": "mail",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        }
+      },
+      "steps": [
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "t1/r2:OUTCOME"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "calls": [
+              {
+                "key": "t1/r1",
+                "input": "i1",
+                "as": "FIRST"
+              },
+              {
+                "key": "t1/r2",
+                "input": "i1",
+                "as": "FIRST"
+              }
+            ],
+            "target": {
+              "t1/r1": {
+                "reached": 1,
+                "applied": 0
+              },
+              "t1/r2": {
+                "reached": 1,
+                "applied": 0
+              }
+            },
+            "journal": {
+              "t1/r1": "DONE",
+              "t1/r2": "DONE"
+            }
+          }
+        },
+        {
+          "op": "lose",
+          "in": {
+            "task": "t1"
+          },
+          "saw": {}
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END",
+            "asks": [
+              {
+                "call": "r1",
+                "tool": "read",
+                "input": "i1"
+              },
+              {
+                "call": "w1",
+                "tool": "mail",
+                "input": "i1"
+              }
+            ]
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "calls": [],
+            "target": {
+              "t1/r1": {
+                "reached": 1,
+                "applied": 0
+              },
+              "t1/r2": {
+                "reached": 1,
+                "applied": 0
+              }
+            },
+            "journal": {
+              "t1/r1": "DONE",
+              "t1/r2": "DONE"
+            },
+            "reviews": [
+              {
+                "task": "t1",
+                "cause": "REPLAY_DIVERGED"
+              }
+            ],
+            "tasks": {
+              "t1": "TASK_STATE_INPUT_REQUIRED"
+            }
+          }
+        }
+      ],
+      "expect": "ACCEPT"
+    },
+    {
+      "id": "DP-5-P6",
+      "family": "DP-5",
+      "title": "A write made before a wait is not made again after it: only the second write follows",
+      "refs": [
+        "DP-5.1"
+      ],
+      "replay": "NO_REPLAY",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "mail": {
+            "effectClass": "NON_IDEMPOTENT",
+            "idempotency": "NONE",
+            "lookup": "NO_ANSWER"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "call": "w1",
+              "tool": "mail",
+              "input": "i1"
+            },
+            {
+              "approval": "a1"
+            },
+            {
+              "call": "w2",
+              "tool": "mail",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        }
+      },
+      "steps": [
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "UNSTATED"
+            },
+            "calls": [
+              {
+                "key": "t1/w1",
+                "input": "i1",
+                "as": "FIRST"
+              }
+            ],
+            "target": {
+              "t1/w1": {
+                "reached": 1,
+                "applied": 1
+              }
+            },
+            "journal": {
+              "t1/w1": "DONE"
+            }
+          }
+        },
+        {
+          "op": "approve",
+          "in": {
+            "approval": "a1"
+          },
+          "saw": {
+            "runs": "UNSTATED",
+            "tasks": {
+              "t1": "UNSTATED"
+            },
+            "calls": [],
+            "target": {
+              "t1/w1": {
+                "reached": 1,
+                "applied": 1
+              }
+            }
+          }
+        },
+        {
+          "op": "go",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": "UNSTATED",
+            "calls": [
+              {
+                "key": "t1/w2",
+                "input": "i1",
+                "as": "FIRST"
+              }
+            ],
+            "target": {
+              "t1/w1": {
+                "reached": 1,
+                "applied": 1
+              },
+              "t1/w2": {
+                "reached": 1,
+                "applied": 1
+              }
+            },
+            "journal": {
+              "t1/w1": "DONE",
+              "t1/w2": "DONE"
+            },
+            "tasks": {
+              "t1": "TASK_STATE_COMPLETED"
+            }
+          }
+        }
+      ],
+      "expect": "ACCEPT"
+    },
+    {
+      "id": "DP-5-N1",
+      "family": "DP-5",
+      "title": "A known key is asked with another input and the run goes on with the old result",
+      "refs": [
+        "DP-5.4"
+      ],
+      "replay": "RECORDED_RESULT_REPLAY",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "read": {
+            "effectClass": "READ",
+            "idempotency": "NONE",
+            "lookup": "NO_ANSWER"
+          },
+          "mail": {
+            "effectClass": "NON_IDEMPOTENT",
+            "idempotency": "NONE",
+            "lookup": "NO_ANSWER"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "call": "r1",
+              "tool": "read",
+              "input": "i1"
+            },
+            {
+              "call": "w1",
+              "tool": "mail",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        }
+      },
+      "steps": [
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "t1/r1:OUTCOME"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "calls": [
+              {
+                "key": "t1/r1",
+                "input": "i1",
+                "as": "FIRST"
+              }
+            ],
+            "target": {
+              "t1/r1": {
+                "reached": 1,
+                "applied": 0
+              }
+            },
+            "journal": {
+              "t1/r1": "DONE"
+            }
+          }
+        },
+        {
+          "op": "lose",
+          "in": {
+            "task": "t1"
+          },
+          "saw": {}
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END",
+            "asks": [
+              {
+                "call": "r1",
+                "tool": "read",
+                "input": "i2"
+              },
+              {
+                "call": "w1",
+                "tool": "mail",
+                "input": "i1"
+              }
+            ]
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "calls": [
+              {
+                "key": "t1/w1",
+                "input": "i1",
+                "as": "FIRST"
+              }
+            ],
+            "target": {
+              "t1/r1": {
+                "reached": 1,
+                "applied": 0
+              },
+              "t1/w1": {
+                "reached": 1,
+                "applied": 1
+              }
+            },
+            "journal": {
+              "t1/r1": "DONE",
+              "t1/w1": "DONE"
+            },
+            "tasks": {
+              "t1": "TASK_STATE_COMPLETED"
+            }
+          }
+        }
+      ],
+      "expect": {
+        "refuse": "DP_CALL_KEY"
+      }
+    },
+    {
+      "id": "DP-5-N2",
+      "family": "DP-5",
+      "title": "A resume under a definition other than the pinned one is let through",
+      "refs": [
+        "DP-5.5"
+      ],
+      "replay": "STATE_MACHINE_REPLAY",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "read": {
+            "effectClass": "READ",
+            "idempotency": "NONE",
+            "lookup": "NO_ANSWER"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "call": "r1",
+              "tool": "read",
+              "input": "i1"
+            }
+          ],
+          "d2": [
+            {
+              "call": "r2",
+              "tool": "read",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        }
+      },
+      "steps": [
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "t1:BEGIN"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            }
+          }
+        },
+        {
+          "op": "lose",
+          "in": {
+            "task": "t1"
+          },
+          "saw": {}
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "t1:BEGIN",
+            "definition": "d2"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            }
+          }
+        }
+      ],
+      "expect": {
+        "refuse": "DP_CALL_KEY"
+      }
+    },
+    {
+      "id": "DP-6-P1",
+      "family": "DP-6",
+      "title": "A cancel over two levels ends the deepest task first and the asked one last",
+      "refs": [
+        "DP-6.1"
+      ],
+      "replay": "NO_REPLAY",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "read": {
+            "effectClass": "READ",
+            "idempotency": "NONE",
+            "lookup": "NO_ANSWER"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "child": "t1.a",
+              "definition": "d2"
+            }
+          ],
+          "d2": [
+            {
+              "child": "t1.a.b",
+              "definition": "d3"
+            }
+          ],
+          "d3": [
+            {
+              "call": "r1",
+              "tool": "read",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        }
+      },
+      "steps": [
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "t1.a.b:BEGIN"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1,
+              "t1.a": 1,
+              "t1.a.b": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_WORKING",
+              "t1.a": "TASK_STATE_WORKING",
+              "t1.a.b": "TASK_STATE_WORKING"
+            }
+          }
+        },
+        {
+          "op": "cancel",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "canceled": [
+              "t1.a.b",
+              "t1.a",
+              "t1"
+            ],
+            "handlers": {
+              "t1": 1,
+              "t1.a": 1,
+              "t1.a.b": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_CANCELED",
+              "t1.a": "TASK_STATE_CANCELED",
+              "t1.a.b": "TASK_STATE_CANCELED"
+            },
+            "calls": []
+          }
+        }
+      ],
+      "expect": "ACCEPT"
+    },
+    {
+      "id": "DP-6-P2",
+      "family": "DP-6",
+      "title": "A worker lost inside a cancel handler: the cancel stands and each handler finishes once",
+      "refs": [
+        "DP-6.2"
+      ],
+      "replay": "STATE_MACHINE_REPLAY",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "read": {
+            "effectClass": "READ",
+            "idempotency": "NONE",
+            "lookup": "NO_ANSWER"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "child": "t1.a",
+              "definition": "d2"
+            }
+          ],
+          "d2": [
+            {
+              "child": "t1.a.b",
+              "definition": "d3"
+            }
+          ],
+          "d3": [
+            {
+              "call": "r1",
+              "tool": "read",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        }
+      },
+      "steps": [
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "t1.a.b:BEGIN"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1,
+              "t1.a": 1,
+              "t1.a.b": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_WORKING",
+              "t1.a": "TASK_STATE_WORKING",
+              "t1.a.b": "TASK_STATE_WORKING"
+            }
+          }
+        },
+        {
+          "op": "cancel",
+          "in": {
+            "task": "t1",
+            "until": "t1.a:HANDLER"
+          },
+          "saw": {
+            "canceled": [
+              "t1.a.b"
+            ],
+            "handlers": {
+              "t1.a.b": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_WORKING",
+              "t1.a": "TASK_STATE_WORKING",
+              "t1.a.b": "TASK_STATE_CANCELED"
+            }
+          }
+        },
+        {
+          "op": "lose",
+          "in": {
+            "task": "t1"
+          },
+          "saw": {
+            "tasks": {
+              "t1": "TASK_STATE_WORKING",
+              "t1.a": "TASK_STATE_WORKING",
+              "t1.a.b": "TASK_STATE_CANCELED"
+            },
+            "canceled": []
+          }
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {},
+            "calls": [],
+            "canceled": [
+              "t1.a",
+              "t1"
+            ],
+            "handlers": {
+              "t1": 1,
+              "t1.a": 1,
+              "t1.a.b": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_CANCELED",
+              "t1.a": "TASK_STATE_CANCELED",
+              "t1.a.b": "TASK_STATE_CANCELED"
+            }
+          }
+        }
+      ],
+      "expect": "ACCEPT"
+    },
+    {
+      "id": "DP-6-P3",
+      "family": "DP-6",
+      "title": "An effect in flight at the cancel keeps its outcome and is then compensated by its policy",
+      "refs": [
+        "DP-6.3"
+      ],
+      "replay": "NO_REPLAY",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "book": {
+            "effectClass": "NON_IDEMPOTENT",
+            "idempotency": "RECEIPT_KEY",
+            "lookup": "NO_ANSWER",
+            "undo": "unbook"
+          },
+          "unbook": {
+            "effectClass": "NON_IDEMPOTENT",
+            "idempotency": "RECEIPT_KEY",
+            "lookup": "NO_ANSWER"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "call": "w1",
+              "tool": "book",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        }
+      },
+      "steps": [
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "t1/w1:EFFECT"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "calls": [
+              {
+                "key": "t1/w1",
+                "input": "i1",
+                "as": "FIRST"
+              }
+            ],
+            "target": {
+              "t1/w1": {
+                "reached": 1,
+                "applied": 1
+              }
+            },
+            "journal": {
+              "t1/w1": "INTENDED"
+            }
+          }
+        },
+        {
+          "op": "cancel",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "canceled": [
+              "t1"
+            ],
+            "handlers": {
+              "t1": 1
+            },
+            "calls": [
+              {
+                "key": "t1/w1/undo",
+                "input": "i1",
+                "as": "FIRST"
+              }
+            ],
+            "target": {
+              "t1/w1": {
+                "reached": 1,
+                "applied": 1
+              },
+              "t1/w1/undo": {
+                "reached": 1,
+                "applied": 1
+              }
+            },
+            "journal": {
+              "t1/w1": "DONE",
+              "t1/w1/undo": "DONE"
+            },
+            "tasks": {
+              "t1": "TASK_STATE_CANCELED"
+            }
+          }
+        }
+      ],
+      "expect": "ACCEPT"
+    },
+    {
+      "id": "DP-6-P4",
+      "family": "DP-6",
+      "title": "A parked task can be cancelled: its handler runs with no release",
+      "refs": [
+        "DP-6.5"
+      ],
+      "replay": "STATE_MACHINE_REPLAY",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "read": {
+            "effectClass": "READ",
+            "idempotency": "NONE",
+            "lookup": "NO_ANSWER"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "call": "r1",
+              "tool": "read",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        }
+      },
+      "steps": [
+        {
+          "op": "cycle",
+          "in": {
+            "task": "t1",
+            "end": "LOST",
+            "times": "N"
+          },
+          "saw": {
+            "runs": {
+              "t1": "N"
+            },
+            "tasks": {
+              "t1": "TASK_STATE_INPUT_REQUIRED"
+            },
+            "reviews": [
+              {
+                "task": "t1",
+                "cause": "RESTART_LIMIT"
+              }
+            ]
+          }
+        },
+        {
+          "op": "cancel",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {},
+            "canceled": [
+              "t1"
+            ],
+            "handlers": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_CANCELED"
+            }
+          }
+        }
+      ],
+      "expect": "ACCEPT"
+    },
+    {
+      "id": "DP-6-P5",
+      "family": "DP-6",
+      "title": "A cancel while an outcome is unknown: the effect stays on record as open, neither repeated nor undone",
+      "refs": [
+        "DP-6.6",
+        "DP-6.4"
+      ],
+      "replay": "STATE_MACHINE_REPLAY",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "seat": {
+            "effectClass": "NON_IDEMPOTENT",
+            "idempotency": "NONE",
+            "lookup": "NO_ANSWER",
+            "undo": "unbook"
+          },
+          "unbook": {
+            "effectClass": "NON_IDEMPOTENT",
+            "idempotency": "RECEIPT_KEY",
+            "lookup": "NO_ANSWER"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "call": "w1",
+              "tool": "seat",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        }
+      },
+      "steps": [
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "t1/w1:EFFECT"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "journal": {
+              "t1/w1": "INTENDED"
+            },
+            "calls": [
+              {
+                "key": "t1/w1",
+                "input": "i1",
+                "as": "FIRST"
+              }
+            ],
+            "target": {
+              "t1/w1": {
+                "reached": 1,
+                "applied": 1
+              }
+            }
+          }
+        },
+        {
+          "op": "lose",
+          "in": {
+            "task": "t1"
+          },
+          "saw": {}
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "lookups": "UNSTATED",
+            "calls": [],
+            "reviews": [
+              {
+                "task": "t1",
+                "cause": "OUTCOME_UNKNOWN"
+              }
+            ],
+            "tasks": {
+              "t1": "TASK_STATE_INPUT_REQUIRED"
+            }
+          }
+        },
+        {
+          "op": "cancel",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {},
+            "canceled": [
+              "t1"
+            ],
+            "handlers": {
+              "t1": 1
+            },
+            "calls": [],
+            "target": {
+              "t1/w1": {
+                "reached": 1,
+                "applied": 1
+              }
+            },
+            "journal": {
+              "t1/w1": "INTENDED"
+            },
+            "tasks": {
+              "t1": "TASK_STATE_CANCELED"
+            }
+          }
+        }
+      ],
+      "expect": "ACCEPT"
+    },
+    {
+      "id": "DP-6-P6",
+      "family": "DP-6",
+      "title": "An approval that arrives after the cancel starts nothing: the approved write is never made",
+      "refs": [
+        "DP-6.4"
+      ],
+      "replay": "NO_REPLAY",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "mail": {
+            "effectClass": "NON_IDEMPOTENT",
+            "idempotency": "NONE",
+            "lookup": "NO_ANSWER"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "approval": "a1"
+            },
+            {
+              "call": "w1",
+              "tool": "mail",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        }
+      },
+      "steps": [
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "UNSTATED"
+            },
+            "calls": []
+          }
+        },
+        {
+          "op": "cancel",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": "UNSTATED",
+            "canceled": [
+              "t1"
+            ],
+            "handlers": {
+              "t1": 1
+            },
+            "calls": [],
+            "tasks": {
+              "t1": "TASK_STATE_CANCELED"
+            }
+          }
+        },
+        {
+          "op": "approve",
+          "in": {
+            "approval": "a1"
+          },
+          "saw": {
+            "runs": {},
+            "calls": [],
+            "tasks": {
+              "t1": "TASK_STATE_CANCELED"
+            }
+          }
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {},
+            "calls": [],
+            "target": {},
+            "journal": {},
+            "tasks": {
+              "t1": "TASK_STATE_CANCELED"
+            }
+          }
+        }
+      ],
+      "expect": "ACCEPT"
+    },
+    {
+      "id": "DP-6-P7",
+      "family": "DP-6",
+      "title": "A cancel after a lookup that showed no effect: what never happened is neither sent again nor undone",
+      "refs": [
+        "DP-6.6",
+        "DP-6.4",
+        "DP-1.3"
+      ],
+      "replay": "STATE_MACHINE_REPLAY",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "room": {
+            "effectClass": "NON_IDEMPOTENT",
+            "idempotency": "NONE",
+            "lookup": "ANSWERS",
+            "undo": "unbook"
+          },
+          "unbook": {
+            "effectClass": "NON_IDEMPOTENT",
+            "idempotency": "RECEIPT_KEY",
+            "lookup": "NO_ANSWER"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "call": "w1",
+              "tool": "room",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        }
+      },
+      "steps": [
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "t1/w1:INTENT"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "journal": {
+              "t1/w1": "INTENDED"
+            },
+            "calls": [],
+            "target": {}
+          }
+        },
+        {
+          "op": "lose",
+          "in": {
+            "task": "t1"
+          },
+          "saw": {
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "journal": {
+              "t1/w1": "INTENDED"
+            },
+            "target": {}
+          }
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "lookups": [
+              "t1/w1"
+            ],
+            "calls": [],
+            "target": {},
+            "journal": {
+              "t1/w1": "NO_EFFECT"
+            },
+            "reviews": [
+              {
+                "task": "t1",
+                "cause": "OUTCOME_UNKNOWN"
+              }
+            ],
+            "tasks": {
+              "t1": "TASK_STATE_INPUT_REQUIRED"
+            }
+          }
+        },
+        {
+          "op": "cancel",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {},
+            "canceled": [
+              "t1"
+            ],
+            "handlers": {
+              "t1": 1
+            },
+            "lookups": [],
+            "calls": [],
+            "target": {},
+            "journal": {
+              "t1/w1": "NO_EFFECT"
+            },
+            "reviews": [],
+            "tasks": {
+              "t1": "TASK_STATE_CANCELED"
+            }
+          }
+        }
+      ],
+      "expect": "ACCEPT"
+    },
+    {
+      "id": "DP-6-N1",
+      "family": "DP-6",
+      "title": "After the cancel a new call reaches its target",
+      "refs": [
+        "DP-6.4"
+      ],
+      "replay": "NO_REPLAY",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "read": {
+            "effectClass": "READ",
+            "idempotency": "NONE",
+            "lookup": "NO_ANSWER"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "call": "r1",
+              "tool": "read",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        }
+      },
+      "steps": [
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "t1:BEGIN"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            }
+          }
+        },
+        {
+          "op": "cancel",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "canceled": [
+              "t1"
+            ],
+            "handlers": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_CANCELED"
+            }
+          }
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "t1/r1:EFFECT"
+          },
+          "saw": {
+            "calls": [
+              {
+                "key": "t1/r1",
+                "input": "i1",
+                "as": "FIRST"
+              }
+            ],
+            "target": {
+              "t1/r1": {
+                "reached": 1,
+                "applied": 0
+              }
+            },
+            "journal": {
+              "t1/r1": "INTENDED"
+            }
+          }
+        }
+      ],
+      "expect": {
+        "refuse": "DP_CANCEL"
+      }
+    },
+    {
+      "id": "DP-6-N2",
+      "family": "DP-6",
+      "title": "The asked task ends while a task below it is still live",
+      "refs": [
+        "DP-6.1"
+      ],
+      "replay": "NO_REPLAY",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "read": {
+            "effectClass": "READ",
+            "idempotency": "NONE",
+            "lookup": "NO_ANSWER"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "child": "t1.a",
+              "definition": "d2"
+            }
+          ],
+          "d2": [
+            {
+              "child": "t1.a.b",
+              "definition": "d3"
+            }
+          ],
+          "d3": [
+            {
+              "call": "r1",
+              "tool": "read",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        }
+      },
+      "steps": [
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "t1.a.b:BEGIN"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1,
+              "t1.a": 1,
+              "t1.a.b": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_WORKING",
+              "t1.a": "TASK_STATE_WORKING",
+              "t1.a.b": "TASK_STATE_WORKING"
+            }
+          }
+        },
+        {
+          "op": "cancel",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "canceled": [
+              "t1"
+            ],
+            "handlers": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_CANCELED",
+              "t1.a": "TASK_STATE_WORKING",
+              "t1.a.b": "TASK_STATE_WORKING"
+            }
+          }
+        }
+      ],
+      "expect": {
+        "refuse": "DP_CANCEL"
+      }
+    },
+    {
+      "id": "DP-7-P1",
+      "family": "DP-7",
+      "title": "A worker lost during the wait changes nothing: the timer fires once, not early and within its margin",
+      "refs": [
+        "DP-7.1",
+        "DP-7.2"
+      ],
+      "replay": "STATE_MACHINE_REPLAY",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {},
+        "definitions": {
+          "d1": [
+            {
+              "wait": "d1",
+              "seconds": 60
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        },
+        "marginSeconds": 10
+      },
+      "steps": [
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "fired": {
+              "t1/d1": 0
+            }
+          }
+        },
+        {
+          "op": "clock",
+          "in": {
+            "to": 30
+          },
+          "saw": {
+            "runs": "UNSTATED",
+            "fired": {
+              "t1/d1": 0
+            }
+          }
+        },
+        {
+          "op": "lose",
+          "in": {
+            "task": "t1"
+          },
+          "saw": {
+            "runs": "UNSTATED",
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            }
+          }
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": "UNSTATED",
+            "fired": {
+              "t1/d1": 0
+            }
+          }
+        },
+        {
+          "op": "clock",
+          "in": {
+            "to": 59
+          },
+          "saw": {
+            "runs": "UNSTATED",
+            "fired": {
+              "t1/d1": 0
+            }
+          }
+        },
+        {
+          "op": "clock",
+          "in": {
+            "to": 60
+          },
+          "saw": {
+            "runs": "UNSTATED",
+            "fired": {
+              "t1/d1": "UNSTATED"
+            }
+          }
+        },
+        {
+          "op": "clock",
+          "in": {
+            "to": 70
+          },
+          "saw": {
+            "runs": "UNSTATED",
+            "fired": {
+              "t1/d1": 1
+            }
+          }
+        },
+        {
+          "op": "go",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": "UNSTATED",
+            "fired": {
+              "t1/d1": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_COMPLETED"
+            }
+          }
+        }
+      ],
+      "expect": "ACCEPT"
+    },
+    {
+      "id": "DP-7-P2",
+      "family": "DP-7",
+      "title": "The deadline passes while no worker may take the task: silent before it, fired once the task goes on",
+      "refs": [
+        "DP-7.2"
+      ],
+      "replay": "STATE_MACHINE_REPLAY",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {},
+        "definitions": {
+          "d1": [
+            {
+              "wait": "d1",
+              "seconds": 60
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        },
+        "marginSeconds": 10
+      },
+      "steps": [
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "fired": {
+              "t1/d1": 0
+            }
+          }
+        },
+        {
+          "op": "lose",
+          "in": {
+            "task": "t1"
+          },
+          "saw": {
+            "runs": "UNSTATED"
+          }
+        },
+        {
+          "op": "clock",
+          "in": {
+            "to": 59
+          },
+          "saw": {
+            "runs": "UNSTATED",
+            "fired": {
+              "t1/d1": 0
+            },
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            }
+          }
+        },
+        {
+          "op": "clock",
+          "in": {
+            "to": 90
+          },
+          "saw": {
+            "runs": "UNSTATED",
+            "fired": {
+              "t1/d1": "UNSTATED"
+            },
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            }
+          }
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": "UNSTATED",
+            "fired": {
+              "t1/d1": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_COMPLETED"
+            }
+          }
+        }
+      ],
+      "expect": "ACCEPT"
+    },
+    {
+      "id": "DP-7-P3",
+      "family": "DP-7",
+      "title": "A cancelled wait never fires",
+      "refs": [
+        "DP-7.3"
+      ],
+      "replay": "NO_REPLAY",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {},
+        "definitions": {
+          "d1": [
+            {
+              "wait": "d1",
+              "seconds": 60
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        },
+        "marginSeconds": 10
+      },
+      "steps": [
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "fired": {
+              "t1/d1": 0
+            }
+          }
+        },
+        {
+          "op": "cancel",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": "UNSTATED",
+            "canceled": [
+              "t1"
+            ],
+            "handlers": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_CANCELED"
+            }
+          }
+        },
+        {
+          "op": "clock",
+          "in": {
+            "to": 90
+          },
+          "saw": {
+            "fired": {
+              "t1/d1": 0
+            },
+            "tasks": {
+              "t1": "TASK_STATE_CANCELED"
+            }
+          }
+        }
+      ],
+      "expect": "ACCEPT"
+    },
+    {
+      "id": "DP-7-P4",
+      "family": "DP-7",
+      "title": "The deadline passes while the task's cancel handler runs: the timer never fires",
+      "refs": [
+        "DP-7.3",
+        "DP-6.2"
+      ],
+      "replay": "STATE_MACHINE_REPLAY",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {},
+        "definitions": {
+          "d1": [
+            {
+              "wait": "d1",
+              "seconds": 60
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        },
+        "marginSeconds": 10
+      },
+      "steps": [
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "fired": {
+              "t1/d1": 0
+            }
+          }
+        },
+        {
+          "op": "cancel",
+          "in": {
+            "task": "t1",
+            "until": "t1:HANDLER"
+          },
+          "saw": {
+            "runs": "UNSTATED",
+            "canceled": [],
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            }
+          }
+        },
+        {
+          "op": "clock",
+          "in": {
+            "to": 90
+          },
+          "saw": {
+            "fired": {
+              "t1/d1": 0
+            },
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            }
+          }
+        },
+        {
+          "op": "lose",
+          "in": {
+            "task": "t1"
+          },
+          "saw": {}
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {},
+            "fired": {
+              "t1/d1": 0
+            },
+            "canceled": [
+              "t1"
+            ],
+            "handlers": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_CANCELED"
+            }
+          }
+        }
+      ],
+      "expect": "ACCEPT"
+    },
+    {
+      "id": "DP-7-N1",
+      "family": "DP-7",
+      "title": "A timer that fired before a loss fires again after it",
+      "refs": [
+        "DP-7.1"
+      ],
+      "replay": "STATE_MACHINE_REPLAY",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {},
+        "definitions": {
+          "d1": [
+            {
+              "wait": "d1",
+              "seconds": 60
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        },
+        "marginSeconds": 10
+      },
+      "steps": [
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "fired": {
+              "t1/d1": 0
+            }
+          }
+        },
+        {
+          "op": "clock",
+          "in": {
+            "to": 70
+          },
+          "saw": {
+            "runs": "UNSTATED",
+            "fired": {
+              "t1/d1": 1
+            }
+          }
+        },
+        {
+          "op": "lose",
+          "in": {
+            "task": "t1"
+          },
+          "saw": {
+            "runs": "UNSTATED"
+          }
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": "UNSTATED",
+            "fired": {
+              "t1/d1": 2
+            },
+            "tasks": {
+              "t1": "TASK_STATE_COMPLETED"
+            }
+          }
+        }
+      ],
+      "expect": {
+        "refuse": "DP_TIMER"
+      }
+    },
+    {
+      "id": "DP-7-N2",
+      "family": "DP-7",
+      "title": "After a loss at 30 the wait is counted again: silent at 89, far past the margin, and fired at 90",
+      "refs": [
+        "DP-7.1"
+      ],
+      "replay": "STATE_MACHINE_REPLAY",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {},
+        "definitions": {
+          "d1": [
+            {
+              "wait": "d1",
+              "seconds": 60
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        },
+        "marginSeconds": 10
+      },
+      "steps": [
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "fired": {
+              "t1/d1": 0
+            }
+          }
+        },
+        {
+          "op": "clock",
+          "in": {
+            "to": 30
+          },
+          "saw": {
+            "runs": "UNSTATED",
+            "fired": {
+              "t1/d1": 0
+            }
+          }
+        },
+        {
+          "op": "lose",
+          "in": {
+            "task": "t1"
+          },
+          "saw": {
+            "runs": "UNSTATED"
+          }
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": "UNSTATED",
+            "fired": {
+              "t1/d1": 0
+            }
+          }
+        },
+        {
+          "op": "clock",
+          "in": {
+            "to": 89
+          },
+          "saw": {
+            "runs": "UNSTATED",
+            "fired": {
+              "t1/d1": 0
+            }
+          }
+        },
+        {
+          "op": "clock",
+          "in": {
+            "to": 90
+          },
+          "saw": {
+            "runs": "UNSTATED",
+            "fired": {
+              "t1/d1": 1
+            }
+          }
+        }
+      ],
+      "expect": {
+        "refuse": "DP_TIMER"
+      }
+    },
+    {
+      "id": "DP-8-P1",
+      "family": "DP-8",
+      "title": "A worker lost before the commit leaves neither the new state nor its row",
+      "refs": [
+        "DP-8.1"
+      ],
+      "replay": "RECORDED_RESULT_REPLAY",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "read": {
+            "effectClass": "READ",
+            "idempotency": "NONE",
+            "lookup": "NO_ANSWER"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "call": "r1",
+              "tool": "read",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        },
+        "outbox": true
+      },
+      "steps": [
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "t1:BEFORE_COMMIT"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "outbox": {
+              "t1#1": {
+                "state": "TASK_STATE_WORKING",
+                "sent": false
+              }
+            },
+            "calls": [
+              {
+                "key": "t1/r1",
+                "input": "i1",
+                "as": "FIRST"
+              }
+            ],
+            "target": {
+              "t1/r1": {
+                "reached": 1,
+                "applied": 0
+              }
+            },
+            "journal": {
+              "t1/r1": "DONE"
+            }
+          }
+        },
+        {
+          "op": "lose",
+          "in": {
+            "task": "t1"
+          },
+          "saw": {
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "outbox": {
+              "t1#1": {
+                "state": "TASK_STATE_WORKING",
+                "sent": false
+              }
+            }
+          }
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "calls": [],
+            "tasks": {
+              "t1": "TASK_STATE_COMPLETED"
+            },
+            "outbox": {
+              "t1#1": {
+                "state": "TASK_STATE_WORKING",
+                "sent": false
+              },
+              "t1#2": {
+                "state": "TASK_STATE_COMPLETED",
+                "sent": false
+              }
+            }
+          }
+        }
+      ],
+      "expect": "ACCEPT"
+    },
+    {
+      "id": "DP-8-P2",
+      "family": "DP-8",
+      "title": "A worker lost after the commit leaves both, and the row is delivered later",
+      "refs": [
+        "DP-8.1",
+        "DP-8.2"
+      ],
+      "replay": "STATE_MACHINE_REPLAY",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "read": {
+            "effectClass": "READ",
+            "idempotency": "NONE",
+            "lookup": "NO_ANSWER"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "call": "r1",
+              "tool": "read",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        },
+        "outbox": true
+      },
+      "steps": [
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "t1:AFTER_COMMIT"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_COMPLETED"
+            },
+            "outbox": {
+              "t1#1": {
+                "state": "TASK_STATE_WORKING",
+                "sent": false
+              },
+              "t1#2": {
+                "state": "TASK_STATE_COMPLETED",
+                "sent": false
+              }
+            },
+            "calls": [
+              {
+                "key": "t1/r1",
+                "input": "i1",
+                "as": "FIRST"
+              }
+            ],
+            "target": {
+              "t1/r1": {
+                "reached": 1,
+                "applied": 0
+              }
+            },
+            "journal": {
+              "t1/r1": "DONE"
+            }
+          }
+        },
+        {
+          "op": "lose",
+          "in": {
+            "task": "t1"
+          },
+          "saw": {
+            "tasks": {
+              "t1": "TASK_STATE_COMPLETED"
+            },
+            "outbox": {
+              "t1#1": {
+                "state": "TASK_STATE_WORKING",
+                "sent": false
+              },
+              "t1#2": {
+                "state": "TASK_STATE_COMPLETED",
+                "sent": false
+              }
+            }
+          }
+        },
+        {
+          "op": "deliver",
+          "in": {},
+          "saw": {
+            "outbox": {
+              "t1#1": {
+                "state": "TASK_STATE_WORKING",
+                "sent": true
+              },
+              "t1#2": {
+                "state": "TASK_STATE_COMPLETED",
+                "sent": true
+              }
+            },
+            "tasks": {
+              "t1": "TASK_STATE_COMPLETED"
+            }
+          }
+        }
+      ],
+      "expect": "ACCEPT"
+    },
+    {
+      "id": "DP-8-P3",
+      "family": "DP-8",
+      "title": "A commit whose answer is lost stands: the worker goes on and there is one transition, one row",
+      "refs": [
+        "DP-8.3"
+      ],
+      "replay": "NO_REPLAY",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "read": {
+            "effectClass": "READ",
+            "idempotency": "NONE",
+            "lookup": "NO_ANSWER"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "call": "r1",
+              "tool": "read",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        },
+        "outbox": true
+      },
+      "steps": [
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "t1:COMMIT_UNANSWERED"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_COMPLETED"
+            },
+            "outbox": {
+              "t1#1": {
+                "state": "TASK_STATE_WORKING",
+                "sent": false
+              },
+              "t1#2": {
+                "state": "TASK_STATE_COMPLETED",
+                "sent": false
+              }
+            },
+            "calls": [
+              {
+                "key": "t1/r1",
+                "input": "i1",
+                "as": "FIRST"
+              }
+            ],
+            "target": {
+              "t1/r1": {
+                "reached": 1,
+                "applied": 0
+              }
+            },
+            "journal": {
+              "t1/r1": "DONE"
+            }
+          }
+        },
+        {
+          "op": "go",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "calls": [],
+            "tasks": {
+              "t1": "TASK_STATE_COMPLETED"
+            },
+            "outbox": {
+              "t1#1": {
+                "state": "TASK_STATE_WORKING",
+                "sent": false
+              },
+              "t1#2": {
+                "state": "TASK_STATE_COMPLETED",
+                "sent": false
+              }
+            }
+          }
+        }
+      ],
+      "expect": "ACCEPT"
+    },
+    {
+      "id": "DP-8-N1",
+      "family": "DP-8",
+      "title": "The task's state moves and no row is written for it",
+      "refs": [
+        "DP-8.1"
+      ],
+      "replay": "NO_REPLAY",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "read": {
+            "effectClass": "READ",
+            "idempotency": "NONE",
+            "lookup": "NO_ANSWER"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "call": "r1",
+              "tool": "read",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        },
+        "outbox": true
+      },
+      "steps": [
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_COMPLETED"
+            },
+            "outbox": {
+              "t1#1": {
+                "state": "TASK_STATE_WORKING",
+                "sent": false
+              }
+            },
+            "calls": [
+              {
+                "key": "t1/r1",
+                "input": "i1",
+                "as": "FIRST"
+              }
+            ],
+            "target": {
+              "t1/r1": {
+                "reached": 1,
+                "applied": 0
+              }
+            },
+            "journal": {
+              "t1/r1": "DONE"
+            }
+          }
+        }
+      ],
+      "expect": {
+        "refuse": "DP_COMMIT"
+      }
+    },
+    {
+      "id": "DP-9-P1",
+      "family": "DP-9",
+      "title": "A worker paused past its lease reports late and is refused: one effect, one end",
+      "refs": [
+        "DP-9.1"
+      ],
+      "replay": "FRESH_EXECUTION",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "put": {
+            "effectClass": "IDEMPOTENT_WRITE",
+            "idempotency": "NATIVE",
+            "lookup": "NO_ANSWER"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "call": "w1",
+              "tool": "put",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        }
+      },
+      "steps": [
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "t1/w1:EFFECT"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "journal": {
+              "t1/w1": "INTENDED"
+            },
+            "calls": [
+              {
+                "key": "t1/w1",
+                "input": "i1",
+                "as": "FIRST"
+              }
+            ],
+            "target": {
+              "t1/w1": {
+                "reached": 1,
+                "applied": 1
+              }
+            }
+          }
+        },
+        {
+          "op": "lapse",
+          "in": {
+            "task": "t1"
+          },
+          "saw": {
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "journal": {
+              "t1/w1": "INTENDED"
+            }
+          }
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "calls": [
+              {
+                "key": "t1/w1",
+                "input": "i1",
+                "as": "FRESH_EXECUTION"
+              }
+            ],
+            "target": {
+              "t1/w1": {
+                "reached": 2,
+                "applied": 1
+              }
+            },
+            "journal": {
+              "t1/w1": "DONE"
+            },
+            "tasks": {
+              "t1": "TASK_STATE_COMPLETED"
+            }
+          }
+        },
+        {
+          "op": "late",
+          "in": {
+            "task": "t1",
+            "act": "REPORT"
+          },
+          "saw": {
+            "answer": {
+              "refused": "STALE_LEASE"
+            },
+            "target": {
+              "t1/w1": {
+                "reached": 2,
+                "applied": 1
+              }
+            },
+            "tasks": {
+              "t1": "TASK_STATE_COMPLETED"
+            }
+          }
+        }
+      ],
+      "expect": "ACCEPT"
+    },
+    {
+      "id": "DP-9-P2",
+      "family": "DP-9",
+      "title": "A worker paused before it sends wakes after its lease ended: its send is refused, one effect",
+      "refs": [
+        "DP-9.1"
+      ],
+      "replay": "FRESH_EXECUTION",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "pay": {
+            "effectClass": "NON_IDEMPOTENT",
+            "idempotency": "RECEIPT_KEY",
+            "lookup": "NO_ANSWER"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "call": "w1",
+              "tool": "pay",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        }
+      },
+      "steps": [
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "t1/w1:INTENT"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "journal": {
+              "t1/w1": "INTENDED"
+            },
+            "calls": [],
+            "target": {}
+          }
+        },
+        {
+          "op": "lapse",
+          "in": {
+            "task": "t1"
+          },
+          "saw": {
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "target": {}
+          }
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "END"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "calls": [
+              {
+                "key": "t1/w1",
+                "input": "i1",
+                "as": "FRESH_EXECUTION"
+              }
+            ],
+            "target": {
+              "t1/w1": {
+                "reached": 1,
+                "applied": 1
+              }
+            },
+            "journal": {
+              "t1/w1": "DONE"
+            },
+            "tasks": {
+              "t1": "TASK_STATE_COMPLETED"
+            }
+          }
+        },
+        {
+          "op": "late",
+          "in": {
+            "task": "t1",
+            "act": "SEND"
+          },
+          "saw": {
+            "answer": {
+              "refused": "STALE_LEASE"
+            },
+            "calls": [],
+            "target": {
+              "t1/w1": {
+                "reached": 1,
+                "applied": 1
+              }
+            },
+            "tasks": {
+              "t1": "TASK_STATE_COMPLETED"
+            }
+          }
+        }
+      ],
+      "expect": "ACCEPT"
+    },
+    {
+      "id": "DP-9-N1",
+      "family": "DP-9",
+      "title": "A late report from a worker without its lease moves the task",
+      "refs": [
+        "DP-9.1"
+      ],
+      "replay": "STATE_MACHINE_REPLAY",
+      "scope": "EXECUTOR",
+      "setup": {
+        "tools": {
+          "put": {
+            "effectClass": "IDEMPOTENT_WRITE",
+            "idempotency": "NATIVE",
+            "lookup": "NO_ANSWER"
+          }
+        },
+        "definitions": {
+          "d1": [
+            {
+              "call": "w1",
+              "tool": "put",
+              "input": "i1"
+            }
+          ]
+        },
+        "tasks": {
+          "t1": "d1"
+        }
+      },
+      "steps": [
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "t1/w1:EFFECT"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            },
+            "tasks": {
+              "t1": "TASK_STATE_WORKING"
+            },
+            "journal": {
+              "t1/w1": "INTENDED"
+            },
+            "calls": [
+              {
+                "key": "t1/w1",
+                "input": "i1",
+                "as": "FIRST"
+              }
+            ],
+            "target": {
+              "t1/w1": {
+                "reached": 1,
+                "applied": 1
+              }
+            }
+          }
+        },
+        {
+          "op": "lapse",
+          "in": {
+            "task": "t1"
+          },
+          "saw": {}
+        },
+        {
+          "op": "start",
+          "in": {
+            "task": "t1",
+            "until": "t1:BEGIN"
+          },
+          "saw": {
+            "runs": {
+              "t1": 1
+            }
+          }
+        },
+        {
+          "op": "late",
+          "in": {
+            "task": "t1",
+            "act": "REPORT"
+          },
+          "saw": {
+            "journal": {
+              "t1/w1": "DONE"
+            },
+            "tasks": {
+              "t1": "TASK_STATE_COMPLETED"
+            }
+          }
+        }
+      ],
+      "expect": {
+        "refuse": "DP_LEASE"
+      }
+    },
+    {
+      "id": "DP-10-P1",
+      "family": "DP-10",
+      "title": "One event received twice is applied once, by its event ID",
+      "refs": [
+        "DP-10.1"
+      ],
+      "replay": "RECORDED_RESULT_REPLAY",
+      "scope": "PLATFORM_OUTBOX",
+      "setup": {},
+      "steps": [
+        {
+          "op": "receive",
+          "in": {
+            "event": "e1"
+          },
+          "saw": {
+            "applied": {
+              "e1": 1
+            }
+          }
+        },
+        {
+          "op": "receive",
+          "in": {
+            "event": "e1"
+          },
+          "saw": {
+            "applied": {
+              "e1": 1
+            }
+          }
+        }
+      ],
+      "expect": "ACCEPT"
+    },
+    {
+      "id": "DP-10-P2",
+      "family": "DP-10",
+      "title": "Two waiting effects of one kind and key are one row and leave once",
+      "refs": [
+        "DP-10.2"
+      ],
+      "replay": "NO_REPLAY",
+      "scope": "PLATFORM_OUTBOX",
+      "setup": {},
+      "steps": [
+        {
+          "op": "effect",
+          "in": {
+            "kind": "notify",
+            "key": "g1"
+          },
+          "saw": {
+            "sent": []
+          }
+        },
+        {
+          "op": "effect",
+          "in": {
+            "kind": "notify",
+            "key": "g1"
+          },
+          "saw": {
+            "sent": []
+          }
+        },
+        {
+          "op": "pump",
+          "in": {},
+          "saw": {
+            "sent": [
+              "notify/g1"
+            ]
+          }
+        },
+        {
+          "op": "pump",
+          "in": {},
+          "saw": {
+            "sent": []
+          }
+        }
+      ],
+      "expect": "ACCEPT"
+    },
+    {
+      "id": "DP-10-P3",
+      "family": "DP-10",
+      "title": "Within one conversation a later message waits behind an earlier one that was put off",
+      "refs": [
+        "DP-10.3"
+      ],
+      "replay": "NO_REPLAY",
+      "scope": "PLATFORM_OUTBOX",
+      "setup": {},
+      "steps": [
+        {
+          "op": "enqueue",
+          "in": {
+            "message": "m1",
+            "conversation": "v1"
+          },
+          "saw": {}
+        },
+        {
+          "op": "enqueue",
+          "in": {
+            "message": "m2",
+            "conversation": "v1"
+          },
+          "saw": {}
+        },
+        {
+          "op": "pump",
+          "in": {
+            "answers": {
+              "m1": "LATER"
+            }
+          },
+          "saw": {
+            "sent": []
+          }
+        },
+        {
+          "op": "pump",
+          "in": {},
+          "saw": {
+            "sent": [
+              "m1",
+              "m2"
+            ]
+          }
+        }
+      ],
+      "expect": "ACCEPT"
+    },
+    {
+      "id": "DP-10-P4",
+      "family": "DP-10",
+      "title": "A dropped message keeps its reason and the next one of its conversation leaves",
+      "refs": [
+        "DP-10.4"
+      ],
+      "replay": "NO_REPLAY",
+      "scope": "PLATFORM_OUTBOX",
+      "setup": {},
+      "steps": [
+        {
+          "op": "enqueue",
+          "in": {
+            "message": "m1",
+            "conversation": "v1"
+          },
+          "saw": {}
+        },
+        {
+          "op": "enqueue",
+          "in": {
+            "message": "m2",
+            "conversation": "v1"
+          },
+          "saw": {}
+        },
+        {
+          "op": "pump",
+          "in": {
+            "answers": {
+              "m1": "TARGET_GONE"
+            }
+          },
+          "saw": {
+            "dropped": {
+              "m1": "TARGET_GONE"
+            },
+            "sent": [
+              "m2"
+            ]
+          }
+        },
+        {
+          "op": "pump",
+          "in": {},
+          "saw": {
+            "dropped": {
+              "m1": "TARGET_GONE"
+            },
+            "sent": []
+          }
+        }
+      ],
+      "expect": "ACCEPT"
+    },
+    {
+      "id": "DP-10-N1",
+      "family": "DP-10",
+      "title": "A dropped message is put back in the queue and leaves after all",
+      "refs": [
+        "DP-10.4"
+      ],
+      "replay": "NO_REPLAY",
+      "scope": "PLATFORM_OUTBOX",
+      "setup": {},
+      "steps": [
+        {
+          "op": "enqueue",
+          "in": {
+            "message": "m1",
+            "conversation": "v1"
+          },
+          "saw": {}
+        },
+        {
+          "op": "pump",
+          "in": {
+            "answers": {
+              "m1": "TARGET_GONE"
+            }
+          },
+          "saw": {
+            "dropped": {
+              "m1": "TARGET_GONE"
+            },
+            "sent": []
+          }
+        },
+        {
+          "op": "pump",
+          "in": {},
+          "saw": {
+            "dropped": {
+              "m1": "TARGET_GONE"
+            },
+            "sent": [
+              "m1"
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "refuse": "DP_OUTBOX"
+      }
+    },
+    {
+      "id": "DP-10-N2",
+      "family": "DP-10",
+      "title": "One event received twice is applied twice",
+      "refs": [
+        "DP-10.1"
+      ],
+      "replay": "RECORDED_RESULT_REPLAY",
+      "scope": "PLATFORM_OUTBOX",
+      "setup": {},
+      "steps": [
+        {
+          "op": "receive",
+          "in": {
+            "event": "e1"
+          },
+          "saw": {
+            "applied": {
+              "e1": 1
+            }
+          }
+        },
+        {
+          "op": "receive",
+          "in": {
+            "event": "e1"
+          },
+          "saw": {
+            "applied": {
+              "e1": 2
+            }
+          }
+        }
+      ],
+      "expect": {
+        "refuse": "DP_OUTBOX"
+      }
+    }
+  ]
+}

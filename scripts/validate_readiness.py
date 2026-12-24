@@ -158,7 +158,7 @@ EXPECTED_BASE_SOURCES = {
     "harness-onion-raster",
 }
 
-EXPECTED_PACKET_COUNT = 347
+EXPECTED_PACKET_COUNT = 349
 EXPECTED_REUSE_PATH_COUNT = 5107
 LIVE_CAMPAIGN_PACKET_IDS = {
     "CONF-A1-001",
@@ -5343,6 +5343,11 @@ def validate_packets(
                             for path in packets["MET-032"]["allowedPaths"]
                             if path in authority_owner or path.startswith(("architecture/", "scripts/"))})
     authority_owner["task-packets/MET-032.yaml"] = "MET-032"
+    authority_owner.update({path: "MET-033"
+                            for path in packets["MET-033"]["allowedPaths"]
+                            if path in authority_owner or path.startswith(("architecture/", "scripts/"))})
+    authority_owner["task-packets/MET-033.yaml"] = "MET-033"
+    authority_owner["task-packets/RUN-UI-ADOPT-PINS-001.yaml"] = "MET-033"
     authority_owner["task-packets/TRUST-SAFE-ADOPT-PINS-001.yaml"] = "MET-031"
     authority_owner["task-packets/DIST-CLOSURE-001.yaml"] = "MET-029"
     authority_owner["task-packets/OP-002A.yaml"] = "MET-028"

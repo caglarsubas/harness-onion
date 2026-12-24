@@ -1,0 +1,1781 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "harness.planeon.ai/durable-parity/v1",
+  "$defs": {
+    "word": {
+      "type": "string",
+      "minLength": 1
+    },
+    "count": {
+      "enum": [
+        "N-1",
+        "N",
+        "N+1"
+      ]
+    },
+    "idempotency": {
+      "enum": [
+        "NONE",
+        "NATIVE",
+        "RECEIPT_KEY"
+      ]
+    },
+    "sawEXECUTOR": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "tasks": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/word"
+          },
+          "additionalProperties": {
+            "enum": [
+              "TASK_STATE_SUBMITTED",
+              "TASK_STATE_WORKING",
+              "TASK_STATE_INPUT_REQUIRED",
+              "TASK_STATE_COMPLETED",
+              "TASK_STATE_CANCELED",
+              "UNSTATED"
+            ]
+          }
+        },
+        "target": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/word"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "reached",
+              "applied"
+            ],
+            "properties": {
+              "reached": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "applied": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "journal": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/word"
+          },
+          "additionalProperties": {
+            "enum": [
+              "INTENDED",
+              "DONE",
+              "NO_EFFECT"
+            ]
+          }
+        },
+        "outbox": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/word"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "state",
+              "sent"
+            ],
+            "properties": {
+              "state": {
+                "enum": [
+                  "TASK_STATE_SUBMITTED",
+                  "TASK_STATE_WORKING",
+                  "TASK_STATE_INPUT_REQUIRED",
+                  "TASK_STATE_COMPLETED",
+                  "TASK_STATE_CANCELED"
+                ]
+              },
+              "sent": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "runs": {
+          "anyOf": [
+            {
+              "type": "object",
+              "propertyNames": {
+                "$ref": "#/$defs/word"
+              },
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  {
+                    "enum": [
+                      "N-1",
+                      "N",
+                      "N+1"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "const": "UNSTATED"
+            }
+          ]
+        },
+        "calls": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "key",
+              "input",
+              "as"
+            ],
+            "properties": {
+              "key": {
+                "$ref": "#/$defs/word"
+              },
+              "input": {
+                "$ref": "#/$defs/word"
+              },
+              "as": {
+                "enum": [
+                  "FIRST",
+                  "FRESH_EXECUTION",
+                  "RECORDED_RESULT"
+                ]
+              }
+            }
+          }
+        },
+        "lookups": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/word"
+              }
+            },
+            {
+              "const": "UNSTATED"
+            }
+          ]
+        },
+        "reviews": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "task",
+              "cause"
+            ],
+            "properties": {
+              "task": {
+                "$ref": "#/$defs/word"
+              },
+              "cause": {
+                "enum": [
+                  "RESTART_LIMIT",
+                  "OUTCOME_UNKNOWN",
+                  "REPLAY_DIVERGED"
+                ]
+              }
+            }
+          }
+        },
+        "canceled": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/word"
+          }
+        },
+        "handlers": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/word"
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "fired": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/word"
+          },
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "const": "UNSTATED"
+              }
+            ]
+          }
+        },
+        "answer": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "task"
+              ],
+              "properties": {
+                "task": {
+                  "$ref": "#/$defs/word"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "refused"
+              ],
+              "properties": {
+                "refused": {
+                  "enum": [
+                    "KEY_REUSED",
+                    "DEFINITION_NOT_PINNED",
+                    "STALE_LEASE"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "sawPLATFORM_OUTBOX": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "applied": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/word"
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "dropped": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/word"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/word"
+          }
+        },
+        "sent": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/word"
+          }
+        }
+      }
+    },
+    "node": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "call",
+            "tool",
+            "input"
+          ],
+          "properties": {
+            "call": {
+              "$ref": "#/$defs/word"
+            },
+            "tool": {
+              "$ref": "#/$defs/word"
+            },
+            "input": {
+              "$ref": "#/$defs/word"
+            },
+            "inner": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/node"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "wait",
+            "seconds"
+          ],
+          "properties": {
+            "wait": {
+              "$ref": "#/$defs/word"
+            },
+            "seconds": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "approval"
+          ],
+          "properties": {
+            "approval": {
+              "$ref": "#/$defs/word"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "input"
+          ],
+          "properties": {
+            "input": {
+              "$ref": "#/$defs/word"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "child",
+            "definition"
+          ],
+          "properties": {
+            "child": {
+              "$ref": "#/$defs/word"
+            },
+            "definition": {
+              "$ref": "#/$defs/word"
+            }
+          }
+        }
+      ]
+    },
+    "vectorsFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "cases"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "harness.planeon.ai/durable-parity-vectors/v1"
+        },
+        "cases": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "family",
+                  "title",
+                  "refs",
+                  "replay",
+                  "scope",
+                  "setup",
+                  "steps",
+                  "expect"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^DP-[0-9]+-[PN][0-9]+$"
+                  },
+                  "family": {
+                    "enum": [
+                      "DP-1",
+                      "DP-2",
+                      "DP-3",
+                      "DP-4",
+                      "DP-5",
+                      "DP-6",
+                      "DP-7",
+                      "DP-8",
+                      "DP-9",
+                      "DP-10"
+                    ]
+                  },
+                  "title": {
+                    "$ref": "#/$defs/word"
+                  },
+                  "refs": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "string",
+                      "pattern": "^DP-[0-9]+\\.[0-9]+$"
+                    }
+                  },
+                  "replay": {
+                    "enum": [
+                      "FRESH_EXECUTION",
+                      "RECORDED_RESULT_REPLAY",
+                      "STATE_MACHINE_REPLAY",
+                      "NO_REPLAY"
+                    ]
+                  },
+                  "scope": {
+                    "const": "EXECUTOR"
+                  },
+                  "setup": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "tools",
+                      "definitions",
+                      "tasks"
+                    ],
+                    "properties": {
+                      "tools": {
+                        "type": "object",
+                        "propertyNames": {
+                          "$ref": "#/$defs/word"
+                        },
+                        "additionalProperties": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "effectClass",
+                            "idempotency",
+                            "lookup"
+                          ],
+                          "properties": {
+                            "effectClass": {
+                              "enum": [
+                                "READ",
+                                "IDEMPOTENT_WRITE",
+                                "NON_IDEMPOTENT",
+                                "IRREVERSIBLE"
+                              ]
+                            },
+                            "idempotency": {
+                              "$ref": "#/$defs/idempotency"
+                            },
+                            "lookup": {
+                              "enum": [
+                                "ANSWERS",
+                                "NO_ANSWER"
+                              ]
+                            },
+                            "undo": {
+                              "$ref": "#/$defs/word"
+                            }
+                          }
+                        }
+                      },
+                      "definitions": {
+                        "type": "object",
+                        "propertyNames": {
+                          "$ref": "#/$defs/word"
+                        },
+                        "additionalProperties": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/$defs/node"
+                          }
+                        }
+                      },
+                      "tasks": {
+                        "type": "object",
+                        "propertyNames": {
+                          "$ref": "#/$defs/word"
+                        },
+                        "additionalProperties": {
+                          "$ref": "#/$defs/word"
+                        }
+                      },
+                      "outbox": {
+                        "type": "boolean"
+                      },
+                      "marginSeconds": {
+                        "type": "integer",
+                        "minimum": 1
+                      }
+                    }
+                  },
+                  "steps": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "op",
+                            "in",
+                            "saw"
+                          ],
+                          "properties": {
+                            "op": {
+                              "const": "submit"
+                            },
+                            "in": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "key",
+                                "payload",
+                                "definition",
+                                "reply"
+                              ],
+                              "properties": {
+                                "key": {
+                                  "$ref": "#/$defs/word"
+                                },
+                                "payload": {
+                                  "$ref": "#/$defs/word"
+                                },
+                                "definition": {
+                                  "$ref": "#/$defs/word"
+                                },
+                                "reply": {
+                                  "enum": [
+                                    "DELIVERED",
+                                    "LOST"
+                                  ]
+                                }
+                              }
+                            },
+                            "saw": {
+                              "$ref": "#/$defs/sawEXECUTOR"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "op",
+                            "in",
+                            "saw"
+                          ],
+                          "properties": {
+                            "op": {
+                              "const": "start"
+                            },
+                            "in": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "task",
+                                "until"
+                              ],
+                              "properties": {
+                                "task": {
+                                  "$ref": "#/$defs/word"
+                                },
+                                "until": {
+                                  "$ref": "#/$defs/word"
+                                },
+                                "definition": {
+                                  "$ref": "#/$defs/word"
+                                },
+                                "asks": {
+                                  "type": "array",
+                                  "items": {
+                                    "$ref": "#/$defs/node"
+                                  }
+                                }
+                              }
+                            },
+                            "saw": {
+                              "$ref": "#/$defs/sawEXECUTOR"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "op",
+                            "in",
+                            "saw"
+                          ],
+                          "properties": {
+                            "op": {
+                              "const": "go"
+                            },
+                            "in": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "task",
+                                "until"
+                              ],
+                              "properties": {
+                                "task": {
+                                  "$ref": "#/$defs/word"
+                                },
+                                "until": {
+                                  "$ref": "#/$defs/word"
+                                }
+                              }
+                            },
+                            "saw": {
+                              "$ref": "#/$defs/sawEXECUTOR"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "op",
+                            "in",
+                            "saw"
+                          ],
+                          "properties": {
+                            "op": {
+                              "const": "cycle"
+                            },
+                            "in": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "task",
+                                "end",
+                                "times"
+                              ],
+                              "properties": {
+                                "task": {
+                                  "$ref": "#/$defs/word"
+                                },
+                                "end": {
+                                  "enum": [
+                                    "LOST",
+                                    "STOPPED"
+                                  ]
+                                },
+                                "times": {
+                                  "enum": [
+                                    "N-1",
+                                    "N",
+                                    "N+1"
+                                  ]
+                                },
+                                "checkpoint": {
+                                  "enum": [
+                                    "NONE",
+                                    "SAME"
+                                  ]
+                                },
+                                "at": {
+                                  "enum": [
+                                    "BEGIN",
+                                    "WAIT"
+                                  ]
+                                }
+                              }
+                            },
+                            "saw": {
+                              "$ref": "#/$defs/sawEXECUTOR"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "op",
+                            "in",
+                            "saw"
+                          ],
+                          "properties": {
+                            "op": {
+                              "const": "lose"
+                            },
+                            "in": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "task"
+                              ],
+                              "properties": {
+                                "task": {
+                                  "$ref": "#/$defs/word"
+                                }
+                              }
+                            },
+                            "saw": {
+                              "$ref": "#/$defs/sawEXECUTOR"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "op",
+                            "in",
+                            "saw"
+                          ],
+                          "properties": {
+                            "op": {
+                              "const": "stop"
+                            },
+                            "in": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "task"
+                              ],
+                              "properties": {
+                                "task": {
+                                  "$ref": "#/$defs/word"
+                                }
+                              }
+                            },
+                            "saw": {
+                              "$ref": "#/$defs/sawEXECUTOR"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "op",
+                            "in",
+                            "saw"
+                          ],
+                          "properties": {
+                            "op": {
+                              "const": "lapse"
+                            },
+                            "in": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "task"
+                              ],
+                              "properties": {
+                                "task": {
+                                  "$ref": "#/$defs/word"
+                                }
+                              }
+                            },
+                            "saw": {
+                              "$ref": "#/$defs/sawEXECUTOR"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "op",
+                            "in",
+                            "saw"
+                          ],
+                          "properties": {
+                            "op": {
+                              "const": "late"
+                            },
+                            "in": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "task",
+                                "act"
+                              ],
+                              "properties": {
+                                "task": {
+                                  "$ref": "#/$defs/word"
+                                },
+                                "act": {
+                                  "enum": [
+                                    "REPORT",
+                                    "SEND"
+                                  ]
+                                }
+                              }
+                            },
+                            "saw": {
+                              "$ref": "#/$defs/sawEXECUTOR"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "op",
+                            "in",
+                            "saw"
+                          ],
+                          "properties": {
+                            "op": {
+                              "const": "release"
+                            },
+                            "in": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "task"
+                              ],
+                              "properties": {
+                                "task": {
+                                  "$ref": "#/$defs/word"
+                                }
+                              }
+                            },
+                            "saw": {
+                              "$ref": "#/$defs/sawEXECUTOR"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "op",
+                            "in",
+                            "saw"
+                          ],
+                          "properties": {
+                            "op": {
+                              "const": "approve"
+                            },
+                            "in": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "approval"
+                              ],
+                              "properties": {
+                                "approval": {
+                                  "$ref": "#/$defs/word"
+                                }
+                              }
+                            },
+                            "saw": {
+                              "$ref": "#/$defs/sawEXECUTOR"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "op",
+                            "in",
+                            "saw"
+                          ],
+                          "properties": {
+                            "op": {
+                              "const": "input"
+                            },
+                            "in": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "task",
+                                "event"
+                              ],
+                              "properties": {
+                                "task": {
+                                  "$ref": "#/$defs/word"
+                                },
+                                "event": {
+                                  "$ref": "#/$defs/word"
+                                }
+                              }
+                            },
+                            "saw": {
+                              "$ref": "#/$defs/sawEXECUTOR"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "op",
+                            "in",
+                            "saw"
+                          ],
+                          "properties": {
+                            "op": {
+                              "const": "policy"
+                            },
+                            "in": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "tool",
+                                "idempotency"
+                              ],
+                              "properties": {
+                                "tool": {
+                                  "$ref": "#/$defs/word"
+                                },
+                                "idempotency": {
+                                  "$ref": "#/$defs/idempotency"
+                                }
+                              }
+                            },
+                            "saw": {
+                              "$ref": "#/$defs/sawEXECUTOR"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "op",
+                            "in",
+                            "saw"
+                          ],
+                          "properties": {
+                            "op": {
+                              "const": "cancel"
+                            },
+                            "in": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "task",
+                                "until"
+                              ],
+                              "properties": {
+                                "task": {
+                                  "$ref": "#/$defs/word"
+                                },
+                                "until": {
+                                  "$ref": "#/$defs/word"
+                                }
+                              }
+                            },
+                            "saw": {
+                              "$ref": "#/$defs/sawEXECUTOR"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "op",
+                            "in",
+                            "saw"
+                          ],
+                          "properties": {
+                            "op": {
+                              "const": "clock"
+                            },
+                            "in": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "to"
+                              ],
+                              "properties": {
+                                "to": {
+                                  "type": "integer",
+                                  "minimum": 1
+                                }
+                              }
+                            },
+                            "saw": {
+                              "$ref": "#/$defs/sawEXECUTOR"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "op",
+                            "in",
+                            "saw"
+                          ],
+                          "properties": {
+                            "op": {
+                              "const": "deliver"
+                            },
+                            "in": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [],
+                              "properties": {}
+                            },
+                            "saw": {
+                              "$ref": "#/$defs/sawEXECUTOR"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "expect": {
+                    "anyOf": [
+                      {
+                        "const": "ACCEPT"
+                      },
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "refuse"
+                        ],
+                        "properties": {
+                          "refuse": {
+                            "enum": [
+                              "DP_EFFECT_RECORD",
+                              "DP_RERUN",
+                              "DP_LOSS_LIMIT",
+                              "DP_REPEATED_REQUEST",
+                              "DP_CALL_KEY",
+                              "DP_CANCEL",
+                              "DP_TIMER",
+                              "DP_COMMIT",
+                              "DP_LEASE",
+                              "DP_OUTBOX"
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "family",
+                  "title",
+                  "refs",
+                  "replay",
+                  "scope",
+                  "setup",
+                  "steps",
+                  "expect"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^DP-[0-9]+-[PN][0-9]+$"
+                  },
+                  "family": {
+                    "enum": [
+                      "DP-1",
+                      "DP-2",
+                      "DP-3",
+                      "DP-4",
+                      "DP-5",
+                      "DP-6",
+                      "DP-7",
+                      "DP-8",
+                      "DP-9",
+                      "DP-10"
+                    ]
+                  },
+                  "title": {
+                    "$ref": "#/$defs/word"
+                  },
+                  "refs": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "string",
+                      "pattern": "^DP-[0-9]+\\.[0-9]+$"
+                    }
+                  },
+                  "replay": {
+                    "enum": [
+                      "FRESH_EXECUTION",
+                      "RECORDED_RESULT_REPLAY",
+                      "STATE_MACHINE_REPLAY",
+                      "NO_REPLAY"
+                    ]
+                  },
+                  "scope": {
+                    "const": "PLATFORM_OUTBOX"
+                  },
+                  "setup": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [],
+                    "properties": {}
+                  },
+                  "steps": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "op",
+                            "in",
+                            "saw"
+                          ],
+                          "properties": {
+                            "op": {
+                              "const": "receive"
+                            },
+                            "in": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "event"
+                              ],
+                              "properties": {
+                                "event": {
+                                  "$ref": "#/$defs/word"
+                                }
+                              }
+                            },
+                            "saw": {
+                              "$ref": "#/$defs/sawPLATFORM_OUTBOX"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "op",
+                            "in",
+                            "saw"
+                          ],
+                          "properties": {
+                            "op": {
+                              "const": "effect"
+                            },
+                            "in": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "kind",
+                                "key"
+                              ],
+                              "properties": {
+                                "kind": {
+                                  "$ref": "#/$defs/word"
+                                },
+                                "key": {
+                                  "$ref": "#/$defs/word"
+                                }
+                              }
+                            },
+                            "saw": {
+                              "$ref": "#/$defs/sawPLATFORM_OUTBOX"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "op",
+                            "in",
+                            "saw"
+                          ],
+                          "properties": {
+                            "op": {
+                              "const": "enqueue"
+                            },
+                            "in": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "message",
+                                "conversation"
+                              ],
+                              "properties": {
+                                "message": {
+                                  "$ref": "#/$defs/word"
+                                },
+                                "conversation": {
+                                  "$ref": "#/$defs/word"
+                                }
+                              }
+                            },
+                            "saw": {
+                              "$ref": "#/$defs/sawPLATFORM_OUTBOX"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "op",
+                            "in",
+                            "saw"
+                          ],
+                          "properties": {
+                            "op": {
+                              "const": "pump"
+                            },
+                            "in": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [],
+                              "properties": {
+                                "answers": {
+                                  "type": "object",
+                                  "propertyNames": {
+                                    "$ref": "#/$defs/word"
+                                  },
+                                  "additionalProperties": {
+                                    "$ref": "#/$defs/word"
+                                  }
+                                }
+                              }
+                            },
+                            "saw": {
+                              "$ref": "#/$defs/sawPLATFORM_OUTBOX"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "expect": {
+                    "anyOf": [
+                      {
+                        "const": "ACCEPT"
+                      },
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "refuse"
+                        ],
+                        "properties": {
+                          "refuse": {
+                            "enum": [
+                              "DP_EFFECT_RECORD",
+                              "DP_RERUN",
+                              "DP_LOSS_LIMIT",
+                              "DP_REPEATED_REQUEST",
+                              "DP_CALL_KEY",
+                              "DP_CANCEL",
+                              "DP_TIMER",
+                              "DP_COMMIT",
+                              "DP_LEASE",
+                              "DP_OUTBOX"
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "item",
+    "status",
+    "schema",
+    "vectors",
+    "judge",
+    "basis",
+    "sources",
+    "background",
+    "adoption",
+    "replayKinds",
+    "reviewCauses",
+    "driver",
+    "lossLimit",
+    "families",
+    "removable",
+    "outOfScope",
+    "openPoints"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "harness.planeon.ai/durable-parity/v1"
+    },
+    "item": {
+      "const": "PI-DURABLE-PARITY-001"
+    },
+    "status": {
+      "$ref": "#/$defs/word"
+    },
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/word"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "vectors": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/word"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "judge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/word"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "basis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dataCorrectness"
+      ],
+      "properties": {
+        "dataCorrectness": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "sha256",
+            "families",
+            "effectClasses"
+          ],
+          "properties": {
+            "path": {
+              "$ref": "#/$defs/word"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "families": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "pattern": "^RF-[1-7]$"
+              }
+            },
+            "effectClasses": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/word"
+              }
+            }
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "path",
+          "sha256"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/word"
+          },
+          "path": {
+            "$ref": "#/$defs/word"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "background": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "digest",
+          "text"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/word"
+          },
+          "name": {
+            "$ref": "#/$defs/word"
+          },
+          "digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{8}([0-9a-f]{56})?$"
+          },
+          "text": {
+            "$ref": "#/$defs/word"
+          }
+        }
+      }
+    },
+    "adoption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "at",
+        "text"
+      ],
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/word"
+        },
+        "at": {
+          "$ref": "#/$defs/word"
+        },
+        "text": {
+          "$ref": "#/$defs/word"
+        }
+      }
+    },
+    "replayKinds": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "text"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/word"
+          },
+          "text": {
+            "$ref": "#/$defs/word"
+          }
+        }
+      }
+    },
+    "reviewCauses": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/word"
+      }
+    },
+    "driver": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "text"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/word"
+          },
+          "text": {
+            "$ref": "#/$defs/word"
+          }
+        }
+      }
+    },
+    "lossLimit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "written",
+        "boundTo",
+        "note"
+      ],
+      "properties": {
+        "written": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/word"
+          }
+        },
+        "boundTo": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "note": {
+          "$ref": "#/$defs/word"
+        }
+      }
+    },
+    "families": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "code",
+          "rules",
+          "vectors"
+        ],
+        "properties": {
+          "id": {
+            "enum": [
+              "DP-1",
+              "DP-2",
+              "DP-3",
+              "DP-4",
+              "DP-5",
+              "DP-6",
+              "DP-7",
+              "DP-8",
+              "DP-9",
+              "DP-10"
+            ]
+          },
+          "name": {
+            "$ref": "#/$defs/word"
+          },
+          "code": {
+            "enum": [
+              "DP_EFFECT_RECORD",
+              "DP_RERUN",
+              "DP_LOSS_LIMIT",
+              "DP_REPEATED_REQUEST",
+              "DP_CALL_KEY",
+              "DP_CANCEL",
+              "DP_TIMER",
+              "DP_COMMIT",
+              "DP_LEASE",
+              "DP_OUTBOX"
+            ]
+          },
+          "rules": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "text",
+                "basis",
+                "sources"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^DP-[0-9]+\\.[0-9]+$"
+                },
+                "text": {
+                  "$ref": "#/$defs/word"
+                },
+                "basis": {
+                  "enum": [
+                    "ON_MAIN",
+                    "ADOPTED_HERE"
+                  ]
+                },
+                "sources": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "source",
+                      "at"
+                    ],
+                    "properties": {
+                      "source": {
+                        "$ref": "#/$defs/word"
+                      },
+                      "at": {
+                        "$ref": "#/$defs/word"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "vectors": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "string",
+              "pattern": "^DP-[0-9]+-[PN][0-9]+$"
+            }
+          }
+        }
+      }
+    },
+    "removable": {
+      "type": "array",
+      "maxItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "vectors",
+          "rules",
+          "text"
+        ],
+        "properties": {
+          "id": {
+            "enum": [
+              "NOTE"
+            ]
+          },
+          "vectors": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "pattern": "^DP-[0-9]+-[PN][0-9]+$"
+            }
+          },
+          "rules": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^DP-[0-9]+\\.[0-9]+$"
+            }
+          },
+          "text": {
+            "$ref": "#/$defs/word"
+          }
+        }
+      }
+    },
+    "outOfScope": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "text"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/word"
+          },
+          "text": {
+            "$ref": "#/$defs/word"
+          }
+        }
+      }
+    },
+    "openPoints": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "text"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/word"
+          },
+          "text": {
+            "$ref": "#/$defs/word"
+          }
+        }
+      }
+    }
+  }
+}
