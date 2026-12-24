@@ -1,6 +1,11 @@
 # Sol-High Task Packet Catalog
 
-## Current source preparation — MET-030
+## Current source preparation — MET-031
+
+MET-031 (slot 313): the H13 safety dossiers and the closure check's repair (TRUST-SAFE-ADOPT-PINS-001), a K = 1 step (346 packets at slot 313): it publishes one product packet, TRUST-SAFE-ADOPT-PINS-001 (mas-harness-trust-plane, the dossiers of Open Policy Agent v1.23.3 and presidio-analyzer 2.2.366 for H13: G1, and G2 without its signature part; after TRUST-FIX-002, with the exact harness-onion transport files that the owner-operated verifier needs), and repairs scripts/validate_packet_ownership.py so that DIST-CLOSURE-001 is never a generic conformance consumer (#301), with its regression file tests/test_dist_closure_named_checks.py; it changes no product repository, and no guard byte changes; gate material (the registry rider in architecture/review-record/briefs.json (GATE_REVIEW_PROCESS) and the non-author test file (the non-author test gate); no ci/ path).
+Alpha2 OPEN; 344 accepted (the catalog at slot 312) plus MET-031 and its product packet.
+
+## Historical ADR amendments (ADR-AMEND-0001-0002 step 3) source preparation — MET-030
 
 MET-030 (slot 312): the ADR amendments (ADR-AMEND-0001-0002 step 3), a K = 0 step (344 packets at slot 312): it appends one section to each of two ADRs, docs/adr/0001-repository-boundaries.md (management-plane is a label inside the four planes; evolution is a cross-plane loop, not a fifth plane) and docs/adr/0002-contract-authority.md (R00 is the authority for the platform's internal contract candidates; the graduation rule by which a stable candidate may move to mas-harness-contracts); no earlier line of either ADR changes, no contract graduates here, and no guard byte changes; gate material (the registry rider in architecture/review-record/briefs.json (GATE_REVIEW_PROCESS) and the non-author test file (the non-author test gate); no ci/ path).
 Alpha2 OPEN; 343 accepted (the catalog at slot 311) plus MET-030 only.
@@ -1972,3 +1977,5 @@ acceptance is claimed. Alpha2 ONGOING; model-effort transition NOT_DUE.
 | 342 | `MET-029` | `Harness-Engineering` | The distribution closure proof, DIST-CLOSURE-001 (K = 1, 343 packets at slot 311): publishes DIST-CLOSURE-001 and adds its closed exact ownership exemption with its test file; gate material (the registry rider in architecture/review-record/briefs.json (GATE_REVIEW_PROCESS) and the non-author test file (the non-author test gate); no ci/ path) |
 | 343 | `DIST-CLOSURE-001` | `mas-harness-distribution` | R11's closure proof of the seven pre-verifier packets, after DIST-005B (product, published by MET-029) |
 | 344 | `MET-030` | `Harness-Engineering` | The ADR amendments, ADR-AMEND-0001-0002 step 3 (K = 0, 344 packets at slot 312): one appended section in each of ADR 0001 and ADR 0002; no contract graduates; gate material (the registry rider in architecture/review-record/briefs.json (GATE_REVIEW_PROCESS) and the non-author test file (the non-author test gate); no ci/ path) |
+| 345 | `MET-031` | `Harness-Engineering` | The H13 safety dossiers, TRUST-SAFE-ADOPT-PINS-001, and the closure check's repair (#301) (K = 1, 346 packets at slot 313): publishes TRUST-SAFE-ADOPT-PINS-001 and keeps DIST-CLOSURE-001's named checks reachable, with a regression file; gate material (the registry rider in architecture/review-record/briefs.json (GATE_REVIEW_PROCESS) and the non-author test file (the non-author test gate); no ci/ path) |
+| 346 | `TRUST-SAFE-ADOPT-PINS-001` | `mas-harness-trust-plane` | R09's dossiers for Open Policy Agent and the Presidio analyzer: G1, and G2 without its signature part; after TRUST-FIX-002 (product, published by MET-031) |

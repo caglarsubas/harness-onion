@@ -1,0 +1,243 @@
+id: TRUST-SAFE-ADOPT-PINS-001
+repository: mas-harness-trust-plane
+branch: codex/trust-safe-adopt-pins-001-provider-dossiers
+objective: >-
+  G1, and G2 without its signature part, for H13's baseline upstreams: upstream dossiers (provider records, CycloneDX
+  SBOMs, licence and notice reviews) for Open Policy Agent v1.23.3 and presidio-analyzer 2.2.366, with a stdlib
+  consistency test. No runtime code, no dependency in pyproject.toml, nothing selectable. It also replaces R09's
+  pre-programme packet transport with exact harness-onion copies, so the owner-operated verifier can run this packet.
+predecessors: ["TRUST-FIX-002"]
+allowedPaths: ["adoption/opa/PROVIDER.json", "adoption/opa/SBOM.cdx.json", "adoption/opa/NOTICE.md", "adoption/presidio-analyzer/PROVIDER.json", "adoption/presidio-analyzer/SBOM.cdx.json", "adoption/presidio-analyzer/NOTICE.md", "tests/adoption/test_safety_dossiers.py", "ci/targets/trust-safe-adopt-pins-001.json", "ci/network_canary.py", "ci/run_packet_argv.py", "ci/verify-offline.sh", "ci/warm-source-isolation.sh", ".github/workflows/verify.yml", "tests/bootstrap/test_static_contract.py", "tests/foundation/test_dispatch_porting.py"]
+warmSourceAccess: PROHIBITED_DURING_IMPLEMENTATION
+sourceReuse: []
+contracts:
+  - >-
+    Tree: the pull request's base is R09 main at ac5184fe3e993043d97620e3e3e9a03e3d816b78. The head adds exactly 8
+    files (the six dossier files, tests/adoption/test_safety_dossiers.py and
+    ci/targets/trust-safe-adopt-pins-001.json). It modifies exactly 6 (the four transport files, which R09 has in
+    its own older versions, tests/bootstrap/test_static_contract.py and tests/foundation/test_dispatch_porting.py) and
+    deletes exactly 1 (.github/workflows/verify.yml). Nothing else changes.
+  - >-
+    Records: each PROVIDER.json names its module id (external.opa-engine as architecture/providers.yaml has it;
+    planeon.presidio, held only in this dossier until the adapter packet registers it), role BASELINE, selectable
+    false, evidenceState PACKET_PUBLISHED, the version, pinnedAt and one entry per artifact with file name, package
+    name, version, sha256, size, licence, upstream upload time and source URL. An entry also has plannedMirrorObject,
+    the name the file would get in the mirror. It is a plan: no file is there (Mirror contract). A wheel's licence also
+    has open: a list with class, member, lines, what and source for each part with a marked origin and no shown licence,
+    and the number of each class, CODE and TRACE. CODE is code or data marked as copied, adapted or ported, or compiled
+    in. TRACE is a bare link, a word list, a table made from Unicode data or a quoted text. The list is empty and both
+    numbers are 0 if there is none.
+  - >-
+    Mirror: this packet records digests only. No artifact of it is in the owner's write-once mirror; each record says
+    so with mirror {"state": "NOT_DONE", "due": "with the packet that installs the files"}.
+  - >-
+    OPA pin form (ruled F3-a): the install unit is the image index docker.io/openpolicyagent/opa:1.23.3-static, sha256
+    897ef5d4b6620fdefbf24cc2bcb82d1fddc66d0f89235f4ca723710b722323a2, for linux/amd64 only: manifest
+    4bd2c23131d6042d7d58be40d9ce735c950170634bdc9b6c3624f38ae6a3ed8f with two layers, the base
+    bab2673cd00e70cefc3cc6baef4fec3f0397f62efe156a9ed3a197b8275fb12d (115,553 B) and the OPA layer
+    c9717fde44c4af672be99002e0f596438617e528daeab978b6ff1f6c263a3e8b (30,210,803 B). The cross-check copy is
+    opa_linux_amd64_static, 64,895,610 B, sha256 eb9f15fa31dcef64b0becae753dbd3e27ec6fe7641748614d4ea7903af50bd1c, and
+    the file /opa in the amd64 image has the same bytes. The index also names a linux/arm64 image; nobody read it, and
+    the record names its manifest as not pinned and claims nothing more for it.
+  - >-
+    Presidio pins: presidio_analyzer-2.2.366-py3-none-any.whl, 295,229 B, sha256
+    ae5f29b92d3751521ecc6e5d59b93167381488692c371f9816af72681d3592a9, and its 51 closure wheels for CPython 3.12.14 on
+    Linux x86_64: 52 wheels, 57,775,564 B, closure sha256
+    b3ffc1e433d00aac8e107fd49b6b9df44982f517c7c33ba2c6b034f05ee8b356 over the lines "<sha256>  <file name>" sorted by
+    file name. Wheels only; each entry records its marker-true requirements and that its pins meet them. Only the
+    analyzer is adopted (Q9 A): no anonymizer; masking stays TRUST-002's; TRUST-001's cryptography closure is
+    unchanged.
+  - >-
+    Not in this packet: the analyzer's default model en_core_web_lg 3.8.0. The Presidio record names it under
+    requiredNotIncluded, with no digest and the reason: its training sources list a licensed corpus (OntoNotes 5) and
+    its publisher gives no digest. Its licence row is the one that stays open, and G2 is not claimed for it. No file
+    here states that the model may be used, shipped or loaded.
+  - >-
+    Quarantine: each PROVIDER.json carries {"minimumDays": 7, "source": "OWNER_DECISION", "decisionRef": "OQ-6 (owner,
+    2026-11-20): 7 days, security exemption", "policyItem": "SUPPLY-QUARANTINE-001", "exemption": {"kind":
+    "SECURITY_UPDATE", "used": false}}. Every upload time plus 7 days is before pinnedAt, so pinnedAt is
+    2026-12-23T19:26:19Z or later (the youngest is typer 0.29.4, 2026-12-16T19:26:18Z). For the image the time is the
+    later of the release's 2026-12-16T19:21:58Z and the registry's time for the OPA layer, 2026-12-16T19:10:37Z.
+  - >-
+    Licences: a record's licence covers everything the artifact carries, not only its declared line. The expression
+    names what the bytes show. Every part that a file itself marks as copied, adapted, vendored or licensed otherwise
+    counts, whatever its size, tests and data too, and so does a vendored folder without a header whose origin is shown
+    by equal lines. Where a wheel holds many parts, as numpy and pydantic-core do, the half of a choice that is used
+    stands in the expression. Two readers swept the text members of all 52 wheels and agree on every licence; the 114
+    binary members were not swept as text. 194 entries in 27 wheels have a marked origin without a shown licence: 95
+    CODE and 99 TRACE. They are listed, never folded into an expression and never called clean. An expression that is
+    not the METADATA's own is marked derived, with its basis: the METADATA text and every licence file in the wheel by
+    name, size and sha256. The review of 2026-12-23 closed 138 of 139 rows on their licence files; the one open row is
+    the model's. The sweep of 2026-12-24 then added licences to 14 of them. 18 wheels are derived only because their
+    METADATA gives no exact expression. Where a wheel's expression differs from its METADATA, which is so for twenty,
+    the record has exactly this one: numpy 2.4.6 BSD-3-Clause AND BSD-2-Clause AND BSD-3-Clause-Open-MPI AND 0BSD AND
+    MIT AND Zlib AND CC0-1.0 AND GPL-3.0-or-later WITH GCC-exception-3.1 AND LGPL-2.1-or-later AND PSF-2.0; setuptools
+    84.2.1 MIT AND Apache-2.0 AND (Apache-2.0 OR BSD-2-Clause) AND BSD-3-Clause AND MPL-2.0 AND LGPL-3.0-or-later AND
+    PSF-2.0; srsly 2.5.6 MIT AND BSD-3-Clause AND Apache-2.0 AND TCL; typer 0.29.4 MIT AND BSD-3-Clause; tldextract
+    5.4.0 BSD-3-Clause AND MPL-2.0; spacy 3.8.21 MIT AND Apache-2.0 AND BSD-3-Clause AND CC-BY-4.0; pygments 2.21.0
+    BSD-2-Clause AND Apache-2.0 AND MIT; urllib3 2.8.1 MIT AND PSF-2.0 AND Apache-2.0 AND (Apache-2.0 OR BSD-3-Clause);
+    httpx2 2.18.1 BSD-3-Clause AND MIT; pydantic-core 2.50.5 MIT AND Unicode-3.0 AND Unicode-DFS-2016 AND Zlib;
+    packaging 26.4 (Apache-2.0 OR BSD-2-Clause) AND MIT; anyio 4.16.0 MIT AND PSF-2.0; catalogue 2.0.10 MIT AND
+    Apache-2.0; charset-normalizer 3.5.3 MIT AND PSF-2.0; cloudpathlib 0.26.0 MIT AND PSF-2.0; confection 1.3.4 MIT AND
+    PSF-2.0; httpcore2 2.18.1 BSD-3-Clause AND MIT; pydantic 2.14.4 MIT AND PSF-2.0 AND BSD-3-Clause; rich 15.0.0 MIT
+    AND MPL-2.0 AND BSD-2-Clause; thinc 10.0.0 MIT AND BSD-3-Clause.
+  - >-
+    The image's licence row: the OPA binary, its layer, the manifest and the index are Apache-2.0 AND BSD-3-Clause AND
+    MIT AND MPL-2.0, derived. The base layer is MIT AND MPL-2.0, derived. The two base packages, wolfi-baselayout
+    20230201-r31 (MIT) and ca-certificates-bundle 20261118-r0 (MPL-2.0 AND MIT), are "declared, text not read",
+    because the image holds no licence text. Whoever mirrors, ships or passes on the image gets the texts first, and
+    stops if they cannot be found.
+  - >-
+    Licence policy. The packet and both NOTICE files say: "This record states licences. It does not claim that the
+    licence policy admits these artifacts." The policy is legal/third-party-license-policy.yaml 0.3.0 with its
+    amendments LIC-HOST-A1 and LIC-HOST-A2. As it stands, these terms of six wheels do not pass, each for the policy's
+    own reason: numpy BSD-3-Clause-Open-MPI (in no list: DENY_UNKNOWN_LICENSE); numpy GPL-3.0-or-later WITH
+    GCC-exception-3.1 ("accepted only for a component the owner decisions name"); numpy LGPL-2.1-or-later ("accepted
+    only for a component the owner decisions name"); numpy CC0-1.0 (open content: "other non-runtime-code content
+    only"); pydantic-core Unicode-DFS-2016 (in no list: DENY_UNKNOWN_LICENSE); regex CNRI-Python (in no list:
+    DENY_UNKNOWN_LICENSE); setuptools LGPL-3.0-or-later (REVIEW_REQUIRED; without an approved decision DENY_RELEASE);
+    spacy CC-BY-4.0 (open content: "never classify executable code under this rule"); srsly TCL (in no list:
+    DENY_UNKNOWN_LICENSE). The policy's one approved decision on LGPL-3.0-or-later names gmp only. The Presidio NOTICE
+    file has this list, and the OPA NOTICE file has one row: the catalogue's row for external.opa-engine names
+    Apache-2.0 only, while this record shows Apache-2.0 AND BSD-3-Clause AND MIT AND MPL-2.0. All of these are open for
+    the packet that registers or ships the module. It needs the owner's decision on the terms and corrects the row. This
+    packet edits neither the policy nor the catalogue.
+  - >-
+    Notices: the licence conditions bind the packet that ships or installs the files, not this one, which ships
+    nothing; they stand in adoption/opa/NOTICE.md and adoption/presidio-analyzer/NOTICE.md, word for word as the
+    records of the two review rounds (R09-STEP2-ROUND1-RECORD.json, sha256
+    80a69f578715ab1fbcdc8bf1e9539f5eb50dc76a9c8a5aa67b5cccc0536b3c57, and R09-STEP2-ROUND2-RECORD.json, sha256
+    cf543ec7eac24112d12fbfd8a10310b4e427ed364669d51f3f9d87b69596076b) give the conditions, and R09's licence form r1
+    (R09-313-LICENCE-FORM.r1.md, sha256 96b4c4e2aaafa1c8d0905fa838ff46a72dc540255aebc32ded01416f70e189dd, sections 4
+    to 6) gives the rest, without its column "Held here?" and its one remark to the hub, "NEW since my last report". A
+    NOTICE.md holds conditions, not whole licence texts: it names each licence file by module or wheel, member path
+    and sha256, says which texts the artifact lacks, and the packet that ships the files copies the texts.
+    klauspost/compress has nine licence files in subfolders; the five that belong to packages in the binary were
+    listed, not read, and stand there by path and git blob. The OPA file also says whether klauspost/compress,
+    go.yaml.in/yaml/v3 and opencontainers/go-digest carry a NOTICE file of their own. The OPA file names the 35
+    components under Apache-2.0 whose NOTICE file nobody checked, OPA itself among them, and binds the packet that ships
+    OPA to check each. The Presidio file lists the parts found by the sweep with their conditions, and the open parts by
+    class. It says once that parts of Python are named PSF-2.0 also where they come from an old release. It names the
+    crate target-lexicon 0.13.4, marked "excluded" in pydantic-core's own list; the eight launcher programs in
+    setuptools without source or licence; libyaml in pyyaml and double-conversion in srsly, compiled in without a text;
+    and spacy's marks that point to a third-party licence file which the wheel does not hold.
+  - >-
+    SBOMs: CycloneDX 1.6 JSON, one for each dossier. The top-level components are exactly the record's artifacts, with
+    its hashes, equal both ways. What sits inside an artifact is nested under it: for OPA the 84 Go modules compiled
+    in and the Go standard library 1.27.5, as library components with version and licence and no hash, and the image's
+    two base packages, with version and licence; for a wheel its bundled and vendored parts and the copied parts whose
+    licence the sweep shows, among them the 101 Rust crates that pydantic-core's own list names, each with its own
+    licence. The modules and the standard library are nested once, under opa_linux_amd64_static, although the OPA layer
+    holds the same binary; the two base packages are nested under the base layer. The standard library's licence text
+    was read from Go 1.26.7, and adoption/opa/NOTICE.md says so. No component has an empty licence list. A property that
+    says something was not read stands only where that is so.
+  - >-
+    Advisories: each record's member advisories has exactly sources, checkedAt and result. The check is made at
+    pinnedAt or later (F4 (a)), by name and exact version. At least these are asked: OPA v1.23.3 with its 84 modules
+    and Go 1.27.5 (86); and the 52 wheels and the 101 Rust crates that pydantic-core's own list names (153). result
+    has exactly asked, open and notSeen. A group is one list of packages, for example the 52 wheels. asked names each
+    group with its number, and a group that was not asked stands in notSeen. open is a list with one entry for each
+    advisory and package that the answer names, with exactly id, component, applies and reason; it is empty if there
+    is none. A reason rests on names, versions and the bytes that were read, and says "as far as its bytes show" where
+    it speaks of what the code does. So R09's record gives, for each open advisory, whether it applies and why. notSeen
+    also says what the check cannot see, in the Presidio record also the parts that a wheel holds and does not list. The
+    reviewer of R09's pull request compares open with the reads and checks each reason; the lane hub rules; one that
+    applies stops R09's pull request; each one ruled not to apply is named to the owner with its reason before that pull
+    request is approved.
+  - >-
+    Signatures: none was verified, for the image or for a wheel. Each record says so in its member signatures. G2 also
+    asks for signatures, so that part of G2 stays open until the packet that ships the files.
+  - >-
+    Network-capable packages: the Presidio record lists at least these nineteen as such: anyio, certifi, cloudpathlib,
+    httpcore2, httpx2, numpy, presidio-analyzer, pygments, requests, setuptools, smart-open, spacy, spacy-legacy,
+    spacy-loggers, tldextract, tqdm, truststore, urllib3 and weasel. The basis is a text search of every Python member
+    for socket, HTTP and client-package imports; a call made in another way is not seen. certifi opens nothing itself:
+    it gives the trust anchors; the denied-egress proof is a later packet's.
+  - >-
+    Transport: ci/verify-offline.sh, ci/warm-source-isolation.sh, ci/network_canary.py and ci/run_packet_argv.py are
+    byte-identical to harness-onion's pinned copies in git mode and blob: 100755
+    770b8efa91c59c53f6c05862cff8f387e7c891a2, 100644 24df2745497040dc7046e3fa0010f0451df8b6b3, 100755
+    8ed96277327e8de7d368b94551d4882457203ea8 and 100755 5cc6d71637c1cabf33bb783d15a925ef64940671. No R09-local edit.
+    Against R09's old files this changes three things more: the wrapper is started at the repository root, since it does
+    not change folder; the canary has no IPv6 case and tries one real public address; and the export of
+    SOURCE_DATE_EPOCH is gone, which is harmless, since build_backend.py has the same default. The packet is verifiable
+    only once a verifier bundle that hosts R09 is installed: an owner step, not a packet dependency. The pinned wrapper
+    and runner pass on no PYTHONPATH; R09's old wrapper set it to src. This packet's three commands do not need it. A
+    target that imports planeon_trust does, so the first later packet that runs one must set that path.
+  - >-
+    Workflow: .github/workflows/verify.yml is deleted and the head tree has no .github entry; its job is named verify,
+    the name of the verifier's own check. In tests/bootstrap/test_static_contract.py one test method changes: the
+    fork-guard test becomes, under a new name, one that fails if any file is under .github/workflows/, and the two
+    lines that only it used (import re, FORK_GUARD) leave; the SDK commit test stays byte-exact. A named exception
+    (hub word ORC-R00-313-DRAFTS-RULED, Q6): the inherited command trust-fix-002-regression keeps its bytes while its
+    guard becomes stricter: the tree may hold no workflow, so main has none that a pull request could start. A pull
+    request that adds a workflow is refused by this test; whether GitHub starts such a job before that depends on the
+    repository's settings, which this packet neither reads nor changes. The exception binds this packet only.
+  - >-
+    Target list: in tests/foundation/test_dispatch_porting.py one line changes, line 31: the closed set of target
+    names gains trust-fix-002-regression, which it lacks today, and trust-safe-adopt-dossiers. Its other assertions
+    keep their bytes. No acceptance command of this packet runs that file. No third existing test file of R09 changes.
+  - >-
+    Descriptor: ci/targets/trust-safe-adopt-pins-001.json (360 B, sha256
+    5f701444e57c8e90d50bdba8affd680d85f426ee2c6063317a0aee5db6cf38e5) registers only trust-safe-adopt-dossiers, with
+    no accepted variable, running python3 -I -B -m unittest discover -s tests/adoption -p test_safety_dossiers.py. No
+    other descriptor changes, and ci/run_make_target.py does not change.
+deliverables:
+  - >-
+    The files of the Tree contract, each LF-only strict UTF-8 without a byte order mark, new files mode 100644; every
+    JSON file with sorted keys, a one-space indent and one final LF, except the descriptor, whose bytes are given.
+  - >-
+    tests/adoption/test_safety_dossiers.py (stdlib unittest; reads by its own file path; writes nothing; opens no
+    socket) checks: the four JSON files parse; every entry has the fields of the Records contract; every digest is 64
+    lowercase hex, those of the image block and of licence.files too; the image block's installUnit, linuxAmd64 and
+    layers equal the closure's index, manifest and layer digests, the record's platform is linux/amd64, and notPinned
+    names the arm64 digest and nothing that is pinned; each top-level component has one SHA-256, equal to its bom-ref;
+    decisionRef equals its literal; every advisory named in the test stands in open, and every expression that differs
+    from its METADATA equals its literal in the test; for each wheel the numbers of CODE and TRACE equal the entries of
+    that class in its open list, and the totals are 95 and 99; record and SBOM agree both ways; each dossier's digest
+    set equals a literal set in the test; the closure sha256 above is recomputed from the Presidio record; the root
+    artifacts are present exactly once; the quarantine object has exactly its five keys and closed values, and the age
+    rule holds; the mirror state is NOT_DONE; no entry is an sdist; selectable is false; no evidence state is READY; the
+    model is in requiredNotIncluded only; advisories has its three parts and result its three; each number in asked
+    equals the count of that group's packages in the SBOM; notSeen is not empty; every entry of open names a package
+    that was asked, has a reason and has applies false; signatures is a text that starts with "not verified"; the open
+    mark, the five characters "[OPEN", stands in none of the six files.
+  - >-
+    In-memory negative cases that each fail: a digest with one more character in record and SBOM; the root dropped
+    from record and SBOM; a top-level SBOM component that the record lacks; an advisories member with an empty result;
+    a check before pinnedAt; an advisory entry without a reason, with applies true, or for a package that was not
+    asked; a signatures text that does not start with "not verified"; an under-age entry with used false; used true
+    with a missing, a non-text and a blank reason; a string used; another exemption kind; minimumDays below 7; the
+    image binary's digest different from the cross-check copy; a mirror state other than NOT_DONE; an arm64 manifest
+    given as a pin; the model moved into the artifact list; installUnit, linuxAmd64 or a layer changed; the arm64 digest
+    left out of notPinned or used as linuxAmd64; another platform; a licence file digest with one more character; a
+    component whose hash is not its bom-ref; another decisionRef; an advisory left out or renamed; one of the named
+    expressions changed; an open entry removed; the class of an open entry changed. Three positive cases pass: the
+    committed record, a copy with used true and a textual reason, and a copy with one more open advisory that does not
+    apply.
+excluded:
+  - >-
+    Runtime code, an adapter, a policy bundle, a default or an installable module; pyproject.toml, uv.lock, Makefile,
+    PORTING.yaml, src/**, services/**, deploy/**, modules/**, every other ci/ path; architecture/providers.yaml,
+    architecture/language-placement.json and docs/harnesses/ in harness-onion; artifact, wheel, image or model bytes;
+    presidio-anonymizer; the gates G3 to G8.
+  - Network, package-index access, hosted runners, cloud services, API keys, telemetry and any paid service.
+prefetchCommands: []
+offlineAcceptanceCommands: [["make","trust-fix-002-regression"],["make","zero-bill"],["make","trust-safe-adopt-dossiers"]]
+offlineExecution: {"wrapperArgv":["./ci/verify-offline.sh"],"packetPathEnvironment":"HARNESS_TASK_PACKET","packetPathMode":"HASH_PINNED_READ_ONCE_NO_CHILD_PATH","commandTransport":"ARGV_ARRAY_V1","isolation":"OS_ENFORCED_DENY_ALL_OUTBOUND","sessionScope":"SINGLE_PROCESS_TREE","prefetchOutsideSession":false,"offlineEnvironment":{"UV_OFFLINE":"1","UV_FROZEN":"1","UV_NO_SYNC":"1"}}
+expectedEvidence:
+  - The head's name-status against the base is exactly the Tree contract.
+  - The three offline commands pass in one process tree with all outbound network denied.
+  - >-
+    Every pinned artifact's sha256 in both records equals the digest computed from the downloaded artifact.
+  - >-
+    Source, offline unit, PR check and merge are the only evidence this packet can prove (records for G1, and G2
+    without its signature part); adapter, Linux profile, artifact, deployment, runtime, assurance and tenant
+    acceptance stay not run.
+rollback: >-
+  Nothing is installed, registered as a module or selectable. Two groups revert, each only as a whole: the six dossier
+  files, tests/adoption/test_safety_dossiers.py, the descriptor and its name in
+  tests/foundation/test_dispatch_porting.py; and the four transport files, the workflow and
+  tests/bootstrap/test_static_contract.py. The name trust-fix-002-regression, which line 31 of the dispatch test
+  gains, is in neither group and stays. After the second group alone, R09's older runner refuses this packet as a
+  whole, because prefetchCommands is []; its make commands still run.

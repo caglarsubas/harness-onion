@@ -1,0 +1,61 @@
+{
+ "schemaVersion": "planeon.oracle-identity/v1",
+ "file": {
+  "path": "tests/test_met_031_oracle.py",
+  "sha256": "8a6487e316b50a2879890b7ecd2d70e04b55cc3f00a875694d45ea07fce1e3ac"
+ },
+ "oracle": {
+  "agentId": "a29835322dcd29db7",
+  "model": "claude-opus-5-6"
+ },
+ "operator": {
+  "role": "LANE_SESSION",
+  "agentId": "2e271189-bc4d-4c90-83e3-1fae7f405323",
+  "lane": "r00"
+ },
+ "author": {
+  "agentIds": [
+   "2e271189-bc4d-4c90-83e3-1fae7f405323"
+  ]
+ },
+ "briefSha256": "584dba73d1af6c15fe8cc20b64aa74d3fb839b210aceaca9ab9ead5adb473160",
+ "candidateCommit": "d51de9727351d2fa232933538c93b7efc013c4f0",
+ "launched": "2026-12-24T07:05:28+08:00",
+ "finished": "2026-12-24T09:13:59+08:00",
+ "ruling": {
+  "decision": "KEEP",
+  "by": "LANE_MONITOR",
+  "ref": "ORC-R00-313-NA3-KEEP",
+  "date": "2026-12-24"
+ },
+ "disclosures": [
+  "bound inputs: exactly the non-author file 8a6487e316b50a2879890b7ecd2d70e04b55cc3f00a875694d45ea07fce1e3ac; this record binds no other digest: not the authority, the head, the YAML or the hunk-class record, which change when it is added",
+  "the non-author file (CONTRACT_313 r7 with errata E1 to E4, sections 4e and 7): its author is one blind non-author agent (C26 category 1) in 2 runs, each on the hub's word as the operator notes name it",
+  "revision 1 55046190 was written from an earlier brief b8666153 and launch 85a66441 against an earlier candidate d0d0a37e, never pushed; erratum E4 then changed what the step says of one plan and of one test file, so revision 2 was written from revision 1 with the launch 102efd60; its author was told facts of the contract only and no result of any run",
+  "the last kit: brief 584dba73; CN six files: CONTRACT_313.extract.md (0a892fb3), ERRATUM-313-E1.md (ea54eced), ERRATUM-313-E2.extract.md (f10c1bad), ERRATUM-313-E4.extract.md (3fe9bb17), MET-031.masked.yaml (8756d714), TEXT-313.extract.md (96017b03); line anchors read from the head at the candidate commit (named by the commit, not by its digest, since that digest is the tree's head until the authority line is re-pinned)",
+  "the author wrote nothing in c1 or c2 and ran the kit's in-memory syntax check 25edeaaf and C18's static live-read scan 1e33cdec on its own file, then one hash of its file, all through the kit's wrapper (its report), no test run and no py_compile; its file 55046190 -> 8a6487e3; the last report: 64 tests, 30 parametrized cases, 0 asserts without a cite (the author's own count); its scan: test_met_031_oracle.py: live 0, names 1, era 6, other 0, git 0: PASS | LIVE-READ SCAN PASS: 1 file(s), 0 with live reads",
+  "c1 f250fc26, c2 d51de972 and c3 are built by this session (Build-R00); the hub reviews their steps. The earlier c1 99fffa9a, c2 d0d0a37e and c3 9c9eb4d3 were never pushed; these replace them.",
+  "author disclosure 1: slip: one message carried two tool calls, two reads of its own file (lines 121-240 and 241-360); every other message carried one",
+  "author disclosure 2: slip: it did not reread the last 14 lines of revision 1 (841-854) in this round and left them as they were",
+  "author disclosure 3: it wrote and ran one helper, which reads two kit inputs by exact name, prints the joined texts and counts and writes nothing",
+  "author disclosure 4: its context held an auto-injected memory index, project rules and account context, and the memory index was sent again in this round; it says that it used none of it and opened no memory file",
+  "author disclosure 5: operator-stated values that it used: the head's messages and call shapes, the authority's members, the tree signs, the join's whole lines and the ownership validator's forms, the allowedPaths and heading facts, the hunk record's steps and countPairs",
+  "author disclosure 6: one expected value is found only in a fixture: the hunk position inside one E3 message is taken at run time from the hunk-class record",
+  "author disclosure 7: judged, not quoted: one of the three further plan forms is not in the own list of E4 section 3; it judged that form from the rule's words there",
+  "author disclosure 8: shapes that it assumed because the facts do not state them: the hunk-record check accepts plain placeholders for its classifier and its after-bytes and the record's own context as a plain dict; changed JSON values are passed as UTF-8 bytes; the plan's tree holds at least one other pair of neighbouring nested folder lines, which one case needs",
+  "author disclosure 9: narrower than the text: the three current sections are checked only by the operator-stated heading facts; the body sentences of the packet text's section 2 are not asserted",
+  "operator note 1: the word for the second round: ORC-R00-313-NA3-LAUNCH, and the kit's: ORC-R00-313-BRIEF3-GO; the same agent went on, resumed once with one message",
+  "operator note 2: revision 1 was written for an earlier chain of this slot that was dropped; revision 2 is written for the new c2 from erratum E4 and a new brief; the author was told contract facts only and no result of any run",
+  "operator note 3: 64 tests are 52 plain and 12 parametrized with 30 cases, 82 nodes by the author's own count; nothing was collected",
+  "operator note 4: against revision 1, by its own count: 54 kept, 6 changed (one only in its docstring), 1 taken out, 4 added",
+  "operator note 5: the launch instant of round 2 is the operator's last clock line before the send, the end is the first clock line after the notice; the tool gives 231 s and 34 calls for it",
+  "operator note 6: the model is the session's own, inherited; the message named none",
+  "operator note 7: the operator ran the syntax check and the scan again on the hashed file: the same lines; the kit's 11 files were unchanged after the round",
+  "operator note 8: the operator opened neither revision",
+  "author run 1 (the launch): 2026-12-24T07:05:28+08:00 to 2026-12-24T07:12:43+08:00, 18 tool calls; its file after the run 55046190",
+  "author run 2 (the resume with the new brief): 2026-12-24T09:08:54+08:00 to 2026-12-24T09:13:59+08:00, 34 tool calls; its file after the run 8a6487e3",
+  "this revision has not been run: its run is c3's heavy run (its own word), on c3 (c2, the candidate the brief states, with the c3 mechanics in place), node counts only; revision 1 ran on the earlier c3 9c9eb4d3 only",
+  "no weights row: the head adds no row to ci/parallel_suite_weights.json (CONTRACT_313 r7), so the file runs unweighted at the suite and this record binds no weights digest",
+  "at run time the file reads repository files only through the head's era readers (C18), as the brief names them, and runs the head's own checks; ruled KEEP by the lane monitor (ORC-R00-313-NA3-KEEP)"
+ ]
+}

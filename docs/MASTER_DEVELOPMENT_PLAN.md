@@ -1,6 +1,34 @@
 # Harness-Onion — unified development roadmap
 
-## Current checkpoint — MET-030 source preparation, December 22, 2026
+## Current checkpoint — MET-031 source preparation, December 24, 2026
+
+Alpha2 OPEN. MET-030 passed required verify and merged as main a77aa15
+(the ADR amendments).
+MET-031 (rulings: CONTRACT_313 section 2) is the H13 safety dossiers and the closure check's repair (TRUST-SAFE-ADOPT-PINS-001), a K = 1 step. The meta packet publishes one product packet, TRUST-SAFE-ADOPT-PINS-001 (mas-harness-trust-plane, the dossiers of Open Policy Agent v1.23.3 and presidio-analyzer 2.2.366 for H13: G1, and G2 without its signature part; after TRUST-FIX-002, with the exact harness-onion transport files that the owner-operated verifier needs), and repairs scripts/validate_packet_ownership.py so that DIST-CLOSURE-001 is never a generic conformance consumer (#301), with its regression file tests/test_dist_closure_named_checks.py; it changes no product repository, and no guard byte changes. The packet registers its own review series, MET-031/packet, in the brief registry; its gate paths are the rider in architecture/review-record/briefs.json (GATE_REVIEW_PROCESS) and the non-author test file (the non-author test gate), in the evolution surface record at this base; no ci/ path changes, so no transport approval is due; the owner approves the exact head and the merge per PR, bound to the head.
+It is built under MET-PERF-042's identity rule and CHAIN-PRODUCT-PUBLISH-001's step rule at K = 1,
+with the R13 guard of architecture/chain-inheritance/: every older chain validator
+changes only by the bump vocabulary, 312's layer by the bridge vocabulary, and the new head's test keeps the
+full fan-in. MET-031 is the 313th specification (346 packets at slot 313).
+
+| Phase | ID | Status | Description / gate |
+|---|---|---|---|
+| Alpha2A | MET-031 | SOURCE_PREPARED | The H13 safety dossiers and the closure check's repair (K = 1, 346 packets at slot 313) (313th packet): publishes TRUST-SAFE-ADOPT-PINS-001 |
+| Alpha2A | MET-030 | VERIFY_PASSED_MERGED | Merged as main a77aa15 |
+| Alpha2A | W03 | IN_PROGRESS | R10 enforcement packets (primary lane) |
+| Alpha2A | W04 | IN_PROGRESS | R12 test source (parallel lane); W04-4b, W04-4c and W04-5 stopped pending a human author or a later decision |
+| Alpha2A | MAS-RA-009 | WAITING_PACKET_PUBLICATION | Proposed contract packet |
+| Alpha2A | MAS-RA-005 | WAITING_PACKET_PUBLICATION | Ready (MAS-RA-001 and MAS-RA-002 both done) |
+| Alpha2A | MAS-RA-006 | WAITING_PACKET_PUBLICATION | Consumer of MAS-RA-003, now merged |
+| Alpha2A | W02-PROD | BLOCKED | Production backend profile and the I06 successor (primary lane), after W05 |
+| Alpha2 | IND-BANK-001 to IND-BANK-005, KN-BANK-001, CTRL-BANK-001, DIST-BANK-001, CONF-BANK-001 | WAITING_PACKET_PUBLICATION | Banking pack, inputs and journey |
+| Alpha2 qualification | CONF-LINUX-001 / CONF-A2-001 | WAITING_PREREQUISITES | Linux verification only when mandatory |
+
+Keep the inherited 64 argv unchanged (the new layer validator adds no argv and runs inside the outer pytest) and 32 MiB.
+No product repository file changes, and nothing is installed by this packet; bundle v11 (cap 3,000 s) is the owner's host install,
+outside the tree (VERIFY-HEADROOM-301's step 4).
+Phase-end effort transition NOT_DUE. Prior checkpoints below are history only.
+
+## Historical ADR amendments (ADR-AMEND-0001-0002 step 3) source checkpoint — MET-030 source preparation, December 22, 2026
 
 Alpha2 OPEN. MET-029 passed required verify and merged as main 7b94d18
 (the distribution closure proof, DIST-CLOSURE-001).
@@ -4056,7 +4084,8 @@ These checkboxes count only the named deliverable at the stated evidence level. 
 - [x] Alpha 2A · the linux probe kit data (LINUX-PROBE-KIT-001 step 8) / MET-027 · Add the Linux probe kit's data folder (ten per-case proxy rules, 3 enabled; the ten hash-pinned helpers and their manifest; the cluster data, the fixture and target specs, the typed slot catalogue, the kit manifest and its README) and the kit checker with its tests: thirty-six new files, nothing installed (K = 0, 338 packets at slot 309); gate material (the registry rider in architecture/review-record/briefs.json (GATE_REVIEW_PROCESS), the D5a file); pass the C13 rule at the final head, then required verify through the owner's App and the owner's per-PR approval of the exact head.
 - [x] Alpha 2A · the signature bundle v03 and the revocation reach (OP-002A and DIST-005B) / MET-028 · Publish OP-002A and DIST-005B and add the closer for the 12 listed overlap diagnostics with its pair list, R13's scoped base-tie item and 310's decisions record (K = 2, 341 packets at slot 310); gate material (the registry rider in architecture/review-record/briefs.json (GATE_REVIEW_PROCESS), the non-author test file); pass the C13 rule at the final head, then required verify through the owner's App and the owner's per-PR approval of the exact head.
 - [x] Alpha 2A · the distribution closure proof (DIST-CLOSURE-001) / MET-029 · Publish DIST-CLOSURE-001 and add its closed exact ownership exemption with its test file (K = 1, 343 packets at slot 311); gate material (the registry rider in architecture/review-record/briefs.json (GATE_REVIEW_PROCESS), the non-author test file); pass the C13 rule at the final head, then required verify through the owner's App and the owner's per-PR approval of the exact head.
-- [ ] Alpha 2A · the ADR amendments (ADR-AMEND-0001-0002 step 3) / MET-030 · Append one section to each of ADR 0001 (management-plane is a label; evolution is a cross-plane loop) and ADR 0002 (the internal-contract authority and the graduation rule) (K = 0, 344 packets at slot 312); gate material (the registry rider in architecture/review-record/briefs.json (GATE_REVIEW_PROCESS), the non-author test file); pass the C13 rule at the final head, then required verify through the owner's App and the owner's per-PR approval of the exact head.
+- [x] Alpha 2A · the ADR amendments (ADR-AMEND-0001-0002 step 3) / MET-030 · Append one section to each of ADR 0001 (management-plane is a label; evolution is a cross-plane loop) and ADR 0002 (the internal-contract authority and the graduation rule) (K = 0, 344 packets at slot 312); gate material (the registry rider in architecture/review-record/briefs.json (GATE_REVIEW_PROCESS), the non-author test file); pass the C13 rule at the final head, then required verify through the owner's App and the owner's per-PR approval of the exact head.
+- [ ] Alpha 2A · the H13 safety dossiers (TRUST-SAFE-ADOPT-PINS-001) / MET-031 · Publish TRUST-SAFE-ADOPT-PINS-001 and repair #301 with its regression file (K = 1, 346 packets at slot 313); gate material (the registry rider in architecture/review-record/briefs.json (GATE_REVIEW_PROCESS), the non-author test file); pass the C13 rule at the final head, then required verify through the owner's App and the owner's per-PR approval of the exact head.
 - [ ] Alpha 2A · CONF-FIX-010 · Complete safe design and exact authority before any product attempt. (NON_DISPATCHABLE_RETAINED_HISTORY by MET-LIVE-002)
 - [ ] Alpha 2A · CONF-LIVE-004 · Produce the exact native-probe source implementation and separately qualify it. (not dispatchable as written; moved scope to LINUX-PROBE-KIT-001; narrowed R12 successor pending)
 - [ ] Alpha 2A · CONF-LIVE-005 · Produce a reproducible selected package and operator handoff. (not dispatchable as written; moved scope to LINUX-PROBE-KIT-001; narrowed R12 successor pending)

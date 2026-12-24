@@ -74,14 +74,14 @@ mas-harness-trust-plane/
 │   ├── governance-service/
 │   ├── registry-service/
 │   ├── evidence-service/
-│   ├── assurance-worker/
-│   └── usage-ledger/
+│   └── {assurance-worker,usage-ledger}/
 ├── migrations/{policy,guardrails,governance,registry,evidence,evaluation,usage}/
 ├── modules/{otel-collector,prometheus,jaeger}/
 ├── deploy/helm/{policy-decision,guardrail-service,governance-service,registry-service,evidence-service,assurance-worker,usage-ledger}/
 ├── fixtures/{attacks,evidence,evaluation,governance,guardrails,policy,registry,usage}/
 ├── scripts/run_failure_campaign.py
 ├── docs/runbooks/
+├── adoption/{opa,presidio-analyzer}/{PROVIDER.json,SBOM.cdx.json,NOTICE.md}
 └── tests/{airgap,evidence,evaluation,foundation,governance,guardrails,observability,registry,resilience,security}/
 ```
 
@@ -173,6 +173,7 @@ is copy-authorized.
 7. `TRUST-FIX-002-provenance-guard`: exact SDK-003 commit correction and public-fork pre-scheduling guard for the self-hosted verifier.
 8. `TRUST-EVAL-001`: deterministic evaluators, campaigns, trace/evidence ingestion, local-model judge opt-in, calibration, staleness, and reproducibility.
 9. `TRUST-003-resilience-security`: OPA/DB/collector outages, audit buffer exhaustion, forged evidence, waiver expiry, cross-tenant denial, and air-gap startup.
+10. `TRUST-SAFE-ADOPT-PINS-001-provider-dossiers`: G1, and G2 without its signature part, for H13's baseline upstreams: upstream dossiers (provider records, CycloneDX SBOMs, licence and notice reviews) for Open Policy Agent v1.23.3 (external.opa-engine; the image index by digest, linux/amd64) and presidio-analyzer 2.2.366 (planeon.presidio; its CPython 3.12 Linux x86_64 closure), with a stdlib consistency test. Digests only: the files enter the owner's mirror with the packet that installs them. The analyzer's default model stays outside, with G2 not claimed for it. No signature was verified, and the records say so. No runtime code, no dependency in pyproject.toml, nothing selectable. It also replaces R09's older transport files with harness-onion's exact copies and removes the GitHub workflow, so that the owner-operated verifier can run this packet. Published by MET-031 at slot 313 (K = 1); it follows TRUST-FIX-002, its predecessor. TRUST-SAFE-ADOPT-001 stays open: the adapter and gates G3 to G8 are later packets.
 
 ## Testing, verification, and acceptance
 
