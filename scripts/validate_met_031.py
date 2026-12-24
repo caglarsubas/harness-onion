@@ -25,7 +25,7 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parents[1]
 AUTHORITY_PATH = "architecture/trust-safe-adopt-pins-001-authority.json"
-AUTHORITY_SHA256 = "6e772e1af4c28edb6e661d73be21b5040c5cbc49338b175161a48de7a3e039f5"
+AUTHORITY_SHA256 = "ba06e7b9c5f27411af9646084eb9aae5b4a2124e938eb5b9d31758c1884caf4a"
 VALIDATOR_PATH = "scripts/validate_met_031.py"
 BASE_COMMIT = "a77aa15c5acd1f2d3c86a8c3809466f208c8be83"
 NEW_PACKET = "MET-031"
