@@ -1,6 +1,12 @@
 # Repository Plan: `Harness-Engineering`
 
-## Current source preparation — MET-030
+## Current source preparation — MET-031
+
+MET-031 (slot 313): the H13 safety dossiers and the closure check's repair (TRUST-SAFE-ADOPT-PINS-001), a K = 1 step. The meta packet publishes one product packet, TRUST-SAFE-ADOPT-PINS-001 (mas-harness-trust-plane, the dossiers of Open Policy Agent v1.23.3 and presidio-analyzer 2.2.366 for H13: G1, and G2 without its signature part; after TRUST-FIX-002, with the exact harness-onion transport files that the owner-operated verifier needs), and repairs scripts/validate_packet_ownership.py so that DIST-CLOSURE-001 is never a generic conformance consumer (#301), with its regression file tests/test_dist_closure_named_checks.py; it changes no product repository, and no guard byte changes. The packet registers its own review series, MET-031/packet, in the brief registry; its gate paths are the rider in architecture/review-record/briefs.json (GATE_REVIEW_PROCESS) and the non-author test file (the non-author test gate), in the evolution surface record at this base; no ci/ path changes, so no transport approval is due; the owner approves the exact head and the merge per PR, bound to the head. No product repository
+file changes. Built under MET-PERF-042's identity rule and CHAIN-PRODUCT-PUBLISH-001's step rule (K = 1, 346 packets
+at slot 313), with the R13 guard of architecture/chain-inheritance/.
+
+## Historical ADR amendments (ADR-AMEND-0001-0002 step 3) source preparation — MET-030
 
 MET-030 (slot 312): the ADR amendments (ADR-AMEND-0001-0002 step 3), a K = 0 step. It appends one section to each of two ADRs: docs/adr/0001-repository-boundaries.md says that management-plane is a label inside the four planes and that evolution is a cross-plane loop, not a fifth plane; docs/adr/0002-contract-authority.md records Harness-Engineering (R00) as the authority for the platform's internal contract candidates and gives the graduation rule by which a stable candidate may move to mas-harness-contracts (R01). No earlier line of either ADR changes, no contract graduates here, and no guard byte changes. The packet registers its own review series, MET-030/packet, in the brief registry; its gate paths are the rider in architecture/review-record/briefs.json (GATE_REVIEW_PROCESS) and the non-author test file (the non-author test gate), in the evolution surface record at this base; no ci/ path changes, so no transport approval is due; the owner approves the exact head and the merge per PR, bound to the head. No product repository
 file changes. Built under MET-PERF-042's identity rule and CHAIN-PRODUCT-PUBLISH-001's step rule (K = 0, 344 packets
@@ -1807,6 +1813,7 @@ Every packet uses branch `codex/<packet-id>`, changes only named paths, opens a 
 184. `MET-028`: the signature bundle v03 and the revocation reach, OP-002A and DIST-005B (K = 2, 341 packets at slot 310): publishes OP-002A and DIST-005B and adds the closer for the 12 listed overlap diagnostics with its pair list, R13's scoped base-tie item and 310's decisions record; no guard byte; no weights row; no product repository code.
 185. `MET-029`: the distribution closure proof, DIST-CLOSURE-001 (K = 1, 343 packets at slot 311): publishes DIST-CLOSURE-001 and adds its closed exact ownership exemption with its test file; no guard byte; no weights row; no product repository code.
 186. `MET-030`: the ADR amendments, ADR-AMEND-0001-0002 step 3 (K = 0, 344 packets at slot 312): one appended section in each of ADR 0001 (management-plane is a label; evolution is a cross-plane loop) and ADR 0002 (the internal-contract authority and the graduation rule); no contract graduates; no guard byte; no weights row; no product repository code.
+187. `MET-031`: the H13 safety dossiers and the closure check's repair (K = 1, 346 packets at slot 313): publishes TRUST-SAFE-ADOPT-PINS-001 and repairs #301 with a regression file; no guard byte; no weights row; no product repository code.
 
 ## Testing, verification, and acceptance
 
