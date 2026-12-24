@@ -57,10 +57,10 @@ def _with_catalogue(path, old, new):
 def test_head_is_accepted_with_the_designed_counts():
     assert lp.check(ROOT) == {
         "repositories": 16, "deployables": 28,
-        "byStatus": {"AS_PLANNED": 15, "PENDING_HOTPATH_DECISION": 4, "CONTROL_LOOP_TO_BE_CONFIRMED": 1,
+        "byStatus": {"AS_PLANNED": 19, "PENDING_HOTPATH_DECISION": 0, "CONTROL_LOOP_TO_BE_CONFIRMED": 1,
                      "NO_STATED_DEFAULT": 8},
         "byPlane": {"CONTROL": 2, "DATA": 3, "UNSTATED": 23},
-        "outsideCatalogue": 5, "exceptions": 5, "spans": 117,
+        "outsideCatalogue": 5, "exceptions": 1, "spans": 119,
         "byImplementationStatus": {"PLANNED": 27, "APPROVED": 0, "IMPLEMENTED": 0, "UPSTREAM_MANAGED": 1},
         "nativeRows": 2, "harnesses": 16, "bindings": 31,
         "byKind": {"CATALOG_MODULE": 18, "OPTIONAL_ADAPTER": 2, "PLAN_LIBRARY": 1, "DEFERRED": 10}}
@@ -76,7 +76,10 @@ def test_closed_constants_cover_the_catalogues_and_the_design():
     assert lp.LANGUAGES == ("PYTHON", "GO", "RUST", "TYPESCRIPT", "UPSTREAM_OWN")  # CPP is dropped
     assert all(len(v) == 4 for v in lp.EXPECTED.values())  # status, plane, planeSource, plannedLanguage
     pending = sorted(d for d, v in lp.EXPECTED.items() if v[0] == "PENDING_HOTPATH_DECISION")
-    assert pending == ["ai-gateway", "experience-gateway", "protocol-gateway", "tool-broker"]
+    assert pending == []  # ADR 0012 (LANG-HOTPATH-DECISION-001): the four request-path services are Go
+    hot = ("ai-gateway", "experience-gateway", "protocol-gateway", "tool-broker")
+    assert all(lp.EXPECTED[d][0] == "AS_PLANNED" and lp.EXPECTED[d][3] == "GO" for d in hot)
+    assert all(lp.TECH_EXPECTED[d][0] == "Go 1.26.7" and lp.TECH_EXPECTED[d][4] == lp.ADR12_PATH for d in hot)
 
 
 def test_the_rendering_is_deterministic_and_is_the_adr_block():
@@ -219,8 +222,8 @@ R3_MUTATIONS = {
     "wrong-owner-repository": lambda d: _row(d, "deployables", "tool-broker").update(
         ownerRepository="mas-harness-runtime-plane"),
     "wrong-kind": lambda d: _row(d, "deployables", "tool-broker").update(kind="gateway"),
-    # an AS_PLANNED relabel of a pending row, and an UNSTATED relabel of a stated plane
-    "as-planned-relabel": lambda d: _row(d, "deployables", "ai-gateway").update(status="AS_PLANNED"),
+    # a pending relabel of a decided row, and an UNSTATED relabel of a stated plane
+    "pending-relabel": lambda d: _row(d, "deployables", "ai-gateway").update(status="PENDING_HOTPATH_DECISION"),
     "unstated-relabel": lambda d: _row(d, "deployables", "operator").update(plane="UNSTATED", planeSource="NOT_STATED"),
     "invented-data-plane": lambda d: _row(d, "deployables", "inference-api").update(plane="DATA", planeSource="KIND_RULE"),
     "connector-controller-control": lambda d: _row(d, "deployables", "connector-controller").update(
@@ -313,10 +316,10 @@ def test_source_mutations_are_r5(name):
 
 HEAD_SUMMARY = {
     "repositories": 16, "deployables": 28,
-    "byStatus": {"AS_PLANNED": 15, "PENDING_HOTPATH_DECISION": 4, "CONTROL_LOOP_TO_BE_CONFIRMED": 1,
+    "byStatus": {"AS_PLANNED": 19, "PENDING_HOTPATH_DECISION": 0, "CONTROL_LOOP_TO_BE_CONFIRMED": 1,
                  "NO_STATED_DEFAULT": 8},
     "byPlane": {"CONTROL": 2, "DATA": 3, "UNSTATED": 23},
-    "outsideCatalogue": 5, "exceptions": 5, "spans": 117,
+    "outsideCatalogue": 5, "exceptions": 1, "spans": 119,
     "byImplementationStatus": {"PLANNED": 27, "APPROVED": 0, "IMPLEMENTED": 0, "UPSTREAM_MANAGED": 1},
     "nativeRows": 2, "harnesses": 16, "bindings": 31,
     "byKind": {"CATALOG_MODULE": 18, "OPTIONAL_ADAPTER": 2, "PLAN_LIBRARY": 1, "DEFERRED": 10}}
@@ -356,7 +359,7 @@ def _lines_moved(data):
 def test_a_change_to_the_data_lines_alone_is_accepted_by_r5():
     data = _data()
     _lines_moved(data)
-    assert lp._sources(data, ROOT, {}) == 112
+    assert lp._sources(data, ROOT, {}) == 114
 
 
 def test_a_change_to_the_data_lines_alone_is_accepted_once_the_tables_show_it():
@@ -407,23 +410,24 @@ def _exception(d, deployable):
 
 
 def _extra_exception(d):
-    row = json.loads(json.dumps(_exception(d, "ai-gateway")))
+    row = json.loads(json.dumps(_exception(d, "connector-controller")))
     row["deployable"] = "operator"
     d["exceptions"].append(row)
 
 
 R7_MUTATIONS = {
-    "evidence-without-pending": lambda d: _exception(d, "tool-broker").update(
+    "evidence-without-pending": lambda d: _exception(d, "connector-controller").update(
         evidence="LANG-HOTPATH-DECISION-001's measured boundary decision and benchmark against the production SLO"),
-    "evidence-names-neither": lambda d: _exception(d, "tool-broker").update(evidence="PENDING: a later decision"),
-    "missing-row": lambda d: d["exceptions"].remove(_exception(d, "tool-broker")),
-    "duplicated-row": lambda d: d["exceptions"].append(dict(_exception(d, "tool-broker"))),
+    "evidence-names-neither": lambda d: _exception(d, "connector-controller").update(
+        evidence="PENDING: a later decision"),
+    "missing-row": lambda d: d["exceptions"].remove(_exception(d, "connector-controller")),
+    "duplicated-row": lambda d: d["exceptions"].append(dict(_exception(d, "connector-controller"))),
     "row-for-as-planned": _extra_exception,
-    "owner-repository": lambda d: _exception(d, "protocol-gateway")["owner"].update(
+    "owner-repository": lambda d: _exception(d, "connector-controller")["owner"].update(
         repository="mas-harness-runtime-plane"),
-    "owner-packet": lambda d: _exception(d, "experience-gateway")["owner"].update(packet="RUN-001"),
-    "planned-language": lambda d: _exception(d, "ai-gateway").update(plannedLanguage="GO"),
-    "default-language": lambda d: _exception(d, "ai-gateway").update(defaultLanguage="PYTHON"),
+    "owner-packet": lambda d: _exception(d, "connector-controller")["owner"].update(packet="RUN-001"),
+    "planned-language": lambda d: _exception(d, "connector-controller").update(plannedLanguage="GO"),
+    "default-language": lambda d: _exception(d, "connector-controller").update(defaultLanguage="PYTHON"),
     "status": lambda d: _exception(d, "connector-controller").update(status="PENDING_HOTPATH_DECISION"),
 }
 
@@ -446,7 +450,7 @@ def test_a_drifted_table_is_r8():
 
 def test_a_data_change_without_its_table_is_r8():
     data = _data()
-    _exception(data, "tool-broker")["reviewTrigger"] = "the first R08 coding packet"
+    _exception(data, "connector-controller")["reviewTrigger"] = "the first coding packet"
     _refused("R8", {lp.DATA_PATH: _dump(data)}, "exceptions")
 
 
@@ -596,7 +600,7 @@ def test_the_amendment_tables_are_rendered_and_pin_providers_yaml_only():
 
 def test_every_span_records_its_section_and_r14_accepts_the_head():
     data = _data()
-    assert lp._sources(data, ROOT, {}) == 112
+    assert lp._sources(data, ROOT, {}) == 114
     lp._r14(data)
     lp._r14(data["deployables"])
 
@@ -649,7 +653,7 @@ def test_br_tt_4_native_rows_and_frameworks_sources():
     natives = [r for r in data["outsideCatalogue"] if r["id"] in lp.NATIVE_ROWS]
     assert len(natives) == 2 and all(r["frameworks"] == [] and "frameworksSources" not in r for r in natives)
     assert all(d["frameworksSources"] for d in data["deployables"] if d["plannedLanguage"] != "UPSTREAM_OWN")
-    assert HEAD_SUMMARY["spans"] == 117
+    assert HEAD_SUMMARY["spans"] == 119
 
 
 def test_br_tt_5_the_v1_cases_change_as_appendix_c_states():
@@ -1140,8 +1144,8 @@ def _s5_58(mp):
 def _s5_59(mp):
     data = _data()
     r08 = data["h10Sources"]["r08"]
-    assert r08["lines"] == [105, 105]  # CONTRACT_294 erratum E5: doc 08 [103, 103] -> [105, 105]
-    span = _span_at(r08["path"], 104, 105, r08["evidence"])
+    assert r08["lines"] == [106, 106]  # one line below ADR 0012's new line 105
+    span = _span_at(r08["path"], 105, 106, r08["evidence"])
     assert span["section"] == r08["section"]
     data["h10Sources"]["r08"] = span
     return _ov(data)
@@ -1246,7 +1250,7 @@ def test_each_base_file_has_its_own_predicate_and_both_records_go_together(tmp_p
         assert lp.check(root) == HEAD_SUMMARY
     elif expected == "thirteen":
         summary = lp.check(root)
-        assert summary["repositories"] == 13 and summary["spans"] == 112
+        assert summary["repositories"] == 13 and summary["spans"] == 114
     else:
         with pytest.raises(lp.Refusal, match="^R4: the repositories are exactly the composed registry's ids and names"):
             lp.check(root)

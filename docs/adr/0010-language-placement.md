@@ -104,18 +104,18 @@ Repositories, rendered from `architecture/language-placement.json` by `scripts/l
 
 | R | Repository | Id | Languages | Toolchain | Sources |
 |---|---|---|---|---|---|
-| R00 | `Harness-Engineering` | `harness-engineering` | PYTHON | Python 3.12.14 | `docs/repositories/00-harness-engineering.md:1231` |
+| R00 | `Harness-Engineering` | `harness-engineering` | PYTHON | Python 3.12.14 | `docs/repositories/00-harness-engineering.md:1542` |
 | R01 | `mas-harness-contracts` | `contracts` | PYTHON | Python 3.12.14 | `docs/repositories/01-mas-harness-contracts.md:125` |
 | R02 | `mas-harness-sdks` | `sdks` | PYTHON, TYPESCRIPT | Python 3.10-3.13 with development baseline 3.12.14 | `docs/repositories/02-mas-harness-sdks.md:92-94` |
 | R03 | `mas-harness-industry-packs` | `industry-packs` | PYTHON | Python 3.12.14 | `docs/repositories/03-mas-harness-industry-packs.md:100-105` |
 | R04 | `mas-harness-control-plane` | `control-plane` | PYTHON, TYPESCRIPT | Node 24.20.0 LTS | `docs/repositories/04-mas-harness-control-plane.md:102-103` |
-| R05 | `mas-harness-runtime-plane` | `runtime-plane` | PYTHON, TYPESCRIPT | Python 3.12.14 | `docs/repositories/05-mas-harness-runtime-plane.md:88-93` |
+| R05 | `mas-harness-runtime-plane` | `runtime-plane` | GO, PYTHON, TYPESCRIPT | Go 1.26.7 | `docs/repositories/05-mas-harness-runtime-plane.md:88-93`; `docs/repositories/05-mas-harness-runtime-plane.md:165` |
 | R06 | `mas-harness-model-plane` | `model-plane` | PYTHON | Python 3.12.14 | `docs/repositories/06-mas-harness-model-plane.md:102` |
 | R07 | `mas-harness-knowledge-plane` | `knowledge-plane` | PYTHON | Python 3.12.14 | `docs/repositories/07-mas-harness-knowledge-plane.md:118` |
-| R08 | `mas-harness-execution-plane` | `execution-plane` | PYTHON | Python 3.12.14 | `docs/repositories/08-mas-harness-execution-plane.md:103` |
+| R08 | `mas-harness-execution-plane` | `execution-plane` | GO, PYTHON | Python 3.12.14 | `docs/repositories/08-mas-harness-execution-plane.md:103`; `docs/repositories/08-mas-harness-execution-plane.md:105` |
 | R09 | `mas-harness-trust-plane` | `trust-plane` | PYTHON | Python 3.12.14 | `docs/repositories/09-mas-harness-trust-plane.md:90-92` |
 | R10 | `mas-harness-operator` | `operator` | GO, RUST | Go 1.26.7 | `docs/repositories/10-mas-harness-operator.md:152`; `docs/alpha-2/W01_AMENDMENT_W02D.md:24` |
-| R11 | `mas-harness-distribution` | `distribution` | PYTHON | Python 3.12.14 | `docs/repositories/11-mas-harness-distribution.md:163` |
+| R11 | `mas-harness-distribution` | `distribution` | PYTHON | Python 3.12.14 | `docs/repositories/11-mas-harness-distribution.md:164` |
 | R12 | `mas-harness-conformance-labs` | `conformance-labs` | PYTHON, RUST | Python 3.12.14 | `docs/repositories/12-mas-harness-conformance-labs.md:408-409`; `docs/alpha-2/ENFORCEMENT_TEST_PLAN.md:12-13` |
 <!-- language-placement:repositories:end -->
 
@@ -143,17 +143,17 @@ Deployables (architecture/services.yaml), rendered from `architecture/language-p
 | `control-web` | `mas-harness-control-plane` | web-api | TYPESCRIPT | Node 24.20.0 LTS | UNSTATED | NOT_STATED | AS_PLANNED | `docs/repositories/04-mas-harness-control-plane.md:102` |
 | `ingest-worker` | `mas-harness-knowledge-plane` | worker | PYTHON | Python 3.12.14 | UNSTATED | NOT_STATED | NO_STATED_DEFAULT | `docs/repositories/07-mas-harness-knowledge-plane.md:117-118` |
 | `retrieval-service` | `mas-harness-knowledge-plane` | api | PYTHON | Python 3.12.14 | UNSTATED | NOT_STATED | AS_PLANNED | `docs/repositories/07-mas-harness-knowledge-plane.md:117-118` |
-| `protocol-gateway` | `mas-harness-execution-plane` | gateway | PYTHON | Python 3.12.14 | DATA | KIND_RULE | PENDING_HOTPATH_DECISION | `docs/repositories/08-mas-harness-execution-plane.md:103-104` |
+| `protocol-gateway` | `mas-harness-execution-plane` | gateway | GO | Go 1.26.7 | DATA | KIND_RULE | AS_PLANNED | `docs/repositories/08-mas-harness-execution-plane.md:105` |
 | `evidence-service` | `mas-harness-trust-plane` | api | PYTHON | Python 3.12.14 | UNSTATED | NOT_STATED | AS_PLANNED | `docs/repositories/09-mas-harness-trust-plane.md:90-100` |
 | `profile-compiler-worker` | `mas-harness-control-plane` | worker | PYTHON | Python 3.12.14 | UNSTATED | NOT_STATED | NO_STATED_DEFAULT | `docs/repositories/04-mas-harness-control-plane.md:103` |
 | `index-worker` | `mas-harness-knowledge-plane` | worker | PYTHON | Python 3.12.14 | UNSTATED | NOT_STATED | AS_PLANNED | `docs/repositories/07-mas-harness-knowledge-plane.md:117-118` |
 | `orchestration-api` | `mas-harness-execution-plane` | api | PYTHON | Python 3.12.14 | UNSTATED | NOT_STATED | AS_PLANNED | `docs/repositories/08-mas-harness-execution-plane.md:103-104` |
 | `decision-service` | `mas-harness-execution-plane` | api | PYTHON | Python 3.12.14 | UNSTATED | NOT_STATED | AS_PLANNED | `docs/repositories/08-mas-harness-execution-plane.md:103-104` |
 | `assurance-worker` | `mas-harness-trust-plane` | worker | PYTHON | Python 3.12.14 | UNSTATED | NOT_STATED | AS_PLANNED | `docs/repositories/09-mas-harness-trust-plane.md:90-100` |
-| `tool-broker` | `mas-harness-execution-plane` | api | PYTHON | Python 3.12.14 | UNSTATED | NOT_STATED | PENDING_HOTPATH_DECISION | `docs/repositories/08-mas-harness-execution-plane.md:103-104` |
+| `tool-broker` | `mas-harness-execution-plane` | api | GO | Go 1.26.7 | UNSTATED | NOT_STATED | AS_PLANNED | `docs/repositories/08-mas-harness-execution-plane.md:105` |
 | `orchestration-worker` | `mas-harness-execution-plane` | worker | PYTHON | Python 3.12.14 | UNSTATED | NOT_STATED | AS_PLANNED | `docs/repositories/08-mas-harness-execution-plane.md:103-104` |
-| `ai-gateway` | `mas-harness-runtime-plane` | gateway | PYTHON | Python 3.12.14 | DATA | KIND_RULE | PENDING_HOTPATH_DECISION | `docs/repositories/05-mas-harness-runtime-plane.md:88` |
-| `experience-gateway` | `mas-harness-runtime-plane` | gateway | PYTHON | Python 3.12.14 | DATA | KIND_RULE | PENDING_HOTPATH_DECISION | `docs/repositories/05-mas-harness-runtime-plane.md:88-89` |
+| `ai-gateway` | `mas-harness-runtime-plane` | gateway | GO | Go 1.26.7 | DATA | KIND_RULE | AS_PLANNED | `docs/repositories/05-mas-harness-runtime-plane.md:88` |
+| `experience-gateway` | `mas-harness-runtime-plane` | gateway | GO | Go 1.26.7 | DATA | KIND_RULE | AS_PLANNED | `docs/repositories/05-mas-harness-runtime-plane.md:89` |
 <!-- language-placement:deployables:end -->
 
 ### Outside the catalogue
@@ -181,11 +181,7 @@ Exceptions (LANG-D2 (b)), rendered from `architecture/language-placement.json` b
 
 | Deployable | Status | Default | Planned | Owner (repository, packet) | Evidence | Review trigger |
 |---|---|---|---|---|---|---|
-| `ai-gateway` | PENDING_HOTPATH_DECISION | GO | PYTHON | `mas-harness-runtime-plane`, RUN-001 | PENDING: LANG-HOTPATH-DECISION-001's measured boundary decision and benchmark against the production SLO | the first packet that fixes `ai-gateway`'s implementation language, or LANG-HOTPATH-DECISION-001's decision, whichever comes first |
-| `experience-gateway` | PENDING_HOTPATH_DECISION | GO | PYTHON | `mas-harness-runtime-plane`, RUN-EXP-001 | PENDING: LANG-HOTPATH-DECISION-001's measured boundary decision and benchmark against the production SLO | the first packet that fixes `experience-gateway`'s implementation language, or LANG-HOTPATH-DECISION-001's decision, whichever comes first |
-| `protocol-gateway` | PENDING_HOTPATH_DECISION | GO | PYTHON | `mas-harness-execution-plane`, EXEC-PROT-001 | PENDING: LANG-HOTPATH-DECISION-001's measured boundary decision and benchmark against the production SLO | the first packet that fixes `protocol-gateway`'s implementation language, or LANG-HOTPATH-DECISION-001's decision, whichever comes first |
-| `tool-broker` | PENDING_HOTPATH_DECISION | GO | PYTHON | `mas-harness-execution-plane`, EXEC-TOOL-001 | PENDING: LANG-HOTPATH-DECISION-001's measured boundary decision and benchmark against the production SLO | the first packet that fixes `tool-broker`'s implementation language, or LANG-HOTPATH-DECISION-001's decision, whichever comes first |
-| `connector-controller` | CONTROL_LOOP_TO_BE_CONFIRMED | GO | PYTHON | `mas-harness-knowledge-plane`, KN-DATA-001 | PENDING: KN-DATA-001's (or its successor's) classification of the role as a control loop or not, and, if it is one, LANG-HOTPATH-DECISION-001's decision | the first packet that fixes `connector-controller`'s implementation language, or LANG-HOTPATH-DECISION-001's decision, whichever comes first |
+| `connector-controller` | CONTROL_LOOP_TO_BE_CONFIRMED | GO | PYTHON | `mas-harness-knowledge-plane`, KN-DATA-001 | PENDING: KN-DATA-001's (or its successor's) classification of the role as a control loop or not | the first packet that fixes `connector-controller`'s implementation language, or that classification, whichever comes first |
 <!-- language-placement:exceptions:end -->
 
 **Bootstrap shells do not fire a trigger.** A bootstrap packet that creates only health-only shells, such as KN-001's
@@ -283,17 +279,17 @@ Technology (amendment 1), rendered from `architecture/language-placement.json` (
 | `control-web` | Node 24.20.0 LTS | Next.js 16.3.3 Active LTS with the App Router, React 19.2, TypeScript 5, Prisma 6.19.3, PostgreSQL, AJV 8.20.0, Vitest, Playwright | HELM_CHART, OCI_IMAGE | null | PLANNED | docs/adr/0010-language-placement.md | `docs/repositories/04-mas-harness-control-plane.md:102` |
 | `ingest-worker` | Python 3.12.14 | FastAPI, Pydantic v2, psycopg 3, PostgreSQL/pgvector, RDFLib, pySHACL, jsonschema, HTTPX, cryptography, OpenTelemetry | OCI_IMAGE | null | PLANNED | docs/adr/0010-language-placement.md | `docs/repositories/07-mas-harness-knowledge-plane.md:119` |
 | `retrieval-service` | Python 3.12.14 | FastAPI, Pydantic v2, psycopg 3, PostgreSQL/pgvector, RDFLib, pySHACL, jsonschema, HTTPX, cryptography, OpenTelemetry | OCI_IMAGE | null | PLANNED | docs/adr/0010-language-placement.md | `docs/repositories/07-mas-harness-knowledge-plane.md:119` |
-| `protocol-gateway` | Python 3.12.14 | FastAPI, Pydantic v2, psycopg 3, jsonschema, cryptography, HTTPX, OpenTelemetry, MCP SDK compatible with 2026-07-28 plus 2025-11-25, A2A v1 | OCI_IMAGE | null | PLANNED | LANG-HOTPATH-DECISION-001 | `docs/repositories/08-mas-harness-execution-plane.md:103` |
+| `protocol-gateway` | Go 1.26.7 | OpenTelemetry, MCP 2026-07-28 plus 2025-11-25, A2A v1 | OCI_IMAGE | null | PLANNED | docs/adr/0012-hot-path-language.md | `docs/repositories/08-mas-harness-execution-plane.md:105` |
 | `evidence-service` | Python 3.12.14 | FastAPI, Pydantic v2, psycopg 3, cryptography, HTTPX, OpenTelemetry, jsonschema, pytest | OCI_IMAGE | null | PLANNED | docs/adr/0010-language-placement.md | `docs/repositories/09-mas-harness-trust-plane.md:90-92` |
 | `profile-compiler-worker` | Python 3.12.14 | `uv` 0.12.7 | OCI_IMAGE | null | PLANNED | docs/adr/0010-language-placement.md | `docs/repositories/04-mas-harness-control-plane.md:103` |
 | `index-worker` | Python 3.12.14 | FastAPI, Pydantic v2, psycopg 3, PostgreSQL/pgvector, RDFLib, pySHACL, jsonschema, HTTPX, cryptography, OpenTelemetry | OCI_IMAGE | null | PLANNED | docs/adr/0010-language-placement.md | `docs/repositories/07-mas-harness-knowledge-plane.md:119` |
 | `orchestration-api` | Python 3.12.14 | FastAPI, Pydantic v2, psycopg 3, jsonschema, cryptography, HTTPX, OpenTelemetry, MCP SDK compatible with 2026-07-28 plus 2025-11-25, A2A v1 | OCI_IMAGE | null | PLANNED | docs/adr/0011-h10-execution-authority.md | `docs/repositories/08-mas-harness-execution-plane.md:103` |
 | `decision-service` | Python 3.12.14 | FastAPI, Pydantic v2, psycopg 3, jsonschema, cryptography, HTTPX, OpenTelemetry, MCP SDK compatible with 2026-07-28 plus 2025-11-25, A2A v1 | OCI_IMAGE | null | PLANNED | docs/adr/0010-language-placement.md | `docs/repositories/08-mas-harness-execution-plane.md:103` |
 | `assurance-worker` | Python 3.12.14 | FastAPI, Pydantic v2, psycopg 3, cryptography, HTTPX, OpenTelemetry, jsonschema, pytest | OCI_IMAGE | null | PLANNED | docs/adr/0010-language-placement.md | `docs/repositories/09-mas-harness-trust-plane.md:90-92` |
-| `tool-broker` | Python 3.12.14 | FastAPI, Pydantic v2, psycopg 3, jsonschema, cryptography, HTTPX, OpenTelemetry, MCP SDK compatible with 2026-07-28 plus 2025-11-25, A2A v1 | OCI_IMAGE | null | PLANNED | LANG-HOTPATH-DECISION-001 | `docs/repositories/08-mas-harness-execution-plane.md:103` |
+| `tool-broker` | Go 1.26.7 | OpenTelemetry | OCI_IMAGE | null | PLANNED | docs/adr/0012-hot-path-language.md | `docs/repositories/08-mas-harness-execution-plane.md:105` |
 | `orchestration-worker` | Python 3.12.14 | FastAPI, Pydantic v2, psycopg 3, jsonschema, cryptography, HTTPX, OpenTelemetry, MCP SDK compatible with 2026-07-28 plus 2025-11-25, A2A v1 | OCI_IMAGE | null | PLANNED | docs/adr/0011-h10-execution-authority.md | `docs/repositories/08-mas-harness-execution-plane.md:103` |
-| `ai-gateway` | Python 3.12.14 | FastAPI/Starlette, Pydantic v2, HTTPX, psycopg 3, cryptography, OpenTelemetry, SSE support | OCI_IMAGE | null | PLANNED | LANG-HOTPATH-DECISION-001 | `docs/repositories/05-mas-harness-runtime-plane.md:88` |
-| `experience-gateway` | Python 3.12.14 | FastAPI/Starlette, Pydantic v2, HTTPX, psycopg 3, cryptography, OpenTelemetry, SSE support | OCI_IMAGE | null | PLANNED | LANG-HOTPATH-DECISION-001 | `docs/repositories/05-mas-harness-runtime-plane.md:88`; `docs/repositories/05-mas-harness-runtime-plane.md:89` |
+| `ai-gateway` | Go 1.26.7 | OpenTelemetry, SSE support | OCI_IMAGE | null | PLANNED | docs/adr/0012-hot-path-language.md | `docs/repositories/05-mas-harness-runtime-plane.md:88` |
+| `experience-gateway` | Go 1.26.7 | OpenTelemetry, SSE support | OCI_IMAGE | null | PLANNED | docs/adr/0012-hot-path-language.md | `docs/repositories/05-mas-harness-runtime-plane.md:88`; `docs/repositories/05-mas-harness-runtime-plane.md:89` |
 <!-- technology-table:end -->
 
 ### The native rows
@@ -346,3 +342,23 @@ Baseline bindings (amendment 1), rendered from `architecture/language-placement.
 | `trust.security-safety` | `open-policy-agent/opa` | CATALOG_MODULE | `external.opa-engine` / `opa` | none |
 | `trust.security-safety` | `data-privacy-stack/presidio` | DEFERRED | TRUST-SAFE-ADOPT-001 (Delivery line) | none |
 <!-- bindings-table:end -->
+
+## Amendment 2 (`MET-032`): the four request-path rows are decided
+
+ADR 0012 records Go for `ai-gateway`, `experience-gateway`, `protocol-gateway` and `tool-broker` (owner LANG-DECISION,
+2026-12-23), as the default that stood and not as confirmed by the measurement.
+- **Status.** The four rows are AS_PLANNED: their planned language is now (a)'s default. That makes 19 AS_PLANNED,
+  0 PENDING_HOTPATH_DECISION, 1 CONTROL_LOOP_TO_BE_CONFIRMED and 8 NO_STATED_DEFAULT. Their decision reference is
+  ADR 0012. AS_PLANNED says nothing about the open lines; ADR 0012 names them.
+- **Exceptions.** Section G keeps one row, `connector-controller`. The four rows leave it because Go is the default,
+  not an exception.
+- **`connector-controller`.** LANG-HOTPATH-DECISION-001's decision was one of its review triggers, so the row was
+  reviewed: the decision does not cover it, its role is still to be confirmed by KN-DATA-001, and nothing about its
+  language changes. Its evidence and trigger now name KN-DATA-001 alone.
+- **Repositories.** R05 is GO, PYTHON and TYPESCRIPT, and its toolchain is now Go 1.26.7; R08 is GO and PYTHON, and its
+  toolchain stays Python 3.12.14. R05's Python is its health-only bootstrap shell and the CI transport files.
+- **Superseded sentences above.** Under "The status of each deployable": the counts, and the point on
+  PENDING_HOTPATH_DECISION, which says that the four rows' planned language is Python and that
+  LANG-HOTPATH-DECISION-001 decides. Under "The baseline": the four tables, which stand as amended and no longer as at
+  main 9184f5b6. "Five in all" in section G. Amendment 1's sentence on the four rows' decision reference. The first
+  point of "Consequences".
