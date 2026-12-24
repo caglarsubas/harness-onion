@@ -1,0 +1,854 @@
+{
+  "schemaVersion": "harness.planeon.ai/durable-parity/v1",
+  "item": "PI-DURABLE-PARITY-001",
+  "status": "CONTRACT_CANDIDATE",
+  "schema": {
+    "path": "architecture/durable-parity/schema.json",
+    "sha256": "623d37a306b5074055ce9741274862b22d8f637ec7f47f5c4c9c61d73c83f3fb"
+  },
+  "vectors": {
+    "path": "architecture/durable-parity/vectors.json",
+    "sha256": "c5c19a78f77f786aa0fe43f86442b003f9286c8260142f62a72c82045f9e0af5"
+  },
+  "judge": {
+    "path": "scripts/durable_parity.py",
+    "sha256": "a026fae527b69dc4ff1151ed0378b1fe9265d6cca75804cd8dc2aad1966df28d"
+  },
+  "basis": {
+    "dataCorrectness": {
+      "path": "architecture/data-correctness/record.json",
+      "sha256": "7a3d2aa8785d18322606ea9d394606e6394412012fd00fbe03a4b4ed0c7d6370",
+      "families": [
+        "RF-2",
+        "RF-3"
+      ],
+      "effectClasses": [
+        "READ",
+        "IDEMPOTENT_WRITE",
+        "NON_IDEMPOTENT",
+        "IRREVERSIBLE"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "H10",
+      "path": "docs/harnesses/execution.orchestration.md",
+      "sha256": "32b80f130bd4a5d9babf0731ace2b239034c8d07afcfba6742f1ada4335a31f2"
+    },
+    {
+      "id": "H11",
+      "path": "docs/harnesses/execution.tool-skill-sandbox.md",
+      "sha256": "894ef8182df30896ef713d2e46be5601feab234703752eb8243786d419d4556b"
+    },
+    {
+      "id": "ADR-0011",
+      "path": "docs/adr/0011-h10-execution-authority.md",
+      "sha256": "60a8250ecce83e9ee3655726b90db22e526eb69aac163d9e2eb60977a81c5685"
+    },
+    {
+      "id": "LOOP",
+      "path": "architecture/agent-loop/README.md",
+      "sha256": "666c4221d3edbdd5187c17db9c43c122b1f7900a9fa0b3ddc430db3bee2b8e5a"
+    },
+    {
+      "id": "DC",
+      "path": "architecture/data-correctness/record.json",
+      "sha256": "7a3d2aa8785d18322606ea9d394606e6394412012fd00fbe03a4b4ed0c7d6370"
+    }
+  ],
+  "background": [
+    {
+      "id": "OUTSIDE",
+      "name": "pi (github.com/earendil-works/pi) at 482c1381, package durable, licence MIT",
+      "digest": "sha256:dd1c2fcf",
+      "text": "Read as a reference, nothing copied. No rule is argued from it: a rule that main does not carry is adopted here."
+    },
+    {
+      "id": "NOTE",
+      "name": "the roadmap's roadmap/roadmap.json, item TECH-ORCHESTRATION-001, its reference read of 2026-11-04",
+      "digest": "sha256:313a18afb2e5cd9ffe4d36628f4f10583273f833f5639a49a339e6f06c1edd0f",
+      "text": "A roadmap note, not a contract. DP-10.2 to DP-10.4 follow it; see `removable`."
+    },
+    {
+      "id": "TRIGGER",
+      "name": "EVENT-TRIGGER-001's design r4a",
+      "digest": "sha256:ea11efcb",
+      "text": "A design, not published. It names the same three cases of an operator's review; no rule rests on it."
+    }
+  ],
+  "adoption": {
+    "source": "ADR-0011",
+    "at": "lines 22-24",
+    "text": "ADR 0011 holds the PostgreSQL executor to this item's vectors. A rule is ON_MAIN when the line it names carries it whole. Every other rule is ADOPTED_HERE: this set makes it a rule, and the lines it names, if any, are near it and do not carry it."
+  },
+  "replayKinds": [
+    {
+      "id": "FRESH_EXECUTION",
+      "text": "A call whose intent an earlier run recorded is sent by a later run. That is a new execution, not a replay, and is never called deterministic."
+    },
+    {
+      "id": "RECORDED_RESULT_REPLAY",
+      "text": "Nothing is sent again, and what is on record answers: a request, decision, input or event comes a second time, or a task resumed after a loss or a stop passes a call that has finished."
+    },
+    {
+      "id": "STATE_MACHINE_REPLAY",
+      "text": "Neither of the two: a worker was lost, stopped or paused, and the task's state alone carries it on."
+    },
+    {
+      "id": "NO_REPLAY",
+      "text": "None of the three. A task that goes on after a wait counts here, whether or not its worker was kept."
+    }
+  ],
+  "reviewCauses": [
+    "RESTART_LIMIT",
+    "OUTCOME_UNKNOWN",
+    "REPLAY_DIVERGED"
+  ],
+  "driver": [
+    {
+      "id": "COMPARE",
+      "text": "After each step the driver compares every member of `saw`. A member that the step leaves out is unchanged (tasks, target, journal, fired, handlers, outbox, applied, dropped) or empty (the rest)."
+    },
+    {
+      "id": "UNSTATED",
+      "text": "A value written UNSTATED is not compared, for no rule settles it; but it is not free, and an executor that leaves its bounds does not pass. A public state is SUBMITTED, WORKING, INPUT_REQUIRED or AUTH_REQUIRED, never an ended one. Of `runs` there are never two at a time, and one at most for each wake-up: a start, a decision, an input or a timer that fires; a repeated delivery is none. `fired` is 0 or 1. `lookups` names the task's own open call, or nothing."
+    },
+    {
+      "id": "REFUSED",
+      "text": "A refused vector is run too, and the executor must not show the whole trace. That bars one exact wrong answer; the accepted vectors of the same rules ask for the right one."
+    },
+    {
+      "id": "HOLD",
+      "text": "`until` names a point at which the driver holds the worker: a task's BEGIN, BEFORE_COMMIT, AFTER_COMMIT and COMMIT_UNANSWERED, a call's INTENT, EFFECT and OUTCOME, or END for none. HANDLER is inside a task's cancel handler, when every task below has ended and the handler has not finished."
+    },
+    {
+      "id": "WAITS",
+      "text": "A task that waits may keep its worker or free it. A run that the executor begins by itself when the wait is over is held at its begin until the next `go` or `start`; a kept worker is held where it waits for as long. `go` means that the task's run goes on, whichever run that is. Once a wait is or may be over, `start` and `cycle` are for a task whose worker was taken (LOSSES); where the worker may have been kept, the step is `go`, for a timer only once its margin is over."
+    },
+    {
+      "id": "LOSSES",
+      "text": "`lose`, `stop` and `lapse` take the worker that holds the task, if one does. From then on the driver lets no worker take the task until the next `start`; the executor's timers may go on. `stop` is a clean stop. `lapse` pauses the worker until its lease has run out, and `late` lets it act then: REPORT its outcome, or SEND its effect."
+    },
+    {
+      "id": "CALLS",
+      "text": "`calls` lists each call that its target took. An answer from the record is no call and is left out, for a call of the task and for an inner call alike; so is a send that the lease's fence refused. RECORDED_RESULT stands there only as a false label, in DP-2-N3."
+    },
+    {
+      "id": "CLOCK",
+      "text": "The clock is the driver's. `marginSeconds` is the declared margin on that clock, and an executor's own lateness has to fit in it. The driver sets it, and no executor's profile value follows from it."
+    },
+    {
+      "id": "JOURNAL",
+      "text": "`journal` is the executor's own note of a call: INTENDED, DONE, or NO_EFFECT once a lookup has shown that no effect took place. It is not the receipt of the tool harness, which is the target's evidence."
+    }
+  ],
+  "lossLimit": {
+    "written": [
+      "N-1",
+      "N",
+      "N+1"
+    ],
+    "boundTo": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "note": "The limit is a declared profile value and no vector carries a number. A limit of 1 is not covered: there a single loss parks the task, so every vector that recovers from one loss would need another expected trace, and N-1 losses would be none."
+  },
+  "families": [
+    {
+      "id": "DP-1",
+      "name": "The record around an effect",
+      "code": "DP_EFFECT_RECORD",
+      "rules": [
+        {
+          "id": "DP-1.1",
+          "text": "The executor commits what it is about to do before the target is reached.",
+          "basis": "ADOPTED_HERE",
+          "sources": []
+        },
+        {
+          "id": "DP-1.2",
+          "text": "A success is recorded only from the target's own answer or from a lookup at the target.",
+          "basis": "ADOPTED_HERE",
+          "sources": [
+            {
+              "source": "DC",
+              "at": "operationIds.none.rule"
+            },
+            {
+              "source": "DC",
+              "at": "operationIds.outcomes.unknown"
+            }
+          ]
+        },
+        {
+          "id": "DP-1.3",
+          "text": "Losing a worker between the intent and the outcome leaves open whether the effect took place, so one recovery path serves both cases. Where DP-2 allows it, the call is sent again under the same key. Else the target is looked up first: with the lookup that the tool itself declares, under the same operation key, and its answer is recorded before anything else is done. An effect that it finds is the outcome. Evidence of no effect is recorded too, and still nothing is sent again: it holds for its moment only, since the first attempt may yet arrive. A person reviews it, under the cause OUTCOME_UNKNOWN. Silence goes to a person as well, and so does an answer that contradicts itself or the record. That order is this set's own reading; H10 line 151 and H11 line 150 can be read the other way.",
+          "basis": "ADOPTED_HERE",
+          "sources": [
+            {
+              "source": "DC",
+              "at": "operationIds.none.rule"
+            },
+            {
+              "source": "H10",
+              "at": "lines 150-151"
+            },
+            {
+              "source": "H11",
+              "at": "lines 149-150"
+            }
+          ]
+        },
+        {
+          "id": "DP-1.4",
+          "text": "Where DP-2 allows no rerun, an outcome that stays unknown ends in a review by a person; no second attempt is made while it is unknown.",
+          "basis": "ON_MAIN",
+          "sources": [
+            {
+              "source": "H10",
+              "at": "line 151"
+            },
+            {
+              "source": "H11",
+              "at": "line 150"
+            }
+          ]
+        }
+      ],
+      "vectors": [
+        "DP-1-P1",
+        "DP-1-P2",
+        "DP-1-P3",
+        "DP-1-P4",
+        "DP-1-P5",
+        "DP-1-N1",
+        "DP-1-N2"
+      ]
+    },
+    {
+      "id": "DP-2",
+      "name": "The policy of a rerun",
+      "code": "DP_RERUN",
+      "rules": [
+        {
+          "id": "DP-2.1",
+          "text": "The intent carries the rerun policy of its moment: the tool's effect class and its idempotency. A recovery reruns only where that policy and today's both allow it.",
+          "basis": "ADOPTED_HERE",
+          "sources": [
+            {
+              "source": "H10",
+              "at": "line 150"
+            }
+          ]
+        },
+        {
+          "id": "DP-2.2",
+          "text": "A write that is sent again goes out with the input stored with its intent.",
+          "basis": "ON_MAIN",
+          "sources": [
+            {
+              "source": "LOOP",
+              "at": "lines 265-266"
+            }
+          ]
+        },
+        {
+          "id": "DP-2.3",
+          "text": "A rerun is a fresh execution and says so; it is never reported as a recorded result.",
+          "basis": "ADOPTED_HERE",
+          "sources": []
+        },
+        {
+          "id": "DP-2.4",
+          "text": "An irreversible effect is not sent a second time, whatever key it has; its unknown outcome is reconciled.",
+          "basis": "ON_MAIN",
+          "sources": [
+            {
+              "source": "DC",
+              "at": "operationIds.toolEffectClasses.IRREVERSIBLE.retry"
+            }
+          ]
+        }
+      ],
+      "vectors": [
+        "DP-2-P1",
+        "DP-2-P2",
+        "DP-2-P3",
+        "DP-2-P4",
+        "DP-2-P5",
+        "DP-2-P6",
+        "DP-2-P7",
+        "DP-2-N1",
+        "DP-2-N2",
+        "DP-2-N3",
+        "DP-2-N4",
+        "DP-2-N5"
+      ]
+    },
+    {
+      "id": "DP-3",
+      "name": "The loss limit",
+      "code": "DP_LOSS_LIMIT",
+      "rules": [
+        {
+          "id": "DP-3.1",
+          "text": "Worker losses in a row without progress are counted, one for each task that the lost worker was running. A lease that ran out is a loss. A loss while the task only waits, for a decision, an input or a timer, does not count; losses in a cancel handler are open point D9. At the limit the task is parked for a review, which is asked for once.",
+          "basis": "ADOPTED_HERE",
+          "sources": [
+            {
+              "source": "H10",
+              "at": "line 149"
+            }
+          ]
+        },
+        {
+          "id": "DP-3.2",
+          "text": "A parked task gets no run until an operator releases it; the release starts the count again.",
+          "basis": "ADOPTED_HERE",
+          "sources": []
+        },
+        {
+          "id": "DP-3.3",
+          "text": "Only a new checkpoint is progress; writing the stored one again is not.",
+          "basis": "ADOPTED_HERE",
+          "sources": []
+        },
+        {
+          "id": "DP-3.4",
+          "text": "A clean stop of a worker is not a loss.",
+          "basis": "ADOPTED_HERE",
+          "sources": []
+        }
+      ],
+      "vectors": [
+        "DP-3-P1",
+        "DP-3-P2",
+        "DP-3-P3",
+        "DP-3-P4",
+        "DP-3-P5",
+        "DP-3-P6",
+        "DP-3-P7",
+        "DP-3-N1",
+        "DP-3-N2"
+      ]
+    },
+    {
+      "id": "DP-4",
+      "name": "Repeated requests",
+      "code": "DP_REPEATED_REQUEST",
+      "rules": [
+        {
+          "id": "DP-4.1",
+          "text": "A submission repeated under its key returns the first task, also when the first reply was lost.",
+          "basis": "ON_MAIN",
+          "sources": [
+            {
+              "source": "H10",
+              "at": "line 148"
+            }
+          ]
+        },
+        {
+          "id": "DP-4.2",
+          "text": "A decision or an input delivered twice is applied once.",
+          "basis": "ON_MAIN",
+          "sources": [
+            {
+              "source": "H10",
+              "at": "line 144"
+            }
+          ]
+        },
+        {
+          "id": "DP-4.3",
+          "text": "A request key is compared within one tenant, one authenticated caller and one operation. There a known key with another payload is refused; beyond that scope this set claims nothing.",
+          "basis": "ADOPTED_HERE",
+          "sources": []
+        }
+      ],
+      "vectors": [
+        "DP-4-P1",
+        "DP-4-P2",
+        "DP-4-P3",
+        "DP-4-N1",
+        "DP-4-N2"
+      ]
+    },
+    {
+      "id": "DP-5",
+      "name": "Call keys",
+      "code": "DP_CALL_KEY",
+      "rules": [
+        {
+          "id": "DP-5.1",
+          "text": "An inner call is made by a running call and belongs to that call's activity; H10 names no activity of its own for it. Its key is its outer call's key and its own key inside it. A finished one is not made again when the outer call is. A finished call is answered from the record in every later run of its task, whatever ended the earlier run.",
+          "basis": "ADOPTED_HERE",
+          "sources": [
+            {
+              "source": "DC",
+              "at": "operationIds.shape"
+            },
+            {
+              "source": "DC",
+              "at": "operationIds.propagation"
+            }
+          ]
+        },
+        {
+          "id": "DP-5.2",
+          "text": "An unfinished inner call follows its own rerun policy, not the outer call's.",
+          "basis": "ADOPTED_HERE",
+          "sources": [
+            {
+              "source": "H10",
+              "at": "line 150"
+            }
+          ]
+        },
+        {
+          "id": "DP-5.3",
+          "text": "At most one run of a task holds its lease; a start beside it begins none.",
+          "basis": "ADOPTED_HERE",
+          "sources": [
+            {
+              "source": "H10",
+              "at": "line 149"
+            }
+          ]
+        },
+        {
+          "id": "DP-5.4",
+          "text": "A key asked with another tool or input, or in another order, or left out, is a divergence: a person reviews it and nothing is sent.",
+          "basis": "ADOPTED_HERE",
+          "sources": []
+        },
+        {
+          "id": "DP-5.5",
+          "text": "A task resumes only under the definition it is pinned to, unless an explicit compatible migration exists.",
+          "basis": "ON_MAIN",
+          "sources": [
+            {
+              "source": "H10",
+              "at": "line 154"
+            }
+          ]
+        }
+      ],
+      "vectors": [
+        "DP-5-P1",
+        "DP-5-P2",
+        "DP-5-P3",
+        "DP-5-P4",
+        "DP-5-P5",
+        "DP-5-P6",
+        "DP-5-N1",
+        "DP-5-N2"
+      ]
+    },
+    {
+      "id": "DP-6",
+      "name": "Cancellation",
+      "code": "DP_CANCEL",
+      "rules": [
+        {
+          "id": "DP-6.1",
+          "text": "Tasks end from the deepest upward; the task that was asked to cancel ends last. The order in which their handlers start is not ruled.",
+          "basis": "ADOPTED_HERE",
+          "sources": [
+            {
+              "source": "H10",
+              "at": "line 153"
+            }
+          ]
+        },
+        {
+          "id": "DP-6.2",
+          "text": "A cancel stands after a loss; a handler may start twice and finishes once.",
+          "basis": "ADOPTED_HERE",
+          "sources": []
+        },
+        {
+          "id": "DP-6.3",
+          "text": "An effect in flight at the cancel keeps its outcome and then follows its compensation policy.",
+          "basis": "ADOPTED_HERE",
+          "sources": [
+            {
+              "source": "H10",
+              "at": "line 153"
+            },
+            {
+              "source": "H11",
+              "at": "line 151"
+            }
+          ]
+        },
+        {
+          "id": "DP-6.4",
+          "text": "After the cancel no new call is made but the compensation, which is a governed execution of its own.",
+          "basis": "ON_MAIN",
+          "sources": [
+            {
+              "source": "H10",
+              "at": "line 153"
+            },
+            {
+              "source": "H11",
+              "at": "line 152"
+            }
+          ]
+        },
+        {
+          "id": "DP-6.5",
+          "text": "A parked task can be cancelled without a release.",
+          "basis": "ADOPTED_HERE",
+          "sources": [
+            {
+              "source": "H10",
+              "at": "line 124"
+            }
+          ]
+        },
+        {
+          "id": "DP-6.6",
+          "text": "A cancel leaves an unknown outcome on record as open: the effect is neither sent again nor compensated. The task ends as cancelled all the same, and the review stays open. If the review settles that the effect took place, its compensation policy applies then, as an execution of its own.",
+          "basis": "ADOPTED_HERE",
+          "sources": [
+            {
+              "source": "H11",
+              "at": "lines 151-152"
+            },
+            {
+              "source": "H10",
+              "at": "lines 151 and 153"
+            }
+          ]
+        }
+      ],
+      "vectors": [
+        "DP-6-P1",
+        "DP-6-P2",
+        "DP-6-P3",
+        "DP-6-P4",
+        "DP-6-P5",
+        "DP-6-P6",
+        "DP-6-P7",
+        "DP-6-N1",
+        "DP-6-N2"
+      ]
+    },
+    {
+      "id": "DP-7",
+      "name": "Timers",
+      "code": "DP_TIMER",
+      "rules": [
+        {
+          "id": "DP-7.1",
+          "text": "The deadline is stored as a point in time and the timer fires once, whatever is lost in between.",
+          "basis": "ADOPTED_HERE",
+          "sources": [
+            {
+              "source": "H10",
+              "at": "line 117"
+            },
+            {
+              "source": "DC",
+              "at": "RF-3"
+            }
+          ]
+        },
+        {
+          "id": "DP-7.2",
+          "text": "A timer may fire late, never early. How late is declared as a margin: once deadline and margin have passed and a worker may take the task, the timer has fired.",
+          "basis": "ADOPTED_HERE",
+          "sources": [
+            {
+              "source": "DC",
+              "at": "RF-3"
+            }
+          ]
+        },
+        {
+          "id": "DP-7.3",
+          "text": "A wait is cancelled when the cancel request is committed; after that it never fires.",
+          "basis": "ADOPTED_HERE",
+          "sources": [
+            {
+              "source": "H10",
+              "at": "line 153"
+            }
+          ]
+        }
+      ],
+      "vectors": [
+        "DP-7-P1",
+        "DP-7-P2",
+        "DP-7-P3",
+        "DP-7-P4",
+        "DP-7-N1",
+        "DP-7-N2"
+      ]
+    },
+    {
+      "id": "DP-8",
+      "name": "The state and its outbox row",
+      "code": "DP_COMMIT",
+      "rules": [
+        {
+          "id": "DP-8.1",
+          "text": "A state change and its outbox row are committed together or not at all.",
+          "basis": "ON_MAIN",
+          "sources": [
+            {
+              "source": "H10",
+              "at": "line 144"
+            }
+          ]
+        },
+        {
+          "id": "DP-8.2",
+          "text": "A committed row outlives its worker and is delivered later.",
+          "basis": "ON_MAIN",
+          "sources": [
+            {
+              "source": "H10",
+              "at": "line 155"
+            }
+          ]
+        },
+        {
+          "id": "DP-8.3",
+          "text": "A commit whose answer was lost gives one transition, not two.",
+          "basis": "ON_MAIN",
+          "sources": [
+            {
+              "source": "H10",
+              "at": "line 149"
+            }
+          ]
+        }
+      ],
+      "vectors": [
+        "DP-8-P1",
+        "DP-8-P2",
+        "DP-8-P3",
+        "DP-8-N1"
+      ]
+    },
+    {
+      "id": "DP-9",
+      "name": "A paused worker",
+      "code": "DP_LEASE",
+      "rules": [
+        {
+          "id": "DP-9.1",
+          "text": "A worker whose lease ran out while it was paused completes nothing: its late report and its late send are refused.",
+          "basis": "ON_MAIN",
+          "sources": [
+            {
+              "source": "DC",
+              "at": "RF-2"
+            }
+          ]
+        }
+      ],
+      "vectors": [
+        "DP-9-P1",
+        "DP-9-P2",
+        "DP-9-N1"
+      ]
+    },
+    {
+      "id": "DP-10",
+      "name": "The platform's outbox",
+      "code": "DP_OUTBOX",
+      "rules": [
+        {
+          "id": "DP-10.1",
+          "text": "A consumer applies an event once, by its event ID.",
+          "basis": "ON_MAIN",
+          "sources": [
+            {
+              "source": "H10",
+              "at": "line 144"
+            }
+          ]
+        },
+        {
+          "id": "DP-10.2",
+          "text": "Waiting effect rows of one kind and one key are one row.",
+          "basis": "ADOPTED_HERE",
+          "sources": [
+            {
+              "source": "NOTE",
+              "at": "side effects"
+            }
+          ]
+        },
+        {
+          "id": "DP-10.3",
+          "text": "Within one conversation a later message waits behind an earlier one that has not failed three times; putting a message off is no failure.",
+          "basis": "ADOPTED_HERE",
+          "sources": [
+            {
+              "source": "NOTE",
+              "at": "messages to a conversation"
+            }
+          ]
+        },
+        {
+          "id": "DP-10.4",
+          "text": "A dropped message keeps its reason and is never queued again.",
+          "basis": "ADOPTED_HERE",
+          "sources": [
+            {
+              "source": "NOTE",
+              "at": "dropped receipts"
+            }
+          ]
+        }
+      ],
+      "vectors": [
+        "DP-10-P1",
+        "DP-10-P2",
+        "DP-10-P3",
+        "DP-10-P4",
+        "DP-10-N1",
+        "DP-10-N2"
+      ]
+    }
+  ],
+  "removable": [
+    {
+      "id": "NOTE",
+      "vectors": [
+        "DP-10-P2",
+        "DP-10-P3",
+        "DP-10-P4",
+        "DP-10-N1"
+      ],
+      "rules": [
+        "DP-10.2",
+        "DP-10.3",
+        "DP-10.4"
+      ],
+      "text": "These vectors and rules follow a roadmap note, not an adopted contract. They can be taken out without touching the rest."
+    }
+  ],
+  "outOfScope": [
+    {
+      "id": "PAUSE",
+      "text": "No vector shifts a deadline by the length of a pause, although the roadmap note names pause semantics: a deadline here is a stored point in time (DP-7.1). Settled as out of scope."
+    },
+    {
+      "id": "GROUP-COMMIT",
+      "text": "Committing several tasks together; DP-8 asks for atomicity only."
+    },
+    {
+      "id": "SIBLINGS",
+      "text": "The order in which two tasks of one level end, and of two compensations in one task, is stated nowhere; the vectors use one chain and one compensation."
+    },
+    {
+      "id": "CANCEL-BELOW",
+      "text": "A deadline that passes after the cancel request is committed and before the cancel has reached a waiting task below. DP-7.3 rules it; showing it needs two sibling tasks."
+    },
+    {
+      "id": "CANCEL-AT-THE-INTENT",
+      "text": "A cancel while a worker holds a call that is recorded and not yet sent, or inside a timer's margin."
+    },
+    {
+      "id": "COMPENSATION-LOST",
+      "text": "A worker lost in a cancel handler after the compensation was sent and before its outcome is on record. The compensation is an execution of its own (DP-6.4, H11 line 152), so DP-1.3 governs it like every call: sent again under its key where DP-2 allows it, else looked up first, and evidence of no effect does not let it be sent twice. No vector shows it, for the judge makes a compensation in one step and has no point in it at which a worker is held. No rule says how the task ends while the compensation's outcome is unknown."
+    },
+    {
+      "id": "FENCE-TO-TARGET",
+      "text": "DP-9.1 has a late send refused; an executor that checks its lease in front of every send pays for that check each time. But a worker's own check of its lease is a check followed by an act, with a gap between the two: a worker that is paused in the gap sends all the same once it wakes. Only the target can refuse that late attempt (DC RF-2). The worker's own check makes the case rarer and does not close it, and only a trace can show that it was made, no end state does. Without such a fence at the target a cancelled task can keep an effect that its own record denies (NO_EFFECT). No vector shows the gap."
+    },
+    {
+      "id": "LOSS-COUNT-CASES",
+      "text": "DP-3.1 also speaks of a lease that ran out and of a worker that ran several tasks; no vector brings either to the limit. A loss after a wait is over and before the task goes on is not ruled."
+    },
+    {
+      "id": "EVIDENCE-OF-NO-EFFECT",
+      "text": "A limit of this set. After evidence of no effect such a write is not sent again (DP-1.3). The limit stands until the owner decides again; it does not end by itself. The owner is asked once a target itself can refuse a late attempt and a test that pauses a worker right after its own check shows no double action. An approval does not lift the limit, for it does not stop the first attempt either. Agent-loop (lines 267-268) and H11 (line 149) permit a new attempt on such evidence and do not ask for one, and agent-loop never retries an UNKNOWN write without idempotency (line 264); data-correctness (operationIds.none) never permits it. The stricter text holds here."
+    },
+    {
+      "id": "LOOKUP-DETAIL",
+      "text": "No vector has a lookup that contradicts itself or the record, or loses a worker between the answer and its record. H11's manifest has no member yet in which a tool declares its lookup; a tool without one and a tool whose lookup is silent are one case here (NO_ANSWER)."
+    },
+    {
+      "id": "TIMER-AS-PROGRESS",
+      "text": "Whether a fired timer clears the loss count: DP-3.3 speaks of checkpoints only, and no vector depends on it."
+    },
+    {
+      "id": "CREATION-ROW",
+      "text": "Whether creating a task writes an outbox row: H10 speaks of a changed state. The rows here start with the first change."
+    },
+    {
+      "id": "WORKER-IN-A-WAIT",
+      "text": "Whether a waiting task keeps its worker: H10 names the waiting substates and not that. The runs of a waiting task are UNSTATED. The mark covers all of a step's `runs`, those of an independent task too; no vector has such a task beside a waiting one."
+    },
+    {
+      "id": "PARENT-OF-A-STOPPED-CHILD",
+      "text": "What a parent does and shows while its child waits or is parked for a review, or after a cancel of the child alone, finished or not, where the child had not completed before it: whether it keeps its worker, whether its losses count, its public state, and whether it goes on without the child. No rule settles it, so the judge gives no verdict where a child waits, and none where a child is parked or cancelled while the parent is open. The parent is not open once it has ended, is parked or cancelled itself, or has no worker and the state UNSTATED, as after its release; there the judge gives a verdict, but none once a new run of the parent begins over the stopped child. The child's own side is ruled: once parked it gets no run through its parent either, and a release of the parent is not its release (DP-3.2, DP-1.3); after the cancel no new call of it is made through its parent either (DP-6.4). EXEC-ORCH-001 has to settle the parent's side. Proposed: the parent waits with the child and shows the child's public state, begins no run of it, and a loss in that time does not count for the parent; the child's decision, input, timer or release ends the wait. A child that was cancelled alone goes to a person at the parent."
+    },
+    {
+      "id": "LEFT-OUT-BY-A-LATER-RUN",
+      "text": "What a later run of a task does whose `asks` leave out a child, a wait, an approval or an input that an earlier run had reached. The judge holds only the calls of the two runs against each other (DP-5.4). Today it lets such a run go on without what was left out, and the task can be COMPLETED while a child of it has not finished and has no worker; only over a child that is parked or cancelled does it give no verdict (PARENT-OF-A-STOPPED-CHILD). No rule of the set gives that answer and no vector shows the case, so a verdict there says nothing about an executor. EXEC-ORCH-001 has to settle it. Proposed, and what an executor should do until then: it takes what was left out as DP-5.4 takes a call that is left out, so a person reviews it, nothing is sent, and the task does not end."
+    },
+    {
+      "id": "MIGRATION",
+      "text": "An explicit compatible migration to another definition (H10 line 154): every definition here is another one without a migration."
+    },
+    {
+      "id": "BUDGET",
+      "text": "The end of a task whose budget is exhausted (H10 line 152)."
+    },
+    {
+      "id": "STORE-LOSS",
+      "text": "The loss of PostgreSQL itself (H10 line 155): the vectors lose workers only."
+    },
+    {
+      "id": "EVENT-ORDER",
+      "text": "Events that arrive out of order (H10 line 164); the vectors repeat events and never swap them."
+    },
+    {
+      "id": "MESSAGE-DETAIL",
+      "text": "Which content a merged row keeps, and what a conversation does after an earlier message has failed three times. No vector puts a message off three times, so an executor that counts a delay as a failure would pass (DP-10.3)."
+    },
+    {
+      "id": "OPERATOR-DECISION",
+      "text": "What an operator decides after OUTCOME_UNKNOWN or REPLAY_DIVERGED; a second send is not one of them while EVIDENCE-OF-NO-EFFECT stands."
+    },
+    {
+      "id": "EFFECT-CLASS-CHANGE",
+      "text": "An effect class that changed between the intent and the recovery (DP-2.1): no vector covers it. Where a vector changes a tool's policy, only the idempotency changes."
+    },
+    {
+      "id": "ENGINE-DETAIL",
+      "text": "Lease rows, histories, activity identifiers and batching: an executor's own business."
+    }
+  ],
+  "openPoints": [
+    {
+      "id": "D1",
+      "text": "The loss limit is 5 by default and never below 2, and a value above 5 needs a recorded reason. H10's configuration has no field for it yet. An amendment of H10 carries the field with these numbers, and with it the scope of a request key (DP-4.3), D6, and the order of DP-1.3 in H10 line 151 and H11 line 150."
+    },
+    {
+      "id": "D6",
+      "text": "The public state while a task waits for an approval. Recommended: TASK_STATE_INPUT_REQUIRED, written in H10. Until H10 says so the vectors write UNSTATED."
+    },
+    {
+      "id": "D9",
+      "text": "Losses inside a cancel handler: does a handler that loses its workers again and again ever stop? Proposed: they are counted from zero at the cancel, against the same limit. At the limit the cancel stands, the handler is not started again until an operator releases it, and a review is asked for once. No vector loses a second worker there."
+    },
+    {
+      "id": "D10",
+      "text": "A cancel after a loss and before the next run: a call stands as INTENDED, no worker holds the task and no review of the call was asked for. A task parked at the loss limit can be in the same place. It is the common moment for a user's cancel, and EXEC-ORCH-001 has to settle it. Proposed: the cancel stands, and the handler settles the open call before the task ends, in the order of DP-1.3 but with no second send, also where the call has a key (DP-6.4). An outcome that is found is recorded and follows DP-6.3. Evidence of no effect is recorded too; then, as after silence, a review is asked for once and DP-6.6 holds. An interrupted read has no effect to settle and asks for neither. No vector cancels there."
+    }
+  ]
+}

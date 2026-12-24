@@ -1,0 +1,191 @@
+id: RUN-UI-ADOPT-PINS-001
+repository: mas-harness-runtime-plane
+branch: codex/run-ui-adopt-pins-001-ag-ui-dossier
+objective: >-
+  Record the H4 baseline dossier (gate G1 and the recorded part of gate G2) for the ag-ui component. It holds exact pins
+  with digests for the server-side reference, AG-UI's own event definitions as language-neutral protobuf: the 3 .proto
+  files read by path at commit d540f593, the commit the upstream's release tag @ag-ui/proto@1.0.4 names. It also holds,
+  as records, the 6 npm tarballs of the owner's narrow scope: @ag-ui/proto 1.0.4 and its dependency closure (3), and the
+  @copilotkit/react-core and react-ui 1.88.0 tarballs, for the reference UI's owner. It also holds a licence inventory,
+  a CycloneDX SBOM, NOTICE, a release-age review against the record's quarantine object, and a review record that names
+  what of G2 is still open. Mirror keys by sha256 point into the owner-held write-once mirror. A standard-library
+  checker checks all of it offline. No adapter, no runtime code, no service, no JS toolchain, no artifact bytes.
+predecessors: [PLANE-BOOTSTRAP-R05]
+allowedPaths: ["adoption/ag-ui/lock.json", "adoption/ag-ui/sbom.cdx.json", "adoption/ag-ui/licences.json", "adoption/ag-ui/review.json", "adoption/ag-ui/NOTICE", "adoption/ag-ui/README.md", "scripts/adoption_check.py", "tests/adoption/test_adoption_check.py"]
+warmSourceAccess: PROHIBITED_DURING_IMPLEMENTATION
+sourceReuse: []
+contracts:
+  - >-
+    Base: main 7fe040e491469f4bd3f41bd66e91de50c25181c7 (PLANE-BOOTSTRAP-R05, tree 5fc8c300). The head adds only
+    allowedPaths; ci/**, src/** and tests/health/** stay byte-identical. The commit that publishes this packet adds
+    adoption/ag-ui/, scripts/adoption_check.py and tests/adoption/ to the tree in harness-onion's plan page 05.
+  - >-
+    lock.json has a closed key set {quarantine, pinnedAt, scopeStatement, manifests, entries}. pinnedAt is
+    2026-11-21T04:06:43Z, the pick time that the sizing fetch (metadata only, to count the closure) fixed and the final
+    npm fetch of 2026-11-21 used again. manifests lists the two mirror manifests, each {object, sha256, generation, job,
+    mirrorCheck}: manifests/RUN-UI-ADOPT-001A/20261121T040643Z.json
+    d4007ca25279998ff87e3911a4388430a74d28822ec77d96eefcffc1c73c5bd4 generation 1795235498454905 (job r05uiadoptfetch6,
+    mirrorCheck mck9 25ba6aca1320c889c4f024d2c1dbe1c929279165644a85da81e317cbaa615176 ok) and
+    manifests/RUN-UI-ADOPT-001A/proto-d540f593.json
+    561e9dce0f1a6baa914369446c30968695577b6af1477b12b8a58d95b3c65e4e generation 1795264045397571 (job r05uiadoptread1b,
+    mirrorCheck mck10 2fe99c3dcf0f2c72ea51baf696c3fd6393cc3e719a8e3573f0c9e167732c4128 ok). job is the name of the cloud
+    job that wrote the manifest: the final npm fetch for the first, the read of the 3 .proto files for the second.
+    mirrorCheck is the name and the result digest of the later check that read the mirror back. Each entry is one of
+    three kinds, each held to its own closed key set:
+  - >-
+    (1) upstream-definitions (the server-side reference): source (git), kind, repository (ag-ui-protocol/ag-ui), tag
+    (@ag-ui/proto@1.0.4), commit (d540f5934429bd548ba9c53da286028958e7506a), path, sha256, gitBlobSha1, size, mirrorKey
+    (equals sha256/<sha256>), generation, licence, and definitionsForm {form: protobuf, provenance: release-tag, folder:
+    sdks/typescript/packages/proto, tagObjectType: commit, treeTruncated: false, treesReplySha: the requested ref (it
+    equals the ref; no tree id is claimed), commitRead: 'commit id known'}, and readApproval (the fixed value
+    ORC-R05-AGUI-PROTO: the reference under which the owner's approval of exactly these 3 file reads is on record; the
+    checker compares it). Release age: the entry's tag names the npm entry @ag-ui/proto 1.0.4, and that entry's
+    uploadTime is the one checked against the quarantine object; the checker refuses an upstream-definitions entry whose
+    tag has no npm entry in the record. (2) npm-artifact: ecosystem (npm), kind, name, version (exact, no range),
+    filename, sha256, integrity (npm sha512 SRI), uploadTime, licence, mirrorKey (equals sha256/<sha256>), generation,
+    lifecycleScripts, role (closure-of-reference or records-only or reference-package), fetchApproval (the fixed value
+    OWNER_ITEM_FETCH_BATCH 017a0db6: the owner's approval of the npm fetch, with the first 8 characters of that record's
+    sha256; the checker compares it), and, for @ag-ui/proto only, definitionsFinding {d: fail-d, tarballProto: [],
+    tarballOtherCount: 14, tagTreeProto: [the 3 paths]} recording that the npm artifact carries TypeScript only (fail-d:
+    it failed test (d) of the server-side reference contract below). (3) peer: ecosystem, kind, name, declaredRange,
+    peer true, declaredBy {name, version}, and fetchApproval, with no version, filename, digest or mirror key. Kinds (1)
+    and (2) may also carry exemption {kind: SECURITY_UPDATE, used: true, reason}, the reason non-empty and naming the
+    advisory; no entry uses it in this record, and the final npm fetch used none.
+  - >-
+    Record pins (exact; values from two reports, named by the first 8 characters of their sha256: the final npm fetch's
+    bc9f12e2 and the .proto read's c81524d9; no other value is accepted). Kind (1), at commit
+    d540f5934429bd548ba9c53da286028958e7506a under sdks/typescript/packages/proto/src/proto/: events.proto sha256
+    b311214f85c8c399d7ac90ba9e3cf64f78bc1c1557ab6c47f2536aa48540b9ab gitBlobSha1
+    f8e9c63f11dbb7160f452e6a4e290933fd226b18 size 27844 generation 1795264044963225; patch.proto sha256
+    a1aa17b357fe712b0a70569b03368cce00d8c8a1783a8aa97f7239aa9cb05fd1 gitBlobSha1
+    bc2bff6fd97567975a32d2a54ed02dd9b1acda4e size 1580 generation 1795264045213252; types.proto sha256
+    aa3d5017168336e152300d4328162b5cd41dbab9efba92593c13b79b4d50bc6a gitBlobSha1
+    46866cf9041f7ab528f4e9a01a5b7ae87361512c size 13078 generation 1795264045303629. Kind (2): @ag-ui/proto 1.0.4
+    (reference-package) sha256 f351b5f7ac651330d9e75c395f397540174f85a63fcfad33488dd949f3460501 size 154826 generation
+    1795235496199951; @ag-ui/core 1.0.4 (closure-of-reference)
+    2cd54a879083e0c351e8c38861b1d2e2b7355a5712b7128da690257c687dad19 size 193883 generation 1795235495866577;
+    @bufbuild/protobuf 2.17.0 (closure-of-reference) 3a630d8050f699f16588c1286cc7f22a1c8e2610969f5be69bd3cf97967d92ab
+    size 254167 generation 1795235496403741; @protobuf-ts/protoc 2.11.1 (closure-of-reference)
+    32e9679b37b45ab7fe59097d06fe39e094f72fba612449f622b3cf0826ba38d2 size 6092 generation 1795235498363186;
+    @copilotkit/react-core 1.88.0 (records-only) d6cc2aca286b88dbe5ec282a4614146c9b6803ba4ca4121c858093f6d3139f4c size
+    2668439 generation 1795235497863682; @copilotkit/react-ui 1.88.0 (records-only)
+    f8925cfad4ec9241001ea876b52cdae228293d5f9e2b8508015ab7ff1eca03c0 size 422903 generation 1795235498211837; integrity,
+    uploadTime, licence and lifecycleScripts as the final npm fetch reports them. One relabel: that fetch reports
+    @ag-ui/proto 1.0.4 with role server-side-reference; this record gives it role reference-package, because kind (1)
+    now holds the server-side reference (see that contract below); every other value is as reported. Kind (3): the 5
+    peers that fetch reports (zod from @ag-ui/proto 1.0.4; react, react-dom, zod from @copilotkit/react-core 1.88.0;
+    react from @copilotkit/react-ui 1.88.0). Exactly 3 + 6 + 5 entries.
+  - >-
+    scopeStatement, verbatim from the final npm fetch's report: "Scope R (owner 'Narrow scope (Recommended)',
+    ORC-R05-SCOPE-R): mirrored are the adopted AG-UI server side (@ag-ui/proto and its dependency closure) and the two
+    @copilotkit roots' own tarballs. The records-only closure of the @copilotkit roots (565 entries in the sizing run,
+    report b67c80ff, including the deprecated hast 1.0.0 taken there under option A) is not mirrored: this is scope, not
+    a gap. The repository that builds the reference UI pins that closure in its own dossier." README.md repeats it word
+    for word; the checker refuses a record whose scopeStatement differs, so the quoted text keeps its own references. In
+    plain words: ORC-R05-SCOPE-R is the reference under which the owner's answer 'Narrow scope' is on record; b67c80ff
+    is the start of the sizing fetch's report digest; option A is that fetch's rule for taking a deprecated version,
+    inside a records-only closure only.
+  - >-
+    Quarantine object (byte for byte the one in the published packet MODEL-ADOPT-PINS-001): {"minimumDays": 7, "source":
+    "OWNER_DECISION", "decisionRef": "OQ-6 (owner 2026-11-20 18:39, '7 days + security exemption (Recommended)'),
+    recorded as a decision in lock 74 or 75", "policyItem": "SUPPLY-QUARANTINE-001", "exemption": {"kind":
+    "SECURITY_UPDATE", "used": false}} where source is one of the closed values OWNER_DECISION and POLICY_IN_FORCE.
+    scripts/adoption_check.py and the test read minimumDays only from this object, never from a literal. Every kind (2)
+    entry, and every kind (1) entry through its tag's npm entry, has uploadTime + minimumDays <= the record's pinnedAt,
+    unless the entry carries exemption.used true with a non-empty reason; the top-level exemption.used is true if and
+    only if at least one entry uses it.
+  - >-
+    The SBOM and the lock entries match exactly in both directions.
+  - >-
+    Licences are in the research-adoption licence policy's default-allowed class or are a recorded exception, and NOTICE
+    obligations are recorded. Kind (1) entries carry the licence of the npm entry their tag names (@ag-ui/proto 1.0.4:
+    MIT, from the registry's version metadata); no LICENSE file was read at the commit (the owner's answer allows
+    exactly 3 reads), and review.json says so. licences.json names each entry's basis: for kind (2), "npm registry
+    version metadata, license field; no licence file read or hashed"; for kind (1), "derived from npm entry @ag-ui/proto
+    1.0.4 (sha256 f351b5f7ac651330d9e75c395f397540174f85a63fcfad33488dd949f3460501)". The LICENSE read at d540f593
+    belongs to the first packet that generates or ships code from the .proto (the adapter packet or a language SDK).
+  - >-
+    SUPPLY-QUARANTINE-001 (the owner's supply policy item): every npm entry records whether it declares lifecycle
+    scripts, and nothing is ever installed with them enabled.
+  - >-
+    Server side only (owner's decision): R05 holds no package.json, no npm lockfile used for install, and no node
+    toolchain. The npm entries are records for the reference UI's owner only. npm peer dependencies are recorded by name
+    and range as peer entries without bytes; the reference UI's own pin set provides them.
+  - >-
+    Owner-held mirror (owner's decision): the repository holds no artifact bytes, the 3 .proto files included. Bytes
+    live only in the owner-held, content-addressed, write-once mirror (bucket harness-onion-artifact-mirror in
+    harness-onion, us-central1, sha256-named objects), referenced by sha256.
+  - >-
+    Boundary (TECH-D1, H4 map): the record names no hosted API, telemetry endpoint, licence-check service, remote font
+    or cloud UI service as a runtime dependency, and the checker refuses one.
+  - >-
+    Server-side reference. An npm package could be the reference only if it passed four tests: (a) exactly one upstream
+    release tag, or the package's own commit field, binds the version to a source tree; (b) that tree is read whole and
+    holds the package's folder; (c) the folder's published files include a protobuf or JSON Schema file; (d) the npm
+    tarball holds those same files. The final npm fetch applied the tests and no npm package passed all four:
+    @ag-ui/proto 1.0.4 passed (a)-(c) through release-tag binding (tag @ag-ui/proto@1.0.4, a lightweight tag naming
+    commit d540f593, 3 .proto under the folder) and failed (d): its tarball holds no .proto (14 other members).
+    @ag-ui/core 1.0.4 has no language-neutral file at the tag, so it failed (c). By its own rule the fetch then named no
+    reference and put nothing in its place. The server-side reference is therefore the 3 upstream-definitions entries of
+    kind (1), read by path at the tag's commit under the owner's approval of exactly those 3 reads; the npm proto
+    tarball stays a reference-package record with its finding that test (d) failed. TypeScript type declarations alone
+    are not language-neutral. No language SDK or Go library is pinned here; one joins only by a later amendment, if
+    LANG-HOTPATH-DECISION-001 needs it and it passes G2.
+  - >-
+    Mirror checks, both run by R10, the operator lane, which read the mirror back and compared it with a list: the check
+    named mck9 (list eb46c299) checked the 6 npm objects and manifest d4007ca2: ok, 0 mismatches, result
+    25ba6aca1320c889c4f024d2c1dbe1c929279165644a85da81e317cbaa615176. The
+    check named mck10 (list 80cdce52) checked the 3 .proto objects and manifest 561e9dce: ok, 0 mismatches, result
+    2fe99c3dcf0f2c72ea51baf696c3fd6393cc3e719a8e3573f0c9e167732c4128; in that list name = repository path and version =
+    commit id. Both checks are ok, so the condition for publishing this packet is met.
+  - >-
+    Names: the two mirror manifests keep this packet's earlier draft id, RUN-UI-ADOPT-001A, in their object names,
+    because the mirror is write-once. That id names no published packet.
+  - >-
+    Open lines: three reviews that G2 asks for were not done, because no approved run read their sources: (a) signatures
+    and provenance attestations of the 6 npm packages; (b) known vulnerabilities of the 6 npm packages and of the 3
+    .proto files' upstream; (c) the licence and notice texts, in the 6 mirrored tarballs and at commit d540f593.
+    review.json has one entry for each, with state OPEN and the reason, and the checker refuses a record in which one of
+    them is absent or has any other state. They are never recorded as PASS here. A successor that names its approved
+    reads closes them before any packet installs, generates from or ships one of these artifacts. No download is open:
+    all 9 objects (3742812 bytes) are in the mirror.
+  - >-
+    Later packets of this repository inherit this packet's commands. scripts/adoption_check.py and tests/adoption/
+    therefore read only adoption/ag-ui/ and the test's own vectors, and never the rest of the tree.
+deliverables:
+  - >-
+    adoption/ag-ui/* records as in allowedPaths, written only from the digests that the final npm fetch and the .proto
+    read reported, and from the two mirror checks.
+  - >-
+    scripts/adoption_check.py: CPython 3.12.14, standard library only. It checks every contract rule, reads the
+    quarantine object, and prints a closed summary.
+  - >-
+    tests/adoption/test_adoption_check.py: stdlib unittest with a positive vector and a negative vector for each rule,
+    and for each entry kind's closed key set (a peer entry with a version or digest fails; an npm-artifact or
+    upstream-definitions entry without a digest fails; an upstream-definitions entry whose tag has no npm entry fails; a
+    changed scopeStatement fails). It asserts that the quarantine object has exactly the keys minimumDays, source,
+    decisionRef, policyItem and exemption; that source is OWNER_DECISION or POLICY_IN_FORCE; that minimumDays is a
+    positive integer; and that policyItem is SUPPLY-QUARANTINE-001. The release-age vectors take minimumDays from the
+    record's object; an exemption with used true and an empty reason fails.
+excluded:
+  - >-
+    Any adapter, gateway, UI or runtime code (that is the later adapter packet's); any ci/** change; any package
+    manifest or install configuration; any artifact bytes; any language SDK entry; any Linux-profile claim (that is a
+    later environment packet's); any release-age number outside the quarantine object; the @copilotkit records closure
+    (out of scope, as scopeStatement says); any read or fetch beyond the approved ones already done for this record.
+prefetchCommands: []
+offlineAcceptanceCommands: [["python3","-I","-B","-m","unittest","discover","-s","tests/health"],["python3","-I","-B","-m","unittest","discover","-s","tests/adoption"],["python3","-I","-B","scripts/adoption_check.py","adoption/ag-ui"]]
+offlineExecution: {"wrapperArgv":["./ci/verify-offline.sh"],"packetPathEnvironment":"HARNESS_TASK_PACKET","packetPathMode":"HASH_PINNED_READ_ONCE_NO_CHILD_PATH","commandTransport":"ARGV_ARRAY_V1","isolation":"OS_ENFORCED_DENY_ALL_OUTBOUND","sessionScope":"SINGLE_PROCESS_TREE","prefetchOutsideSession":false,"offlineEnvironment":{"UV_OFFLINE":"1","UV_FROZEN":"1","UV_NO_SYNC":"1"}}
+expectedEvidence:
+  - >-
+    The head's name-status is exactly the 8 allowedPaths, all A.
+  - >-
+    The checker passes on the record and refuses every negative vector. The unittest passes, with the health tests
+    unchanged.
+  - >-
+    Evidence state: PACKET_PUBLISHED with the pins recorded. G1 is claimed; of G2 only the exact pins, the declared
+    licences, the SBOM, a NOTICE from the declared licences and the release age. Signatures, vulnerabilities and licence
+    texts are OPEN and never recorded as PASS. Not ADAPTER_IMPLEMENTED, not ENVIRONMENT_QUALIFIED (G8).
+rollback: >-
+  Revert this unconsumed records-only PR. After consumption, use a successor that keeps the inverse record. Mirror
+  objects are write-once and are never deleted by a rollback.
