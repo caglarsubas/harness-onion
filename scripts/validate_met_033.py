@@ -23,7 +23,7 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parents[1]
 AUTHORITY_PATH = "architecture/durable-parity-authority.json"
-AUTHORITY_SHA256 = "c32a0a9445242aef2e797801d1cead86c8b9bfe66f29e1fbfda94749922e95a5"
+AUTHORITY_SHA256 = "0a23bc5aed0f3002d733203eb3fe1f8e2cb77fff9eaca3bb729504dccacd3830"
 VALIDATOR_PATH = "scripts/validate_met_033.py"
 BASE_COMMIT = "b8827089102efc59fa47f11e317093954dd38220"
 NEW_PACKET = "MET-033"
