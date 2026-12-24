@@ -102,6 +102,7 @@ mas-harness-execution-plane/
 
 - Python 3.12.14, FastAPI, Pydantic v2, psycopg 3, jsonschema, cryptography, HTTPX, OpenTelemetry, MCP SDK compatible with 2026-07-28 plus 2025-11-25, and A2A v1; exact versions frozen in `uv.lock`.
 - Deployables: `protocol-gateway`, `orchestration-api`, `orchestration-worker`, `tool-broker`, ephemeral `sandbox-runner` Jobs, and `decision-service`.
+- Of these, `protocol-gateway` and `tool-broker` are Go 1.26.7 with OpenTelemetry, not Python ([ADR 0012](../adr/0012-hot-path-language.md)); `protocol-gateway` keeps the protocol revisions MCP 2026-07-28 plus 2025-11-25 and A2A v1. Their packets choose the Go libraries (those for MCP and A2A: `EXEC-PROTO-ADOPT-001`), with exact versions frozen in each service's own `go.mod` and `go.sum`, and the build generates the internal contract bindings from the pinned `mas-harness-contracts` snapshot.
 - Baseline durable executor uses PostgreSQL leases/outbox. Temporal is a separate optional provider module; it cannot change public task semantics, and it is selectable only with a catalog record, a repository packet and conformance evidence.
 - Sandbox providers: restricted Kubernetes Jobs for trusted actions, Wasmtime for untrusted WASM, gVisor/Kata for untrusted native code. Missing required provider makes compilation fail.
 

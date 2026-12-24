@@ -8,7 +8,7 @@
     },
     "deployableRecord": {
       "path": "architecture/language-placement.json",
-      "sha256": "887de4a661298c09d86c0cff4703f175eebf72e8adbcffe5881a09d2a810b7b1"
+      "sha256": "980d8797ce9e3c0864bd4eb828db1ee9cbe1267d8579369760eb9a21fd5d3225"
     },
     "releaseLock": {
       "path": "release/repos.lock.json",
@@ -2114,8 +2114,8 @@
           "name": "protocol-gateway",
           "type": "OCI_IMAGE",
           "deployableRecord": "ENTRY",
-          "plannedLanguage": "PYTHON",
-          "status": "PENDING_HOTPATH_DECISION"
+          "plannedLanguage": "GO",
+          "status": "AS_PLANNED"
         }
       ],
       "cells": {
@@ -3346,8 +3346,8 @@
           "name": "ai-gateway",
           "type": "OCI_IMAGE",
           "deployableRecord": "ENTRY",
-          "plannedLanguage": "PYTHON",
-          "status": "PENDING_HOTPATH_DECISION"
+          "plannedLanguage": "GO",
+          "status": "AS_PLANNED"
         }
       ],
       "cells": {
@@ -3500,8 +3500,8 @@
           "name": "experience-gateway",
           "type": "OCI_IMAGE",
           "deployableRecord": "ENTRY",
-          "plannedLanguage": "PYTHON",
-          "status": "PENDING_HOTPATH_DECISION"
+          "plannedLanguage": "GO",
+          "status": "AS_PLANNED"
         }
       ],
       "cells": {

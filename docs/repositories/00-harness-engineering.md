@@ -1,6 +1,13 @@
 # Repository Plan: `Harness-Engineering`
 
-## Current source preparation — MET-031
+## Current source preparation — MET-032
+
+MET-032 (slot 314): the language of the four request-path services, LANG-HOTPATH-DECISION-001, a K = 0 step. It adds docs/adr/0012-hot-path-language.md, which records Go for ai-gateway, experience-gateway, protocol-gateway and tool-broker as the owner's default that stood, and not as confirmed by the measurement; it names nine failed or open lines, each with an owner and a gate, and it holds no exception for Python. ADR 0010 gains amendment 2; its register (architecture/language-placement.json), its rendered tables, its checker (scripts/language_placement.py) and its tests follow, and so do the release evidence, two lines of plan 05, one new line of plan 08 and one line of docs/DEVELOPMENT_STATUS.md. The placement checker's non-author test is re-issued by a non-author, with its identity record. No budget number is set, no library is chosen, and nothing is implemented. No product packet and no other member is added, and no guard byte changes: every era reader receives the changed files' base bytes through the head's historical_bytes. The packet registers its own review series, MET-032/packet, in the brief registry; its gate paths are the rider in architecture/review-record/briefs.json (GATE_REVIEW_PROCESS), and the re-issued placement test and the slot's non-author test file (the non-author test gate), in the evolution surface record at this base; no ci/ path changes, so no transport approval is due; the owner approves the exact head and the merge per PR, bound to the head. No product repository
+file changes. Built under MET-PERF-042's identity rule and CHAIN-PRODUCT-PUBLISH-001's step rule (K = 0, 347 packets
+at slot 314).
+Alpha2 OPEN; 346 accepted (the catalog at slot 313) plus MET-032.
+
+## Historical H13 safety dossiers (TRUST-SAFE-ADOPT-PINS-001) source preparation — MET-031
 
 MET-031 (slot 313): the H13 safety dossiers and the closure check's repair (TRUST-SAFE-ADOPT-PINS-001), a K = 1 step. The meta packet publishes one product packet, TRUST-SAFE-ADOPT-PINS-001 (mas-harness-trust-plane, the dossiers of Open Policy Agent v1.23.3 and presidio-analyzer 2.2.366 for H13: G1, and G2 without its signature part; after TRUST-FIX-002, with the exact harness-onion transport files that the owner-operated verifier needs), and repairs scripts/validate_packet_ownership.py so that DIST-CLOSURE-001 is never a generic conformance consumer (#301), with its regression file tests/test_dist_closure_named_checks.py; it changes no product repository, and no guard byte changes. The packet registers its own review series, MET-031/packet, in the brief registry; its gate paths are the rider in architecture/review-record/briefs.json (GATE_REVIEW_PROCESS) and the non-author test file (the non-author test gate), in the evolution surface record at this base; no ci/ path changes, so no transport approval is due; the owner approves the exact head and the merge per PR, bound to the head. No product repository
 file changes. Built under MET-PERF-042's identity rule and CHAIN-PRODUCT-PUBLISH-001's step rule (K = 1, 346 packets
@@ -1814,6 +1821,7 @@ Every packet uses branch `codex/<packet-id>`, changes only named paths, opens a 
 185. `MET-029`: the distribution closure proof, DIST-CLOSURE-001 (K = 1, 343 packets at slot 311): publishes DIST-CLOSURE-001 and adds its closed exact ownership exemption with its test file; no guard byte; no weights row; no product repository code.
 186. `MET-030`: the ADR amendments, ADR-AMEND-0001-0002 step 3 (K = 0, 344 packets at slot 312): one appended section in each of ADR 0001 (management-plane is a label; evolution is a cross-plane loop) and ADR 0002 (the internal-contract authority and the graduation rule); no contract graduates; no guard byte; no weights row; no product repository code.
 187. `MET-031`: the H13 safety dossiers and the closure check's repair (K = 1, 346 packets at slot 313): publishes TRUST-SAFE-ADOPT-PINS-001 and repairs #301 with a regression file; no guard byte; no weights row; no product repository code.
+188. `MET-032`: the language of the four request-path services, LANG-HOTPATH-DECISION-001 (K = 0, 347 packets at slot 314): ADR 0012, amendment 2 of ADR 0010 and the placement register that follows; no guard byte; no weights row; no product code.
 
 ## Testing, verification, and acceptance
 

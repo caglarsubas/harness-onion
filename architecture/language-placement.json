@@ -30,8 +30,8 @@
      "path": "docs/repositories/00-harness-engineering.md",
      "section": "## Packages, toolchain, and owned interfaces",
      "lines": [
-      1231,
-      1231
+      1549,
+      1549
      ],
      "sha256": "e27d00ffab638fa95765c0030e8411238fd1267355f00b6490899efaa8fa1379",
      "evidence": [
@@ -141,10 +141,11 @@
    "name": "mas-harness-runtime-plane",
    "rNumber": "R05",
    "languages": [
+    "GO",
     "PYTHON",
     "TYPESCRIPT"
    ],
-   "toolchain": "Python 3.12.14",
+   "toolchain": "Go 1.26.7",
    "sources": [
     {
      "path": "docs/repositories/05-mas-harness-runtime-plane.md",
@@ -153,10 +154,22 @@
       88,
       93
      ],
-     "sha256": "1fad9b9c10c5d3a1842b9f2e64248d0365153ce5ab2b7135315f9126d2040caa",
+     "sha256": "cb8faa34592f10bea6802a39be7df6e00fbb22c4e4bb97d2c9e2157b65399ac5",
      "evidence": [
-      "Python",
+      "Go 1.26.7",
       "TypeScript"
+     ]
+    },
+    {
+     "path": "docs/repositories/05-mas-harness-runtime-plane.md",
+     "section": "## PR packets",
+     "lines": [
+      165,
+      165
+     ],
+     "sha256": "73652575d70f2a9e3d893223d9e44c4c90c8c2114527b5326853ed6b7b573e55",
+     "evidence": [
+      "Python"
      ]
     }
    ]
@@ -212,6 +225,7 @@
    "name": "mas-harness-execution-plane",
    "rNumber": "R08",
    "languages": [
+    "GO",
     "PYTHON"
    ],
    "toolchain": "Python 3.12.14",
@@ -226,6 +240,18 @@
      "sha256": "2ca7536d269656407fbebbb26cb583fc4f4c9f80c2a0f525f49b6c1f424bc730",
      "evidence": [
       "Python"
+     ]
+    },
+    {
+     "path": "docs/repositories/08-mas-harness-execution-plane.md",
+     "section": "## Deployables and toolchain",
+     "lines": [
+      105,
+      105
+     ],
+     "sha256": "c386b4ca9e1d5c532d174606b52e3390d627749fb8036812b63b5c2e9bffe096",
+     "evidence": [
+      "Go 1.26.7"
      ]
     }
    ]
@@ -303,8 +329,8 @@
      "path": "docs/repositories/11-mas-harness-distribution.md",
      "section": "## Package, toolchain, and interfaces",
      "lines": [
-      163,
-      163
+      164,
+      164
      ],
      "sha256": "b588ef9820998d0bb7f74dfbfdf5826d2b7f6d3035ed16e3636891cc75b5a363",
      "evidence": [
@@ -1385,34 +1411,28 @@
    "id": "protocol-gateway",
    "ownerRepository": "mas-harness-execution-plane",
    "kind": "gateway",
-   "plannedLanguage": "PYTHON",
-   "toolchain": "Python 3.12.14",
+   "plannedLanguage": "GO",
+   "toolchain": "Go 1.26.7",
    "plane": "DATA",
    "planeSource": "KIND_RULE",
-   "status": "PENDING_HOTPATH_DECISION",
+   "status": "AS_PLANNED",
    "source": {
     "path": "docs/repositories/08-mas-harness-execution-plane.md",
     "section": "## Deployables and toolchain",
     "lines": [
-     103,
-     104
+     105,
+     105
     ],
-    "sha256": "cb0d55a0ecb58f2cbebcc3fb3fc65a2633f431e4c81459a5d026d3bb1906deb9",
+    "sha256": "c386b4ca9e1d5c532d174606b52e3390d627749fb8036812b63b5c2e9bffe096",
     "evidence": [
      "`protocol-gateway`",
-     "Python"
+     "Go 1.26.7"
     ]
    },
-   "runtime": "Python 3.12.14",
+   "runtime": "Go 1.26.7",
    "frameworks": [
-    "FastAPI",
-    "Pydantic v2",
-    "psycopg 3",
-    "jsonschema",
-    "cryptography",
-    "HTTPX",
     "OpenTelemetry",
-    "MCP SDK compatible with 2026-07-28 plus 2025-11-25",
+    "MCP 2026-07-28 plus 2025-11-25",
     "A2A v1"
    ],
    "frameworksSources": [
@@ -1420,19 +1440,13 @@
      "path": "docs/repositories/08-mas-harness-execution-plane.md",
      "section": "## Deployables and toolchain",
      "lines": [
-      103,
-      103
+      105,
+      105
      ],
-     "sha256": "2ca7536d269656407fbebbb26cb583fc4f4c9f80c2a0f525f49b6c1f424bc730",
+     "sha256": "c386b4ca9e1d5c532d174606b52e3390d627749fb8036812b63b5c2e9bffe096",
      "evidence": [
-      "FastAPI",
-      "Pydantic v2",
-      "psycopg 3",
-      "jsonschema",
-      "cryptography",
-      "HTTPX",
       "OpenTelemetry",
-      "MCP SDK compatible with 2026-07-28 plus 2025-11-25",
+      "MCP 2026-07-28 plus 2025-11-25",
       "A2A v1"
      ]
     }
@@ -1442,7 +1456,7 @@
    ],
    "upstream": null,
    "implementationStatus": "PLANNED",
-   "decision": "LANG-HOTPATH-DECISION-001"
+   "decision": "docs/adr/0012-hot-path-language.md"
   },
   {
    "id": "evidence-service",
@@ -1808,55 +1822,39 @@
    "id": "tool-broker",
    "ownerRepository": "mas-harness-execution-plane",
    "kind": "api",
-   "plannedLanguage": "PYTHON",
-   "toolchain": "Python 3.12.14",
+   "plannedLanguage": "GO",
+   "toolchain": "Go 1.26.7",
    "plane": "UNSTATED",
    "planeSource": "NOT_STATED",
-   "status": "PENDING_HOTPATH_DECISION",
+   "status": "AS_PLANNED",
    "source": {
     "path": "docs/repositories/08-mas-harness-execution-plane.md",
     "section": "## Deployables and toolchain",
     "lines": [
-     103,
-     104
+     105,
+     105
     ],
-    "sha256": "cb0d55a0ecb58f2cbebcc3fb3fc65a2633f431e4c81459a5d026d3bb1906deb9",
+    "sha256": "c386b4ca9e1d5c532d174606b52e3390d627749fb8036812b63b5c2e9bffe096",
     "evidence": [
      "`tool-broker`",
-     "Python"
+     "Go 1.26.7"
     ]
    },
-   "runtime": "Python 3.12.14",
+   "runtime": "Go 1.26.7",
    "frameworks": [
-    "FastAPI",
-    "Pydantic v2",
-    "psycopg 3",
-    "jsonschema",
-    "cryptography",
-    "HTTPX",
-    "OpenTelemetry",
-    "MCP SDK compatible with 2026-07-28 plus 2025-11-25",
-    "A2A v1"
+    "OpenTelemetry"
    ],
    "frameworksSources": [
     {
      "path": "docs/repositories/08-mas-harness-execution-plane.md",
      "section": "## Deployables and toolchain",
      "lines": [
-      103,
-      103
+      105,
+      105
      ],
-     "sha256": "2ca7536d269656407fbebbb26cb583fc4f4c9f80c2a0f525f49b6c1f424bc730",
+     "sha256": "c386b4ca9e1d5c532d174606b52e3390d627749fb8036812b63b5c2e9bffe096",
      "evidence": [
-      "FastAPI",
-      "Pydantic v2",
-      "psycopg 3",
-      "jsonschema",
-      "cryptography",
-      "HTTPX",
-      "OpenTelemetry",
-      "MCP SDK compatible with 2026-07-28 plus 2025-11-25",
-      "A2A v1"
+      "OpenTelemetry"
      ]
     }
    ],
@@ -1865,7 +1863,7 @@
    ],
    "upstream": null,
    "implementationStatus": "PLANNED",
-   "decision": "LANG-HOTPATH-DECISION-001"
+   "decision": "docs/adr/0012-hot-path-language.md"
   },
   {
    "id": "orchestration-worker",
@@ -1934,11 +1932,11 @@
    "id": "ai-gateway",
    "ownerRepository": "mas-harness-runtime-plane",
    "kind": "gateway",
-   "plannedLanguage": "PYTHON",
-   "toolchain": "Python 3.12.14",
+   "plannedLanguage": "GO",
+   "toolchain": "Go 1.26.7",
    "plane": "DATA",
    "planeSource": "KIND_RULE",
-   "status": "PENDING_HOTPATH_DECISION",
+   "status": "AS_PLANNED",
    "source": {
     "path": "docs/repositories/05-mas-harness-runtime-plane.md",
     "section": "## Deployables and toolchain",
@@ -1946,19 +1944,14 @@
      88,
      88
     ],
-    "sha256": "fb3dd6f1ffeac2b7ec14d95989a52e7489172e5145bf99d7a2f6d62e1eaec8d1",
+    "sha256": "d98dc0f861715ea3a9f398495d6def63c5bbaee3c0bccc5476707001193f7fe4",
     "evidence": [
      "`ai-gateway`",
-     "Python"
+     "Go 1.26.7"
     ]
    },
-   "runtime": "Python 3.12.14",
+   "runtime": "Go 1.26.7",
    "frameworks": [
-    "FastAPI/Starlette",
-    "Pydantic v2",
-    "HTTPX",
-    "psycopg 3",
-    "cryptography",
     "OpenTelemetry",
     "SSE support"
    ],
@@ -1970,13 +1963,8 @@
       88,
       88
      ],
-     "sha256": "fb3dd6f1ffeac2b7ec14d95989a52e7489172e5145bf99d7a2f6d62e1eaec8d1",
+     "sha256": "d98dc0f861715ea3a9f398495d6def63c5bbaee3c0bccc5476707001193f7fe4",
      "evidence": [
-      "FastAPI/Starlette",
-      "Pydantic v2",
-      "HTTPX",
-      "psycopg 3",
-      "cryptography",
       "OpenTelemetry",
       "SSE support"
      ]
@@ -1987,37 +1975,32 @@
    ],
    "upstream": null,
    "implementationStatus": "PLANNED",
-   "decision": "LANG-HOTPATH-DECISION-001"
+   "decision": "docs/adr/0012-hot-path-language.md"
   },
   {
    "id": "experience-gateway",
    "ownerRepository": "mas-harness-runtime-plane",
    "kind": "gateway",
-   "plannedLanguage": "PYTHON",
-   "toolchain": "Python 3.12.14",
+   "plannedLanguage": "GO",
+   "toolchain": "Go 1.26.7",
    "plane": "DATA",
    "planeSource": "KIND_RULE",
-   "status": "PENDING_HOTPATH_DECISION",
+   "status": "AS_PLANNED",
    "source": {
     "path": "docs/repositories/05-mas-harness-runtime-plane.md",
     "section": "## Deployables and toolchain",
     "lines": [
-     88,
+     89,
      89
     ],
-    "sha256": "8f083ec923768d34d679f4acce728e1bb036a37dd6d679273c93da415790126d",
+    "sha256": "c4849a9d5e12e082d318ed648993ad9cc00b65eed5764dea1a5b70d96e4482d7",
     "evidence": [
      "`experience-gateway`",
-     "Python"
+     "Go 1.26.7"
     ]
    },
-   "runtime": "Python 3.12.14",
+   "runtime": "Go 1.26.7",
    "frameworks": [
-    "FastAPI/Starlette",
-    "Pydantic v2",
-    "HTTPX",
-    "psycopg 3",
-    "cryptography",
     "OpenTelemetry",
     "SSE support"
    ],
@@ -2029,13 +2012,8 @@
       88,
       88
      ],
-     "sha256": "fb3dd6f1ffeac2b7ec14d95989a52e7489172e5145bf99d7a2f6d62e1eaec8d1",
+     "sha256": "d98dc0f861715ea3a9f398495d6def63c5bbaee3c0bccc5476707001193f7fe4",
      "evidence": [
-      "FastAPI/Starlette",
-      "Pydantic v2",
-      "HTTPX",
-      "psycopg 3",
-      "cryptography",
       "OpenTelemetry",
       "SSE support"
      ]
@@ -2047,9 +2025,9 @@
       89,
       89
      ],
-     "sha256": "311110e126387941d050c310715eede7b77db3fdc15f2464a123bbd44884a0af",
+     "sha256": "c4849a9d5e12e082d318ed648993ad9cc00b65eed5764dea1a5b70d96e4482d7",
      "evidence": [
-      "same package/toolchain"
+      "same toolchain"
      ]
     }
    ],
@@ -2058,7 +2036,7 @@
    ],
    "upstream": null,
    "implementationStatus": "PLANNED",
-   "decision": "LANG-HOTPATH-DECISION-001"
+   "decision": "docs/adr/0012-hot-path-language.md"
   }
  ],
  "outsideCatalogue": [
@@ -2197,54 +2175,6 @@
  ],
  "exceptions": [
   {
-   "deployable": "ai-gateway",
-   "status": "PENDING_HOTPATH_DECISION",
-   "defaultLanguage": "GO",
-   "plannedLanguage": "PYTHON",
-   "owner": {
-    "repository": "mas-harness-runtime-plane",
-    "packet": "RUN-001"
-   },
-   "evidence": "PENDING: LANG-HOTPATH-DECISION-001's measured boundary decision and benchmark against the production SLO",
-   "reviewTrigger": "the first packet that fixes `ai-gateway`'s implementation language, or LANG-HOTPATH-DECISION-001's decision, whichever comes first"
-  },
-  {
-   "deployable": "experience-gateway",
-   "status": "PENDING_HOTPATH_DECISION",
-   "defaultLanguage": "GO",
-   "plannedLanguage": "PYTHON",
-   "owner": {
-    "repository": "mas-harness-runtime-plane",
-    "packet": "RUN-EXP-001"
-   },
-   "evidence": "PENDING: LANG-HOTPATH-DECISION-001's measured boundary decision and benchmark against the production SLO",
-   "reviewTrigger": "the first packet that fixes `experience-gateway`'s implementation language, or LANG-HOTPATH-DECISION-001's decision, whichever comes first"
-  },
-  {
-   "deployable": "protocol-gateway",
-   "status": "PENDING_HOTPATH_DECISION",
-   "defaultLanguage": "GO",
-   "plannedLanguage": "PYTHON",
-   "owner": {
-    "repository": "mas-harness-execution-plane",
-    "packet": "EXEC-PROT-001"
-   },
-   "evidence": "PENDING: LANG-HOTPATH-DECISION-001's measured boundary decision and benchmark against the production SLO",
-   "reviewTrigger": "the first packet that fixes `protocol-gateway`'s implementation language, or LANG-HOTPATH-DECISION-001's decision, whichever comes first"
-  },
-  {
-   "deployable": "tool-broker",
-   "status": "PENDING_HOTPATH_DECISION",
-   "defaultLanguage": "GO",
-   "plannedLanguage": "PYTHON",
-   "owner": {
-    "repository": "mas-harness-execution-plane",
-    "packet": "EXEC-TOOL-001"
-   },
-   "evidence": "PENDING: LANG-HOTPATH-DECISION-001's measured boundary decision and benchmark against the production SLO",
-   "reviewTrigger": "the first packet that fixes `tool-broker`'s implementation language, or LANG-HOTPATH-DECISION-001's decision, whichever comes first"
-  },
-  {
    "deployable": "connector-controller",
    "status": "CONTROL_LOOP_TO_BE_CONFIRMED",
    "defaultLanguage": "GO",
@@ -2253,8 +2183,8 @@
     "repository": "mas-harness-knowledge-plane",
     "packet": "KN-DATA-001"
    },
-   "evidence": "PENDING: KN-DATA-001's (or its successor's) classification of the role as a control loop or not, and, if it is one, LANG-HOTPATH-DECISION-001's decision",
-   "reviewTrigger": "the first packet that fixes `connector-controller`'s implementation language, or LANG-HOTPATH-DECISION-001's decision, whichever comes first"
+   "evidence": "PENDING: KN-DATA-001's (or its successor's) classification of the role as a control loop or not",
+   "reviewTrigger": "the first packet that fixes `connector-controller`'s implementation language, or that classification, whichever comes first"
   }
  ],
  "baselineBindings": [
@@ -3000,8 +2930,8 @@
    "path": "docs/repositories/08-mas-harness-execution-plane.md",
    "section": "## Deployables and toolchain",
    "lines": [
-    105,
-    105
+    106,
+    106
    ],
    "sha256": "89b886667a28895e0e39caa5c6c8786c3a8754af8474ba1751d676d662ea22ae",
    "evidence": [

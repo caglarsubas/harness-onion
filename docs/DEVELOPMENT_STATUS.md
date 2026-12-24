@@ -234,6 +234,7 @@ source gates remain mandatory. No native/tenant promotion or budget reset; effor
 [Language placement ADR 0010](adr/0010-language-placement.md) (MET-GOV-004) records the planned-language baseline at 9184f5b6; its exceptions are pending LANG-HOTPATH-DECISION-001.
 [H10 execution authority ADR 0011](adr/0011-h10-execution-authority.md) (MET-ADOPT-005) records the owner's TECH-D1: PostgreSQL leases and outbox own H10 execution; Temporal is an optional provider.
 [ADR 0010 amendment 1](adr/0010-language-placement.md) (MET-GOV-005) adds the deployable-level technology record and the baseline bindings.
+[Hot-path language ADR 0012](adr/0012-hot-path-language.md) (MET-032) records Go for the four request-path services as the owner's default, with nine lines named; ADR 0010 amendment 2 updates their rows. This replaces 'pending' above for these four.
 
 ## Retained implementation specifications and historical checkpoints
 

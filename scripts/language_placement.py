@@ -90,6 +90,7 @@ SCHEMA_VERSION = "planeon.internal.language-placement/v2"
 DATA_PATH = "architecture/language-placement.json"
 ADR_PATH = "docs/adr/0010-language-placement.md"
 ADR11_PATH = "docs/adr/0011-h10-execution-authority.md"
+ADR12_PATH = "docs/adr/0012-hot-path-language.md"
 SERVICES_PATH = "architecture/services.yaml"
 REPOSITORIES_PATH = "architecture/repositories.yaml"
 SUCCESSOR_REGISTRY_PATH = "architecture/repository-registration/repositories.json"  # MET-REGISTRY-001
@@ -128,7 +129,7 @@ ALIAS = {"operator": "`mas-harness-operator`", "otel-collector": "OTel Collector
 
 _AS_PLANNED_PYTHON = ("AS_PLANNED", "UNSTATED", "NOT_STATED", "PYTHON")
 _NO_DEFAULT_PYTHON = ("NO_STATED_DEFAULT", "UNSTATED", "NOT_STATED", "PYTHON")
-_PENDING_DATA = ("PENDING_HOTPATH_DECISION", "DATA", "KIND_RULE", "PYTHON")
+_AS_PLANNED_GO_DATA = ("AS_PLANNED", "DATA", "KIND_RULE", "GO")
 # Each deployable, in services.yaml's order: (status, plane, planeSource, plannedLanguage) (design section 5).
 EXPECTED = {
     "bundle-verifier": ("AS_PLANNED", "UNSTATED", "NOT_STATED", "GO"),
@@ -148,17 +149,17 @@ EXPECTED = {
     "control-web": ("AS_PLANNED", "UNSTATED", "NOT_STATED", "TYPESCRIPT"),
     "ingest-worker": _NO_DEFAULT_PYTHON,
     "retrieval-service": _AS_PLANNED_PYTHON,
-    "protocol-gateway": _PENDING_DATA,
+    "protocol-gateway": _AS_PLANNED_GO_DATA,
     "evidence-service": _AS_PLANNED_PYTHON,
     "profile-compiler-worker": _NO_DEFAULT_PYTHON,
     "index-worker": _AS_PLANNED_PYTHON,
     "orchestration-api": _AS_PLANNED_PYTHON,
     "decision-service": _AS_PLANNED_PYTHON,
     "assurance-worker": _AS_PLANNED_PYTHON,
-    "tool-broker": ("PENDING_HOTPATH_DECISION", "UNSTATED", "NOT_STATED", "PYTHON"),
+    "tool-broker": ("AS_PLANNED", "UNSTATED", "NOT_STATED", "GO"),
     "orchestration-worker": _AS_PLANNED_PYTHON,
-    "ai-gateway": _PENDING_DATA,
-    "experience-gateway": _PENDING_DATA,
+    "ai-gateway": _AS_PLANNED_GO_DATA,
+    "experience-gateway": _AS_PLANNED_GO_DATA,
 }
 # Each row outside the catalogue: (ownerRepository, plannedLanguage).
 OUTSIDE_EXPECTED = {
@@ -175,10 +176,10 @@ REPO_LANGUAGES = {
     "sdks": ("PYTHON", "TYPESCRIPT"),
     "industry-packs": ("PYTHON",),
     "control-plane": ("PYTHON", "TYPESCRIPT"),
-    "runtime-plane": ("PYTHON", "TYPESCRIPT"),
+    "runtime-plane": ("GO", "PYTHON", "TYPESCRIPT"),
     "model-plane": ("PYTHON",),
     "knowledge-plane": ("PYTHON",),
-    "execution-plane": ("PYTHON",),
+    "execution-plane": ("GO", "PYTHON"),
     "trust-plane": ("PYTHON",),
     "operator": ("GO", "RUST"),
     "distribution": ("PYTHON",),
@@ -198,7 +199,7 @@ IMPLEMENTATION_STATUSES = ("PLANNED", "APPROVED", "IMPLEMENTED", "UPSTREAM_MANAG
 UPSTREAM_MANAGED = "UPSTREAM_MANAGED"
 # No harness-onion record states an approved or implemented deployable at the base (R10).
 UNSTATED_AT_BASE = ("APPROVED", "IMPLEMENTED")
-DECISIONS = (ADR_PATH, ADR11_PATH, HOTPATH_ITEM, "KN-DATA-001")
+DECISIONS = (ADR_PATH, ADR11_PATH, ADR12_PATH, HOTPATH_ITEM, "KN-DATA-001")
 BINDING_KINDS = ("CATALOG_MODULE", "OPTIONAL_ADAPTER", "PLAN_LIBRARY", "DEFERRED")
 TARGET_MEMBERS = {"CATALOG_MODULE": ("record", "token"), "OPTIONAL_ADAPTER": ("record", "token"),
                   "PLAN_LIBRARY": ("span",), "DEFERRED": ("item",)}
@@ -222,7 +223,7 @@ TOOLCHAIN_EXPECTED = {
         "sdks": "Python 3.10-3.13 with development baseline 3.12.14",
         "industry-packs": "Python 3.12.14",
         "control-plane": "Node 24.20.0 LTS",
-        "runtime-plane": "Python 3.12.14",
+        "runtime-plane": "Go 1.26.7",
         "model-plane": "Python 3.12.14",
         "knowledge-plane": "Python 3.12.14",
         "execution-plane": "Python 3.12.14",
@@ -252,17 +253,17 @@ TOOLCHAIN_EXPECTED = {
         "control-web": "Node 24.20.0 LTS",
         "ingest-worker": "Python 3.12.14",
         "retrieval-service": "Python 3.12.14",
-        "protocol-gateway": "Python 3.12.14",
+        "protocol-gateway": "Go 1.26.7",
         "evidence-service": "Python 3.12.14",
         "profile-compiler-worker": "Python 3.12.14",
         "index-worker": "Python 3.12.14",
         "orchestration-api": "Python 3.12.14",
         "decision-service": "Python 3.12.14",
         "assurance-worker": "Python 3.12.14",
-        "tool-broker": "Python 3.12.14",
+        "tool-broker": "Go 1.26.7",
         "orchestration-worker": "Python 3.12.14",
-        "ai-gateway": "Python 3.12.14",
-        "experience-gateway": "Python 3.12.14",
+        "ai-gateway": "Go 1.26.7",
+        "experience-gateway": "Go 1.26.7",
     },
 }
 # Each deployable, then each native row: (runtime, packaging, upstream, implementationStatus, decision)
@@ -286,17 +287,17 @@ TECH_EXPECTED = {
     "control-web": ("Node 24.20.0 LTS", ("HELM_CHART", "OCI_IMAGE"), None, "PLANNED", ADR_PATH),
     "ingest-worker": ("Python 3.12.14", ("OCI_IMAGE",), None, "PLANNED", ADR_PATH),
     "retrieval-service": ("Python 3.12.14", ("OCI_IMAGE",), None, "PLANNED", ADR_PATH),
-    "protocol-gateway": ("Python 3.12.14", ("OCI_IMAGE",), None, "PLANNED", HOTPATH_ITEM),
+    "protocol-gateway": ("Go 1.26.7", ("OCI_IMAGE",), None, "PLANNED", ADR12_PATH),
     "evidence-service": ("Python 3.12.14", ("OCI_IMAGE",), None, "PLANNED", ADR_PATH),
     "profile-compiler-worker": ("Python 3.12.14", ("OCI_IMAGE",), None, "PLANNED", ADR_PATH),
     "index-worker": ("Python 3.12.14", ("OCI_IMAGE",), None, "PLANNED", ADR_PATH),
     "orchestration-api": ("Python 3.12.14", ("OCI_IMAGE",), None, "PLANNED", ADR11_PATH),
     "decision-service": ("Python 3.12.14", ("OCI_IMAGE",), None, "PLANNED", ADR_PATH),
     "assurance-worker": ("Python 3.12.14", ("OCI_IMAGE",), None, "PLANNED", ADR_PATH),
-    "tool-broker": ("Python 3.12.14", ("OCI_IMAGE",), None, "PLANNED", HOTPATH_ITEM),
+    "tool-broker": ("Go 1.26.7", ("OCI_IMAGE",), None, "PLANNED", ADR12_PATH),
     "orchestration-worker": ("Python 3.12.14", ("OCI_IMAGE",), None, "PLANNED", ADR11_PATH),
-    "ai-gateway": ("Python 3.12.14", ("OCI_IMAGE",), None, "PLANNED", HOTPATH_ITEM),
-    "experience-gateway": ("Python 3.12.14", ("OCI_IMAGE",), None, "PLANNED", HOTPATH_ITEM),
+    "ai-gateway": ("Go 1.26.7", ("OCI_IMAGE",), None, "PLANNED", ADR12_PATH),
+    "experience-gateway": ("Go 1.26.7", ("OCI_IMAGE",), None, "PLANNED", ADR12_PATH),
     "native-host-enforcement-roles": ("Rust", ("NATIVE_BINARY",), None, "PLANNED", ADR_PATH),
     "r12-native-probes": ("Rust", ("NATIVE_BINARY",), None, "PLANNED", ADR_PATH),
 }
@@ -332,8 +333,7 @@ FRAMEWORKS_EXPECTED = {
         "HTTPX", "cryptography", "OpenTelemetry"),
     "retrieval-service": ("FastAPI", "Pydantic v2", "psycopg 3", "PostgreSQL/pgvector", "RDFLib", "pySHACL",
         "jsonschema", "HTTPX", "cryptography", "OpenTelemetry"),
-    "protocol-gateway": ("FastAPI", "Pydantic v2", "psycopg 3", "jsonschema", "cryptography", "HTTPX", "OpenTelemetry",
-        "MCP SDK compatible with 2026-07-28 plus 2025-11-25", "A2A v1"),
+    "protocol-gateway": ("OpenTelemetry", "MCP 2026-07-28 plus 2025-11-25", "A2A v1"),
     "evidence-service": ("FastAPI", "Pydantic v2", "psycopg 3", "cryptography", "HTTPX", "OpenTelemetry", "jsonschema",
         "pytest"),
     "profile-compiler-worker": ("`uv` 0.12.7",),
@@ -345,14 +345,11 @@ FRAMEWORKS_EXPECTED = {
         "MCP SDK compatible with 2026-07-28 plus 2025-11-25", "A2A v1"),
     "assurance-worker": ("FastAPI", "Pydantic v2", "psycopg 3", "cryptography", "HTTPX", "OpenTelemetry", "jsonschema",
         "pytest"),
-    "tool-broker": ("FastAPI", "Pydantic v2", "psycopg 3", "jsonschema", "cryptography", "HTTPX", "OpenTelemetry",
-        "MCP SDK compatible with 2026-07-28 plus 2025-11-25", "A2A v1"),
+    "tool-broker": ("OpenTelemetry",),
     "orchestration-worker": ("FastAPI", "Pydantic v2", "psycopg 3", "jsonschema", "cryptography", "HTTPX",
         "OpenTelemetry", "MCP SDK compatible with 2026-07-28 plus 2025-11-25", "A2A v1"),
-    "ai-gateway": ("FastAPI/Starlette", "Pydantic v2", "HTTPX", "psycopg 3", "cryptography", "OpenTelemetry",
-        "SSE support"),
-    "experience-gateway": ("FastAPI/Starlette", "Pydantic v2", "HTTPX", "psycopg 3", "cryptography", "OpenTelemetry",
-        "SSE support"),
+    "ai-gateway": ("OpenTelemetry", "SSE support"),
+    "experience-gateway": ("OpenTelemetry", "SSE support"),
 }
 # The 16 closed harness stems, in order (R12; TT-D1-11).
 STEMS = (

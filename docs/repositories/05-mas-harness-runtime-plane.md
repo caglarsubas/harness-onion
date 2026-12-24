@@ -85,8 +85,8 @@ mas-harness-runtime-plane/
 
 ## Deployables and toolchain
 
-- `ai-gateway`: Python 3.12.14, FastAPI/Starlette, Pydantic v2, HTTPX, psycopg 3, cryptography, OpenTelemetry, and SSE support; exact versions frozen in `uv.lock`.
-- `experience-gateway`: same package/toolchain, separate image/process and service account.
+- `ai-gateway`: Go 1.26.7, OpenTelemetry, and SSE support ([ADR 0012](../adr/0012-hot-path-language.md)); its packet chooses the Go libraries, with exact versions frozen in `go.mod` and `go.sum`, and the build generates the internal contract bindings from the pinned `mas-harness-contracts` snapshot.
+- `experience-gateway`: Go 1.26.7 (ADR 0012), same toolchain, separate image/process and service account; its packet chooses the Go module and libraries.
 - `reference-channel-ui`: Node 24.20.0 LTS, Next.js 16.3.3 Active LTS App
   Router, React 19.2, and TypeScript 5 in a separate non-root standalone image.
   It uses only locally bundled assets and has no Vercel, hosted analytics,
