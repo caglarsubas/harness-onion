@@ -22,7 +22,7 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parents[1]
 AUTHORITY_PATH = "architecture/hot-path-language-authority.json"
-AUTHORITY_SHA256 = "22ff5aae269003668c9f2b924f077425f1b6c223f48af390ad2315a52cf5df60"
+AUTHORITY_SHA256 = "0ba67ab590db013ea0365b0eaf616a58e43834a66b44ce3be887a6d2d33e00dd"
 VALIDATOR_PATH = "scripts/validate_met_032.py"
 BASE_COMMIT = "3b92b405dad68765429257a3437cbbccb6da7972"
 NEW_PACKET = "MET-032"

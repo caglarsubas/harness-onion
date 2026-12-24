@@ -1,0 +1,67 @@
+{
+ "schemaVersion": "planeon.oracle-identity/v1",
+ "file": {
+  "path": "tests/test_met_032_oracle.py",
+  "sha256": "55e46dd88addd35d2ac22840be012ecb18ea01f5bd29f0b68038cb58de369d73"
+ },
+ "oracle": {
+  "agentId": "a07cf64bb85351db5",
+  "model": "claude-opus-5-6"
+ },
+ "operator": {
+  "role": "LANE_SESSION",
+  "agentId": "c8425915-ab66-4134-854b-abbef0af9368",
+  "lane": "r00"
+ },
+ "author": {
+  "agentIds": [
+   "c1f8c66e-b51c-4dd2-a4e0-c27ad9dc2f2d",
+   "11cdfda6-cc64-4e03-9f38-931ee6a0ba31",
+   "1e29c796-1420-4526-b012-fc2e29264448",
+   "c8425915-ab66-4134-854b-abbef0af9368"
+  ]
+ },
+ "briefSha256": "9c75ea8e61383396ebf8a47e1840a1b5d0e4ca5f9bb7d004a6e3305dfa4bd6f3",
+ "candidateCommit": "030366fd30121469ded78cb26a90253f2b83509a",
+ "launched": "2026-12-24T14:00:14+08:00",
+ "finished": "2026-12-24T14:04:42+08:00",
+ "ruling": {
+  "decision": "KEEP",
+  "by": "LANE_MONITOR",
+  "ref": "ORC-R00-314-F8-KEEP",
+  "date": "2026-12-24"
+ },
+ "disclosures": [
+  "bound inputs: exactly the non-author file 55e46dd88addd35d2ac22840be012ecb18ea01f5bd29f0b68038cb58de369d73; this record binds no other digest: not the authority, the head, the YAML or the hunk-class record, which change when it is added",
+  "the non-author file (CONTRACT_314 r2, section 6): its author is one fresh blind non-author agent (C26 category 1), launched with the filled launch 4c59b739, in 1 run (the first the launch, each further one a resume, each on the hub's word as the operator notes name it); the file kept as authored (the ruling below)",
+  "the kit: brief 9c75ea8e; CN four files, all cut from the base commit: INDEX-FORMS.md (d1301fd5), PREDECESSOR.MET-031.json (287859be), RECORD-FORMS.json (6dbeb392), STEP-FORM-K0.MET-030.json (26ca66be); no object of c1 or c2 was an input",
+  "the author is a fresh agent that authored nothing in c1 or c2 and ran the kit's in-memory syntax check 25edeaaf and C18's static live-read scan 1e33cdec on its own file, then one hash of its file, all through the kit's wrapper (its report), no test run and no py_compile; its file 55e46dd8; its report: 33 tests, 46 parametrized cases, 0 asserts without a cite (the author's own count); its scan: syntax OK: 713 lines | live 0, names 1, era 3, other 0, git 0: PASS | LIVE-READ SCAN PASS: 1 file(s), 0 with live reads",
+  "c1 df667ddb is built by Build-R00-Next, c2 030366fd and c3 by Build-R00; the hub reviews their steps.",
+  "author disclosure 1: slip: one message carried two tool calls, the listing of the kit's inputs and a first read",
+  "author disclosure 2: slip: one line count failed on an unquoted sign and was repeated; it wrote nothing",
+  "author disclosure 3: it wrote two helpers in its work folder; they read the kit's inputs, and one of them parsed its own file; the command lists of the two YAML forms were read through a helper, not by eye",
+  "author disclosure 4: values found only in a fixture: the authority's path, a constant of the head; the digests in the authority's lists, compared with computed ones; the head's rule digest, as an argument only",
+  "author disclosure 5: shapes that it assumed because the kit does not state them: the packet check and the base-commit check accept a plain value or a mapping that holds it",
+  "author disclosure 6: the brief does not define the argument context of check_hunk_record, so the file passes the expected context; one control assert was added there",
+  "author disclosure 7: two refusals of the registry, the number types, are asserted as a ValueError only",
+  "author disclosure 8: beyond the brief and not written: the authority's packetSha256 against the bytes of this step's YAML",
+  "author disclosure 9: missing: three tests skip keys by the list-driven rule, and the number of keys skipped is not known; nothing was run then",
+  "author disclosure 10: its context held a memory index and project and account context; it says that it used none of it, opened no memory file and did not guess what the step is about",
+  "operator note 1: the grant and the one launch: ORC-R00N-314-C3NA-GRANT; no resume",
+  "operator note 2: a first launch call was refused before any agent started, because it set no effort; one agent ran, with the effort high set in the launch",
+  "operator note 3: missing: the model as a statement of the agent; neither the launch nor the report names it, and the value here is what the launch inherits from the operator's session",
+  "operator note 4: the launch and end instants are the first and the last write of the agent's output file, by its times only and never its content; the app gives 267.98 s and 21 calls for the run",
+  "operator note 5: 67 items by the author's own count: 21 single tests and 46 cases of 12 parametrized ones; the author never ran the file",
+  "operator note 6: the operator ran the syntax check and the scan again on the hashed file: the same lines",
+  "operator note 7: the operator opened neither the file nor the agent's transcript",
+  "operator note 8: the brief's facts were taken from the three base heads and afterwards compared with this step's head; the brief says only the first half",
+  "operator note 9: the operator's facts probe ran on the earlier c2 and not on the one named here: 53 ok, 0 failed; c2 was made anew after its content review, and three paths changed: the head, its test and the authority",
+  "operator note 10: the file proves the form of the step, not its content",
+  "operator note 11: session ids: the operator's is the conversation that launched this round; the builders' list has every conversation that wrote a commit c1 to c3 or the script that made it, by file times and counts of file names: the one that prepared c1, the one that committed it, the one that built c2 and c3, and the one that launched this round",
+  "operator note 12: earlier conversations of the two sessions drafted the contract and the plan texts and are not listed",
+  "author run 1 (the launch): 2026-12-24T14:00:14+08:00 to 2026-12-24T14:04:42+08:00, 21 tool calls; its file after the run 55e46dd8",
+  "the non-author file ran before this ruling, on a scratch clone of c2 with the file placed by its digest, node counts only: file 55e46dd8, 67 passed, 0 failed, 0 errors, 28 s (ORC-R00-314-C2B-ACCEPTED); it runs again on c3, on its own word",
+  "no weights row: the head adds no row to ci/parallel_suite_weights.json (CONTRACT_314 r2), so the file runs unweighted at the suite and this record binds no weights digest",
+  "at run time the file reads repository files only through the head's readers (C18), as the brief names them, and runs the head's own checks; ruled KEEP by the lane monitor (ORC-R00-314-F8-KEEP)"
+ ]
+}
