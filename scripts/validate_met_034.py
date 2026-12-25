@@ -23,7 +23,7 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parents[1]
 AUTHORITY_PATH = "architecture/he6-edgev14-guard-authority.json"
-AUTHORITY_SHA256 = "2372112afea292889376033192bd700b258f04a7ae4b2a657b014a79c88e22da"
+AUTHORITY_SHA256 = "e1e5a21cc1c1489d40150edd449c2547a961bb458ede91f8d45fbd926556f77a"
 VALIDATOR_PATH = "scripts/validate_met_034.py"
 BASE_COMMIT = "fddcb3ca27cb3684b95f768751ab8397b15fe811"
 NEW_PACKET = "MET-034"

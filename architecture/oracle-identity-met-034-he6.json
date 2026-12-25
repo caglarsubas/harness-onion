@@ -1,0 +1,54 @@
+{
+ "schemaVersion": "planeon.oracle-identity/v1",
+ "file": {
+  "path": "tests/test_met_034_he6_oracle.py",
+  "sha256": "91f2644e577eb4e0c92eb976001462dfbffcbd3fc3adf046367d210dec8ee0bc"
+ },
+ "oracle": {
+  "agentId": "a200dc2b917f36eb4",
+  "model": "claude-opus-5-6"
+ },
+ "operator": {
+  "role": "LANE_SESSION",
+  "agentId": "ca2c939b-7428-4f0a-9f75-6836f275b1a8",
+  "lane": "hub"
+ },
+ "author": {
+  "agentIds": [
+   "008efb93-bb8d-4f5e-8a59-df49f0144804"
+  ]
+ },
+ "briefSha256": "2d9024a51b2f1a86aaf6e992a95abdaf1509eaf576b23f48460cb46731dde305",
+ "candidateCommit": "e351355ab03e36e023eca6151efd55cc7c7228bd",
+ "launched": "2026-12-25T22:59:32+08:00",
+ "finished": "2026-12-25T23:22:56+08:00",
+ "ruling": {
+  "decision": "KEEP",
+  "by": "LANE_MONITOR",
+  "ref": "ORC-R00-316-NA-KEEP-HE6",
+  "date": "2026-12-25"
+ },
+ "disclosures": [
+  "bound input: exactly the non-author file 91f2644e577eb4e0c92eb976001462dfbffcbd3fc3adf046367d210dec8ee0bc; this record binds no other digest: not the authority, the head, the YAML or the hunk-class record, which change when it is added",
+  "the non-author file on the host-interface amendment HE6, the packet and the head's checks, one of three of this step: its author is one fresh agent (C26 category 1) that wrote none of the step, launched with the filled launch c53ada0f, in 2 rounds",
+  "the kit: the filled brief 2d9024a5; 10 inputs, closed names masked: HE5.md (6624fb1d), HE6.md (cde2a7ef), MET-034.masked.yaml (65b7abe3), SECTION-3A.md (40dbb676), adopted/NATIVE_QUALIFICATION_READINESS.md (23cc18dc), adopted/native-profile-v2.README.md (62ff76df), adopted/native_qualification_v4.py (f7c71807), adopted/seccomp-v5.allowlists.json (dbd2e21f), adopted/selinux-matrix-v4.README.md (a1771b45), amendment.json (a1449ebc); the wrapper 186b5c13; the kit holds no code, no test and no checker of the step",
+  "the author ran the syntax check 25edeaaf and the live-read scan 1e33cdec on its own file, never the file itself; its report: 62 test functions, 116 parametrized cases, 0 asserts without a source; its scan: live 0, names 0, era 2, other 0, git 0: PASS | LIVE-READ SCAN PASS: 1 file(s), 0 with live reads",
+  "Build-R00 built c1 and c2 and wrote the brief; Lane-Orchestration launched the author and reviews the steps; Build-R00 measured the file without opening it",
+  "author disclosure 1: twice in the first round one message held two commands",
+  "author disclosure 2: one read of its new text had 142 lines, over the 120-line cap",
+  "author disclosure 3: in the first round the syntax check and the scan ran once before its last edit, then all three closing commands after it; in the second round no slip",
+  "author disclosure 4: points beyond the brief, named and not written: the wording of each table cell, the line of every step, the authority's digest of the packet's YAML, the unchanged class record, a real file outside the step",
+  "author disclosure 5: its context carried a memory index, project rules and account data of the machine; it says that it used none of it",
+  "operator note 1: the operator's slip: section 7 of the brief did not say how the bytes of a changed file are read; so 7 runs of cases 14 and 19 failed on a right tree",
+  "operator note 2: the second round gave the author that one fact and changed only the way cases 14 and 19 get these bytes; the hub's text for it named these two cases as the ones with an unseen planted defect, and no defect itself",
+  "operator note 3: the first round's end is reckoned from its launch and its 471 s; the other instants are the hub's",
+  "operator note 4: the file of the second round failed on every copy of the step with one planted defect, 43 of 43, with no known failure",
+  "round 1 (the launch): 2026-12-25T22:59:32+08:00 to 2026-12-25T23:07:23+08:00, 37 tool calls; the file after it 4978f97a",
+  "round 2 (one correction after the first runs): 2026-12-25T23:22:33+08:00 to 2026-12-25T23:22:56+08:00, 6 tool calls; the file after it 91f2644e",
+  "run 1 before the ruling, on a scratch clone of c2: file 4978f97a, 150 passed, 7 failed, 0 errors, 0 skipped, 5 s",
+  "run 2 before the ruling, on a scratch clone whose live files are changed as a later slot would change them: file 4978f97a, 150 passed, 7 failed, 0 errors, 0 skipped, 5 s",
+  "run 3 before the ruling, on a scratch clone of c2: file 91f2644e, 157 passed, 0 failed, 0 errors, 0 skipped, 5 s",
+  "run 4 before the ruling, on a scratch clone whose live files are changed as a later slot would change them: file 91f2644e, 157 passed, 0 failed, 0 errors, 0 skipped, 5 s",
+  "at run time the file reads the repository only through the head's readers; ruled KEEP by the lane monitor (ORC-R00-316-NA-KEEP-HE6)"
+ ]
+}

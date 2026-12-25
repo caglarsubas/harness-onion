@@ -1,0 +1,50 @@
+{
+ "schemaVersion": "planeon.oracle-identity/v1",
+ "file": {
+  "path": "tests/test_met_034_guard_oracle.py",
+  "sha256": "2b02e0ab0305bfbeac596abc5a27cd71e28475a3d7f499327bc3105370b397d1"
+ },
+ "oracle": {
+  "agentId": "a6a8b02656ca5cc63",
+  "model": "claude-opus-5-6"
+ },
+ "operator": {
+  "role": "LANE_SESSION",
+  "agentId": "ca2c939b-7428-4f0a-9f75-6836f275b1a8",
+  "lane": "hub"
+ },
+ "author": {
+  "agentIds": [
+   "008efb93-bb8d-4f5e-8a59-df49f0144804"
+  ]
+ },
+ "briefSha256": "e9e670e4d52d76b399c6b8ddb302264566e2a1aeafff3b7ff68f52a1df8ea84f",
+ "candidateCommit": "e351355ab03e36e023eca6151efd55cc7c7228bd",
+ "launched": "2026-12-25T23:07:37+08:00",
+ "finished": "2026-12-25T23:10:49+08:00",
+ "ruling": {
+  "decision": "KEEP",
+  "by": "LANE_MONITOR",
+  "ref": "ORC-R00-316-NA-KEEP-GUARD",
+  "date": "2026-12-25"
+ },
+ "disclosures": [
+  "bound input: exactly the non-author file 2b02e0ab0305bfbeac596abc5a27cd71e28475a3d7f499327bc3105370b397d1; this record binds no other digest: not the authority, the head, the YAML or the hunk-class record, which change when it is added",
+  "the non-author file on the Linux gate by repository, one of three of this step: its author is one fresh agent (C26 category 1) that wrote none of the step, launched with the filled launch 779397fc, in 1 round",
+  "the kit: the filled brief e9e670e4; 2 inputs, closed names masked: REPOSITORIES.json (6bb5d402), SECTION-3C.md (2cfd39e9); the wrapper 186b5c13; the kit holds no code, no test and no checker of the step",
+  "the author ran the syntax check 25edeaaf and the live-read scan 1e33cdec on its own file, never the file itself; its report: 19 test functions, 120 parametrized cases, 0 asserts without a source; its scan: live 0, names 0, era 1, other 0, git 0: PASS | LIVE-READ SCAN PASS: 1 file(s), 0 with live reads",
+  "Build-R00 built c1 and c2 and wrote the brief; Lane-Orchestration launched the author and reviews the steps; Build-R00 measured the file without opening it",
+  "author disclosure 1: none known to the author",
+  "author disclosure 2: the asserts that check that a change is a change name the operator as their source; the source is section 5 of the brief",
+  "author disclosure 3: case 9 takes each listed packet's repository from the step's catalog at run time, because the brief does not name it",
+  "author disclosure 4: case 8 presumes that each packet of list 2 has at least two published paths",
+  "author disclosure 5: one of the names that case 10 tries is the packet's own name; the file checks explicitly that this is no change",
+  "author disclosure 6: its context carried a memory index and account data of the machine; it says that it used none of it; one line of the index named the state of the slot, with nothing of the rule or the code",
+  "operator note 1: the hub ruled the index line to be a disclosure",
+  "operator note 2: the file failed on every copy of the step with one planted defect, 20 of 20, one of them a listed packet under the wrong repository",
+  "round 1 (the launch): 2026-12-25T23:07:37+08:00 to 2026-12-25T23:10:49+08:00, 10 tool calls; the file after it 2b02e0ab",
+  "run 1 before the ruling, on a scratch clone of c2: file 2b02e0ab, 126 passed, 0 failed, 0 errors, 0 skipped, 0 s",
+  "run 2 before the ruling, on a scratch clone whose live files are changed as a later slot would change them: file 2b02e0ab, 126 passed, 0 failed, 0 errors, 0 skipped, 0 s",
+  "at run time the file reads the repository only through the head's readers; ruled KEEP by the lane monitor (ORC-R00-316-NA-KEEP-GUARD)"
+ ]
+}
