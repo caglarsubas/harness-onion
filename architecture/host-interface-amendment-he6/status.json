@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "planeon.internal.host-interface-amendment-he6-status/v1",
+  "packet": "MET-034",
+  "date": "2026-12-25",
+  "designLabel": "HOST-INTERFACE-DRAFT-002-HE6",
+  "status": "PUBLISHED",
+  "enforcement": "NOT_RUN",
+  "liveResult": "NOT_RUN",
+  "obligationsE01toE12": "OPEN_UNPROVEN",
+  "obligations": {
+    "O-RECORD-PARTS": "OPEN",
+    "O-MATRIX-S5A": "OPEN",
+    "O-HE008-HE6": "OPEN",
+    "O-R10-HE006": "OPEN",
+    "O-R10-HE007": "OPEN",
+    "O-MATRIX-CONTAIN-READS": "OPEN",
+    "O-CONTAIN-CONFIG": "OPEN",
+    "O-SECCOMP-CONTAIN-VERITY": "OPEN",
+    "O-T04-HE6": "OPEN"
+  },
+  "supersedes": [
+    {
+      "contract": "HOST-INTERFACE-DRAFT-002-HE5",
+      "files": [
+        "architecture/host-interface-amendment-he5/HOST_INTERFACE_SPEC.md",
+        "architecture/host-interface-amendment-he5/amendment.json"
+      ],
+      "rule": "applied on top of HE5, not an edit of it: HE5's text and record stay byte-identical"
+    }
+  ],
+  "waitsFor": [
+    "the record version with two parts (O-RECORD-PARTS)",
+    "the SELinux rows for the step of S5a and for what containment reads (O-MATRIX-S5A, O-MATRIX-CONTAIN-READS)",
+    "the contract of containment's configuration (O-CONTAIN-CONFIG)"
+  ],
+  "notes": [
+    "A specification change only: it installs nothing and proves no enforcement obligation.",
+    "Until the record version with two parts is published, S5a, M3a and M6 allow nothing."
+  ]
+}

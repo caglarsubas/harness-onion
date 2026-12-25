@@ -1,0 +1,299 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/RESOURCE_ACTION"
+    },
+    {
+      "$ref": "#/$defs/RESOURCE_RESULT"
+    },
+    {
+      "$ref": "#/$defs/RECEIPT_CHUNK"
+    },
+    {
+      "$ref": "#/$defs/RECEIPT_END"
+    }
+  ],
+  "$defs": {
+    "RESOURCE_ACTION": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "executionId",
+        "direction",
+        "sequence",
+        "previousDigest",
+        "kind",
+        "payload"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "planeon.internal.broker-worker/v1"
+        },
+        "executionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "direction": {
+          "const": "WORKER_TO_BROKER"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 428
+        },
+        "previousDigest": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 71,
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "kind": {
+          "const": "RESOURCE_ACTION"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "actionId",
+            "verb",
+            "manifestDigest"
+          ],
+          "properties": {
+            "actionId": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 256
+            },
+            "verb": {
+              "enum": [
+                "CREATE",
+                "GET",
+                "DELETE"
+              ]
+            },
+            "manifestDigest": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 71,
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            }
+          }
+        }
+      }
+    },
+    "RESOURCE_RESULT": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "executionId",
+        "direction",
+        "sequence",
+        "previousDigest",
+        "kind",
+        "payload"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "planeon.internal.broker-worker/v1"
+        },
+        "executionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "direction": {
+          "const": "BROKER_TO_WORKER"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 256
+        },
+        "previousDigest": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 71,
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "kind": {
+          "const": "RESOURCE_RESULT"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "actionId",
+            "outcome",
+            "objectBase64"
+          ],
+          "properties": {
+            "actionId": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 256
+            },
+            "outcome": {
+              "enum": [
+                "ABSENT",
+                "CREATED",
+                "PRESENT",
+                "DELETED",
+                "DENIED",
+                "AMBIGUOUS"
+              ]
+            },
+            "objectBase64": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "string",
+                  "minLength": 4,
+                  "maxLength": 21848,
+                  "pattern": "^[A-Za-z0-9+/]+={0,2}$"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "RECEIPT_CHUNK": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "executionId",
+        "direction",
+        "sequence",
+        "previousDigest",
+        "kind",
+        "payload"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "planeon.internal.broker-worker/v1"
+        },
+        "executionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "direction": {
+          "const": "WORKER_TO_BROKER"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 428
+        },
+        "previousDigest": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 71,
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "kind": {
+          "const": "RECEIPT_CHUNK"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "index",
+            "dataBase64"
+          ],
+          "properties": {
+            "index": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 170
+            },
+            "dataBase64": {
+              "type": "string",
+              "minLength": 4,
+              "maxLength": 32768,
+              "pattern": "^[A-Za-z0-9+/]+={0,2}$"
+            }
+          }
+        }
+      }
+    },
+    "RECEIPT_END": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "executionId",
+        "direction",
+        "sequence",
+        "previousDigest",
+        "kind",
+        "payload"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "planeon.internal.broker-worker/v1"
+        },
+        "executionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "direction": {
+          "const": "WORKER_TO_BROKER"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 428
+        },
+        "previousDigest": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 71,
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "kind": {
+          "const": "RECEIPT_END"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "chunkCount",
+            "receiptSize",
+            "receiptDigest"
+          ],
+          "properties": {
+            "chunkCount": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 171
+            },
+            "receiptSize": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4194304
+            },
+            "receiptDigest": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 71,
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            }
+          }
+        }
+      }
+    }
+  }
+}
