@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "planeon.internal.broker-worker-channel-status/v1",
+  "packet": "MET-034",
+  "date": "2026-12-25",
+  "artifact": "broker-worker-v1",
+  "status": "PUBLISHED",
+  "evidenceClass": "DATA_CHECK_ONLY",
+  "enforcement": "NOT_RUN",
+  "liveResult": "NOT_RUN",
+  "fd3Use": "NOT_RUN",
+  "consumerPacket": "HE-005D",
+  "waitsFor": [
+    "HE-005D vendors channel.schema.json and vectors.json byte-identical and builds the channel",
+    "T04 shows the live part: a passed descriptor, a cut message, the closed copy of the worker's end, the freeze, and the worker's reads and writes"
+  ],
+  "notes": [
+    "A data contract only: no socket was opened and no worker was started.",
+    "START keeps its one home in architecture/broker-handoff-inputs-v2/channel.schema.json."
+  ]
+}

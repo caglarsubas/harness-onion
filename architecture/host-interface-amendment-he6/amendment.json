@@ -1,0 +1,1028 @@
+{
+ "schemaVersion": "planeon.internal.host-interface-amendment/v3",
+ "designLabel": "HOST-INTERFACE-DRAFT-002-HE6",
+ "date": "2026-12-25",
+ "base": {
+  "path": "architecture/host-interface-amendment-he5/HOST_INTERFACE_SPEC.md",
+  "sha256": "f6e81cecbb775782413aaa4864979c50ce001455c6e512080005a5074ffc9b57",
+  "designLabel": "HOST-INTERFACE-DRAFT-002-HE5",
+  "record": {
+   "path": "architecture/host-interface-amendment-he5/amendment.json",
+   "sha256": "82ca60cd553c177917f4748ff3a6305bc5dd249da1522d4b3e38c1f5b1c52e84"
+  }
+ },
+ "effective": {
+  "path": "architecture/host-interface-amendment-he6/HOST_INTERFACE_SPEC.md",
+  "sha256": "156113f29b93a7c5cd48083cfa195291e60bf7ecc703476be6e2ce41417b290c"
+ },
+ "ownerDecision": [
+  {
+   "id": "OWNER-ANSWERS-2026-12-17-FIVE",
+   "date": "2026-12-17",
+   "sha256": "25f9787cd65800cc46162b1fce31f4c61ecbecb82fdf12adf9899a1a04ad35da",
+   "point": 1,
+   "rules": {
+    "H1": "After the seal of an enrolled boot, one step writes the signed files of this boot into memory. The gate, the observer, the broker and the server wait for it; the API server does not.",
+    "H4": "A generation sealed before the boot is fresh for exactly the one enrolled boot that its signed boot part names.",
+    "H5": "The planned first restart, from the maintenance entry into the enrolled entry, does not count as an unplanned reboot."
+   }
+  },
+  {
+   "id": "OWNER-ANSWER-2026-12-25-316-FIRST-CONTENT",
+   "date": "2026-12-25",
+   "sha256": "a6bd87994efd5dee9e1d0d094bc4b3fab13f876a4eb4813d64e850f9a118934b",
+   "point": null,
+   "rules": {
+    "H2": "Before a host's first enrolled boot, one datastore prepared off the host may be installed, and never later."
+   }
+  }
+ ],
+ "laneRulings": [
+  {
+   "id": "RULINGS-316-B",
+   "date": "2026-12-24",
+   "sha256": "3216f1ac59a47588142f7c0a3bd5ee0c039b730b6c6ad4cd0feb8eb2f72af99a",
+   "point": 1,
+   "says": "D1: yes. It defines words that the agreed rules use, and until the record version is published S5a, M3a and M6 allow nothing."
+  },
+  {
+   "id": "RULINGS-316-D",
+   "date": "2026-12-24",
+   "sha256": "10e88692cd508618c85973a44e3358eef6aac083f2773479d41641aba4816a4d",
+   "point": 1,
+   "says": "Every finding of the contract review is accepted, and where nothing else is said, the reviewer's change is the ruling; D1's last sentence is such a change."
+  }
+ ],
+ "ownerAnswers": [
+  {
+   "id": "OWNER-ANSWER-2026-12-24-NOON-FIVE",
+   "date": "2026-12-24",
+   "sha256": "59c5228d879bfa425698a32a828e703b87bb924591ba874d61ca07253a8ee893",
+   "says": "Point 1: the policy writer may be started from a normal root login, and containment reads its allowed addresses from a signed file."
+  },
+  {
+   "id": "OWNER-ANSWER-2026-12-24-SIGNED-FILE",
+   "date": "2026-12-24",
+   "sha256": "ed8961b1257b27e2290dad139206244dd596f8b2e97f0f142851d8c6468d022f",
+   "says": "Yes: the same signed file also holds the memory, task and CPU limits of each service and the list of installed files whose write protection containment checks before it locks the host; no other content."
+  }
+ ],
+ "adoptedFiles": [
+  {
+   "path": "architecture/host-interface-amendment-he5/HOST_INTERFACE_SPEC.md",
+   "sha256": "f6e81cecbb775782413aaa4864979c50ce001455c6e512080005a5074ffc9b57"
+  },
+  {
+   "path": "architecture/native-profile-v2/README.md",
+   "sha256": "7eb2bf5f8e78bf19f942893f57da5e7ca519bdf134c26b98d7b79ef4cc47fc89"
+  },
+  {
+   "path": "architecture/seccomp-allowlists-v5/allowlists.json",
+   "sha256": "879909a86037b153a951770b4a47a8c075364fbd7cf9a44405537807621b55a8"
+  },
+  {
+   "path": "architecture/selinux-matrix-v4/README.md",
+   "sha256": "70c537948532496737ec6228306db015f2c93b6df4bdeb0c476d3481b1861c40"
+  },
+  {
+   "path": "docs/alpha-2/NATIVE_QUALIFICATION_READINESS.md",
+   "sha256": "60bed4c5358527dabfba15bf4e7a7f584872715ef2ca4f9b4350303b656bf595"
+  },
+  {
+   "path": "scripts/native_qualification_v4.py",
+   "sha256": "f7c718072d1ffbb9b8bbc310e6141d476ea5f25296f70ff8c1bc9ada3db02387"
+  }
+ ],
+ "items": [
+  {
+   "id": "E1",
+   "kind": "EDITORIAL",
+   "section": "title",
+   "baseLines": "1",
+   "current": "candidate v2 with amendments W02D, HS43, HS53 and HE5\n",
+   "proposed": "candidate v2 with amendments W02D, HS43, HS53, HE5 and HE6\n",
+   "occurrences": 1,
+   "basis": "editorial",
+   "source": null
+  },
+  {
+   "id": "E2",
+   "kind": "EDITORIAL",
+   "section": "head",
+   "baseLines": "14",
+   "current": "`architecture/host-interface-amendment-he5/amendment.json` lists its changes.\n",
+   "proposed": "`architecture/host-interface-amendment-he5/amendment.json` lists its changes.\nAmendment HE6 (`HOST-INTERFACE-DRAFT-002-HE6`, section 15) is applied on top of the HE5 effective text,\nwhich also stays byte-identical (`architecture/host-interface-amendment-he5/HOST_INTERFACE_SPEC.md`);\n`architecture/host-interface-amendment-he6/amendment.json` lists its changes.\n",
+   "occurrences": 1,
+   "basis": "editorial",
+   "source": null
+  },
+  {
+   "id": "H4a",
+   "kind": "AGREED",
+   "section": "1, D3",
+   "baseLines": "48",
+   "current": "a reboot ends the generation. Kubernetes policy writes",
+   "proposed": "a reboot ends the generation, except the one boot that M3a names (§5.5, HE6). Kubernetes policy writes",
+   "occurrences": 1,
+   "basis": "H4, agreed 2026-12-17",
+   "source": {
+    "ownerDecision": [
+     "OWNER-ANSWERS-2026-12-17-FIVE"
+    ],
+    "rules": [
+     "H4"
+    ]
+   }
+  },
+  {
+   "id": "H2a",
+   "kind": "AGREED",
+   "section": "2.2",
+   "baseLines": "120",
+   "current": "data directory writable only by the datastore domain; restore or replace only in reboot maintenance |",
+   "proposed": "data directory writable only by the datastore domain; restore or replace only in reboot maintenance, only before the host's first enrolled boot and only with the prepared datastore of M6 (§5.5, HE6) |",
+   "occurrences": 1,
+   "basis": "H2, agreed 2026-12-25",
+   "source": {
+    "ownerDecision": [
+     "OWNER-ANSWER-2026-12-25-316-FIRST-CONTENT"
+    ],
+    "rules": [
+     "H2"
+    ]
+   }
+  },
+  {
+   "id": "H4c",
+   "kind": "AGREED",
+   "section": "2.4, WRITE_END",
+   "baseLines": "162",
+   "current": "A new generation needs fresh observation and enrollment (base §5); the old generation never resumes |",
+   "proposed": "A new generation needs fresh observation and enrollment (base §5); the old generation never resumes. The write itself needs no reboot, but the next run does: its new generation is sealed in a maintenance boot and used in one new enrolled boot (§5.5 M3a, HE6) |",
+   "occurrences": 1,
+   "basis": "follows from H4 and H1, agreed 2026-12-17",
+   "source": {
+    "ownerDecision": [
+     "OWNER-ANSWERS-2026-12-17-FIVE"
+    ],
+    "rules": [
+     "H4",
+     "H1"
+    ]
+   }
+  },
+  {
+   "id": "H2b",
+   "kind": "AGREED",
+   "section": "2.6",
+   "baseLines": "193",
+   "current": "| RBAC and identity | §2.3 closure plus I07 as the only writer |",
+   "proposed": "| RBAC and identity | §2.3 closure plus I07 as the only writer, with the one exception of M6 (§5.5, HE6) |",
+   "occurrences": 1,
+   "basis": "H2, agreed 2026-12-25",
+   "source": {
+    "ownerDecision": [
+     "OWNER-ANSWER-2026-12-25-316-FIRST-CONTENT"
+    ],
+    "rules": [
+     "H2"
+    ]
+   }
+  },
+  {
+   "id": "H2c",
+   "kind": "AGREED",
+   "section": "2.6",
+   "baseLines": "194",
+   "current": "| Namespace / quota / admission | I07 only; closed admission chain (P6) |",
+   "proposed": "| Namespace / quota / admission | I07 only, with the one exception of M6 (§5.5, HE6); closed admission chain (P6) |",
+   "occurrences": 1,
+   "basis": "H2, agreed 2026-12-25",
+   "source": {
+    "ownerDecision": [
+     "OWNER-ANSWER-2026-12-25-316-FIRST-CONTENT"
+    ],
+    "rules": [
+     "H2"
+    ]
+   }
+  },
+  {
+   "id": "D1",
+   "kind": "AGREED",
+   "section": "4.1",
+   "baseLines": "272-273",
+   "current": "is unchanged.\n- **Resident roles (closed set):**",
+   "proposed": "is unchanged.\n- **Two parts of a record (HE6).** A later record version splits the record in two. The **stable part** is made before\n  the enrolled boot and is sealed. The **boot part** is one small signed file, made after that boot started. It names\n  its stable part by digest and holds only values that this boot gives. The **drop folder** is the one place where the\n  operator's files for this boot arrive. The record contract fixes the two parts; HE-008 fixes the folder and the way\n  to it. Until that version is published, S5a, M3a and M6 allow nothing. The step of S5a (§5.2) is neither a resident\n  role nor a lifecycle subject: it has a domain of its own and runs outside `planeon.slice`.\n- **Resident roles (closed set):**",
+   "occurrences": 1,
+   "basis": "needed by H1, H2 and H4; its last sentence explains it",
+   "source": {
+    "laneRulings": [
+     "RULINGS-316-B",
+     "RULINGS-316-D"
+    ]
+   }
+  },
+  {
+   "id": "A4a",
+   "kind": "ALIGNED",
+   "section": "5.1",
+   "baseLines": "405-406",
+   "current": "- planeon cgroup directories labelled with a dedicated type by containment (SELinux\n  `cgroup_seclabel` policy capability), with `dir search` denied to every domain\n",
+   "proposed": "- planeon cgroup directories labelled with dedicated types by the path rules of the policy\n  (SELinux matrix v6), with `dir search` denied to every domain\n",
+   "occurrences": 1,
+   "basis": "SELinux matrix v6, decision 2",
+   "source": {
+    "evidence": [
+     {
+      "path": "architecture/selinux-matrix-v4/README.md",
+      "words": "2. Containment creates the role cgroups and the broker's leaves before the seal (W01 S3 \"creates\"); cgroup2 genfscon path"
+     },
+     {
+      "path": "architecture/selinux-matrix-v4/README.md",
+      "words": "type transition. It relabels nothing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "R1",
+   "kind": "ALIGNED",
+   "section": "5.1",
+   "baseLines": "412",
+   "current": "  detach (28/29/34) or GET_FD_BY_ID (13).\n",
+   "proposed": "  detach (28/29/34) or GET_FD_BY_ID (13).\n\n**What the seven programs of each role admit (HE6).** The addresses are the role's own in the record\n(`listenEndpointIds` and `outboundEndpointIds`). Whatever a cell does not name is refused.\n\n| Role | INET_SOCK_CREATE | INET4_BIND, INET6_BIND | INET4_CONNECT, INET6_CONNECT | UDP4_SENDMSG, UDP6_SENDMSG |\n|---|---|---|---|---|\n| SERVER | TCP stream sockets | the signed campaign proxy address and port | the signed Kubernetes API proxy address and port, only in a run with resources | nothing |\n| OBSERVER | TCP stream sockets | nothing | the internal apiserver address and port | nothing |\n| BROKER | nothing | nothing | nothing | nothing |\n| WORKER | nothing | nothing | nothing | nothing |\n| EFFECT_GATE | TCP stream sockets | the signed Kubernetes API proxy address and port, only in a run with resources | the internal apiserver address and port | nothing |\n\nThe program for the other address family refuses everything, and so does an IPv4 address written as an IPv6 one.\nThese hooks do not see AF_UNIX sockets, and they do not see `listen` (residual R-HE6-LISTEN).\n\nThe programs stay fixed until the reboot, and so does the question of resources: **one enrolled boot serves one\nrun.** A run is one envelope, one generation and one record. The record binds one signed profile and one boot, and\nS5a writes one envelope and one capacity authorization in a boot (§5.2). The profile is fixed before the boot. So\ncontainment loads the rules of that run, without the API proxy address if the run has no resources. Every further\nrun needs a new boot.\n",
+   "occurrences": 1,
+   "basis": "native_qualification_v4.py l.336-350; NATIVE_QUALIFICATION_READINESS l.196-203; its last paragraph follows from H1 and H4",
+   "source": {
+    "evidence": [
+     {
+      "path": "scripts/native_qualification_v4.py",
+      "words": "and outbound == ([binding[\"apiEndpointId\"]] if resources else []), \"server endpoints differ\")"
+     },
+     {
+      "path": "scripts/native_qualification_v4.py",
+      "words": "require(listen == ([binding[\"apiEndpointId\"]] if resources else [])"
+     },
+     {
+      "path": "scripts/native_qualification_v4.py",
+      "words": "require(listen == [] and outbound == [internal[\"endpointId\"]], \"observer endpoints differ\")"
+     },
+     {
+      "path": "scripts/native_qualification_v4.py",
+      "words": "require(listen == [] and outbound == [], role.lower() + \" network grant\")"
+     },
+     {
+      "path": "docs/alpha-2/NATIVE_QUALIFICATION_READINESS.md",
+      "words": "tuples; no UDP/raw/packet bypass or helper/map/tail-call rewriting; zero-resource"
+     },
+     {
+      "path": "docs/alpha-2/NATIVE_QUALIFICATION_READINESS.md",
+      "words": "SERVER mode has no IP connect grant."
+     }
+    ]
+   }
+  },
+  {
+   "id": "D2a",
+   "kind": "ALIGNED",
+   "section": "5.2, S1",
+   "baseLines": "417",
+   "current": "with the reviewed policy whose digest the record pins.\n",
+   "proposed": "with the reviewed policy. The record pins the digest of the policy that the kernel holds;\nwhat that digest shows is said below (the policy digest, HE6).\n",
+   "occurrences": 1,
+   "basis": "NATIVE_QUALIFICATION_READINESS l.129-133: the kernel's own image, not the reviewed file",
+   "source": {
+    "evidence": [
+     {
+      "path": "docs/alpha-2/NATIVE_QUALIFICATION_READINESS.md",
+      "words": "complete bounded kernel policy image (<=64MiB), then close it promptly. This"
+     },
+     {
+      "path": "docs/alpha-2/NATIVE_QUALIFICATION_READINESS.md",
+      "words": "### Active SELinux policy, not a copied policy file"
+     }
+    ]
+   }
+  },
+  {
+   "id": "Q3a",
+   "kind": "ANSWERED",
+   "section": "5.2, S3",
+   "baseLines": "423-424",
+   "current": "S3. Containment creates or verifies role cgroups and limits, and labels the\nplaneon cgroup directories. It loads the helper-free map-free programs (CAP_BPF,\n",
+   "proposed": "S3. Containment reads one sealed, signed configuration and stops if its signature or a\nvalue in it does not hold: the addresses of §5.1's table, the limits of each role\ncgroup and the list of the enrolled files. All three agree with the run's record: the\naddresses with the record's `endpointTuples` and `internalEndpoints`, the limits with the\nrecord's own for each role's cgroup, the list with the record's `files` and\n`backendFiles`. Containment reads no record, so the signer compares all three before it\nsigns (residual R-HE6-RULES-OF-RUN). The form and key of this file are fixed by the\ncontract that publishes the role configurations. Containment then creates or verifies role\ncgroups and limits; it relabels nothing (SELinux matrix v6, decision 2).\nIt loads the helper-free map-free programs (CAP_BPF,\n",
+   "occurrences": 1,
+   "basis": "the addresses: the owner's answer of 2026-12-24 (sha256 59c5228d), point 1; the limits and the list: the owner's second answer of 2026-12-24 (sha256 ed8961b1)",
+   "source": {
+    "answers": [
+     {
+      "id": "OWNER-ANSWER-2026-12-24-NOON-FIVE",
+      "point": 1,
+      "covers": "containment reads its allowed addresses from a signed file"
+     },
+     {
+      "id": "OWNER-ANSWER-2026-12-24-SIGNED-FILE",
+      "point": null,
+      "covers": "the same signed file may hold the limits of each service and the list of installed files whose write protection containment checks; no other content"
+     }
+    ]
+   }
+  },
+  {
+   "id": "A1",
+   "kind": "ALIGNED",
+   "section": "5.2, S3",
+   "baseLines": "427",
+   "current": "cgroup, pins and labels them in bpffs, and enables fs-verity on artifacts.\n",
+   "proposed": "cgroup and pins them in bpffs. Before it installs its call filter, it measures\nfs-verity on every enrolled artifact, that is every file of that list, and refuses to\nseal if one lacks it. fs-verity is\nenabled in the maintenance boot, where the artifacts are installed (§5.5).\n",
+   "occurrences": 1,
+   "basis": "SELinux matrix v6, decision 3; seccomp allowlists v5, HOST_CONTAINMENT (its one ioctl enables, none measures)",
+   "source": {
+    "evidence": [
+     {
+      "path": "architecture/selinux-matrix-v4/README.md",
+      "words": "3. fs-verity is enabled in the maintenance boot by `planeon_maint_t`, which installs the artifacts. At S3 containment only"
+     },
+     {
+      "path": "architecture/selinux-matrix-v4/README.md",
+      "words": "measures (FS_IOC_MEASURE_VERITY) and refuses to seal if an enrolled artifact lacks verity."
+     },
+     {
+      "path": "architecture/seccomp-allowlists-v5/allowlists.json",
+      "words": "S3: enable fs-verity on artifacts"
+     }
+    ]
+   }
+  },
+  {
+   "id": "A2",
+   "kind": "ALIGNED",
+   "section": "5.2, S4",
+   "baseLines": "428-429",
+   "current": "S4. Containment sets `planeon_containment_enabled=0`, then\n`secure_mode_policyload=1`, both non-persistent. After this no domain can change\n",
+   "proposed": "S4. Containment sets `planeon_containment_enabled=0` and\n`secure_mode_policyload=1` in one commit, both non-persistent. After this no domain can change\n",
+   "occurrences": 1,
+   "basis": "SELinux matrix v6, decision 4",
+   "source": {
+    "evidence": [
+     {
+      "path": "architecture/selinux-matrix-v4/README.md",
+      "words": "4. S4 sets both booleans in one atomic commit; the seal marker is written in S5, after it, by the still-running containment"
+     }
+    ]
+   }
+  },
+  {
+   "id": "A3",
+   "kind": "ALIGNED",
+   "section": "5.2, S5",
+   "baseLines": "437-438",
+   "current": "Containment only verifies these values and refuses to seal if any differs. It\nthen writes the seal marker to a sealed path and exits.",
+   "proposed": "Containment only verifies these values, before the commit of S4, and refuses to\nseal if any differs. After the commit it reads the policy digest (below),\nwrites the seal marker to a sealed path and exits.",
+   "occurrences": 1,
+   "basis": "SELinux matrix v6, Booleans and states (after S4 the state is ENROLLED_SEALED), with HE5's own S5: refuses to seal if any differs",
+   "source": {
+    "evidence": [
+     {
+      "path": "architecture/selinux-matrix-v4/README.md",
+      "words": "| ENROLLED_SEALED | 0 | 0 | 1 | Enrolled boot after S4;"
+     },
+     {
+      "path": "architecture/host-interface-amendment-he5/HOST_INTERFACE_SPEC.md",
+      "words": "Containment only verifies these values and refuses to seal if any differs. It"
+     }
+    ]
+   }
+  },
+  {
+   "id": "H1a",
+   "kind": "AGREED",
+   "section": "5.2, S5a",
+   "baseLines": "439",
+   "current": "without the marker, or with any process in `planeon_contain_t`, refuses.\n",
+   "proposed": "without the marker, or with any process in `planeon_contain_t`, refuses.\nS5a. After the seal, one step writes the per-boot files. It has its own domain,\nentered only from init, and reads only the drop folder and the sealed stable part of\nthe record. The gate, the observer, the broker and the server start only after it has\nended. Only these may be per-boot files: the boot part of the record, the envelope and\nthe capacity authorization, each with its signature. No key, certificate,\nconfiguration, manifest, unit or program may be one. They are not sealed types. They lie\nin memory, under one type of their own. The step writes each once in a boot, and only\nif one signed list names its digest and the digest of the sealed stable part, and the\nlist's signature verifies against the key that the stable part names. Nothing else may\nwrite, change or remove them.\n",
+   "occurrences": 1,
+   "basis": "H1, agreed 2026-12-17",
+   "source": {
+    "ownerDecision": [
+     "OWNER-ANSWERS-2026-12-17-FIVE"
+    ],
+    "rules": [
+     "H1"
+    ]
+   }
+  },
+  {
+   "id": "H1b",
+   "kind": "AGREED",
+   "section": "5.2, S6",
+   "baseLines": "440-441",
+   "current": "S6. Datastore, apiserver and other backend components start (sealed units), then\nthe gate (deny-default), observer, broker and server, in base §6 order.\n",
+   "proposed": "S6. Datastore, apiserver and other backend components start (sealed units); they need\nnot wait for S5a. After S5a has ended, the gate (deny-default), observer, broker and\nserver start, in base §6 order.\n",
+   "occurrences": 1,
+   "basis": "H1, agreed 2026-12-17",
+   "source": {
+    "ownerDecision": [
+     "OWNER-ANSWERS-2026-12-17-FIVE"
+    ],
+    "rules": [
+     "H1"
+    ]
+   }
+  },
+  {
+   "id": "D2",
+   "kind": "ALIGNED",
+   "section": "5.2, policy digest",
+   "baseLines": "445",
+   "current": "policy, not assumed from the boolean's name.\n",
+   "proposed": "policy, not assumed from the boolean's name.\n\n**The policy digest (HE6).** `policyDigest` in the record and in the seal marker, and\n`kernelPolicyDigest` in a capture, are one value: `sha256:` and the SHA-256 of the complete\nkernel policy image, at most 64 MiB, from one fresh open of `/sys/fs/selinux/policy` that is\nclosed promptly. The status epoch (boot, even sequence and policy load count) is the same\nbefore the open and after the close. EBUSY means that the image is not available; a cached\ncopy never stands in for it. These rules are those of\n`docs/alpha-2/NATIVE_QUALIFICATION_READINESS.md`. HE6 adds one: only a read after the commit\nof S4 counts. The image also holds the state of the booleans, and after that commit nothing\ncan change that state until reboot. From S5 it follows that without such a read containment\nwrites no marker. The digest of the policy file on disk is another value, because the\nkernel writes its own form (residual R-HE6-POLICY-SOURCE). What this paragraph says of the\nkernel is the author's reading of v6.12; T04 confirms it.\n",
+   "occurrences": 1,
+   "basis": "NATIVE_QUALIFICATION_READINESS l.129-133, with l.115 and l.118-119 for the parts of the epoch; the instant, after the commit of S4, is what HE6 adds",
+   "source": {
+    "evidence": [
+     {
+      "path": "docs/alpha-2/NATIVE_QUALIFICATION_READINESS.md",
+      "words": "Fresh-open /sys/fs/selinux/policy under that unchanged status epoch, hash the"
+     },
+     {
+      "path": "docs/alpha-2/NATIVE_QUALIFICATION_READINESS.md",
+      "words": "complete bounded kernel policy image (<=64MiB), then close it promptly. This"
+     },
+     {
+      "path": "docs/alpha-2/NATIVE_QUALIFICATION_READINESS.md",
+      "words": "rereading it is not a fresh observation. EBUSY is unavailable within the bounded"
+     },
+     {
+      "path": "docs/alpha-2/NATIVE_QUALIFICATION_READINESS.md",
+      "words": "read phase, not permission to use a cached disk copy."
+     },
+     {
+      "path": "docs/alpha-2/NATIVE_QUALIFICATION_READINESS.md",
+      "words": "deny_unknown=1 and the expected status version1, policyload and even sequence."
+     },
+     {
+      "path": "docs/alpha-2/NATIVE_QUALIFICATION_READINESS.md",
+      "words": "Keep that same boot/sequence/policyload throughout the operation, including"
+     },
+     {
+      "path": "docs/alpha-2/NATIVE_QUALIFICATION_READINESS.md",
+      "words": "before and after fresh policy reads; no wraparound, reset or ABA acceptance."
+     }
+    ]
+   }
+  },
+  {
+   "id": "W1",
+   "kind": "ANSWERED",
+   "section": "5.3, POLICY_WRITER row",
+   "baseLines": "456",
+   "current": "| POLICY_WRITER | 0 | Empty | AF_UNIX connect to I07, I/O, exit |",
+   "proposed": "| POLICY_WRITER | 0 | Empty; its bounding set alone may be any set (HE6). A root login starts the writer, and the writer cannot drop that set without CAP_SETPCAP. With `no_new_privs=1` and no exec in its filter it can gain nothing from it | AF_UNIX connect to I07, I/O, exit |",
+   "occurrences": 1,
+   "basis": "the owner's answer of 2026-12-24 (sha256 59c5228d), point 1; precedent: owner decision D5 for the worker, 2026-10-06",
+   "source": {
+    "answers": [
+     {
+      "id": "OWNER-ANSWER-2026-12-24-NOON-FIVE",
+      "point": 1,
+      "covers": "the policy writer may be started from a normal root login; it still cannot start another program or gain rights"
+     }
+    ]
+   }
+  },
+  {
+   "id": "A5",
+   "kind": "ALIGNED",
+   "section": "5.3, WORKER row",
+   "baseLines": "455",
+   "current": "| WORKER | signed 10000..2147483647 | Empty | The W02d worker allowlist",
+   "proposed": "| WORKER | signed 10000..2147483647 | Empty; its bounding set alone may be any subset of the broker's (owner decision D5, `architecture/native-profile-v2/README.md`) | The W02d worker allowlist",
+   "occurrences": 1,
+   "basis": "owner decision D5, 2026-10-06 (native profile v2)",
+   "source": {
+    "evidence": [
+     {
+      "path": "architecture/native-profile-v2/README.md",
+      "words": "be any subset of the broker's enrolled set."
+     }
+    ]
+   }
+  },
+  {
+   "id": "A4b",
+   "kind": "ALIGNED",
+   "section": "5.3, HOST_CONTAINMENT row",
+   "baseLines": "457",
+   "current": "plus any capability its cgroup labelling, pinning and fs-verity steps need, which W02 enumerates; one-shot | Allowlist for the S2-S5 steps only |",
+   "proposed": "plus any capability its cgroup and pinning steps need, which W02 enumerates; one-shot | Allowlist for the S2-S5 steps only, but the measurement of S3, which runs before the filter is installed (HE6) |",
+   "occurrences": 1,
+   "basis": "SELinux matrix v6, decisions 2 and 3",
+   "source": {
+    "evidence": [
+     {
+      "path": "architecture/selinux-matrix-v4/README.md",
+      "words": "type transition. It relabels nothing."
+     },
+     {
+      "path": "architecture/selinux-matrix-v4/README.md",
+      "words": "fs-verity\", which would need write access on sealed artifacts in the enrolled boot, against §5.5 (review R8)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "A4c",
+   "kind": "ALIGNED",
+   "section": "5.3, HOST_CONTAINMENT row",
+   "baseLines": "457",
+   "current": "`planeon_contain_t`: only domain with `bpf { prog_load }`, `security { setbool }` and relabel on planeon types; enterable once per boot (S2/S4) |",
+   "proposed": "`planeon_contain_t`: only domain with `bpf { prog_load }`; `security { setbool }` only before the seal; no relabel; enterable once per boot (S2/S4) |",
+   "occurrences": 1,
+   "basis": "SELinux matrix v6, decision 2 and A20-A23",
+   "source": {
+    "evidence": [
+     {
+      "path": "architecture/selinux-matrix-v4/README.md",
+      "words": "type transition. It relabels nothing."
+     },
+     {
+      "path": "architecture/selinux-matrix-v4/README.md",
+      "words": "`setbool` only by containment and systemd in the initial state; nothing after the seal;"
+     }
+    ]
+   }
+  },
+  {
+   "id": "H1c",
+   "kind": "AGREED",
+   "section": "5.5",
+   "baseLines": "521",
+   "current": "and no planeon role can qualify in a maintenance boot.\n",
+   "proposed": "and no planeon role can qualify in a maintenance boot.\nThe per-boot files of S5a (§5.2) are not sealed types. Only the step of S5a writes them,\nonly in an enrolled boot, and M1 does not apply to them. A refused drop writes nothing and\ndoes not end S5a: a corrected drop may follow while the run's window allows it, but its\nboot part stays the one already signed (M3a). S5a ends with the first good drop, and\nnothing more is taken in that boot.\n",
+   "occurrences": 1,
+   "basis": "H1, agreed 2026-12-17; its last two sentences explain it",
+   "source": {
+    "ownerDecision": [
+     "OWNER-ANSWERS-2026-12-17-FIVE"
+    ],
+    "rules": [
+     "H1"
+    ]
+   }
+  },
+  {
+   "id": "H5",
+   "kind": "AGREED",
+   "section": "5.5, M2a",
+   "baseLines": "529",
+   "current": "denied and HELD, and in-flight work is IO_AMBIGUOUS.\n",
+   "proposed": "denied and HELD, and in-flight work is IO_AMBIGUOUS.\nM2a. The first reboot from the maintenance entry into the enrolled entry, before any\ngate has run for this generation, is not a reboot under M2.\n",
+   "occurrences": 1,
+   "basis": "H5, agreed 2026-12-17",
+   "source": {
+    "ownerDecision": [
+     "OWNER-ANSWERS-2026-12-17-FIVE"
+    ],
+    "rules": [
+     "H5"
+    ]
+   }
+  },
+  {
+   "id": "H4b",
+   "kind": "AGREED",
+   "section": "5.5, M3a",
+   "baseLines": "531-532",
+   "current": "makes every prior generation unusable. Enrollment needs a fresh, non-reused\ngeneration and fresh observation.\n",
+   "proposed": "makes every prior generation unusable. Enrollment needs a fresh, non-reused\ngeneration and fresh observation.\nM3a. A generation sealed in the maintenance entry is fresh for exactly one enrolled\nboot, the one its signed boot part names. Only one boot part is ever signed for it.\nEvery other boot ends it (D3). Fresh observation is still needed.\n",
+   "occurrences": 1,
+   "basis": "H4, agreed 2026-12-17",
+   "source": {
+    "ownerDecision": [
+     "OWNER-ANSWERS-2026-12-17-FIVE"
+    ],
+    "rules": [
+     "H4"
+    ]
+   }
+  },
+  {
+   "id": "H4d",
+   "kind": "AGREED",
+   "section": "5.5, M4",
+   "baseLines": "533-534",
+   "current": "M4. Kubernetes policy changes do not need a reboot. They go through I07 with the\nA3 drain fence.\n",
+   "proposed": "M4. Kubernetes policy changes do not need a reboot. They go through I07 with the\nA3 drain fence.\nThe write needs an enrolled boot in which S5a has ended, because the gate starts only\nthen. The next run after it does need a reboot: a new generation is sealed in a\nmaintenance boot and used in one new enrolled boot (M3a, HE6).\n",
+   "occurrences": 1,
+   "basis": "follows from H4 and H1, agreed 2026-12-17",
+   "source": {
+    "ownerDecision": [
+     "OWNER-ANSWERS-2026-12-17-FIVE"
+    ],
+    "rules": [
+     "H4",
+     "H1"
+    ]
+   }
+  },
+  {
+   "id": "H2d",
+   "kind": "AGREED",
+   "section": "5.5, M6",
+   "baseLines": "535-536",
+   "current": "M5. Credential issuance with the off-host CA (P4) happens only in the maintenance\nentry.\n",
+   "proposed": "M5. Credential issuance with the off-host CA (P4) happens only in the maintenance\nentry.\nM6. Before a host's first enrolled boot, and never after it, `planeon_maint_t` may\ninstall one datastore prepared off the host. It is built fresh from a data file whose\nevery object was checked, and nothing else enters it. It holds only the first objects\nthat the stable part of the record lists and those that the pinned API server makes at\nits first start: no workload and no Secret. The stable part pins the digest of its\nbytes, and a mismatch refuses. The owner reads that data file again, off the host,\nbefore the install. This is the one exception to section 2.6's I07-only rows, and it\nnarrows section 2.2's restore.\nThe same holds wherever this text names I07 as the only way to write a policy object\n(§2.1 P6 and P7, §3.2 A2) or allows a restore of the datastore in reboot maintenance\n(§2.2, counterexample 25): M6 is the one exception, and the one restore.\n",
+   "occurrences": 1,
+   "basis": "H2, agreed 2026-12-25; its last sentence explains it",
+   "source": {
+    "ownerDecision": [
+     "OWNER-ANSWER-2026-12-25-316-FIRST-CONTENT"
+    ],
+    "rules": [
+     "H2"
+    ]
+   }
+  },
+  {
+   "id": "C1",
+   "kind": "EDITORIAL",
+   "section": "9, heading",
+   "baseLines": "625",
+   "current": "## 9. Counterexamples added (18-28)\n",
+   "proposed": "## 9. Counterexamples added (18-31)\n",
+   "occurrences": 1,
+   "basis": "editorial",
+   "source": null
+  },
+  {
+   "id": "C2",
+   "kind": "AGREED",
+   "section": "9",
+   "baseLines": "652",
+   "current": "    containment-owned programs (§5.1).\n",
+   "proposed": "    containment-owned programs (§5.1).\n29. A drop is unsigned, belongs to another run, or comes after a good one. Required: the\n    step of S5a writes nothing from it.\n30. A prepared datastore holds a Pod. Required: the check of its data file refuses it, and\n    the digest in the stable part names no such datastore (M6).\n31. A second boot part is made for one stable part. Required: the signer refuses to sign\n    it, and a reader that finds more than one refuses to start (M3a).\n",
+   "occurrences": 1,
+   "basis": "H1 and H4, agreed 2026-12-17; H2, agreed 2026-12-25",
+   "source": {
+    "ownerDecision": [
+     "OWNER-ANSWERS-2026-12-17-FIVE",
+     "OWNER-ANSWER-2026-12-25-316-FIRST-CONTENT"
+    ],
+    "rules": [
+     "H1",
+     "H2",
+     "H4"
+    ]
+   }
+  }
+ ],
+ "endpointRules": [
+  {
+   "role": "SERVER",
+   "hook": "INET_SOCK_CREATE",
+   "admits": "TCP_STREAM_SOCKETS",
+   "onlyWithResources": false
+  },
+  {
+   "role": "SERVER",
+   "hook": "INET4_BIND",
+   "admits": "CAMPAIGN_PROXY",
+   "onlyWithResources": false
+  },
+  {
+   "role": "SERVER",
+   "hook": "INET6_BIND",
+   "admits": "CAMPAIGN_PROXY",
+   "onlyWithResources": false
+  },
+  {
+   "role": "SERVER",
+   "hook": "INET4_CONNECT",
+   "admits": "API_PROXY",
+   "onlyWithResources": true
+  },
+  {
+   "role": "SERVER",
+   "hook": "INET6_CONNECT",
+   "admits": "API_PROXY",
+   "onlyWithResources": true
+  },
+  {
+   "role": "SERVER",
+   "hook": "UDP4_SENDMSG",
+   "admits": "NOTHING",
+   "onlyWithResources": false
+  },
+  {
+   "role": "SERVER",
+   "hook": "UDP6_SENDMSG",
+   "admits": "NOTHING",
+   "onlyWithResources": false
+  },
+  {
+   "role": "OBSERVER",
+   "hook": "INET_SOCK_CREATE",
+   "admits": "TCP_STREAM_SOCKETS",
+   "onlyWithResources": false
+  },
+  {
+   "role": "OBSERVER",
+   "hook": "INET4_BIND",
+   "admits": "NOTHING",
+   "onlyWithResources": false
+  },
+  {
+   "role": "OBSERVER",
+   "hook": "INET6_BIND",
+   "admits": "NOTHING",
+   "onlyWithResources": false
+  },
+  {
+   "role": "OBSERVER",
+   "hook": "INET4_CONNECT",
+   "admits": "INTERNAL_APISERVER",
+   "onlyWithResources": false
+  },
+  {
+   "role": "OBSERVER",
+   "hook": "INET6_CONNECT",
+   "admits": "INTERNAL_APISERVER",
+   "onlyWithResources": false
+  },
+  {
+   "role": "OBSERVER",
+   "hook": "UDP4_SENDMSG",
+   "admits": "NOTHING",
+   "onlyWithResources": false
+  },
+  {
+   "role": "OBSERVER",
+   "hook": "UDP6_SENDMSG",
+   "admits": "NOTHING",
+   "onlyWithResources": false
+  },
+  {
+   "role": "BROKER",
+   "hook": "INET_SOCK_CREATE",
+   "admits": "NOTHING",
+   "onlyWithResources": false
+  },
+  {
+   "role": "BROKER",
+   "hook": "INET4_BIND",
+   "admits": "NOTHING",
+   "onlyWithResources": false
+  },
+  {
+   "role": "BROKER",
+   "hook": "INET6_BIND",
+   "admits": "NOTHING",
+   "onlyWithResources": false
+  },
+  {
+   "role": "BROKER",
+   "hook": "INET4_CONNECT",
+   "admits": "NOTHING",
+   "onlyWithResources": false
+  },
+  {
+   "role": "BROKER",
+   "hook": "INET6_CONNECT",
+   "admits": "NOTHING",
+   "onlyWithResources": false
+  },
+  {
+   "role": "BROKER",
+   "hook": "UDP4_SENDMSG",
+   "admits": "NOTHING",
+   "onlyWithResources": false
+  },
+  {
+   "role": "BROKER",
+   "hook": "UDP6_SENDMSG",
+   "admits": "NOTHING",
+   "onlyWithResources": false
+  },
+  {
+   "role": "WORKER",
+   "hook": "INET_SOCK_CREATE",
+   "admits": "NOTHING",
+   "onlyWithResources": false
+  },
+  {
+   "role": "WORKER",
+   "hook": "INET4_BIND",
+   "admits": "NOTHING",
+   "onlyWithResources": false
+  },
+  {
+   "role": "WORKER",
+   "hook": "INET6_BIND",
+   "admits": "NOTHING",
+   "onlyWithResources": false
+  },
+  {
+   "role": "WORKER",
+   "hook": "INET4_CONNECT",
+   "admits": "NOTHING",
+   "onlyWithResources": false
+  },
+  {
+   "role": "WORKER",
+   "hook": "INET6_CONNECT",
+   "admits": "NOTHING",
+   "onlyWithResources": false
+  },
+  {
+   "role": "WORKER",
+   "hook": "UDP4_SENDMSG",
+   "admits": "NOTHING",
+   "onlyWithResources": false
+  },
+  {
+   "role": "WORKER",
+   "hook": "UDP6_SENDMSG",
+   "admits": "NOTHING",
+   "onlyWithResources": false
+  },
+  {
+   "role": "EFFECT_GATE",
+   "hook": "INET_SOCK_CREATE",
+   "admits": "TCP_STREAM_SOCKETS",
+   "onlyWithResources": false
+  },
+  {
+   "role": "EFFECT_GATE",
+   "hook": "INET4_BIND",
+   "admits": "API_PROXY",
+   "onlyWithResources": true
+  },
+  {
+   "role": "EFFECT_GATE",
+   "hook": "INET6_BIND",
+   "admits": "API_PROXY",
+   "onlyWithResources": true
+  },
+  {
+   "role": "EFFECT_GATE",
+   "hook": "INET4_CONNECT",
+   "admits": "INTERNAL_APISERVER",
+   "onlyWithResources": false
+  },
+  {
+   "role": "EFFECT_GATE",
+   "hook": "INET6_CONNECT",
+   "admits": "INTERNAL_APISERVER",
+   "onlyWithResources": false
+  },
+  {
+   "role": "EFFECT_GATE",
+   "hook": "UDP4_SENDMSG",
+   "admits": "NOTHING",
+   "onlyWithResources": false
+  },
+  {
+   "role": "EFFECT_GATE",
+   "hook": "UDP6_SENDMSG",
+   "admits": "NOTHING",
+   "onlyWithResources": false
+  }
+ ],
+ "steps": [
+  "S1",
+  "S2",
+  "S3",
+  "S4",
+  "S5",
+  "S5a",
+  "S6",
+  "M1",
+  "M2",
+  "M2a",
+  "M3",
+  "M3a",
+  "M4",
+  "M5",
+  "M6"
+ ],
+ "supersedes": [
+  {
+   "path": "architecture/seccomp-allowlists-v5/allowlists.json",
+   "sha256": "879909a86037b153a951770b4a47a8c075364fbd7cf9a44405537807621b55a8",
+   "quote": "S3: enable fs-verity on artifacts",
+   "replacement": "containment enables fs-verity nowhere. It measures it before its filter is installed, so the filter needs no measuring call; the ioctl rule of this row is unused, and the next version drops it",
+   "items": [
+    "A1"
+   ]
+  },
+  {
+   "path": "architecture/selinux-matrix-v4/README.md",
+   "sha256": "70c537948532496737ec6228306db015f2c93b6df4bdeb0c476d3481b1861c40",
+   "quote": "issuance and datastore restore",
+   "replacement": "in the maintenance boot backend components run for credential issuance; the only datastore that may be installed there is the prepared one of M6, and only before the host's first enrolled boot",
+   "items": [
+    "H2d"
+   ]
+  }
+ ],
+ "residuals": [
+  {
+   "id": "R-HE6-LISTEN",
+   "text": "The seven hooks do not see `listen`. A role that may create TCP sockets can call `listen` on one it never bound, and no hook refuses it. For the observer SELinux is the boundary (R-OBSERVER-TCP-LISTEN). The server and the gate hold a listener of their own, so there the boundary is the reviewed code.",
+   "followUp": [
+    "O-T04-HE6"
+   ]
+  },
+  {
+   "id": "R-HE6-ONE-BOOT-PART",
+   "text": "Nothing on the host can enforce that only one boot part is ever signed for a stable part. The signer's ledger does.",
+   "followUp": [
+    "O-HE008-HE6"
+   ]
+  },
+  {
+   "id": "R-HE6-ONE-DATASTORE",
+   "text": "Nothing on the host can enforce M6's \"never after it\": the maintenance domain may write the datastore's data type in every maintenance boot. The signer's ledger refuses a second prepared datastore for the same host, also one with a new stable part, and HE-008 shows it.",
+   "followUp": [
+    "O-HE008-HE6"
+   ]
+  },
+  {
+   "id": "R-HE6-WRITTEN-ONCE",
+   "text": "That a per-boot file is written once rests on the unit and on exclusive creation, not on SELinux.",
+   "followUp": [
+    "O-HE008-HE6",
+    "O-T04-HE6"
+   ]
+  },
+  {
+   "id": "R-HE6-POLICY-SOURCE",
+   "text": "The policy digest shows that the loaded policy did not change after the seal. It does not show by itself that this is the reviewed policy, because it differs from the digest of the reviewed file. HE-008 shows how the one leads to the other.",
+   "followUp": [
+    "O-HE008-HE6",
+    "O-T04-HE6"
+   ]
+  },
+  {
+   "id": "R-HE6-RULES-OF-RUN",
+   "text": "No published check compares containment's configuration with the run's record. Wrong addresses would load the rules of another run, wrong limits would give a role another cgroup than the record names, and a shorter list would seal a boot in which an enrolled file lacks fs-verity. Containment cannot see any of this. The signer compares all three before it signs: the addresses with the record's `endpointTuples` and `internalEndpoints`, the limits with the record's own for each role's cgroup, the list with the record's `files` and `backendFiles`. HE-008 compares them again.",
+   "followUp": [
+    "O-CONTAIN-CONFIG",
+    "O-HE008-HE6"
+   ]
+  },
+  {
+   "id": "R-HE6-WRITER-BOUNDING",
+   "text": "No reader checks the writer's bounding set. A program that uid 0 starts from a root login may begin with permitted and effective sets as large as its bounding set. So the writer first clears its permitted, effective, ambient and inheritable sets, then checks that these four are empty, and only then installs its filter, which admits no `capset`. The clearing and the check also come before it connects to I07, because the gate can read the writer's `exe` link only while the writer's permitted set is empty (§4.3). Its bounding set stays as it is (W1).",
+   "followUp": [
+    "O-R10-HE007"
+   ]
+  }
+ ],
+ "obligations": [
+  {
+   "id": "O-RECORD-PARTS",
+   "label": "the record's two parts and their readers"
+  },
+  {
+   "id": "O-MATRIX-S5A",
+   "label": "the domain of S5a's step, the type of the per-boot files and their readers"
+  },
+  {
+   "id": "O-HE008-HE6",
+   "label": "the units, the drop folder, the signer and its ledger, which refuses a second boot part and a second prepared datastore for the same host; the second comparison of all three parts of containment's configuration with the record, as in O-CONTAIN-CONFIG; the prepared datastore and its check"
+  },
+  {
+   "id": "O-R10-HE006",
+   "label": "S3 to S5 as amended: the configuration, the measurement of every enrolled file before the filter, the check before the commit, the single commit, the policy digest after it under the readiness text's rules, §5.1's table; its filter admits no `membarrier`, so its design says how it compares the status epoch; a way that needs a new call goes to the next allowlist version"
+  },
+  {
+   "id": "O-R10-HE007",
+   "label": "the writer's start: clear its permitted, effective, ambient and inheritable sets, check that these four are empty, then install the filter; the clearing and the check also come before it connects to I07"
+  },
+  {
+   "id": "O-MATRIX-CONTAIN-READS",
+   "label": "containment's right to read the loaded policy, the SELinux status page, its configuration and the enrolled files"
+  },
+  {
+   "id": "O-CONTAIN-CONFIG",
+   "label": "the form and key of containment's configuration, and, before it is signed, the comparison of all three with the run's record: the addresses with the record's `endpointTuples` and `internalEndpoints`, the limits with the record's own for each role's cgroup, the list with the record's `files` and `backendFiles`"
+  },
+  {
+   "id": "O-SECCOMP-CONTAIN-VERITY",
+   "label": "the unused ioctl rule"
+  },
+  {
+   "id": "O-T04-HE6",
+   "label": "native confirmation"
+  }
+ ],
+ "notAmended": [
+  "HE5's effective text and record, and every text beneath them",
+  "§5.4 (the worker's start) and every other section that no item names",
+  "the texts of SELinux matrix v6, seccomp allowlists v5, native profile v2 and native qualification v4: HE6 follows them, and overrides the two quoted clauses only",
+  "the record's published versions: the version with two parts is a later packet, and until it is published S5a, M3a and M6 allow nothing"
+ ]
+}

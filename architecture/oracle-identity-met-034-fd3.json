@@ -1,0 +1,51 @@
+{
+ "schemaVersion": "planeon.oracle-identity/v1",
+ "file": {
+  "path": "tests/test_met_034_fd3_oracle.py",
+  "sha256": "eb23dfa517b7a1fa8b663882b9efee241f32ff8d6f8ab4d800a2418e0a62f287"
+ },
+ "oracle": {
+  "agentId": "a126f9499f091b60f",
+  "model": "claude-opus-5-6"
+ },
+ "operator": {
+  "role": "LANE_SESSION",
+  "agentId": "ca2c939b-7428-4f0a-9f75-6836f275b1a8",
+  "lane": "hub"
+ },
+ "author": {
+  "agentIds": [
+   "008efb93-bb8d-4f5e-8a59-df49f0144804"
+  ]
+ },
+ "briefSha256": "4760cff32a7bb63d5d2aeea0b58b49459960a21a4bdb60f345446a6a9df9d29d",
+ "candidateCommit": "e351355ab03e36e023eca6151efd55cc7c7228bd",
+ "launched": "2026-12-25T22:59:32+08:00",
+ "finished": "2026-12-25T23:07:54+08:00",
+ "ruling": {
+  "decision": "KEEP",
+  "by": "LANE_MONITOR",
+  "ref": "ORC-R00-316-NA-KEEP-FD3",
+  "date": "2026-12-25"
+ },
+ "disclosures": [
+  "bound input: exactly the non-author file eb23dfa517b7a1fa8b663882b9efee241f32ff8d6f8ab4d800a2418e0a62f287; this record binds no other digest: not the authority, the head, the YAML or the hunk-class record, which change when it is added",
+  "the non-author file on the broker-worker channel, its model and the edge record v14, one of three of this step: its author is one fresh agent (C26 category 1) that wrote none of the step, launched with the filled launch 052efa78, in 1 round",
+  "the kit: the filled brief 4760cff3; 8 inputs, closed names masked: FD3-DESIGN.addendum-1.md (8740dcb5), FD3-DESIGN.rev4.md (04df0c30), README-v14.md (1e646936), README.md (7b119220), channel.schema.json (80426050), edge-v13.json (5f225495), edge-v14.json (57bb42a9), handoff-v2.schema.json (b050af6b); the wrapper 186b5c13; the kit holds no code, no test and no checker of the step",
+  "the author ran the syntax check 25edeaaf and the live-read scan 1e33cdec on its own file, never the file itself; its report: 47 test functions, 182 parametrized cases, 0 asserts without a source; its scan: live 0, names 0, era 5, other 0, git 0: PASS | LIVE-READ SCAN PASS: 1 file(s), 0 with live reads",
+  "Build-R00 built c1 and c2 and wrote the brief; Lane-Orchestration launched the author and reviews the steps; Build-R00 measured the file without opening it",
+  "author disclosure 1: one message held two tool calls: the two parts of the contract's README",
+  "author disclosure 2: its first helper printed the paths of the two new edge rows without first comparing them with the closed form; both paths also stand in README-v14.md",
+  "author disclosure 3: it read the time only inside longer wrapper commands, never with the plain date command",
+  "author disclosure 4: before its last edit it ran three checks of its own on its file (line length, ASCII, sources, list of tests, opening block); after it only the three closing commands",
+  "author disclosure 5: cases 3, 7, 8 and 11 hold a few runs more than the listed examples, each for a rule that those cases name; case 3 also has one test that checks the form of its own I02 message",
+  "author disclosure 6: its context carried a memory index and account data of the machine; it says that it used none of it",
+  "operator note 1: the hub ruled the slips to be disclosures and kept the additional runs",
+  "operator note 2: the brief has no case for the checker's code EW_RECIPES; the step's own test covers it, and the point stands on the list for the contract's next erratum",
+  "operator note 3: the file failed on every copy of the step with one planted defect, 45 of 45; a defect in the channel's model was hidden from the 54 recorded runs, so the file's own runs saw it",
+  "round 1 (the launch): 2026-12-25T22:59:32+08:00 to 2026-12-25T23:07:54+08:00, 28 tool calls; the file after it eb23dfa5",
+  "run 1 before the ruling, on a scratch clone of c2: file eb23dfa5, 210 passed, 0 failed, 0 errors, 0 skipped, 5 s",
+  "run 2 before the ruling, on a scratch clone whose live files are changed as a later slot would change them: file eb23dfa5, 210 passed, 0 failed, 0 errors, 0 skipped, 5 s",
+  "at run time the file reads the repository only through the head's readers; ruled KEEP by the lane monitor (ORC-R00-316-NA-KEEP-FD3)"
+ ]
+}

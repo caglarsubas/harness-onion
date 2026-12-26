@@ -533,6 +533,102 @@ RUNTIME_PREDECESSORS = json.loads(r'''{"MODEL-001":["SDK-003","CON-006","MET-002
 GATE_REQUIREMENT = "Fresh CONF-LINUX-001 native Linux AMD64 PASS is required before runtime coding; merged source or NOT_RUN_ENV_UNAVAILABLE does not open this gate. Revalidate exact source/image/toolchain/host/trust bindings and freshness under docs/alpha-2/LINUX_READINESS.md."
 
 
+LINUX_GATE_PACKET = "CONF-LINUX-001"
+GATED_REPOSITORIES = frozenset({
+    "mas-harness-runtime-plane",
+    "mas-harness-model-plane",
+    "mas-harness-execution-plane",
+})
+# Full names only. The first thirteen are EXPECTED_REPOSITORIES of validate_readiness.py, the last three stand in
+# architecture/repository-registration/repositories.json; the test compares this list with both.
+REPOSITORY_NAMES = frozenset({
+    "Harness-Engineering",
+    "mas-harness-contracts",
+    "mas-harness-sdks",
+    "mas-harness-industry-packs",
+    "mas-harness-control-plane",
+    "mas-harness-runtime-plane",
+    "mas-harness-model-plane",
+    "mas-harness-knowledge-plane",
+    "mas-harness-execution-plane",
+    "mas-harness-trust-plane",
+    "mas-harness-operator",
+    "mas-harness-distribution",
+    "mas-harness-conformance-labs",
+    "mas-harness-research-lab",
+    "mas-harness-reference-lab",
+    "mas-harness-frontend",
+})
+# The two closed lists of packets that may stand without the gate. Data only: records of outside parts and their tests, no
+# runtime code; every allowed path must pass _data_only_path. A new row is a change of this gate and is named to the owner.
+DATA_ONLY_PACKETS = {
+    "MODEL-ADOPT-PINS-001": "mas-harness-model-plane",
+    "EXEC-TEMPORAL-PINS-001": "mas-harness-execution-plane",
+    "EXEC-ML-ADOPT-PINS-001": "mas-harness-execution-plane",
+    "RUN-UI-ADOPT-PINS-001": "mas-harness-runtime-plane",
+}
+# Shells: the three health-only bootstraps, already published. Closed for good: each row holds the allowed paths as published.
+_SHELL_PATHS = (
+    ".gitignore", "README.md", "LICENSE", "pyproject.toml", "ci/verify-offline.sh", "ci/warm-source-isolation.sh",
+    "ci/network_canary.py", "ci/run_packet_argv.py",
+)
+SHELL_PACKETS = {
+    "PLANE-BOOTSTRAP-R05": ("mas-harness-runtime-plane", (*_SHELL_PATHS, "src/planeon_runtime/health/", "tests/health/")),
+    "PLANE-BOOTSTRAP-R06": ("mas-harness-model-plane", (*_SHELL_PATHS, "src/planeon_model/health/", "tests/health/")),
+    "PLANE-BOOTSTRAP-R08": ("mas-harness-execution-plane", (*_SHELL_PATHS, "src/planeon_execution/health/", "tests/health/")),
+}
+
+
+def _has_linux_gate(packets: dict[str, Any], packet_id: str) -> bool:
+    """Follow predecessors, direct and inherited; never the packet's text."""
+    seen = {packet_id}
+    waiting = [packet_id]
+    while waiting:
+        packet = packets.get(waiting.pop())
+        predecessors = packet.get("predecessors") if isinstance(packet, dict) else None
+        for name in predecessors if isinstance(predecessors, list) else []:
+            if name == LINUX_GATE_PACKET:
+                return True
+            if type(name) is str and name not in seen:
+                seen.add(name)
+                waiting.append(name)
+    return False
+
+
+def _data_only_path(path: str) -> bool:
+    return path.startswith(("adoption/", "tests/adoption/")) or path == "scripts/adoption_check.py"
+
+
+def _linux_gate_errors(packets: dict[str, Any]) -> list[str]:
+    """Every runtime, model or execution packet waits for the Linux gate, or stands on one of the two closed lists."""
+    errors: list[str] = []
+    rows = {**DATA_ONLY_PACKETS, **{name: row[0] for name, row in SHELL_PACKETS.items()}}
+    for packet_id, repository in rows.items():
+        packet = packets.get(packet_id)
+        if not isinstance(packet, dict) or packet.get("repository") != repository:
+            errors.append(f"{packet_id} has a row without the Linux gate, but is no packet of {repository}")
+            continue
+        if _has_linux_gate(packets, packet_id):
+            errors.append(f"{packet_id} has the Linux gate by now; its row must go")
+        paths = packet.get("allowedPaths")
+        if not isinstance(paths, list) or not paths or not all(
+            type(path) is str and path and ".." not in path.split("/") for path in paths
+        ):
+            errors.append(f"{packet_id} has a row without the Linux gate and an empty or unsafe list of allowed paths")
+        elif packet_id in SHELL_PACKETS:
+            if tuple(paths) != SHELL_PACKETS[packet_id][1]:
+                errors.append(f"{packet_id} is a published shell; its allowed paths differ from its row")
+        elif not all(_data_only_path(path) for path in paths):
+            errors.append(f"{packet_id} is listed as data only and may write more than adoption records and their tests")
+    for packet_id, packet in packets.items():
+        repository = packet.get("repository") if isinstance(packet, dict) else None
+        if type(repository) is not str or repository not in REPOSITORY_NAMES:
+            errors.append(f"{packet_id} does not name its repository by one of the {len(REPOSITORY_NAMES)} full names")
+        elif repository in GATED_REPOSITORIES and packet_id not in rows and not _has_linux_gate(packets, packet_id):
+            errors.append(f"{packet_id} has no {LINUX_GATE_PACKET} among its predecessors, direct or inherited")
+    return errors
+
+
 def _same(actual: Any, expected: Any) -> bool:
     """Compare closed JSON with exact types (True must not equal 1)."""
     try:
@@ -549,8 +645,8 @@ def validate_linux_readiness(packets: Any, policy: Any) -> list[str]:
         errors.append("Linux publication policy changed or claims unverified readiness")
     if not isinstance(packets, dict):
         return [*errors, "Linux packet catalog must be an object"]
-    if len(packets) != 349:
-        errors.append("Current catalog requires 349 packets; original Linux policy remains 118")
+    if len(packets) != 350:
+        errors.append("Current catalog requires 350 packets; original Linux policy remains 118")
     for packet_id, expected in EXPECTED_PACKETS.items():
         if packet_id == "CONF-LINUX-001":
             expected = amend_linux_test_packet(amend_linux_packet(expected))
@@ -566,7 +662,11 @@ def validate_linux_readiness(packets: Any, policy: Any) -> list[str]:
         evidence = packet.get("expectedEvidence")
         if not isinstance(evidence, list) or GATE_REQUIREMENT not in evidence:
             errors.append(f"{packet_id} must retain the fresh native Linux coding gate")
+    errors.extend(_linux_gate_errors(packets))
     return errors
+
+
+check = validate_linux_readiness
 
 
 def main() -> int:
@@ -581,7 +681,7 @@ def main() -> int:
         for error in errors:
             print(f"ERROR: {error}")
         return 1
-    print("Linux roadmap authority valid: 349 packets; historical 118/120/121-packet authorities preserved; live Linux acceptance remains unproven.")
+    print("Linux roadmap authority valid: 350 packets; historical 118/120/121-packet authorities preserved; live Linux acceptance remains unproven.")
     return 0
 
 
