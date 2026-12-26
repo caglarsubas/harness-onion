@@ -179,6 +179,7 @@ Public source provenance is recorded only in `architecture/reuse-map.yaml`, `arc
 7. `CON-007-runtime-admission-contracts`: tenant-bound signed admission envelopes, trust rotation, receipts, replay/idempotency state, budget consumption, closed denial reasons, and canonical interoperability vectors.
 8. `CON-FIX-001-cumulative-regression`: after the MET-REPAIR-002 authority amendment, repair generated-output inventory, cumulative registry tests and additive release assertions; restore documented blocked-selection precedence only in `aggregate_status`; pin the predecessor manifest, publish independent status vectors and run the complete contracts suite.
 9. `CON-MODEL-001-api-usage`: model API/usage schemas, additive release manifest, source-free input locks, explicit usage-field compatibility dispositions and independently authored conformance vectors after the approved structural observation and MET-REPAIR-005 fixture-scope and MET-REPAIR-006 inventory-scope publications.
+10. `CON-TRANSPORT-001-offline-transport`: over CON-MODEL-001, adopt harness-onion's four offline transport files byte for byte and record their four digests in the predecessor-source test; no change to schemas, generated contracts, the workflow file or a public contract, and no provider, runtime or release claim. It starts only after MET-036 is merged and the installed verifier serves this repository.
 
 ## Testing, verification, and acceptance
 
