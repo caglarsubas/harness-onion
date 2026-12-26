@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "planeon.internal.i05-gate-channel-v5-status/v1",
+  "packet": "MET-035",
+  "date": "2026-12-26",
+  "contract": "planeon.internal.effect-gate-model/v5",
+  "frame": "planeon.internal.effect-gate-frame/v3",
+  "status": "PUBLISHED",
+  "evidenceClass": "DATA_CHECK_ONLY",
+  "enforcement": "NOT_RUN",
+  "liveResult": "NOT_RUN",
+  "buildsOn": [
+    {
+      "path": "architecture/i05-gate-channel-v3/README.md",
+      "sha256": "f82f43330125640d3ac946d2afc9a1804a21e5e60a7ac4b94e5d6cb6ed2ea3aa"
+    },
+    {
+      "path": "architecture/i05-gate-channel-v3/channel.schema.json",
+      "sha256": "3bfee13c9d32e82fe5ab908eb6f716bc11881f9d57b324f8ea4a21a3ad35356f"
+    },
+    {
+      "path": "architecture/i05-gate-channel-v3/outcome-mapping.json",
+      "sha256": "4466f379f1cc669e047cffd8afa5fa88b2cc7648a51e2d38b17f0bd5e2252a3a"
+    },
+    {
+      "path": "architecture/i05-gate-channel-v3/vectors.json",
+      "sha256": "ab75d86fe54ade7ee2695ef84b200d0473e14e4112e64e7702032593658763ed"
+    },
+    {
+      "path": "architecture/i05-gate-channel-v3-supplement/README.md",
+      "sha256": "c90eacd3692af35fa2f35083779780e93acb4c1b14dbf7b790f28a42ec099ed3"
+    },
+    {
+      "path": "architecture/i05-gate-channel-v3-supplement/vectors.json",
+      "sha256": "1c00bdb3ea112af6098a09158cce3e4a7a6098c9670f490ead4ca65d8bdbb5ac"
+    },
+    {
+      "path": "architecture/i05-gate-channel-v4/README.md",
+      "sha256": "b0af1f8784c7e9bcdd3793a1002d1000e222a13e5a7613b50b04ce5a116ed04d"
+    },
+    {
+      "path": "architecture/i05-gate-channel-v4/vectors.json",
+      "sha256": "f314610f7ee3feb08533cb535f0a4c19fc991384b852b99a50a1646b0739b1e9"
+    },
+    {
+      "path": "architecture/i07-policy-write/README.md",
+      "sha256": "9e5cb3d1023bc12b9e2643ae42dde5a87640cf04fc8ac1aa88350c65b12ba2dc"
+    },
+    {
+      "path": "architecture/i07-policy-write-v3/README.md",
+      "sha256": "a8c51a725b99d84351aba7a326196e7078c239ba4e28d3eaec1cf09fb3dca43d"
+    },
+    {
+      "path": "architecture/i07-policy-write-v3/vectors.json",
+      "sha256": "c4c24c5ff15618aa2f0fe0f016011359bc4316220c6e40d5168f9ee24b6f736d"
+    }
+  ],
+  "readsAnew": [
+    {
+      "path": "docs/alpha-2/PROXY_CONTRACT_READINESS.md",
+      "sha256": "3e3bf310ebd8a7b1aed696ed9b8d4d26cb67160aab3f862877e2b2a2e0c9f3d0",
+      "sentence": "Connect/handshake/header phases are additionally capped at 10 seconds each."
+    },
+    {
+      "path": "docs/alpha-2/PROXY_CONTRACT_READINESS.md",
+      "sha256": "3e3bf310ebd8a7b1aed696ed9b8d4d26cb67160aab3f862877e2b2a2e0c9f3d0",
+      "sentence": "Reuse the same literal-IP/TLS/size/deadline/custody protections."
+    }
+  ],
+  "notes": [
+    "A change of the model and its data only: no gate was started and nothing is enforced.",
+    "The file of the two sentences gets a pointer to this folder at its next change."
+  ]
+}

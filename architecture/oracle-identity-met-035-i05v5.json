@@ -1,0 +1,63 @@
+{
+ "schemaVersion": "planeon.oracle-identity/v1",
+ "file": {
+  "path": "tests/test_met_035_i05v5_oracle.py",
+  "sha256": "10808d8d3d836c198a66d327460123a0c830ce5144e6d1d113d03dd7bce0b56c"
+ },
+ "oracle": {
+  "agentId": "aafc9655994178f0f",
+  "model": "claude-opus-5-6"
+ },
+ "operator": {
+  "role": "LANE_SESSION",
+  "agentId": "ca2c939b-7428-4f0a-9f75-6836f275b1a8",
+  "lane": "hub"
+ },
+ "author": {
+  "agentIds": [
+   "008efb93-bb8d-4f5e-8a59-df49f0144804"
+  ]
+ },
+ "briefSha256": "cffcefa3f8ac6e60f2baf736766d6bf2d0b829beb8fbede7aaf37b5a54726a9c",
+ "candidateCommit": "8ea54d84ab5b85bd1f39efa45b572bbb96626d88",
+ "launched": "2026-12-26T20:03:30+08:00",
+ "finished": "2026-12-26T20:21:43+08:00",
+ "ruling": {
+  "decision": "KEEP",
+  "by": "LANE_MONITOR",
+  "ref": "ORC-R00-317-NA-KEEP",
+  "date": "2026-12-26"
+ },
+ "disclosures": [
+  "bound input: exactly the non-author file 10808d8d3d836c198a66d327460123a0c830ce5144e6d1d113d03dd7bce0b56c; this record binds no other digest: not the authority, the head, the YAML or the hunk-class record, which change when it is added",
+  "the non-author file on the gate channel I05 v5, the two rows of edge record v15 and the chain layer: its author is one fresh agent (C26 category 1) that wrote none of the step, launched with 46bfa370 and c272d49a",
+  "the order: stage 1 gave 18 cases from I05 v5's README alone, 673 lines, sha256 637d77c7bd1cfe04f05baca093201c18910b865a14b227f877b9ba63e2fcd28a, sealed at 2026-12-26T20:08:40+08:00 before anything of the author's ran against the model; stage 2 added the other cases; the 18 stand in the file unchanged; 0 of them differ from the model",
+  "the kit, list 373b6993: the filled brief cffcefa3; 13 inputs, closed names masked: SECTION-1.md (b930487e), v5.README.md (1c301d53), v5.status.json (ae6a8688), v3.README.md (ccc61303), v3.channel.schema.json (3bfee13c), v3.outcome-mapping.json (f0553100), v4.README.md (6f7f6117), i07.README.md (4f021ad6), i07-v3.README.md (2de55225), edge-v14.json (57bb42a9), edge-v15.json (908d1692), README-v15.md (72d97ca9), MET-035.masked.yaml (264e73c8); the wrapper 186b5c13; the kit holds no code and no test of the step",
+  "from stage 2 the author could run the file on a copy of c2 through a tool that shows names, results and messages and withholds lines of closed files, at most 8 times; no source was open to that author",
+  "rows 30, 32 and 34 of the brief's list of cases come from the contract and from I05 v5's README, and they lie near the findings F-02, F-04 and F-05 of the content review of c2, whose text the author never had",
+  "the author's report: 82 test functions, 144 parametrized cases, 0 asserts without a source; its scan: SYN OK, 2844 lines; SCAN PASS, live 0, names 0",
+  "not written: none of rows 19 to 49 is left out; in row 23 one half-sentence has no test: that a digest of another form is never bound, because such a BIND cannot pass the frame's schema",
+  "Build-R00 built c1 and c2 and wrote the brief and the tools; no session relayed between them and the author but Lane-Orchestration, which launched the author and reviews the steps; Build-R00 measured the file without opening it",
+  "author disclosure 1: stage 1: two messages held two calls each, for parts of SECTION-1.md and for parts of v3.channel.schema.json",
+  "author disclosure 2: stage 1: two reads were longer than 120 lines, v5.README.md 241 to 371 and v3.README.md 78 to 240",
+  "author disclosure 3: stage 1: three files of the inputs were searched with grep: v3.channel.schema.json, v3.README.md, v4.README.md",
+  "author disclosure 4: stage 1: the clock was read once inside a zsh -c, at 20:08:03",
+  "author disclosure 5: the author's context carried a memory index, project rules and account names; the author states that none was used and none was opened",
+  "author disclosure 6: stage 2: three messages held two calls each: two searches in the READMEs of I07, the first writing of a part with its joining, two small edits of that part",
+  "author disclosure 7: stage 2: the first four TRY runs had no SYN and SCAN before them; the closing round had the full order",
+  "author disclosure 8: stage 2: files of the inputs were searched with grep, and the end of edge-v15.json was read with tail, not sed",
+  "author disclosure 9: stage 2: three JOIN commands also printed the clock, and two of them also checked the length of the lines and ASCII",
+  "author disclosure 10: some expectations go a little past the brief's list and rest on the words of the refusal texts: row 47, another kind, series or version of the rider; row 48, other values in the context; row 49, a digest cut short or null",
+  "operator note 1: no model was named in the call, so the author ran on the hub session's own model, general-purpose, effort xhigh",
+  "operator note 2: the author used TRY 5 of 8 times: 73, 113, 132, 144 and 144 passed; 0 failed, 0 errors and 0 skipped each time",
+  "operator note 3: 348 asserts, none without a source line, by the author's own count; 67 of the 144 cases are parametrized",
+  "operator note 4: the calls of stage 2 are a difference: 58 for both stages, 21 for stage 1",
+  "operator note 5: the 168 planted defects are of two classes, set before the file was measured: 126 without which a line of the brief cannot be met, all seen; 42 whose rule stands in the README but which a line of the brief can be met without, 38 seen",
+  "round 1 (stage 1, the 18 cases): 2026-12-26T20:03:30+08:00 to 2026-12-26T20:08:28+08:00, 21 tool calls",
+  "round 2 (stage 2, the other cases): 2026-12-26T20:08:40+08:00 to 2026-12-26T20:21:43+08:00, 37 tool calls",
+  "run 1 before the ruling, on a clone of c2, without the repository's conftest: file 10808d8d, 144 passed, 0 failed, 0 errors, 0 skipped, 6 s",
+  "run 2 before the ruling, on a clone of c2 that a later slot has changed, without the repository's conftest: file 10808d8d, 144 passed, 0 failed, 0 errors, 0 skipped, 6 s",
+  "against copies of the step with one planted defect each the file failed on 164 of 168",
+  "at run time the file reads the repository only through the head's readers; ruled KEEP by the lane monitor (ORC-R00-317-NA-KEEP)"
+ ]
+}

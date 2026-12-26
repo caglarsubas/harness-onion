@@ -1,6 +1,34 @@
 # Harness-Onion — unified development roadmap
 
-## Current checkpoint — MET-034 source preparation, December 25, 2026
+## Current checkpoint — MET-035 source preparation, December 26, 2026
+
+Alpha2 OPEN; 350 accepted (the catalog at slot 316) plus MET-035. MET-034 passed required verify and merged as main db3c19ee7165c75bcb4badc66c9fa9949877d9c2
+(HE6, edge record v14 and the Linux gate's rule by repository).
+MET-035 (rulings: CONTRACT_317 section 2) has two parts, a K = 0 step. I05-V5 is version 5 of the broker-gate channel I05 as text, vectors and a model (architecture/i05-gate-channel-v5/, scripts/i05_gate_channel_v5.py, scripts/validate_i05_gate_channel_v5.py): a run nonce no longer binds once, but once for each of its cases, all of them in one generation; the gate's configuration lists the cases of each run; the refusals of a configuration and the answers to a BIND have a fixed order; a start on a journal that is already there has its rules; and a closed table names the 22 kinds of journal records. The wire does not change: v3's schema, frame version, outcome table and list of reasons stay in force. EDGE-V15 is the operator edge record v15 (architecture/artifact-edges/operator-harness-engineering-v15.json, scripts/validate_edge_record_v15.py), which carries v14's 85 rows and adds two for HE-003A4: v5's README and its vectors. Both parts are texts and data checks: no gate was started, nothing is enforced and nothing has run on a host. The folders and models of I05 v1 to v4 and edge records v1 to v14 keep their bytes. The packet registers its own review series, MET-035/packet, in the brief registry; its gate paths are the rider in architecture/review-record/briefs.json (GATE_REVIEW_PROCESS) and the one non-author test file (the non-author test gate), in the evolution surface record at this base; no ci/ path changes, so no transport approval is due; the owner approves the exact head and the merge per PR, bound to the head.
+It is built under MET-PERF-042's identity rule and CHAIN-PRODUCT-PUBLISH-001's step rule at K = 0,
+with the R13 guard of architecture/chain-inheritance/: every older chain validator
+changes only by the bump vocabulary, 316's layer by the bridge vocabulary, and the new head's test keeps the
+full fan-in. MET-035 is the 317th specification (351 packets at slot 317).
+
+| Phase | ID | Status | Description / gate |
+|---|---|---|---|
+| Alpha2A | MET-035 | SOURCE_PREPARED | The broker-gate channel I05 v5 and edge record v15 (K = 0, 351 packets at slot 317) (317th packet): eleven new files; no product packet |
+| Alpha2A | MET-034 | VERIFY_PASSED_MERGED | Merged as main db3c19e |
+| Alpha2A | W03 | IN_PROGRESS | R10 enforcement packets (primary lane) |
+| Alpha2A | W04 | IN_PROGRESS | R12 test source (parallel lane); W04-4b, W04-4c and W04-5 stopped pending a human author or a later decision |
+| Alpha2A | MAS-RA-009 | WAITING_PACKET_PUBLICATION | Proposed contract packet |
+| Alpha2A | MAS-RA-005 | WAITING_PACKET_PUBLICATION | Ready (MAS-RA-001 and MAS-RA-002 both done) |
+| Alpha2A | MAS-RA-006 | WAITING_PACKET_PUBLICATION | Consumer of MAS-RA-003, now merged |
+| Alpha2A | W02-PROD | BLOCKED | Production backend profile and the I06 successor (primary lane), after W05 |
+| Alpha2 | IND-BANK-001 to IND-BANK-005, KN-BANK-001, CTRL-BANK-001, DIST-BANK-001, CONF-BANK-001 | WAITING_PACKET_PUBLICATION | Banking pack, inputs and journey |
+| Alpha2 qualification | CONF-LINUX-001 / CONF-A2-001 | WAITING_PREREQUISITES | Linux verification only when mandatory |
+
+Keep the inherited 64 argv unchanged (the new layer validator adds no argv and runs inside the outer pytest) and 32 MiB.
+No product repository file changes, and nothing is installed by this packet; bundle v11 (cap 3,000 s) is the owner's host install,
+outside the tree (VERIFY-HEADROOM-301's step 4).
+Phase-end effort transition NOT_DUE. Prior checkpoints below are history only.
+
+## Historical HE6, edge record v14 and the Linux gate's rule by repository source checkpoint — MET-034 source preparation, December 25, 2026
 
 Alpha2 OPEN; 349 accepted (the catalog at slot 315) plus MET-034. MET-033 passed required verify and merged as main fddcb3ca27cb3684b95f768751ab8397b15fe811
 (the durable-execution parity vectors).
@@ -4171,7 +4199,8 @@ These checkboxes count only the named deliverable at the stated evidence level. 
 - [x] Alpha 2A · the H13 safety dossiers (TRUST-SAFE-ADOPT-PINS-001) / MET-031 · Publish TRUST-SAFE-ADOPT-PINS-001 and repair #301 with its regression file (K = 1, 346 packets at slot 313); gate material (the registry rider in architecture/review-record/briefs.json (GATE_REVIEW_PROCESS), the non-author test file); pass the C13 rule at the final head, then required verify through the owner's App and the owner's per-PR approval of the exact head.
 - [x] Alpha 2A · the language of the four request-path services (LANG-HOTPATH-DECISION-001) / MET-032 · Add ADR 0012, amend ADR 0010 and move its register, checker and tables (K = 0, 347 packets at slot 314); gate material (the registry rider in architecture/review-record/briefs.json (GATE_REVIEW_PROCESS), the re-issued placement test and the slot's non-author test file); pass the C13 rule at the final head, then required verify through the owner's App and the owner's per-PR approval of the exact head.
 - [x] Alpha 2A · the durable-execution parity vectors (PI-DURABLE-PARITY-001) / MET-033 · Add the schema, the vectors, the record, the judge, the validator and their tests (six new files), and publish RUN-UI-ADOPT-PINS-001 (K = 1, 349 packets at slot 315); gate material (the registry rider in architecture/review-record/briefs.json (GATE_REVIEW_PROCESS), the non-author test file); pass the C13 rule at the final head, then required verify through the owner's App and the owner's per-PR approval of the exact head.
-- [ ] Alpha 2A · HE6, edge record v14 and the Linux gate's rule by repository / MET-034 · Add the host-interface amendment HE6, the broker's channel to its worker with edge record v14, and the rule by repository in the Linux gate (K = 0, 350 packets at slot 316); gate material (the registry rider in architecture/review-record/briefs.json (GATE_REVIEW_PROCESS), the three non-author test files); pass the C13 rule at the final head, then required verify through the owner's App and the owner's per-PR approval of the exact head.
+- [x] Alpha 2A · HE6, edge record v14 and the Linux gate's rule by repository / MET-034 · Add the host-interface amendment HE6, the broker's channel to its worker with edge record v14, and the rule by repository in the Linux gate (K = 0, 350 packets at slot 316); gate material (the registry rider in architecture/review-record/briefs.json (GATE_REVIEW_PROCESS), the three non-author test files); pass the C13 rule at the final head, then required verify through the owner's App and the owner's per-PR approval of the exact head.
+- [ ] Alpha 2A · the broker-gate channel I05 v5 and edge record v15 / MET-035 · Add version 5 of the broker-gate channel, with several cases under one run nonce, and the operator edge record v15 with its two rows (K = 0, 351 packets at slot 317); gate material (the registry rider in architecture/review-record/briefs.json (GATE_REVIEW_PROCESS), the one non-author test file); pass the C13 rule at the final head, then required verify through the owner's App and the owner's per-PR approval of the exact head.
 - [ ] Alpha 2A · CONF-FIX-010 · Complete safe design and exact authority before any product attempt. (NON_DISPATCHABLE_RETAINED_HISTORY by MET-LIVE-002)
 - [ ] Alpha 2A · CONF-LIVE-004 · Produce the exact native-probe source implementation and separately qualify it. (not dispatchable as written; moved scope to LINUX-PROBE-KIT-001; narrowed R12 successor pending)
 - [ ] Alpha 2A · CONF-LIVE-005 · Produce a reproducible selected package and operator handoff. (not dispatchable as written; moved scope to LINUX-PROBE-KIT-001; narrowed R12 successor pending)

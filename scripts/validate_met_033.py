@@ -1047,12 +1047,12 @@ def validate() -> None:
             == record["validatorNormalizedSha256"], "durable parity validator drift")
     paths = sorted((ROOT / "task-packets").glob("*.yaml"))
     old = set(record["baselinePackets"])
-    require(len(paths) == 350
-            and {path.stem for path in paths} == old | {NEW_PACKET, successor.NEW_PACKET} | set(PRODUCT_PACKETS),
-            "closed 350-packet catalog retaining the 349-packet checkpoint")
+    require(len(paths) == 351
+            and {path.stem for path in paths} == old | {NEW_PACKET, successor.NEW_PACKET, successor.successor.NEW_PACKET} | set(PRODUCT_PACKETS),
+            "closed 351-packet catalog retaining the 349-packet checkpoint")
     packets = {}
     for path in paths:
-        if path.stem == successor.NEW_PACKET:
+        if path.stem in (successor.NEW_PACKET, successor.successor.NEW_PACKET):
             continue
         raw = regular_bytes("task-packets/" + path.name)
         expected = (record["packetSha256"] if path.stem == NEW_PACKET
@@ -1093,4 +1093,4 @@ def validate() -> None:
 
 if __name__ == "__main__":
     validate()
-    print("Durable parity valid: 350 current specifications at slot 315; 349-packet checkpoint and exact 347-packet predecessor; contract reviewed.")
+    print("Durable parity valid: 351 current specifications at slot 315; 349-packet checkpoint and exact 347-packet predecessor; contract reviewed.")
