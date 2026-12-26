@@ -23,7 +23,7 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parents[1]
 AUTHORITY_PATH = "architecture/i05v5-edge15-authority.json"
-AUTHORITY_SHA256 = "ef1743d6766861068886595b4830f601070bae6cb13fc70b11884ea785e4b283"
+AUTHORITY_SHA256 = "3cdee29e6392e6620efdc8a25542e17a8fcaa57f63d8f9a8ccaf45ca08390911"
 VALIDATOR_PATH = "scripts/validate_met_035.py"
 BASE_COMMIT = "db3c19ee7165c75bcb4badc66c9fa9949877d9c2"
 NEW_PACKET = "MET-035"
