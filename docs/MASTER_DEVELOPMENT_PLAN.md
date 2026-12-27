@@ -1,6 +1,35 @@
 # Harness-Onion — unified development roadmap
 
-## Current checkpoint — MET-035 source preparation, December 26, 2026
+## Current checkpoint — MET-036 source preparation, December 27, 2026
+
+Alpha2 OPEN; 351 accepted (the catalog at slot 317) plus MET-036, IND-BANK-003C and CON-TRANSPORT-001. MET-035 passed required verify and merged as main 6bf1ac4ae9231ae85305fb24585f3ef9f544d9a7
+(the broker-gate channel I05 v5 and edge record v15).
+MET-036 (rulings: CONTRACT_318 section 2) has four parts, a K = 2 step. The starter, scripts/run_validator.py, raises Python's recursion limit to 2,000 and runs one script of scripts/ in the same process: each validator of the chain imports the one after it, as its successor, so the depth grows with every slot. The 64 acceptance commands of the predecessor, in order; 61 of them start their script through scripts/run_validator.py. No check is dropped, and the owner's answer a960a3d2, number 1, covers this one change of the list. The limit: the parallel suite's default worker limit goes from 1,800 to 2,100 s (ci/parallel_suite.py); it is a guard and no gain, and the forecast before the push protects the verifier's cap of 3,000 s. The weights: ci/parallel_suite_weights.json is made again for the 294 test files of the base from the seconds of slot 317's two timed runs; architecture/suite-weights-318-inputs.json holds the numbers and the rule, and the head's validator makes the table again from it. The products: IND-BANK-003C, R03's readiness evaluator after IND-BANK-003B, and CON-TRANSPORT-001, the contracts repository's offline transport files after CON-MODEL-001; neither adds an ownership diagnostic, and both keep their comparator's commands. The packet registers its own review series, MET-036/packet, in the brief registry; its gate paths are ci/parallel_suite.py and ci/parallel_suite_weights.json (GATE_CI, with the owner's transport approval of the exact head), the rider in architecture/review-record/briefs.json (GATE_REVIEW_PROCESS) and the one non-author test file (the non-author test gate), in the evolution surface record at this base; the owner approves the exact head and the merge per PR, bound to the head.
+It is built under MET-PERF-042's identity rule and CHAIN-PRODUCT-PUBLISH-001's step rule at K = 2,
+with the R13 guard of architecture/chain-inheritance/: every older chain validator
+changes only by the bump vocabulary, 317's layer by the bridge vocabulary, and the new head's test keeps the
+full fan-in. MET-036 is the 318th specification (354 packets at slot 318).
+
+| Phase | ID | Status | Description / gate |
+|---|---|---|---|
+| Alpha2A | MET-036 | SOURCE_PREPARED | The starter for 61 acceptance commands, the suite's limit and weights, IND-BANK-003C and CON-TRANSPORT-001 (K = 2, 354 packets at slot 318) (318th packet): five new files and two product packets among them |
+| Alpha2A | MET-035 | VERIFY_PASSED_MERGED | Merged as main 6bf1ac4 |
+| Alpha2A | W03 | IN_PROGRESS | R10 enforcement packets (primary lane) |
+| Alpha2A | W04 | IN_PROGRESS | R12 test source (parallel lane); W04-4b, W04-4c and W04-5 stopped pending a human author or a later decision |
+| Alpha2A | MAS-RA-009 | WAITING_PACKET_PUBLICATION | Proposed contract packet |
+| Alpha2A | MAS-RA-005 | WAITING_PACKET_PUBLICATION | Ready (MAS-RA-001 and MAS-RA-002 both done) |
+| Alpha2A | MAS-RA-006 | WAITING_PACKET_PUBLICATION | Consumer of MAS-RA-003, now merged |
+| Alpha2A | W02-PROD | BLOCKED | Production backend profile and the I06 successor (primary lane), after W05 |
+| Alpha2 | IND-BANK-001 to IND-BANK-005, KN-BANK-001, CTRL-BANK-001, DIST-BANK-001, CONF-BANK-001 | WAITING_PACKET_PUBLICATION | Banking pack, inputs and journey |
+| Alpha2 qualification | CONF-LINUX-001 / CONF-A2-001 | WAITING_PREREQUISITES | Linux verification only when mandatory |
+
+The 64 acceptance commands of the predecessor, in order; 61 of them start their script through scripts/run_validator.py (the
+new layer validator adds no argv and runs inside the outer pytest). Keep 32 MiB.
+No product repository file changes, and nothing is installed by this packet; bundle v12 (cap 3,000 s) is the owner's host install,
+outside the tree.
+Phase-end effort transition NOT_DUE. Prior checkpoints below are history only.
+
+## Historical broker-gate channel I05 v5 and edge record v15 source checkpoint — MET-035 source preparation, December 26, 2026
 
 Alpha2 OPEN; 350 accepted (the catalog at slot 316) plus MET-035. MET-034 passed required verify and merged as main db3c19ee7165c75bcb4badc66c9fa9949877d9c2
 (HE6, edge record v14 and the Linux gate's rule by repository).
@@ -4200,7 +4229,8 @@ These checkboxes count only the named deliverable at the stated evidence level. 
 - [x] Alpha 2A · the language of the four request-path services (LANG-HOTPATH-DECISION-001) / MET-032 · Add ADR 0012, amend ADR 0010 and move its register, checker and tables (K = 0, 347 packets at slot 314); gate material (the registry rider in architecture/review-record/briefs.json (GATE_REVIEW_PROCESS), the re-issued placement test and the slot's non-author test file); pass the C13 rule at the final head, then required verify through the owner's App and the owner's per-PR approval of the exact head.
 - [x] Alpha 2A · the durable-execution parity vectors (PI-DURABLE-PARITY-001) / MET-033 · Add the schema, the vectors, the record, the judge, the validator and their tests (six new files), and publish RUN-UI-ADOPT-PINS-001 (K = 1, 349 packets at slot 315); gate material (the registry rider in architecture/review-record/briefs.json (GATE_REVIEW_PROCESS), the non-author test file); pass the C13 rule at the final head, then required verify through the owner's App and the owner's per-PR approval of the exact head.
 - [x] Alpha 2A · HE6, edge record v14 and the Linux gate's rule by repository / MET-034 · Add the host-interface amendment HE6, the broker's channel to its worker with edge record v14, and the rule by repository in the Linux gate (K = 0, 350 packets at slot 316); gate material (the registry rider in architecture/review-record/briefs.json (GATE_REVIEW_PROCESS), the three non-author test files); pass the C13 rule at the final head, then required verify through the owner's App and the owner's per-PR approval of the exact head.
-- [ ] Alpha 2A · the broker-gate channel I05 v5 and edge record v15 / MET-035 · Add version 5 of the broker-gate channel, with several cases under one run nonce, and the operator edge record v15 with its two rows (K = 0, 351 packets at slot 317); gate material (the registry rider in architecture/review-record/briefs.json (GATE_REVIEW_PROCESS), the one non-author test file); pass the C13 rule at the final head, then required verify through the owner's App and the owner's per-PR approval of the exact head.
+- [x] Alpha 2A · the broker-gate channel I05 v5 and edge record v15 / MET-035 · Add version 5 of the broker-gate channel, with several cases under one run nonce, and the operator edge record v15 with its two rows (K = 0, 351 packets at slot 317); gate material (the registry rider in architecture/review-record/briefs.json (GATE_REVIEW_PROCESS), the one non-author test file); pass the C13 rule at the final head, then required verify through the owner's App and the owner's per-PR approval of the exact head.
+- [ ] Alpha 2A · the starter, the suite's limit and weights, IND-BANK-003C and CON-TRANSPORT-001 / MET-036 · Start 61 of the 64 acceptance commands through scripts/run_validator.py, raise the suite's default worker limit to 2,100 s, make its weights table again from two timed runs, and publish the two product packets (K = 2, 354 packets at slot 318); gate material (ci/parallel_suite.py and ci/parallel_suite_weights.json (GATE_CI, transport approval), the registry rider in architecture/review-record/briefs.json (GATE_REVIEW_PROCESS), the one non-author test file); pass the C13 rule at the final head and the forecast of the whole verify, then required verify through the owner's App and the owner's per-PR approval of the exact head.
 - [ ] Alpha 2A · CONF-FIX-010 · Complete safe design and exact authority before any product attempt. (NON_DISPATCHABLE_RETAINED_HISTORY by MET-LIVE-002)
 - [ ] Alpha 2A · CONF-LIVE-004 · Produce the exact native-probe source implementation and separately qualify it. (not dispatchable as written; moved scope to LINUX-PROBE-KIT-001; narrowed R12 successor pending)
 - [ ] Alpha 2A · CONF-LIVE-005 · Produce a reproducible selected package and operator handoff. (not dispatchable as written; moved scope to LINUX-PROBE-KIT-001; narrowed R12 successor pending)

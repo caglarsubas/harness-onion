@@ -1,0 +1,3243 @@
+{
+ "factor": 0.25,
+ "files": {
+  "ci/test_offline_runner.py": {
+   "c3": {
+    "ms": 1410,
+    "row": 9
+   },
+   "dry": null
+  },
+  "ci/test_warm_snapshot.py": {
+   "c3": {
+    "ms": 520,
+    "row": 10
+   },
+   "dry": null
+  },
+  "tests/linux_runner/test_authority.py": {
+   "c3": {
+    "ms": 6920,
+    "row": 279
+   },
+   "dry": {
+    "marked": false,
+    "ms": 7840,
+    "row": 269
+   }
+  },
+  "tests/linux_runner/test_build_and_predecessors.py": {
+   "c3": {
+    "ms": 6490,
+    "row": 94
+   },
+   "dry": {
+    "marked": false,
+    "ms": 6740,
+    "row": 84
+   }
+  },
+  "tests/linux_runner/test_isolation.py": {
+   "c3": {
+    "ms": 6430,
+    "row": 324
+   },
+   "dry": {
+    "marked": false,
+    "ms": 6570,
+    "row": 314
+   }
+  },
+  "tests/linux_runner/test_manifest_gate.py": {
+   "c3": {
+    "ms": 6510,
+    "row": 330
+   },
+   "dry": {
+    "marked": false,
+    "ms": 6890,
+    "row": 320
+   }
+  },
+  "tests/linux_runner/test_predecessor_diagnostics.py": {
+   "c3": {
+    "ms": 6610,
+    "row": 280
+   },
+   "dry": {
+    "marked": false,
+    "ms": 6640,
+    "row": 270
+   }
+  },
+  "tests/linux_runner/test_predecessor_proof.py": {
+   "c3": {
+    "ms": 6450,
+    "row": 237
+   },
+   "dry": {
+    "marked": false,
+    "ms": 7270,
+    "row": 227
+   }
+  },
+  "tests/linux_runner/test_root_aliases.py": {
+   "c3": {
+    "ms": 6690,
+    "row": 193
+   },
+   "dry": {
+    "marked": false,
+    "ms": 7240,
+    "row": 183
+   }
+  },
+  "tests/linux_runner/test_system_inventory_v2.py": {
+   "c3": {
+    "ms": 6310,
+    "row": 195
+   },
+   "dry": {
+    "marked": false,
+    "ms": 6560,
+    "row": 185
+   }
+  },
+  "tests/linux_runner/test_toolchain.py": {
+   "c3": {
+    "ms": 6670,
+    "row": 283
+   },
+   "dry": {
+    "marked": false,
+    "ms": 6600,
+    "row": 273
+   }
+  },
+  "tests/linux_runner/test_workspace_v2.py": {
+   "c3": {
+    "ms": 6360,
+    "row": 331
+   },
+   "dry": {
+    "marked": false,
+    "ms": 7060,
+    "row": 321
+   }
+  },
+  "tests/test_access_model.py": {
+   "c3": {
+    "ms": 6670,
+    "row": 281
+   },
+   "dry": {
+    "marked": false,
+    "ms": 7310,
+    "row": 271
+   }
+  },
+  "tests/test_accounting_scope.py": {
+   "c3": {
+    "ms": 23250,
+    "row": 225
+   },
+   "dry": {
+    "marked": false,
+    "ms": 26300,
+    "row": 215
+   }
+  },
+  "tests/test_admission_channel_v3.py": {
+   "c3": {
+    "ms": 38150,
+    "row": 112
+   },
+   "dry": {
+    "marked": true,
+    "ms": 40690,
+    "row": 102
+   }
+  },
+  "tests/test_admission_semantics_v2.py": {
+   "c3": {
+    "ms": 19710,
+    "row": 165
+   },
+   "dry": {
+    "marked": false,
+    "ms": 20110,
+    "row": 155
+   }
+  },
+  "tests/test_admission_semantics_v4_oracle.py": {
+   "c3": {
+    "ms": 6270,
+    "row": 174
+   },
+   "dry": {
+    "marked": false,
+    "ms": 6670,
+    "row": 164
+   }
+  },
+  "tests/test_agent_loop.py": {
+   "c3": {
+    "ms": 41590,
+    "row": 33
+   },
+   "dry": {
+    "marked": true,
+    "ms": 46360,
+    "row": 23
+   }
+  },
+  "tests/test_agent_loop_compaction.py": {
+   "c3": {
+    "ms": 6540,
+    "row": 238
+   },
+   "dry": {
+    "marked": false,
+    "ms": 6830,
+    "row": 228
+   }
+  },
+  "tests/test_alpha2_readiness.py": {
+   "c3": {
+    "ms": 10940,
+    "row": 187
+   },
+   "dry": {
+    "marked": false,
+    "ms": 12010,
+    "row": 177
+   }
+  },
+  "tests/test_approval_outcome.py": {
+   "c3": {
+    "ms": 6310,
+    "row": 194
+   },
+   "dry": {
+    "marked": false,
+    "ms": 6550,
+    "row": 184
+   }
+  },
+  "tests/test_architecture.py": {
+   "c3": {
+    "ms": 11090,
+    "row": 327
+   },
+   "dry": {
+    "marked": false,
+    "ms": 11680,
+    "row": 317
+   }
+  },
+  "tests/test_authority_map.py": {
+   "c3": {
+    "ms": 25380,
+    "row": 121
+   },
+   "dry": {
+    "marked": false,
+    "ms": 25860,
+    "row": 111
+   }
+  },
+  "tests/test_authority_recheck_reuse.py": {
+   "c3": {
+    "ms": 6840,
+    "row": 235
+   },
+   "dry": {
+    "marked": false,
+    "ms": 7570,
+    "row": 225
+   }
+  },
+  "tests/test_backend_distribution.py": {
+   "c3": {
+    "ms": 37870,
+    "row": 113
+   },
+   "dry": {
+    "marked": true,
+    "ms": 39260,
+    "row": 103
+   }
+  },
+  "tests/test_backend_timing.py": {
+   "c3": {
+    "ms": 39780,
+    "row": 315
+   },
+   "dry": {
+    "marked": false,
+    "ms": 41000,
+    "row": 305
+   }
+  },
+  "tests/test_benchmark_transport.py": {
+   "c3": {
+    "ms": 28380,
+    "row": 224
+   },
+   "dry": {
+    "marked": false,
+    "ms": 30490,
+    "row": 214
+   }
+  },
+  "tests/test_broker_handoff.py": {
+   "c3": {
+    "ms": 24270,
+    "row": 332
+   },
+   "dry": {
+    "marked": false,
+    "ms": 26420,
+    "row": 322
+   }
+  },
+  "tests/test_canonical_repair_plan.py": {
+   "c3": {
+    "ms": 31390,
+    "row": 183
+   },
+   "dry": {
+    "marked": false,
+    "ms": 33920,
+    "row": 173
+   }
+  },
+  "tests/test_catalog_traversal.py": {
+   "c3": {
+    "ms": 36530,
+    "row": 272
+   },
+   "dry": {
+    "marked": false,
+    "ms": 38010,
+    "row": 262
+   }
+  },
+  "tests/test_chain_checkpoint.py": {
+   "c3": {
+    "ms": 68770,
+    "row": 265
+   },
+   "dry": {
+    "marked": false,
+    "ms": 69720,
+    "row": 255
+   }
+  },
+  "tests/test_chain_compaction.py": {
+   "c3": {
+    "ms": 103440,
+    "row": 357
+   },
+   "dry": {
+    "marked": false,
+    "ms": 114200,
+    "row": 347
+   }
+  },
+  "tests/test_chain_depth_headroom.py": {
+   "c3": {
+    "ms": 28070,
+    "row": 80
+   },
+   "dry": {
+    "marked": false,
+    "ms": 28470,
+    "row": 70
+   }
+  },
+  "tests/test_chain_product_publish.py": {
+   "c3": {
+    "ms": 28150,
+    "row": 81
+   },
+   "dry": {
+    "marked": false,
+    "ms": 28710,
+    "row": 71
+   }
+  },
+  "tests/test_ci_performance.py": {
+   "c3": {
+    "ms": 92910,
+    "row": 264
+   },
+   "dry": {
+    "marked": false,
+    "ms": 98510,
+    "row": 254
+   }
+  },
+  "tests/test_ci_runner_admission.py": {
+   "c3": {
+    "ms": 10580,
+    "row": 203
+   },
+   "dry": {
+    "marked": false,
+    "ms": 11330,
+    "row": 193
+   }
+  },
+  "tests/test_compiled_filter_programs.py": {
+   "c3": {
+    "ms": 54420,
+    "row": 68
+   },
+   "dry": {
+    "marked": true,
+    "ms": 58540,
+    "row": 58
+   }
+  },
+  "tests/test_compiled_filter_programs_v2.py": {
+   "c3": {
+    "ms": 55140,
+    "row": 28
+   },
+   "dry": {
+    "marked": false,
+    "ms": 55130,
+    "row": 18
+   }
+  },
+  "tests/test_compiled_filter_programs_v3.py": {
+   "c3": {
+    "ms": 142850,
+    "row": 27
+   },
+   "dry": {
+    "marked": false,
+    "ms": 145260,
+    "row": 17
+   }
+  },
+  "tests/test_completion_integration.py": {
+   "c3": {
+    "ms": 32350,
+    "row": 322
+   },
+   "dry": {
+    "marked": false,
+    "ms": 34500,
+    "row": 312
+   }
+  },
+  "tests/test_completion_profiling.py": {
+   "c3": {
+    "ms": 30850,
+    "row": 363
+   },
+   "dry": {
+    "marked": false,
+    "ms": 40500,
+    "row": 353
+   }
+  },
+  "tests/test_conformance_completion.py": {
+   "c3": {
+    "ms": 34370,
+    "row": 227
+   },
+   "dry": {
+    "marked": false,
+    "ms": 35020,
+    "row": 217
+   }
+  },
+  "tests/test_conformance_consumer_closure.py": {
+   "c3": {
+    "ms": 51580,
+    "row": 267
+   },
+   "dry": {
+    "marked": false,
+    "ms": 53800,
+    "row": 257
+   }
+  },
+  "tests/test_conformance_performance.py": {
+   "c3": {
+    "ms": 38100,
+    "row": 319
+   },
+   "dry": {
+    "marked": false,
+    "ms": 42010,
+    "row": 309
+   }
+  },
+  "tests/test_conformance_performance_followup.py": {
+   "c3": {
+    "ms": 49340,
+    "row": 316
+   },
+   "dry": {
+    "marked": false,
+    "ms": 51280,
+    "row": 306
+   }
+  },
+  "tests/test_conformance_publication.py": {
+   "c3": {
+    "ms": 42010,
+    "row": 181
+   },
+   "dry": {
+    "marked": false,
+    "ms": 46360,
+    "row": 171
+   }
+  },
+  "tests/test_conformance_reference_measurement.py": {
+   "c3": {
+    "ms": 41930,
+    "row": 268
+   },
+   "dry": {
+    "marked": false,
+    "ms": 45710,
+    "row": 258
+   }
+  },
+  "tests/test_conformance_successor_checkpoint.py": {
+   "c3": {
+    "ms": 40210,
+    "row": 318
+   },
+   "dry": {
+    "marked": false,
+    "ms": 43380,
+    "row": 308
+   }
+  },
+  "tests/test_credential_lifecycle.py": {
+   "c3": {
+    "ms": 149880,
+    "row": 177
+   },
+   "dry": {
+    "marked": false,
+    "ms": 157350,
+    "row": 167
+   }
+  },
+  "tests/test_credential_ordering.py": {
+   "c3": {
+    "ms": 58260,
+    "row": 266
+   },
+   "dry": {
+    "marked": false,
+    "ms": 61810,
+    "row": 256
+   }
+  },
+  "tests/test_ctrl_closure_named_checks.py": {
+   "c3": {
+    "ms": 7290,
+    "row": 295
+   },
+   "dry": {
+    "marked": false,
+    "ms": 7880,
+    "row": 285
+   }
+  },
+  "tests/test_ctrl_closure_ownership.py": {
+   "c3": {
+    "ms": 7470,
+    "row": 253
+   },
+   "dry": {
+    "marked": false,
+    "ms": 8470,
+    "row": 243
+   }
+  },
+  "tests/test_custody_handoff.py": {
+   "c3": {
+    "ms": 23360,
+    "row": 191
+   },
+   "dry": {
+    "marked": false,
+    "ms": 25110,
+    "row": 181
+   }
+  },
+  "tests/test_data_correctness.py": {
+   "c3": {
+    "ms": 7600,
+    "row": 346
+   },
+   "dry": {
+    "marked": false,
+    "ms": 8350,
+    "row": 336
+   }
+  },
+  "tests/test_data_harness_v1_observation.py": {
+   "c3": {
+    "ms": 9010,
+    "row": 205
+   },
+   "dry": {
+    "marked": false,
+    "ms": 9830,
+    "row": 195
+   }
+  },
+  "tests/test_decision_record.py": {
+   "c3": {
+    "ms": 6290,
+    "row": 354
+   },
+   "dry": {
+    "marked": false,
+    "ms": 6910,
+    "row": 344
+   }
+  },
+  "tests/test_dedicated_verifier_account.py": {
+   "c3": {
+    "ms": 16740,
+    "row": 242
+   },
+   "dry": {
+    "marked": false,
+    "ms": 18090,
+    "row": 232
+   }
+  },
+  "tests/test_diagnostic_caps.py": {
+   "c3": {
+    "ms": 39530,
+    "row": 72
+   },
+   "dry": {
+    "marked": true,
+    "ms": 42420,
+    "row": 62
+   }
+  },
+  "tests/test_diagnostic_repair.py": {
+   "c3": {
+    "ms": 6320,
+    "row": 348
+   },
+   "dry": {
+    "marked": false,
+    "ms": 6910,
+    "row": 338
+   }
+  },
+  "tests/test_disclosure_data.py": {
+   "c3": {
+    "ms": 6260,
+    "row": 210
+   },
+   "dry": {
+    "marked": false,
+    "ms": 6960,
+    "row": 200
+   }
+  },
+  "tests/test_dist_closure_named_checks.py": {
+   "c3": {
+    "ms": 7360,
+    "row": 207
+   },
+   "dry": {
+    "marked": false,
+    "ms": 7840,
+    "row": 197
+   }
+  },
+  "tests/test_dist_closure_ownership.py": {
+   "c3": {
+    "ms": 7920,
+    "row": 256
+   },
+   "dry": {
+    "marked": false,
+    "ms": 8590,
+    "row": 246
+   }
+  },
+  "tests/test_document_repair_execution.py": {
+   "c3": {
+    "ms": 32640,
+    "row": 321
+   },
+   "dry": {
+    "marked": false,
+    "ms": 33750,
+    "row": 311
+   }
+  },
+  "tests/test_document_repair_plan.py": {
+   "c3": {
+    "ms": 27980,
+    "row": 326
+   },
+   "dry": {
+    "marked": false,
+    "ms": 31680,
+    "row": 316
+   }
+  },
+  "tests/test_durable_parity.py": {
+   "c3": {
+    "ms": 8430,
+    "row": 278
+   },
+   "dry": {
+    "marked": false,
+    "ms": 9040,
+    "row": 268
+   }
+  },
+  "tests/test_edge_record_v12.py": {
+   "c3": {
+    "ms": 35800,
+    "row": 75
+   },
+   "dry": {
+    "marked": false,
+    "ms": 36680,
+    "row": 65
+   }
+  },
+  "tests/test_edge_record_v13.py": {
+   "c3": {
+    "ms": 7370,
+    "row": 296
+   },
+   "dry": {
+    "marked": false,
+    "ms": 8080,
+    "row": 286
+   }
+  },
+  "tests/test_edge_record_v14.py": {
+   "c3": {
+    "ms": 22480,
+    "row": 19
+   },
+   "dry": {
+    "marked": false,
+    "ms": 24070,
+    "row": 8
+   }
+  },
+  "tests/test_edge_record_v15.py": {
+   "c3": {
+    "ms": 6400,
+    "row": 13
+   },
+   "dry": {
+    "marked": false,
+    "ms": 6840,
+    "row": 3
+   }
+  },
+  "tests/test_edge_record_v9.py": {
+   "c3": {
+    "ms": 29740,
+    "row": 157
+   },
+   "dry": {
+    "marked": false,
+    "ms": 30390,
+    "row": 147
+   }
+  },
+  "tests/test_enforcement_integration.py": {
+   "c3": {
+    "ms": 26120,
+    "row": 43
+   },
+   "dry": {
+    "marked": false,
+    "ms": 27560,
+    "row": 33
+   }
+  },
+  "tests/test_enforcement_test_plan.py": {
+   "c3": {
+    "ms": 42050,
+    "row": 71
+   },
+   "dry": {
+    "marked": true,
+    "ms": 45580,
+    "row": 61
+   }
+  },
+  "tests/test_evolution_surface.py": {
+   "c3": {
+    "ms": 35520,
+    "row": 154
+   },
+   "dry": {
+    "marked": true,
+    "ms": 36080,
+    "row": 144
+   }
+  },
+  "tests/test_evolution_surface_oracle.py": {
+   "c3": {
+    "ms": 13200,
+    "row": 91
+   },
+   "dry": {
+    "marked": false,
+    "ms": 13640,
+    "row": 81
+   }
+  },
+  "tests/test_factory_diagnostics.py": {
+   "c3": {
+    "ms": 29670,
+    "row": 273
+   },
+   "dry": {
+    "marked": false,
+    "ms": 31300,
+    "row": 263
+   }
+  },
+  "tests/test_guard_cost_repair.py": {
+   "c3": {
+    "ms": 26980,
+    "row": 188
+   },
+   "dry": {
+    "marked": false,
+    "ms": 30110,
+    "row": 178
+   }
+  },
+  "tests/test_guard_traversal.py": {
+   "c3": {
+    "ms": 24350,
+    "row": 329
+   },
+   "dry": {
+    "marked": false,
+    "ms": 27720,
+    "row": 319
+   }
+  },
+  "tests/test_historical_snapshot_decode.py": {
+   "c3": {
+    "ms": 6370,
+    "row": 299
+   },
+   "dry": {
+    "marked": false,
+    "ms": 6950,
+    "row": 289
+   }
+  },
+  "tests/test_host_interface.py": {
+   "c3": {
+    "ms": 52950,
+    "row": 222
+   },
+   "dry": {
+    "marked": false,
+    "ms": 55390,
+    "row": 212
+   }
+  },
+  "tests/test_host_interface_he6.py": {
+   "c3": {
+    "ms": 7360,
+    "row": 23
+   },
+   "dry": {
+    "marked": false,
+    "ms": 7950,
+    "row": 13
+   }
+  },
+  "tests/test_host_interface_hs43.py": {
+   "c3": {
+    "ms": 29830,
+    "row": 39
+   },
+   "dry": {
+    "marked": false,
+    "ms": 31520,
+    "row": 29
+   }
+  },
+  "tests/test_host_interface_resolution.py": {
+   "c3": {
+    "ms": 20660,
+    "row": 334
+   },
+   "dry": {
+    "marked": false,
+    "ms": 22520,
+    "row": 324
+   }
+  },
+  "tests/test_i05_gate_channel.py": {
+   "c3": {
+    "ms": 20580,
+    "row": 241
+   },
+   "dry": {
+    "marked": false,
+    "ms": 21130,
+    "row": 231
+   }
+  },
+  "tests/test_i05_gate_channel_v2.py": {
+   "c3": {
+    "ms": 22990,
+    "row": 163
+   },
+   "dry": {
+    "marked": false,
+    "ms": 22930,
+    "row": 153
+   }
+  },
+  "tests/test_i05_gate_channel_v4.py": {
+   "c3": {
+    "ms": 42690,
+    "row": 110
+   },
+   "dry": {
+    "marked": true,
+    "ms": 45460,
+    "row": 100
+   }
+  },
+  "tests/test_i05_gate_channel_v5.py": {
+   "c3": {
+    "ms": 37760,
+    "row": 12
+   },
+   "dry": {
+    "marked": false,
+    "ms": 39560,
+    "row": 2
+   }
+  },
+  "tests/test_i06_backend_profile.py": {
+   "c3": {
+    "ms": 19330,
+    "row": 196
+   },
+   "dry": {
+    "marked": false,
+    "ms": 21000,
+    "row": 186
+   }
+  },
+  "tests/test_i06_backend_profile_v2.py": {
+   "c3": {
+    "ms": 30960,
+    "row": 115
+   },
+   "dry": {
+    "marked": true,
+    "ms": 31250,
+    "row": 105
+   }
+  },
+  "tests/test_i06_backend_profile_v4.py": {
+   "c3": {
+    "ms": 264560,
+    "row": 60
+   },
+   "dry": {
+    "marked": true,
+    "ms": 277320,
+    "row": 50
+   }
+  },
+  "tests/test_i07_policy_write.py": {
+   "c3": {
+    "ms": 18590,
+    "row": 48
+   },
+   "dry": {
+    "marked": false,
+    "ms": 19210,
+    "row": 38
+   }
+  },
+  "tests/test_i07_policy_write_v2.py": {
+   "c3": {
+    "ms": 20860,
+    "row": 85
+   },
+   "dry": {
+    "marked": false,
+    "ms": 21520,
+    "row": 75
+   }
+  },
+  "tests/test_in_session_predecessor_proof.py": {
+   "c3": {
+    "ms": 15010,
+    "row": 245
+   },
+   "dry": {
+    "marked": false,
+    "ms": 15240,
+    "row": 235
+   }
+  },
+  "tests/test_isolated_network_canary.py": {
+   "c3": {
+    "ms": 16620,
+    "row": 336
+   },
+   "dry": {
+    "marked": false,
+    "ms": 17810,
+    "row": 326
+   }
+  },
+  "tests/test_isolated_offline_runner.py": {
+   "c3": {
+    "ms": 16570,
+    "row": 198
+   },
+   "dry": {
+    "marked": false,
+    "ms": 17990,
+    "row": 188
+   }
+  },
+  "tests/test_lab_run_plan.py": {
+   "c3": {
+    "ms": 51370,
+    "row": 69
+   },
+   "dry": {
+    "marked": true,
+    "ms": 54470,
+    "row": 59
+   }
+  },
+  "tests/test_language_placement.py": {
+   "c3": {
+    "ms": 13360,
+    "row": 21
+   },
+   "dry": {
+    "marked": false,
+    "ms": 13840,
+    "row": 10
+   }
+  },
+  "tests/test_language_placement_oracle.py": {
+   "c3": {
+    "ms": 18980,
+    "row": 49
+   },
+   "dry": {
+    "marked": false,
+    "ms": 19010,
+    "row": 39
+   }
+  },
+  "tests/test_license_amendment.py": {
+   "c3": {
+    "ms": 32390,
+    "row": 76
+   },
+   "dry": {
+    "marked": false,
+    "ms": 33970,
+    "row": 66
+   }
+  },
+  "tests/test_license_amendment_v2.py": {
+   "c3": {
+    "ms": 41100,
+    "row": 34
+   },
+   "dry": {
+    "marked": true,
+    "ms": 44300,
+    "row": 24
+   }
+  },
+  "tests/test_linear_history_rechecks.py": {
+   "c3": {
+    "ms": 16130,
+    "row": 199
+   },
+   "dry": {
+    "marked": false,
+    "ms": 17040,
+    "row": 189
+   }
+  },
+  "tests/test_linux_gate_by_repository.py": {
+   "c3": {
+    "ms": 16010,
+    "row": 22
+   },
+   "dry": {
+    "marked": false,
+    "ms": 16680,
+    "row": 12
+   }
+  },
+  "tests/test_linux_host_authority.py": {
+   "c3": {
+    "ms": 21640,
+    "row": 333
+   },
+   "dry": {
+    "marked": false,
+    "ms": 23360,
+    "row": 323
+   }
+  },
+  "tests/test_linux_host_authority_oracle.py": {
+   "c3": {
+    "ms": 6700,
+    "row": 57
+   },
+   "dry": {
+    "marked": false,
+    "ms": 6930,
+    "row": 47
+   }
+  },
+  "tests/test_linux_probe_interface.py": {
+   "c3": {
+    "ms": 32490,
+    "row": 116
+   },
+   "dry": {
+    "marked": false,
+    "ms": 33410,
+    "row": 106
+   }
+  },
+  "tests/test_linux_probe_interface_oracle.py": {
+   "c3": {
+    "ms": 6480,
+    "row": 95
+   },
+   "dry": {
+    "marked": false,
+    "ms": 6960,
+    "row": 85
+   }
+  },
+  "tests/test_linux_probe_kit_admission.py": {
+   "c3": {
+    "ms": 38680,
+    "row": 152
+   },
+   "dry": {
+    "marked": true,
+    "ms": 40240,
+    "row": 142
+   }
+  },
+  "tests/test_linux_probe_kit_data.py": {
+   "c3": {
+    "ms": 13280,
+    "row": 247
+   },
+   "dry": {
+    "marked": false,
+    "ms": 13340,
+    "row": 237
+   }
+  },
+  "tests/test_linux_probe_kit_gate.py": {
+   "c3": {
+    "ms": 29310,
+    "row": 118
+   },
+   "dry": {
+    "marked": false,
+    "ms": 30040,
+    "row": 108
+   }
+  },
+  "tests/test_linux_readiness.py": {
+   "c3": {
+    "ms": 18610,
+    "row": 20
+   },
+   "dry": {
+    "marked": false,
+    "ms": 20190,
+    "row": 9
+   }
+  },
+  "tests/test_linux_repair.py": {
+   "c3": {
+    "ms": 11130,
+    "row": 293
+   },
+   "dry": {
+    "marked": false,
+    "ms": 11580,
+    "row": 283
+   }
+  },
+  "tests/test_linux_runner_contract.py": {
+   "c3": {
+    "ms": 14560,
+    "row": 288
+   },
+   "dry": {
+    "marked": false,
+    "ms": 14930,
+    "row": 278
+   }
+  },
+  "tests/test_linux_test_ownership.py": {
+   "c3": {
+    "ms": 11000,
+    "row": 343
+   },
+   "dry": {
+    "marked": false,
+    "ms": 11420,
+    "row": 333
+   }
+  },
+  "tests/test_live_backend_readiness.py": {
+   "c3": {
+    "ms": 19050,
+    "row": 285
+   },
+   "dry": {
+    "marked": false,
+    "ms": 20080,
+    "row": 275
+   }
+  },
+  "tests/test_live_campaign_envelope.py": {
+   "c3": {
+    "ms": 6370,
+    "row": 349
+   },
+   "dry": {
+    "marked": false,
+    "ms": 6790,
+    "row": 339
+   }
+  },
+  "tests/test_load_deadlines.py": {
+   "c3": {
+    "ms": 18680,
+    "row": 361
+   },
+   "dry": {
+    "marked": false,
+    "ms": 22360,
+    "row": 351
+   }
+  },
+  "tests/test_local_acceptance.py": {
+   "c3": {
+    "ms": 41120,
+    "row": 270
+   },
+   "dry": {
+    "marked": false,
+    "ms": 42610,
+    "row": 260
+   }
+  },
+  "tests/test_met_006.py": {
+   "c3": {
+    "ms": 45900,
+    "row": 150
+   },
+   "dry": {
+    "marked": true,
+    "ms": 47590,
+    "row": 140
+   }
+  },
+  "tests/test_met_006_oracle.py": {
+   "c3": {
+    "ms": 24050,
+    "row": 46
+   },
+   "dry": {
+    "marked": false,
+    "ms": 24480,
+    "row": 36
+   }
+  },
+  "tests/test_met_007.py": {
+   "c3": {
+    "ms": 59730,
+    "row": 106
+   },
+   "dry": {
+    "marked": false,
+    "ms": 59070,
+    "row": 96
+   }
+  },
+  "tests/test_met_007_oracle.py": {
+   "c3": {
+    "ms": 15700,
+    "row": 167
+   },
+   "dry": {
+    "marked": false,
+    "ms": 15980,
+    "row": 157
+   }
+  },
+  "tests/test_met_008.py": {
+   "c3": {
+    "ms": 83190,
+    "row": 62
+   },
+   "dry": {
+    "marked": true,
+    "ms": 83600,
+    "row": 52
+   }
+  },
+  "tests/test_met_008_oracle.py": {
+   "c3": {
+    "ms": 256090,
+    "row": 26
+   },
+   "dry": {
+    "marked": true,
+    "ms": 256350,
+    "row": 16
+   }
+  },
+  "tests/test_met_009.py": {
+   "c3": {
+    "ms": 71780,
+    "row": 142
+   },
+   "dry": {
+    "marked": true,
+    "ms": 70850,
+    "row": 132
+   }
+  },
+  "tests/test_met_009_oracle.py": {
+   "c3": {
+    "ms": 17480,
+    "row": 126
+   },
+   "dry": {
+    "marked": false,
+    "ms": 17700,
+    "row": 116
+   }
+  },
+  "tests/test_met_010.py": {
+   "c3": {
+    "ms": 76730,
+    "row": 101
+   },
+   "dry": {
+    "marked": true,
+    "ms": 76800,
+    "row": 91
+   }
+  },
+  "tests/test_met_010_oracle.py": {
+   "c3": {
+    "ms": 15500,
+    "row": 168
+   },
+   "dry": {
+    "marked": false,
+    "ms": 15840,
+    "row": 158
+   }
+  },
+  "tests/test_met_011.py": {
+   "c3": {
+    "ms": 81210,
+    "row": 141
+   },
+   "dry": {
+    "marked": true,
+    "ms": 78560,
+    "row": 131
+   }
+  },
+  "tests/test_met_011_oracle.py": {
+   "c3": {
+    "ms": 24510,
+    "row": 162
+   },
+   "dry": {
+    "marked": false,
+    "ms": 24910,
+    "row": 152
+   }
+  },
+  "tests/test_met_012.py": {
+   "c3": {
+    "ms": 66890,
+    "row": 103
+   },
+   "dry": {
+    "marked": false,
+    "ms": 67630,
+    "row": 93
+   }
+  },
+  "tests/test_met_012_oracle.py": {
+   "c3": {
+    "ms": 14600,
+    "row": 130
+   },
+   "dry": {
+    "marked": false,
+    "ms": 14950,
+    "row": 120
+   }
+  },
+  "tests/test_met_013.py": {
+   "c3": {
+    "ms": 67800,
+    "row": 63
+   },
+   "dry": {
+    "marked": false,
+    "ms": 68110,
+    "row": 53
+   }
+  },
+  "tests/test_met_013_oracle.py": {
+   "c3": {
+    "ms": 24370,
+    "row": 84
+   },
+   "dry": {
+    "marked": false,
+    "ms": 24500,
+    "row": 74
+   }
+  },
+  "tests/test_met_014.py": {
+   "c3": {
+    "ms": 67600,
+    "row": 104
+   },
+   "dry": {
+    "marked": false,
+    "ms": 65730,
+    "row": 94
+   }
+  },
+  "tests/test_met_014_oracle.py": {
+   "c3": {
+    "ms": 13420,
+    "row": 170
+   },
+   "dry": {
+    "marked": false,
+    "ms": 13800,
+    "row": 160
+   }
+  },
+  "tests/test_met_015.py": {
+   "c3": {
+    "ms": 67930,
+    "row": 102
+   },
+   "dry": {
+    "marked": true,
+    "ms": 68080,
+    "row": 92
+   }
+  },
+  "tests/test_met_015_oracle.py": {
+   "c3": {
+    "ms": 25020,
+    "row": 45
+   },
+   "dry": {
+    "marked": false,
+    "ms": 24800,
+    "row": 35
+   }
+  },
+  "tests/test_met_016.py": {
+   "c3": {
+    "ms": 65790,
+    "row": 144
+   },
+   "dry": {
+    "marked": false,
+    "ms": 65850,
+    "row": 134
+   }
+  },
+  "tests/test_met_016_oracle.py": {
+   "c3": {
+    "ms": 18920,
+    "row": 87
+   },
+   "dry": {
+    "marked": false,
+    "ms": 19370,
+    "row": 77
+   }
+  },
+  "tests/test_met_017.py": {
+   "c3": {
+    "ms": 64830,
+    "row": 65
+   },
+   "dry": {
+    "marked": false,
+    "ms": 64320,
+    "row": 55
+   }
+  },
+  "tests/test_met_017_oracle.py": {
+   "c3": {
+    "ms": 21010,
+    "row": 124
+   },
+   "dry": {
+    "marked": false,
+    "ms": 21260,
+    "row": 114
+   }
+  },
+  "tests/test_met_018.py": {
+   "c3": {
+    "ms": 63000,
+    "row": 66
+   },
+   "dry": {
+    "marked": false,
+    "ms": 62910,
+    "row": 56
+   }
+  },
+  "tests/test_met_018_oracle.py": {
+   "c3": {
+    "ms": 22280,
+    "row": 86
+   },
+   "dry": {
+    "marked": false,
+    "ms": 22700,
+    "row": 76
+   }
+  },
+  "tests/test_met_019.py": {
+   "c3": {
+    "ms": 65420,
+    "row": 145
+   },
+   "dry": {
+    "marked": false,
+    "ms": 63810,
+    "row": 135
+   }
+  },
+  "tests/test_met_019_oracle.py": {
+   "c3": {
+    "ms": 18160,
+    "row": 50
+   },
+   "dry": {
+    "marked": false,
+    "ms": 18380,
+    "row": 40
+   }
+  },
+  "tests/test_met_020.py": {
+   "c3": {
+    "ms": 59080,
+    "row": 179
+   },
+   "dry": {
+    "marked": false,
+    "ms": 61500,
+    "row": 169
+   }
+  },
+  "tests/test_met_020_oracle.py": {
+   "c3": {
+    "ms": 16190,
+    "row": 51
+   },
+   "dry": {
+    "marked": false,
+    "ms": 16710,
+    "row": 41
+   }
+  },
+  "tests/test_met_021.py": {
+   "c3": {
+    "ms": 58850,
+    "row": 30
+   },
+   "dry": {
+    "marked": true,
+    "ms": 58890,
+    "row": 20
+   }
+  },
+  "tests/test_met_021_oracle.py": {
+   "c3": {
+    "ms": 16570,
+    "row": 89
+   },
+   "dry": {
+    "marked": false,
+    "ms": 16850,
+    "row": 79
+   }
+  },
+  "tests/test_met_022.py": {
+   "c3": {
+    "ms": 61340,
+    "row": 146
+   },
+   "dry": {
+    "marked": false,
+    "ms": 61250,
+    "row": 136
+   }
+  },
+  "tests/test_met_022_oracle.py": {
+   "c3": {
+    "ms": 17550,
+    "row": 127
+   },
+   "dry": {
+    "marked": false,
+    "ms": 17860,
+    "row": 117
+   }
+  },
+  "tests/test_met_023.py": {
+   "c3": {
+    "ms": 55970,
+    "row": 31
+   },
+   "dry": {
+    "marked": true,
+    "ms": 58390,
+    "row": 21
+   }
+  },
+  "tests/test_met_023_oracle.py": {
+   "c3": {
+    "ms": 15560,
+    "row": 52
+   },
+   "dry": {
+    "marked": false,
+    "ms": 15780,
+    "row": 42
+   }
+  },
+  "tests/test_met_024.py": {
+   "c3": {
+    "ms": 52790,
+    "row": 180
+   },
+   "dry": {
+    "marked": false,
+    "ms": 56380,
+    "row": 170
+   }
+  },
+  "tests/test_met_024_oracle.py": {
+   "c3": {
+    "ms": 15430,
+    "row": 128
+   },
+   "dry": {
+    "marked": false,
+    "ms": 15840,
+    "row": 118
+   }
+  },
+  "tests/test_met_025.py": {
+   "c3": {
+    "ms": 51360,
+    "row": 223
+   },
+   "dry": {
+    "marked": false,
+    "ms": 53970,
+    "row": 213
+   }
+  },
+  "tests/test_met_025_oracle.py": {
+   "c3": {
+    "ms": 14900,
+    "row": 90
+   },
+   "dry": {
+    "marked": false,
+    "ms": 15300,
+    "row": 80
+   }
+  },
+  "tests/test_met_026.py": {
+   "c3": {
+    "ms": 48840,
+    "row": 317
+   },
+   "dry": {
+    "marked": false,
+    "ms": 50150,
+    "row": 307
+   }
+  },
+  "tests/test_met_026_oracle.py": {
+   "c3": {
+    "ms": 13310,
+    "row": 92
+   },
+   "dry": {
+    "marked": false,
+    "ms": 13620,
+    "row": 82
+   }
+  },
+  "tests/test_met_027.py": {
+   "c3": {
+    "ms": 50430,
+    "row": 269
+   },
+   "dry": {
+    "marked": false,
+    "ms": 54110,
+    "row": 259
+   }
+  },
+  "tests/test_met_027_oracle.py": {
+   "c3": {
+    "ms": 15180,
+    "row": 169
+   },
+   "dry": {
+    "marked": false,
+    "ms": 15300,
+    "row": 159
+   }
+  },
+  "tests/test_met_028.py": {
+   "c3": {
+    "ms": 87690,
+    "row": 313
+   },
+   "dry": {
+    "marked": false,
+    "ms": 89620,
+    "row": 303
+   }
+  },
+  "tests/test_met_028_oracle.py": {
+   "c3": {
+    "ms": 14500,
+    "row": 131
+   },
+   "dry": {
+    "marked": false,
+    "ms": 14830,
+    "row": 121
+   }
+  },
+  "tests/test_met_029.py": {
+   "c3": {
+    "ms": 68610,
+    "row": 314
+   },
+   "dry": {
+    "marked": false,
+    "ms": 70150,
+    "row": 304
+   }
+  },
+  "tests/test_met_029_oracle.py": {
+   "c3": {
+    "ms": 14600,
+    "row": 129
+   },
+   "dry": {
+    "marked": false,
+    "ms": 14900,
+    "row": 119
+   }
+  },
+  "tests/test_met_030.py": {
+   "c3": {
+    "ms": 45250,
+    "row": 182
+   },
+   "dry": {
+    "marked": false,
+    "ms": 45990,
+    "row": 172
+   }
+  },
+  "tests/test_met_030_oracle.py": {
+   "c3": {
+    "ms": 13170,
+    "row": 171
+   },
+   "dry": {
+    "marked": false,
+    "ms": 13230,
+    "row": 161
+   }
+  },
+  "tests/test_met_031.py": {
+   "c3": {
+    "ms": 69740,
+    "row": 220
+   },
+   "dry": {
+    "marked": false,
+    "ms": 71180,
+    "row": 210
+   }
+  },
+  "tests/test_met_031_oracle.py": {
+   "c3": {
+    "ms": 14800,
+    "row": 53
+   },
+   "dry": {
+    "marked": false,
+    "ms": 15200,
+    "row": 43
+   }
+  },
+  "tests/test_met_032.py": {
+   "c3": {
+    "ms": 47990,
+    "row": 221
+   },
+   "dry": {
+    "marked": false,
+    "ms": 48720,
+    "row": 211
+   }
+  },
+  "tests/test_met_032_oracle.py": {
+   "c3": {
+    "ms": 12780,
+    "row": 117
+   },
+   "dry": {
+    "marked": false,
+    "ms": 13220,
+    "row": 107
+   }
+  },
+  "tests/test_met_033.py": {
+   "c3": {
+    "ms": 81990,
+    "row": 140
+   },
+   "dry": {
+    "marked": true,
+    "ms": 79360,
+    "row": 130
+   }
+  },
+  "tests/test_met_033_oracle.py": {
+   "c3": {
+    "ms": 15020,
+    "row": 40
+   },
+   "dry": {
+    "marked": false,
+    "ms": 14990,
+    "row": 30
+   }
+  },
+  "tests/test_met_034.py": {
+   "c3": {
+    "ms": 54410,
+    "row": 24
+   },
+   "dry": {
+    "marked": false,
+    "ms": 55980,
+    "row": 14
+   }
+  },
+  "tests/test_met_034_fd3_oracle.py": {
+   "c3": {
+    "ms": 11200,
+    "row": 17
+   },
+   "dry": {
+    "marked": false,
+    "ms": 12410,
+    "row": 6
+   }
+  },
+  "tests/test_met_034_guard_oracle.py": {
+   "c3": {
+    "ms": 6860,
+    "row": 18
+   },
+   "dry": {
+    "marked": false,
+    "ms": 6700,
+    "row": 7
+   }
+  },
+  "tests/test_met_034_he6_oracle.py": {
+   "c3": {
+    "ms": 11690,
+    "row": 16
+   },
+   "dry": {
+    "marked": false,
+    "ms": 11770,
+    "row": 5
+   }
+  },
+  "tests/test_met_035.py": {
+   "c3": {
+    "ms": 63560,
+    "row": 11
+   },
+   "dry": {
+    "marked": false,
+    "ms": 65490,
+    "row": 1
+   }
+  },
+  "tests/test_met_035_i05v5_oracle.py": {
+   "c3": {
+    "ms": 7210,
+    "row": 6
+   },
+   "dry": null
+  },
+  "tests/test_met_adopt_005.py": {
+   "c3": {
+    "ms": 29330,
+    "row": 158
+   },
+   "dry": {
+    "marked": false,
+    "ms": 30160,
+    "row": 148
+   }
+  },
+  "tests/test_met_adopt_006_oracle.py": {
+   "c3": {
+    "ms": 12480,
+    "row": 54
+   },
+   "dry": {
+    "marked": false,
+    "ms": 12920,
+    "row": 44
+   }
+  },
+  "tests/test_met_adopt_007_oracle.py": {
+   "c3": {
+    "ms": 6390,
+    "row": 134
+   },
+   "dry": {
+    "marked": false,
+    "ms": 6830,
+    "row": 124
+   }
+  },
+  "tests/test_met_adopt_008.py": {
+   "c3": {
+    "ms": 59020,
+    "row": 147
+   },
+   "dry": {
+    "marked": false,
+    "ms": 56840,
+    "row": 137
+   }
+  },
+  "tests/test_met_adopt_008_oracle.py": {
+   "c3": {
+    "ms": 6330,
+    "row": 136
+   },
+   "dry": {
+    "marked": false,
+    "ms": 6520,
+    "row": 126
+   }
+  },
+  "tests/test_met_enforce_043_oracle.py": {
+   "c3": {
+    "ms": 6360,
+    "row": 175
+   },
+   "dry": {
+    "marked": false,
+    "ms": 6390,
+    "row": 165
+   }
+  },
+  "tests/test_met_gov_004.py": {
+   "c3": {
+    "ms": 28920,
+    "row": 41
+   },
+   "dry": {
+    "marked": false,
+    "ms": 29810,
+    "row": 31
+   }
+  },
+  "tests/test_met_gov_005.py": {
+   "c3": {
+    "ms": 29750,
+    "row": 79
+   },
+   "dry": {
+    "marked": false,
+    "ms": 31020,
+    "row": 69
+   }
+  },
+  "tests/test_met_linux_008.py": {
+   "c3": {
+    "ms": 37790,
+    "row": 153
+   },
+   "dry": {
+    "marked": true,
+    "ms": 40720,
+    "row": 143
+   }
+  },
+  "tests/test_met_linux_009.py": {
+   "c3": {
+    "ms": 31100,
+    "row": 77
+   },
+   "dry": {
+    "marked": false,
+    "ms": 32060,
+    "row": 67
+   }
+  },
+  "tests/test_met_linux_009_oracle.py": {
+   "c3": {
+    "ms": 6640,
+    "row": 58
+   },
+   "dry": {
+    "marked": false,
+    "ms": 6590,
+    "row": 48
+   }
+  },
+  "tests/test_met_perf_043.py": {
+   "c3": {
+    "ms": 30720,
+    "row": 78
+   },
+   "dry": {
+    "marked": false,
+    "ms": 32120,
+    "row": 68
+   }
+  },
+  "tests/test_met_perf_043_oracle.py": {
+   "c3": {
+    "ms": 9560,
+    "row": 132
+   },
+   "dry": {
+    "marked": false,
+    "ms": 9860,
+    "row": 122
+   }
+  },
+  "tests/test_met_perf_044_oracle.py": {
+   "c3": {
+    "ms": 6820,
+    "row": 96
+   },
+   "dry": {
+    "marked": false,
+    "ms": 7160,
+    "row": 86
+   }
+  },
+  "tests/test_met_perf_045.py": {
+   "c3": {
+    "ms": 27360,
+    "row": 120
+   },
+   "dry": {
+    "marked": false,
+    "ms": 28600,
+    "row": 110
+   }
+  },
+  "tests/test_met_perf_046.py": {
+   "c3": {
+    "ms": 23820,
+    "row": 83
+   },
+   "dry": {
+    "marked": false,
+    "ms": 24720,
+    "row": 73
+   }
+  },
+  "tests/test_met_perf_047.py": {
+   "c3": {
+    "ms": 264990,
+    "row": 25
+   },
+   "dry": {
+    "marked": true,
+    "ms": 272690,
+    "row": 15
+   }
+  },
+  "tests/test_met_perf_047_oracle.py": {
+   "c3": {
+    "ms": 9160,
+    "row": 133
+   },
+   "dry": {
+    "marked": false,
+    "ms": 9250,
+    "row": 123
+   }
+  },
+  "tests/test_met_perf_049.py": {
+   "c3": {
+    "ms": 59740,
+    "row": 107
+   },
+   "dry": {
+    "marked": true,
+    "ms": 59100,
+    "row": 97
+   }
+  },
+  "tests/test_met_perf_049_oracle.py": {
+   "c3": {
+    "ms": 6300,
+    "row": 137
+   },
+   "dry": {
+    "marked": false,
+    "ms": 6580,
+    "row": 127
+   }
+  },
+  "tests/test_met_perf_050.py": {
+   "c3": {
+    "ms": 69400,
+    "row": 64
+   },
+   "dry": {
+    "marked": false,
+    "ms": 68620,
+    "row": 54
+   }
+  },
+  "tests/test_met_perf_050_oracle.py": {
+   "c3": {
+    "ms": 17540,
+    "row": 88
+   },
+   "dry": {
+    "marked": false,
+    "ms": 17920,
+    "row": 78
+   }
+  },
+  "tests/test_met_registry_001.py": {
+   "c3": {
+    "ms": 63850,
+    "row": 143
+   },
+   "dry": {
+    "marked": true,
+    "ms": 63030,
+    "row": 133
+   }
+  },
+  "tests/test_met_registry_001_oracle.py": {
+   "c3": {
+    "ms": 11960,
+    "row": 93
+   },
+   "dry": {
+    "marked": false,
+    "ms": 12760,
+    "row": 83
+   }
+  },
+  "tests/test_met_sector_003.py": {
+   "c3": {
+    "ms": 34730,
+    "row": 114
+   },
+   "dry": {
+    "marked": true,
+    "ms": 35620,
+    "row": 104
+   }
+  },
+  "tests/test_met_sector_004.py": {
+   "c3": {
+    "ms": 33610,
+    "row": 37
+   },
+   "dry": {
+    "marked": true,
+    "ms": 35070,
+    "row": 27
+   }
+  },
+  "tests/test_met_sector_005.py": {
+   "c3": {
+    "ms": 38100,
+    "row": 36
+   },
+   "dry": {
+    "marked": true,
+    "ms": 39630,
+    "row": 26
+   }
+  },
+  "tests/test_met_verify_005.py": {
+   "c3": {
+    "ms": 40710,
+    "row": 151
+   },
+   "dry": {
+    "marked": true,
+    "ms": 42640,
+    "row": 141
+   }
+  },
+  "tests/test_met_verify_006.py": {
+   "c3": {
+    "ms": 58330,
+    "row": 105
+   },
+   "dry": {
+    "marked": false,
+    "ms": 58730,
+    "row": 95
+   }
+  },
+  "tests/test_met_verify_007.py": {
+   "c3": {
+    "ms": 60610,
+    "row": 67
+   },
+   "dry": {
+    "marked": true,
+    "ms": 60060,
+    "row": 57
+   }
+  },
+  "tests/test_met_verify_007_oracle.py": {
+   "c3": {
+    "ms": 7420,
+    "row": 135
+   },
+   "dry": {
+    "marked": false,
+    "ms": 7800,
+    "row": 125
+   }
+  },
+  "tests/test_model_api_inventory.py": {
+   "c3": {
+    "ms": 9500,
+    "row": 254
+   },
+   "dry": {
+    "marked": false,
+    "ms": 9640,
+    "row": 244
+   }
+  },
+  "tests/test_model_fixture_scope.py": {
+   "c3": {
+    "ms": 8860,
+    "row": 251
+   },
+   "dry": {
+    "marked": false,
+    "ms": 9550,
+    "row": 241
+   }
+  },
+  "tests/test_model_usage_observation.py": {
+   "c3": {
+    "ms": 8500,
+    "row": 206
+   },
+   "dry": {
+    "marked": false,
+    "ms": 8630,
+    "row": 196
+   }
+  },
+  "tests/test_model_weights.py": {
+   "c3": {
+    "ms": 6260,
+    "row": 211
+   },
+   "dry": {
+    "marked": false,
+    "ms": 6670,
+    "row": 201
+   }
+  },
+  "tests/test_model_weights_v2.py": {
+   "c3": {
+    "ms": 6560,
+    "row": 257
+   },
+   "dry": {
+    "marked": false,
+    "ms": 7200,
+    "row": 247
+   }
+  },
+  "tests/test_native_profile_v2.py": {
+   "c3": {
+    "ms": 24880,
+    "row": 234
+   },
+   "dry": {
+    "marked": false,
+    "ms": 26920,
+    "row": 224
+   }
+  },
+  "tests/test_native_profile_v3.py": {
+   "c3": {
+    "ms": 43740,
+    "row": 32
+   },
+   "dry": {
+    "marked": true,
+    "ms": 44840,
+    "row": 22
+   }
+  },
+  "tests/test_native_profile_v4.py": {
+   "c3": {
+    "ms": 148030,
+    "row": 138
+   },
+   "dry": {
+    "marked": false,
+    "ms": 150710,
+    "row": 128
+   }
+  },
+  "tests/test_native_profile_v5.py": {
+   "c3": {
+    "ms": 158950,
+    "row": 98
+   },
+   "dry": {
+    "marked": true,
+    "ms": 161510,
+    "row": 88
+   }
+  },
+  "tests/test_native_qualification.py": {
+   "c3": {
+    "ms": 37520,
+    "row": 320
+   },
+   "dry": {
+    "marked": false,
+    "ms": 39870,
+    "row": 310
+   }
+  },
+  "tests/test_observation_enforcement.py": {
+   "c3": {
+    "ms": 29100,
+    "row": 119
+   },
+   "dry": {
+    "marked": false,
+    "ms": 30950,
+    "row": 109
+   }
+  },
+  "tests/test_owner_verifier.py": {
+   "c3": {
+    "ms": 15260,
+    "row": 338
+   },
+   "dry": {
+    "marked": false,
+    "ms": 16360,
+    "row": 328
+   }
+  },
+  "tests/test_packet_declaration_consistency.py": {
+   "c3": {
+    "ms": 6570,
+    "row": 300
+   },
+   "dry": {
+    "marked": false,
+    "ms": 7040,
+    "row": 290
+   }
+  },
+  "tests/test_packet_scalar_repair.py": {
+   "c3": {
+    "ms": 12390,
+    "row": 290
+   },
+   "dry": {
+    "marked": false,
+    "ms": 12700,
+    "row": 280
+   }
+  },
+  "tests/test_packet_schema_performance.py": {
+   "c3": {
+    "ms": 13520,
+    "row": 289
+   },
+   "dry": {
+    "marked": false,
+    "ms": 13940,
+    "row": 279
+   }
+  },
+  "tests/test_packet_semantic_reuse.py": {
+   "c3": {
+    "ms": 6500,
+    "row": 350
+   },
+   "dry": {
+    "marked": false,
+    "ms": 7220,
+    "row": 340
+   }
+  },
+  "tests/test_parallel_suite.py": {
+   "c3": {
+    "ms": 33080,
+    "row": 359
+   },
+   "dry": {
+    "marked": false,
+    "ms": 36760,
+    "row": 349
+   }
+  },
+  "tests/test_parallel_suite_followup.py": {
+   "c3": {
+    "ms": 23510,
+    "row": 360
+   },
+   "dry": {
+    "marked": false,
+    "ms": 26590,
+    "row": 350
+   }
+  },
+  "tests/test_plane_shell_order.py": {
+   "c3": {
+    "ms": 8000,
+    "row": 173
+   },
+   "dry": {
+    "marked": false,
+    "ms": 8240,
+    "row": 163
+   }
+  },
+  "tests/test_platform_health.py": {
+   "c3": {
+    "ms": 5760,
+    "row": 215
+   },
+   "dry": {
+    "marked": false,
+    "ms": 7020,
+    "row": 205
+   }
+  },
+  "tests/test_policy_observation.py": {
+   "c3": {
+    "ms": 20100,
+    "row": 335
+   },
+   "dry": {
+    "marked": false,
+    "ms": 20760,
+    "row": 325
+   }
+  },
+  "tests/test_policy_observation_digests.py": {
+   "c3": {
+    "ms": 35420,
+    "row": 74
+   },
+   "dry": {
+    "marked": true,
+    "ms": 36320,
+    "row": 64
+   }
+  },
+  "tests/test_policy_observation_digests_oracle.py": {
+   "c3": {
+    "ms": 6650,
+    "row": 176
+   },
+   "dry": {
+    "marked": false,
+    "ms": 6840,
+    "row": 166
+   }
+  },
+  "tests/test_policy_observation_digests_v2.py": {
+   "c3": {
+    "ms": 49200,
+    "row": 149
+   },
+   "dry": {
+    "marked": true,
+    "ms": 50650,
+    "row": 139
+   }
+  },
+  "tests/test_policy_observation_digests_v2_oracle.py": {
+   "c3": {
+    "ms": 7960,
+    "row": 59
+   },
+   "dry": {
+    "marked": false,
+    "ms": 8010,
+    "row": 49
+   }
+  },
+  "tests/test_portable_warm_snapshot_temp.py": {
+   "c3": {
+    "ms": 14970,
+    "row": 200
+   },
+   "dry": {
+    "marked": false,
+    "ms": 15250,
+    "row": 190
+   }
+  },
+  "tests/test_probe_kit_scope.py": {
+   "c3": {
+    "ms": 51030,
+    "row": 70
+   },
+   "dry": {
+    "marked": true,
+    "ms": 54410,
+    "row": 60
+   }
+  },
+  "tests/test_probe_kit_scope_oracle.py": {
+   "c3": {
+    "ms": 37410,
+    "row": 111
+   },
+   "dry": {
+    "marked": true,
+    "ms": 37870,
+    "row": 101
+   }
+  },
+  "tests/test_projection_reuse.py": {
+   "c3": {
+    "ms": 17610,
+    "row": 243
+   },
+   "dry": {
+    "marked": false,
+    "ms": 18970,
+    "row": 233
+   }
+  },
+  "tests/test_provider_adoption.py": {
+   "c3": {
+    "ms": 30570,
+    "row": 229
+   },
+   "dry": {
+    "marked": false,
+    "ms": 32260,
+    "row": 219
+   }
+  },
+  "tests/test_proxy_contract.py": {
+   "c3": {
+    "ms": 10330,
+    "row": 204
+   },
+   "dry": {
+    "marked": false,
+    "ms": 10810,
+    "row": 194
+   }
+  },
+  "tests/test_proxy_diagnostics.py": {
+   "c3": {
+    "ms": 36130,
+    "row": 271
+   },
+   "dry": {
+    "marked": false,
+    "ms": 39280,
+    "row": 261
+   }
+  },
+  "tests/test_proxy_profile_v2_oracle.py": {
+   "c3": {
+    "ms": 7320,
+    "row": 97
+   },
+   "dry": {
+    "marked": false,
+    "ms": 7580,
+    "row": 87
+   }
+  },
+  "tests/test_pytest_diagnostics.py": {
+   "c3": {
+    "ms": 5590,
+    "row": 364
+   },
+   "dry": {
+    "marked": false,
+    "ms": 7120,
+    "row": 354
+   }
+  },
+  "tests/test_pytest_headroom.py": {
+   "c3": {
+    "ms": 18210,
+    "row": 362
+   },
+   "dry": {
+    "marked": false,
+    "ms": 20190,
+    "row": 352
+   }
+  },
+  "tests/test_readiness.py": {
+   "c3": {
+    "ms": 134670,
+    "row": 139
+   },
+   "dry": {
+    "marked": true,
+    "ms": 136880,
+    "row": 129
+   }
+  },
+  "tests/test_readiness_repairs.py": {
+   "c3": {
+    "ms": 28620,
+    "row": 185
+   },
+   "dry": {
+    "marked": false,
+    "ms": 29400,
+    "row": 175
+   }
+  },
+  "tests/test_redteam_fixtures.py": {
+   "c3": {
+    "ms": 6220,
+    "row": 212
+   },
+   "dry": {
+    "marked": false,
+    "ms": 6820,
+    "row": 202
+   }
+  },
+  "tests/test_redteam_fixtures_v2.py": {
+   "c3": {
+    "ms": 6040,
+    "row": 261
+   },
+   "dry": {
+    "marked": false,
+    "ms": 6200,
+    "row": 251
+   }
+  },
+  "tests/test_redteam_fixtures_v2_binding.py": {
+   "c3": {
+    "ms": 6290,
+    "row": 305
+   },
+   "dry": {
+    "marked": false,
+    "ms": 6260,
+    "row": 295
+   }
+  },
+  "tests/test_reference_observer.py": {
+   "c3": {
+    "ms": 6100,
+    "row": 258
+   },
+   "dry": {
+    "marked": false,
+    "ms": 6880,
+    "row": 248
+   }
+  },
+  "tests/test_regulatory_alignment.py": {
+   "c3": {
+    "ms": 6120,
+    "row": 355
+   },
+   "dry": {
+    "marked": false,
+    "ms": 6900,
+    "row": 345
+   }
+  },
+  "tests/test_release_evidence.py": {
+   "c3": {
+    "ms": 9970,
+    "row": 172
+   },
+   "dry": {
+    "marked": false,
+    "ms": 10140,
+    "row": 162
+   }
+  },
+  "tests/test_release_evidence_repoint.py": {
+   "c3": {
+    "ms": 9240,
+    "row": 55
+   },
+   "dry": {
+    "marked": false,
+    "ms": 9690,
+    "row": 45
+   }
+  },
+  "tests/test_release_lock.py": {
+   "c3": {
+    "ms": 10350,
+    "row": 344
+   },
+   "dry": {
+    "marked": false,
+    "ms": 11190,
+    "row": 334
+   }
+  },
+  "tests/test_release_lock_registration.py": {
+   "c3": {
+    "ms": 14860,
+    "row": 339
+   },
+   "dry": {
+    "marked": false,
+    "ms": 15440,
+    "row": 329
+   }
+  },
+  "tests/test_release_profile.py": {
+   "c3": {
+    "ms": 63980,
+    "row": 358
+   },
+   "dry": {
+    "marked": false,
+    "ms": 69620,
+    "row": 348
+   }
+  },
+  "tests/test_replay_fixtures.py": {
+   "c3": {
+    "ms": 5720,
+    "row": 216
+   },
+   "dry": {
+    "marked": false,
+    "ms": 6700,
+    "row": 206
+   }
+  },
+  "tests/test_repository_tree_observation.py": {
+   "c3": {
+    "ms": 6270,
+    "row": 301
+   },
+   "dry": {
+    "marked": false,
+    "ms": 6910,
+    "row": 291
+   }
+  },
+  "tests/test_research_adoption.py": {
+   "c3": {
+    "ms": 31800,
+    "row": 323
+   },
+   "dry": {
+    "marked": false,
+    "ms": 33280,
+    "row": 313
+   }
+  },
+  "tests/test_research_adoption_v2.py": {
+   "c3": {
+    "ms": 25000,
+    "row": 161
+   },
+   "dry": {
+    "marked": false,
+    "ms": 25750,
+    "row": 151
+   }
+  },
+  "tests/test_research_adoption_v3.py": {
+   "c3": {
+    "ms": 21880,
+    "row": 164
+   },
+   "dry": {
+    "marked": false,
+    "ms": 22080,
+    "row": 154
+   }
+  },
+  "tests/test_reuse.py": {
+   "c3": {
+    "ms": 26660,
+    "row": 277
+   },
+   "dry": {
+    "marked": false,
+    "ms": 28890,
+    "row": 267
+   }
+  },
+  "tests/test_review_record.py": {
+   "c3": {
+    "ms": 27120,
+    "row": 160
+   },
+   "dry": {
+    "marked": false,
+    "ms": 28580,
+    "row": 150
+   }
+  },
+  "tests/test_review_record_oracle.py": {
+   "c3": {
+    "ms": 6980,
+    "row": 56
+   },
+   "dry": {
+    "marked": false,
+    "ms": 7450,
+    "row": 46
+   }
+  },
+  "tests/test_review_records_in_tree.py": {
+   "c3": {
+    "ms": 6470,
+    "row": 351
+   },
+   "dry": {
+    "marked": false,
+    "ms": 6540,
+    "row": 341
+   }
+  },
+  "tests/test_run_events.py": {
+   "c3": {
+    "ms": 32080,
+    "row": 156
+   },
+   "dry": {
+    "marked": true,
+    "ms": 32720,
+    "row": 146
+   }
+  },
+  "tests/test_run_manifest.py": {
+   "c3": {
+    "ms": 30280,
+    "row": 159
+   },
+   "dry": {
+    "marked": false,
+    "ms": 31000,
+    "row": 149
+   }
+  },
+  "tests/test_seccomp_allowlists.py": {
+   "c3": {
+    "ms": 23190,
+    "row": 123
+   },
+   "dry": {
+    "marked": false,
+    "ms": 23480,
+    "row": 113
+   }
+  },
+  "tests/test_seccomp_observer_listener.py": {
+   "c3": {
+    "ms": 105570,
+    "row": 100
+   },
+   "dry": {
+    "marked": true,
+    "ms": 102550,
+    "row": 90
+   }
+  },
+  "tests/test_seccomp_v3.py": {
+   "c3": {
+    "ms": 21770,
+    "row": 47
+   },
+   "dry": {
+    "marked": false,
+    "ms": 22450,
+    "row": 37
+   }
+  },
+  "tests/test_seccomp_v4.py": {
+   "c3": {
+    "ms": 32960,
+    "row": 155
+   },
+   "dry": {
+    "marked": true,
+    "ms": 34040,
+    "row": 145
+   }
+  },
+  "tests/test_sector_catalog.py": {
+   "c3": {
+    "ms": 52180,
+    "row": 148
+   },
+   "dry": {
+    "marked": true,
+    "ms": 52930,
+    "row": 138
+   }
+  },
+  "tests/test_sector_direction.py": {
+   "c3": {
+    "ms": 33590,
+    "row": 38
+   },
+   "dry": {
+    "marked": true,
+    "ms": 33930,
+    "row": 28
+   }
+  },
+  "tests/test_selinux_matrix.py": {
+   "c3": {
+    "ms": 25160,
+    "row": 44
+   },
+   "dry": {
+    "marked": false,
+    "ms": 26120,
+    "row": 34
+   }
+  },
+  "tests/test_selinux_matrix_v2.py": {
+   "c3": {
+    "ms": 24660,
+    "row": 82
+   },
+   "dry": {
+    "marked": false,
+    "ms": 25210,
+    "row": 72
+   }
+  },
+  "tests/test_selinux_matrix_v3.py": {
+   "c3": {
+    "ms": 48260,
+    "row": 109
+   },
+   "dry": {
+    "marked": true,
+    "ms": 49300,
+    "row": 99
+   }
+  },
+  "tests/test_selinux_matrix_v4.py": {
+   "c3": {
+    "ms": 112720,
+    "row": 99
+   },
+   "dry": {
+    "marked": true,
+    "ms": 116310,
+    "row": 89
+   }
+  },
+  "tests/test_selinux_replay.py": {
+   "c3": {
+    "ms": 19370,
+    "row": 166
+   },
+   "dry": {
+    "marked": false,
+    "ms": 19860,
+    "row": 156
+   }
+  },
+  "tests/test_service_edges.py": {
+   "c3": {
+    "ms": 6700,
+    "row": 213
+   },
+   "dry": {
+    "marked": false,
+    "ms": 7390,
+    "row": 203
+   }
+  },
+  "tests/test_source_recipe_projection.py": {
+   "c3": {
+    "ms": 6390,
+    "row": 259
+   },
+   "dry": {
+    "marked": false,
+    "ms": 6610,
+    "row": 249
+   }
+  },
+  "tests/test_successor_inventory.py": {
+   "c3": {
+    "ms": 13090,
+    "row": 340
+   },
+   "dry": {
+    "marked": false,
+    "ms": 13220,
+    "row": 330
+   }
+  },
+  "tests/test_task_packets.py": {
+   "c3": {
+    "ms": 10510,
+    "row": 250
+   },
+   "dry": {
+    "marked": false,
+    "ms": 11520,
+    "row": 240
+   }
+  },
+  "tests/test_topology_coordination.py": {
+   "c3": {
+    "ms": 53520,
+    "row": 108
+   },
+   "dry": {
+    "marked": true,
+    "ms": 56910,
+    "row": 98
+   }
+  },
+  "tests/test_unified_roadmap.py": {
+   "c3": {
+    "ms": 10530,
+    "row": 294
+   },
+   "dry": {
+    "marked": false,
+    "ms": 11600,
+    "row": 284
+   }
+  },
+  "tests/test_validation_performance.py": {
+   "c3": {
+    "ms": 55980,
+    "row": 178
+   },
+   "dry": {
+    "marked": false,
+    "ms": 59080,
+    "row": 168
+   }
+  },
+  "tests/test_validator_units.py": {
+   "c3": {
+    "ms": 8290,
+    "row": 347
+   },
+   "dry": {
+    "marked": false,
+    "ms": 8870,
+    "row": 337
+   }
+  },
+  "tests/test_verdict_ledger.py": {
+   "c3": {
+    "ms": 29110,
+    "row": 42
+   },
+   "dry": {
+    "marked": false,
+    "ms": 30940,
+    "row": 32
+   }
+  },
+  "tests/test_verify_headroom.py": {
+   "c3": {
+    "ms": 20990,
+    "row": 125
+   },
+   "dry": {
+    "marked": false,
+    "ms": 21570,
+    "row": 115
+   }
+  },
+  "tests/test_w01_amendment.py": {
+   "c3": {
+    "ms": 25040,
+    "row": 122
+   },
+   "dry": {
+    "marked": false,
+    "ms": 25430,
+    "row": 112
+   }
+  },
+  "tests/test_w02_notes_errata.py": {
+   "c3": {
+    "ms": 109820,
+    "row": 61
+   },
+   "dry": {
+    "marked": true,
+    "ms": 107650,
+    "row": 51
+   }
+  },
+  "tests/test_w03_amendment.py": {
+   "c3": {
+    "ms": 40950,
+    "row": 35
+   },
+   "dry": {
+    "marked": true,
+    "ms": 43010,
+    "row": 25
+   }
+  },
+  "tests/test_w03_plan_amend_2.py": {
+   "c3": {
+    "ms": 40790,
+    "row": 73
+   },
+   "dry": {
+    "marked": true,
+    "ms": 42330,
+    "row": 63
+   }
+  },
+  "tests/test_w03_plan_amend_3.py": {
+   "c3": {
+    "ms": 57250,
+    "row": 29
+   },
+   "dry": {
+    "marked": false,
+    "ms": 56080,
+    "row": 19
+   }
+  },
+  "tests/test_zero_bill.py": {
+   "c3": {
+    "ms": 10990,
+    "row": 249
+   },
+   "dry": {
+    "marked": false,
+    "ms": 11460,
+    "row": 239
+   }
+  }
+ },
+ "rule": "ms[f] = c3Ms[f], or (c3Ms[f] + dryMs[f]) / 2 where the dry row counts; table[f] = max(round(ms[f] / 1000 * 0.25, 2), 0.01); round is Python 3's, half to even on the binary float. c3Ms and dryMs are whole numbers: the seconds in the last line that pytest prints for the row, times 1,000.",
+ "runs": {
+  "c3": {
+   "commit": "0f93d02f80b95e1abf32eb3116780c4c643c5491",
+   "lanes": 4,
+   "rowsSha256": "0d444cb0514e9ff2c104f63ed97ccd9de2474278176def4e25ec9ad47908ceef",
+   "tree": "0ce7c00d9c0fdda2f363ae38b99d326864d6df6d"
+  },
+  "dry": {
+   "commit": "8ea54d84ab5b85bd1f39efa45b572bbb96626d88",
+   "lanes": 4,
+   "rowsSha256": "c013515987f81e3f42440c09934d26395844aa9964c4ce5a9391c3d487262695",
+   "tree": "75c6b44de9e7c80e61082b661be9a33b9fdd9ccb"
+  }
+ },
+ "schemaVersion": "harness.planeon.ai/suite-weights-inputs/v1"
+}
