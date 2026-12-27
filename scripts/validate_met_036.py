@@ -22,7 +22,7 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parents[1]
 AUTHORITY_PATH = "architecture/starter-limit-weights-authority.json"
-AUTHORITY_SHA256 = "bc455f7d4dc14d38e04a04e33715e819aed408a062a1f07cb79bb593e86c39d7"
+AUTHORITY_SHA256 = "7c809fb054e472845368d34da0c7dcc56e388643928c43c32a7a228fd8f0b85a"
 VALIDATOR_PATH = "scripts/validate_met_036.py"
 BASE_COMMIT = "6bf1ac4ae9231ae85305fb24585f3ef9f544d9a7"
 NEW_PACKET = "MET-036"
@@ -369,9 +369,9 @@ def validate_packet_payloads(packets: dict[str, Any]) -> None:
 # are pure checks the head test feeds with their live results); P6 one added YAML per repository and one YAML per product
 # branch; P7 the productComparators pins and the inheritance predicate; P8 R6 and the chain-inheritance records at their pins;
 # E2 the base files unchanged; E3 class-other hunks exactly at the named spans, read under v2.5; V6 the hunk-class record
-# under v2.5. Last, this layer's own inverse hunks are the canonical ones. From this packet on, refusal R4's "exactly the
-# predecessor's 64" (architecture/chain-product-packets/README.md) reads: the predecessor's 64, each started script through
-# the starter; every later head keeps the list whose digest is COMMANDS_SHA256.
+# under v2.5. Last, this layer's own inverse hunks are the canonical ones. Refusal R4 ("exactly the predecessor's 64",
+# architecture/chain-product-packets/README.md) is read so: at slot 318 the predecessor's 64 with the starter put before the
+# script in 61 of them, and from slot 319 on exactly the predecessor's 64 again: the list whose digest is COMMANDS_SHA256.
 PACKET_FILES = (
     'architecture/suite-weights-318-inputs.json',
     'ci/parallel_suite.py',
@@ -493,7 +493,7 @@ ERA_SHA256 = MappingProxyType({
     "ci/parallel_suite.py": "3781c13371a31363cecc13dd381c80f8532a78488b2c412ebc4e85c38bf99cd3",
     "ci/parallel_suite_weights.json": "8edb9776a4364a9fe8f2fb99677b96e41debc9cfdf8cc60fb3171547f036b07c",
     "docs/alpha-2/PARALLEL_SUITE_PERF035.md": "2bbaf6640057580497db7121838578138280e0d1b1d983da06e1251f8d5a4a45",
-    "docs/repositories/00-harness-engineering.md": "8a4e6a97616b45c270ac93d7876e09f43a350ef0af8df0dc4b97e8c4d18dee66",
+    "docs/repositories/00-harness-engineering.md": "57b7ad4cb573cf6a1ec5dd1902604062bcb54b8cddfb62d3fbf1ae75a7c6b1f5",
     "docs/repositories/01-mas-harness-contracts.md": "f6b1c5b1ce040e8648558184769a92ba758381b297578ad7a090d6a1a3817822",
     "docs/repositories/03-mas-harness-industry-packs.md": "ccad3a4070a8aa03d4fd5721e1202fe3b16add03e25b34634eec847ec34eca49",
     "docs/repositories/05-mas-harness-runtime-plane.md": "15d6290c387da68a5aa00b2b9df741043afd87563a9614476a8bffc0dbe738fa",
@@ -827,7 +827,7 @@ def check_commands(commands: list[list[str]], expected: list[list[str]]) -> None
             and digest(canonical(commands)) == COMMANDS_SHA256
             and sum(argv[6:7] == [STARTER] for argv in commands) == STARTED_COMMANDS
             and not any(VALIDATOR_PATH in argv for argv in commands),
-            "acceptance commands: the predecessor's, each started script through the starter")
+            "acceptance commands: the predecessor's 64, 61 of them through the starter")
 
 
 def _with_base_texts(raw: bytes, texts: Any) -> bytes:

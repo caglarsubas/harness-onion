@@ -1,0 +1,68 @@
+{
+ "schemaVersion": "planeon.oracle-identity/v1",
+ "file": {
+  "path": "tests/test_met_036_starter_weights_oracle.py",
+  "sha256": "c838054253ef5b8ae21e7a5dc16fc8f9fae841b6425c3aba93718ae837a30ac5"
+ },
+ "oracle": {
+  "agentId": "afdef1d557448fceb",
+  "model": "claude-opus-5-6"
+ },
+ "operator": {
+  "role": "LANE_SESSION",
+  "agentId": "ca2c939b-7428-4f0a-9f75-6836f275b1a8",
+  "lane": "hub"
+ },
+ "author": {
+  "agentIds": [
+   "008efb93-bb8d-4f5e-8a59-df49f0144804",
+   "157b1cad-84d1-4e44-94b8-90f39dd47fea"
+  ]
+ },
+ "briefSha256": "b6f5bceb58c111b9a2b9be4c2140db24c7b4fb1f1029e2b95cd0aacc6cb679da",
+ "candidateCommit": "2309da0374009618e144546308d319c546934c39",
+ "launched": "2026-12-26T17:55:44+08:00",
+ "finished": "2026-12-27T05:40:02+08:00",
+ "ruling": {
+  "decision": "KEEP",
+  "by": "LANE_MONITOR",
+  "ref": "ORC-R00-318-C3-EF-GO",
+  "date": "2026-12-27"
+ },
+ "disclosures": [
+  "bound input: exactly the non-author file c838054253ef5b8ae21e7a5dc16fc8f9fae841b6425c3aba93718ae837a30ac5; this record binds no other digest: not the authority, the head, the YAML or the hunk-class record, which change when it is added",
+  "the non-author file on the starter, the command rule, the limit and the weights table, the two product packets and the chain layer: its author is one agent (C26 category 1) that wrote none of the step",
+  "the brief's pages: page 1, sections 1 and 2 (32047099), page 2, section 3 (576904b8), page 3, sections 4 and 5 (b9945427), the hub's ruling on five answers (5edcdc13), the launch text of sections 4 and 5 (76198f68); the inputs: the list of commands (d516c59f), the extract on the starter (bc0048cd), the extract on the limit and the weights (5a608f0d), the product packet of the industry packs (d2a5850e), the product packet of the contracts (96d3a53b)",
+  "the author's report: 89 test functions, 548 cases, 6 asserts without a source; its scan: the static scan for live reads, run by the hub on the last file: live 0, names 0, era 12, other 3, git 0, PASS",
+  "not written: that the digest of a packet file is compared at each reading, since that needs a changed file",
+  "not written: that the last remaining row of the weights record counts, and the reading of the reviewed bytes in a later slot: not testable in this slot",
+  "Lane-Orchestration started the author, gave it every page and every input, and reviews the steps; Build-R00 built c1 and c2 and wrote the measuring tools; Build-R00 measured and placed the file by its bytes without opening it",
+  "the file came to Build-R00 by its digest under a draft name; the hub fixed the name that this record gives, so that the owner's gate and the record checker see the file",
+  "author disclosure 1: sections 1 and 2: one message held two tool calls; every other message held one",
+  "author disclosure 2: sections 1 and 2: a helper compares the exact name of an exception; the author named it as a weak spot; it did not show on the step",
+  "author disclosure 3: sections 4 and 5: in the first run six cases failed by the author's own construction; mended",
+  "author disclosure 4: sections 4 and 5: runs 2 to 4 held short diagnosis tests of the author, taken out before the file was frozen; they showed line numbers and byte counts of named files, no line of code",
+  "author disclosure 5: the last stage: run 8 of 8 took an older file, since the hub's instruction named the older run tool; the author had seen it and ran it as told; the hub then ran the last file itself",
+  "author disclosure 6: a memory index and two rule files loaded with the author's launch; for sections 4 and 5 the index had one line on this slot (the step's commit and tree, a running review, six starts owed); the author opened no note",
+  "author disclosure 7: three expectations of section 1 rest on the author's own knowledge of the interpreter and two of section 5 on the author's inference, not on a page; all hold on the step",
+  "author disclosure 8: six asserts name no rule, since they check only the author's own set-up",
+  "operator note 1: the author wrote the file in five stages and saw no line of the step's code and no closed path",
+  "operator note 2: sections 4 and 5 were first left out by the hub's mistake and written after the content review of the step",
+  "operator note 3: page 3 stated two rules of the step wrongly; the hub ruled them by the contract, the author changed five cases and added two groups; no byte of the step moved",
+  "operator note 4: the last stage changed two names on four lines of one helper and nothing else; the sections 1 to 3 are otherwise those of the second file, sections 4 and 5 those of the fourth",
+  "operator note 5: the hub read sections 1 to 5 whole",
+  "operator note 6: five runs on files that were not yet frozen are not listed as runs; before the step stood, the hub ran sections 1 to 3 on stand-ins and on a reference build",
+  "operator note 7: the hub's planted defects for sections 1 to 3 were measured on the second file: 24 planted, 22 seen by the file, one seen by the tree's own guard, one only by the step's own test",
+  "stage 1 (written from page 1 and its extract; sections 1 and 2): 2026-12-26T17:55:44+08:00 to 2026-12-26T18:06:42+08:00, 18 tool calls, file a0a2335a",
+  "stage 2 (written from page 2 and its extract; section 3): 2026-12-26T19:52:39+08:00 to 2026-12-26T19:58:50+08:00, 20 tool calls, file 4aa7e66d",
+  "stage 3 (written from page 3; sections 4 and 5): 2026-12-27T05:18:16+08:00 to 2026-12-27T05:31:11+08:00, 33 tool calls, file 1f50f0e3",
+  "stage 4 (mended after the hub's ruling on five answers; sections 4 and 5): 2026-12-27T05:32:33+08:00 to 2026-12-27T05:34:16+08:00, 9 tool calls, file 3ac40f6e",
+  "stage 5 (two names in one helper changed for the scan; one helper of section 1): 2026-12-27T05:37:57+08:00 to 2026-12-27T05:40:02+08:00, 9 tool calls, file c8380542",
+  "run 1 before the ruling, the hub, on a clone of the step: file 4aa7e66d, 427 passed, 0 failed, 0 errors, 0 skipped, 24 s",
+  "run 2 before the ruling, the author's run 6, on the hub's closed clone of the step: file 1f50f0e3, 540 passed, 5 failed, 0 errors, 0 skipped, 43 s",
+  "run 3 before the ruling, the author's run 7, on the same clone: file 3ac40f6e, 548 passed, 0 failed, 0 errors, 0 skipped, 42 s",
+  "run 4 before the ruling, the hub, on a fresh clone of the step, under the ruled name: file c8380542, 548 passed, 0 failed, 0 errors, 0 skipped, 43 s",
+  "against copies of the step with one planted defect each the file failed on 22 of 24 for its sections 1 to 3 (the hub's list) and on 47 of 47 for its sections 4 and 5 (Build-R00's list, frozen before the author's result was heard)",
+  "ruled KEEP by the lane monitor (ORC-R00-318-C3-EF-GO)"
+ ]
+}

@@ -1282,7 +1282,7 @@ V_TESTS = {
     "V6": ("test_v6_the_hunk_class_record_rechecks_in_full", "test_v6_both_steps_are_integers_by_type",
            "test_v6_the_readers_digest_line_stands_once"),
 }
-COMMANDS_MESSAGE = "acceptance commands: the predecessor's, each started script through the starter"
+COMMANDS_MESSAGE = "acceptance commands: the predecessor's 64, 61 of them through the starter"
 V1_BOUND = "MET-036 reviewed bytes are bound: "
 V1_DRIFT = "unreviewed MET-036 source: "
 V1_READ = "MET-036 bound read: "
@@ -1431,7 +1431,7 @@ def test_the_era_holds_the_packet_files_the_products_the_records_and_the_fixed_r
     assert set(SPANS) <= set(record["changedFiles"])
 
 
-# S, the acceptance commands: the predecessor's 64, each started script through the starter -------------------------
+# S, the acceptance commands: the predecessor's 64, 61 of them through the starter ---------------------------------
 
 
 def _packet(name):
