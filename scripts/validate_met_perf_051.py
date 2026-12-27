@@ -22,7 +22,7 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parents[1]
 AUTHORITY_PATH = "architecture/one-record-authority.json"
-AUTHORITY_SHA256 = "4eedeee715771d0ee846eead0b6cbab26b6a1e18081cc55df65203658c58a076"
+AUTHORITY_SHA256 = "6bae8266efb1213c4a3cba25ec292a192be02053966c01f0d87549544bcfbf3e"
 VALIDATOR_PATH = "scripts/validate_met_perf_051.py"
 BASE_COMMIT = "e3c23c533823de3dea7981d4617a1d7fd2484874"
 NEW_PACKET = "MET-PERF-051"
@@ -508,6 +508,10 @@ ERA_SHA256 = MappingProxyType({
     "tests/test_run_validator.py": "0e7fa30e150a6933a079e719ccdded22d8be76e15258e684234d2ada0df5e580",
 })
 ERRATA_LINES = MappingProxyType({
+    "architecture/oracle-identity-met-perf-043.json": (
+        (5, 5), (8, 8), (9, 9), (13, 13), (14, 14), (18, 18),
+        (21, 21), (22, 22), (23, 23), (24, 24), (28, 28), (29, 29),
+        (32, 36)),
     "ci/pytest_diagnostics.py": (
         (5, 4), (19, 18), (55, 54), (71, 70), (85, 85), (87, 87),
         (89, 89), (94, 93), (97, 96), (106, 105), (113, 112), (123, 123),
@@ -763,7 +767,9 @@ def check_errata(classes: Any, changed: Any, befores: Any) -> None:
     named span has exactly one: a hunk is placed in the before bytes by its offset plus the earlier hunks' shift, its before-text
     is there, and the base lines it spans are one of its file's named spans; every other hunk is a mechanics form v2.5
     normalises. A named path without its reverse hunks, or a hunk of another form, is refused before one is placed.
-    A hunk that only adds lines before line n has the empty span (n, n - 1)."""
+    A hunk that takes nothing from the base, new lines before line n or text put inside line n, has the span
+    (n, n - 1). The check assumes from its caller, and _rules, _inverse and V6 give it: places inside the file and in
+    rising order, removed bytes that are in the file, and one class for each hunk."""
     _bound(lambda: type(classes) is dict and type(changed) is dict
            and all(cls in NORMALISED or (cls == "other" and path in ERRATA_LINES) for path in classes for cls in classes[path]),
            "MET-PERF-051 E3 class-other hunks fall only on the named files")

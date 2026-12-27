@@ -1352,7 +1352,13 @@ STEP_CHANGED = (     # the earlier members' files that this step's counts change
     "scripts/validate_linux_readiness.py",
     "tests/test_parallel_suite.py",
 )
-SPANS = {     # every authored hunk's base lines; (n, n - 1) is a hunk that only adds lines before line n
+# every authored hunk's base lines; a hunk that takes nothing from the base, new lines before line n or text put inside
+# line n, has the span (n, n - 1)
+SPANS = {
+    "architecture/oracle-identity-met-perf-043.json": (
+        (5, 5), (8, 8), (9, 9), (13, 13), (14, 14), (18, 18),
+        (21, 21), (22, 22), (23, 23), (24, 24), (28, 28), (29, 29),
+        (32, 36)),
     "ci/pytest_diagnostics.py": (
         (5, 4), (19, 18), (55, 54), (71, 70), (85, 85), (87, 87),
         (89, 89), (94, 93), (97, 96), (106, 105), (113, 112), (123, 123),
@@ -1458,7 +1464,8 @@ def test_the_era_holds_the_packet_files_the_neighbours_and_the_fixed_reads():
     assert {"scripts/validate_met_036.py", "tests/test_met_036.py"} <= set(record["changedFiles"])
     assert profile.VALIDATOR_PATH not in record["newFiles"] and OWN_PATH not in record["newFiles"]
     assert {path: tuple(spans) for path, spans in profile.ERRATA_LINES.items()} == SPANS
-    assert set(SPANS) == set(CHANGED) | {NAMED, "tests/test_credential_lifecycle.py"}
+    assert set(SPANS) == set(CHANGED) | {NAMED, "tests/test_credential_lifecycle.py",
+                                         "architecture/oracle-identity-met-perf-043.json"}
 
 
 def test_the_records_of_the_slot_say_what_the_step_is():
@@ -1792,8 +1799,8 @@ def test_e3_every_named_span_has_its_hunk(path):
 
 
 def test_e3_an_added_line_is_no_changed_line():
-    """A hunk that changes a named line, with its before-text taken away, only adds a line there: its span is empty, and the
-    file names none like it."""
+    """A hunk that changes a named line, with its before-text taken away, takes nothing from the base: its span is
+    (n, n - 1), and the file names none like it."""
     classes, changed, befores = _errata_inputs()
     changed = json.loads(json.dumps(changed))
     position = classes[NAMED].index("other")
