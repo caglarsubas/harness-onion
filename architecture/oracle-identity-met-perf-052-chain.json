@@ -1,0 +1,43 @@
+{
+ "schemaVersion": "planeon.oracle-identity/v1",
+ "file": {
+  "path": "tests/test_met_perf_052_chain_oracle.py",
+  "sha256": "a723fadad45e21aa2081682da04ae845ee0cb4da694e9458013802c3501b1e72"
+ },
+ "oracle": {
+  "agentId": "ae69740c885477d50",
+  "model": "claude-opus-5-6"
+ },
+ "operator": {
+  "role": "LANE_SESSION",
+  "agentId": "8cde8521-ce5a-426d-8bed-9461ce8ce813",
+  "lane": "Lane-Orchestration"
+ },
+ "author": {
+  "agentIds": [
+   "a8a22f6c-2101-429f-a4a6-ea5bd82c43ca",
+   "f440dfa2-a3cb-4d02-9ac9-b2ca1361f155",
+   "e020b641-5c7d-426d-96e1-21e14434dada",
+   "67024d5f-0e98-45e2-8a76-983484721b99"
+  ]
+ },
+ "briefSha256": "a9959f0e0076566f82f39e084f0d7d7d4bf3963c276d3579b1456d5a1b93b913",
+ "candidateCommit": "600c971ea1cfd80516b36be89b5a42820b541cf7",
+ "launched": "2026-12-28T18:01:04+08:00",
+ "finished": "2026-12-28T18:14:28+08:00",
+ "ruling": {
+  "decision": "KEEP",
+  "by": "LANE_MONITOR",
+  "ref": "ORC-R00-320-NA2-KEEP",
+  "date": "2026-12-28"
+ },
+ "disclosures": [
+  "The author's start context held the workspace's memory index and two project rule files. Some lines of the index name this slot's status only: the kit's state, names of notes, that c1 waits. None names the head, its checks or its tests. The hub judged that this is not having seen the slot.",
+  "The author had the packet with some names closed, a brief that lists the head's calls, and no text of the head or of its own test.",
+  "Before the first run the author made two edits in one message, once, against its rules.",
+  "One expectation of its own was wrong in the second run: which refusal a hunk gets whose place is below zero. It was widened to any refusal of that check; the brief does not list the case. Build-R00 confirmed that the refusal it got is the one meant.",
+  "The scan of the file failed twice on the length of lines; both were mended before the next run.",
+  "The session tool saved a copy of the packet with its names closed outside the work folder; it was not opened again.",
+  "Build-R00 measured the finished file: 115 of 115 cases pass on the step, and of 113 faults planted afterwards by a list frozen before the file was seen, it catches all 107 that it had to catch and 4 of the 6 that were only to be told."
+ ]
+}

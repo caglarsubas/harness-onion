@@ -22,7 +22,7 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parents[1]
 AUTHORITY_PATH = "architecture/runner-lanes-authority.json"
-AUTHORITY_SHA256 = "94fb8c17a62f5613634e780b55b45395299fb4055d8ff53afe804eb11c5877f3"
+AUTHORITY_SHA256 = "77d25e72e59b92621d8a8f703ce3f2380b1b56f733ef99c470b7ea00a1124738"
 VALIDATOR_PATH = "scripts/validate_met_perf_052.py"
 BASE_COMMIT = "cf4f3aeb9b6bcccc2b3faeb5ea7cc23424e20ca2"
 NEW_PACKET = "MET-PERF-052"

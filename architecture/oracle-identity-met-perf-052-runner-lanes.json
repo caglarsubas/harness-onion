@@ -1,0 +1,40 @@
+{
+ "schemaVersion": "planeon.oracle-identity/v1",
+ "file": {
+  "path": "tests/test_met_perf_052_runner_lanes_oracle.py",
+  "sha256": "c133e7a26c003428353b2a0f8395a9fce61499a33073f3839fbab892917cedfc"
+ },
+ "oracle": {
+  "agentId": "abd6cc8d9157d39b3",
+  "model": "claude-opus-5-6"
+ },
+ "operator": {
+  "role": "LANE_SESSION",
+  "agentId": "8afbd7bc-c217-4471-b7f6-002711a8e07d",
+  "lane": "Lane-Orchestration"
+ },
+ "author": {
+  "agentIds": [
+   "087a6268-06e2-4a11-88fb-495d12ae4087",
+   "794a1f5e-d9ae-4193-aa3a-e3bc76e760eb",
+   "a8a22f6c-2101-429f-a4a6-ea5bd82c43ca"
+  ]
+ },
+ "briefSha256": "cdb7609fb13f13e1676995b0f80d460e145e61d5df2c8aa8b14265d658e92763",
+ "candidateCommit": "21e21753ba4f3542817c8d867fd5a6ccac88de43",
+ "launched": "2026-12-26T20:25:30+08:00",
+ "finished": "2026-12-26T21:01:14+08:00",
+ "ruling": {
+  "decision": "KEEP",
+  "by": "LANE_MONITOR",
+  "ref": "ORC-R00-320-C1-INPUTS",
+  "date": "2026-12-28"
+ },
+ "disclosures": [
+  "The author first wrote a list of 73 cases, which was frozen (5f70bbe7) before it saw the brief of the second stage; five cases were added in the second.",
+  "The author asked 12 questions after the list; the answers and four rules by the hub stand in the launch text of stage 2 (bf36352a).",
+  "In stage 2 the author had the runner as it stood on main before this slot. It saw no code of this slot, no test of this slot and no result of one.",
+  "The author wrote its own model of the contract and tried its test on 40 planted faults of that model; all 40 were caught.",
+  "After its end the file got its final name by the hub; its bytes did not change."
+ ]
+}
