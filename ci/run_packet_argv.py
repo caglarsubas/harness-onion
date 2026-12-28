@@ -7,12 +7,16 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import shutil
 import stat
 import subprocess
 import sys
+import tempfile
+import time
+from collections import deque
 from pathlib import Path
-from typing import Any
+from typing import Any, BinaryIO
 
 PACKET_ENVIRONMENT = "HARNESS_TASK_PACKET"
 OFFLINE_ENVIRONMENT = {
@@ -42,6 +46,11 @@ FORBIDDEN_OFFLINE_TOKENS = {
     "add",
     "pull",
 }
+# K6: the closed forms of the single validators. LANES is a constant; nothing in the environment changes it.
+LANES = 4
+LANE_PREFIX = ["uv", "run", "--offline", "--frozen", "--no-sync", "python"]
+LANE_STARTER = "scripts/run_validator.py"
+LANE_SCRIPT = re.compile(r"scripts/validate_[a-z0-9_]+\.py")
 FORBIDDEN_EXECUTABLE_BASENAMES = {"sh", "bash", "zsh", "dash", "env"}
 CHILD_ENVIRONMENT_ALLOWLIST = {
     "CI",
@@ -188,6 +197,26 @@ def _no_inheritable_fds() -> None:
                 raise SystemExit(f"packet runner refused: descriptor {fd} is inheritable")
 
 
+def runs_in_lane(command: list[str]) -> bool:
+    """Only the two closed forms of a single validator run beside others; every other command runs alone."""
+
+    words = command[len(LANE_PREFIX) :] if command[: len(LANE_PREFIX)] == LANE_PREFIX else []
+    if words[:1] == [LANE_STARTER]:
+        words = words[1:]
+    return len(words) == 1 and LANE_SCRIPT.fullmatch(words[0]) is not None
+
+
+def _start(command: list[str], environment: dict[str, str], output: BinaryIO | None) -> subprocess.Popen[bytes]:
+    # MET-007 [PC-5]: posix_spawn, not fork+exec (about 50 s of argv 63 under 12 workers, slot 288 BISECT2): an absolute
+    # executable and close_fds=False let CPython take its posix_spawn path; PEP 446 keeps this process's own descriptors
+    # non-inheritable, and _no_inheritable_fds() refuses the run if any descriptor above 2 is inheritable. No session and
+    # no process group of its own: whoever ends the runner's group ends every lane.
+    _no_inheritable_fds()
+    executable = shutil.which(command[0], path=environment.get("PATH")) or command[0]
+    return subprocess.Popen([executable, *command[1:]], env=environment, shell=False, close_fds=False, stdout=output,
+                            stderr=None if output is None else subprocess.STDOUT)
+
+
 def run_commands(
     commands: list[list[str]],
     *,
@@ -196,21 +225,91 @@ def run_commands(
     packet_digest: str,
     phase: str,
 ) -> int:
-    for command in commands:
-        print(
-            f"{phase} argv:",
-            json.dumps(command, separators=(",", ":")),
-            flush=True,
-        )
-        # MET-007 [PC-5]: posix_spawn, not fork+exec (about 50 s of argv 63 under 12 workers, slot 288 BISECT2): an
-        # absolute executable and close_fds=False let CPython take its posix_spawn path; PEP 446 keeps this process's own
-        # descriptors non-inheritable, and _no_inheritable_fds() refuses the run if any descriptor above 2 is inheritable.
-        _no_inheritable_fds()
-        executable = shutil.which(command[0], path=environment.get("PATH")) or command[0]
-        completed = subprocess.run([executable, *command[1:]], env=environment, shell=False, check=False, close_fds=False)
-        verify_packet_digest(packet_path, packet_digest)
-        if completed.returncode != 0:
-            return completed.returncode
+    """Run every command and print each one's argv line and output in the packet's order.
+
+    Commands of the two closed forms run in LANES lanes, each into a file without a name. Any other command starts when
+    all before it have ended and been printed, runs alone and writes straight to this process's output. After a command
+    that ends other than 0, a changed packet or a failed start nothing more starts; the running ones end by themselves,
+    and from then on each output is printed as soon as its command has ended. A failed start and a changed packet have a
+    line of their own at once, so that a hang cannot hide any of the three."""
+
+    def say(text: str) -> None:
+        print(f"{phase} {text}", flush=True)
+
+    def say_argv(command: list[str]) -> None:
+        say("argv: " + json.dumps(command, separators=(",", ":")))
+
+    def show(number: int) -> None:
+        code, seconds, cpu, output = ended[number]
+        size = ""
+        if output is not None:
+            say_argv(commands[number - 1])
+            length = output.seek(0, os.SEEK_END)
+            output.seek(max(0, length - 1))
+            last = output.read(1)
+            output.seek(0)
+            shutil.copyfileobj(output, sys.stdout.buffer)
+            output.close()
+            if last not in (b"", b"\n"):
+                sys.stdout.buffer.write(b"\n")
+            size = f" bytes {length}"
+        say(f"end: {number} exit {code} seconds {seconds:.2f} cpu {cpu:.2f}{size}")
+
+    waiting = deque(enumerate(commands, 1))
+    running: dict[int, tuple[int, int, float, BinaryIO | None, subprocess.Popen[bytes]]] = {}
+    ended: dict[int, tuple[int, float, float, BinaryIO | None]] = {}
+    printed: set[int] = set()
+    refusal: BaseException | None = None
+    while True:
+        while waiting and refusal is None and not any(code for code, _, _, _ in ended.values()):
+            number, command = waiting[0]
+            together = runs_in_lane(command)
+            if running and (not together or len(running) >= LANES or any(row[3] is None for row in running.values())):
+                break
+            lane = min(set(range(1, LANES + 1)) - {row[1] for row in running.values()})
+            try:
+                output = tempfile.TemporaryFile() if together else None
+                say(f"start: {number} " + (f"lane {lane}" if together else "alone"))
+                if not together:
+                    say_argv(command)
+                process = _start(command, environment, output)
+            except (OSError, SystemExit) as exc:
+                refusal = exc
+                say(f"refused: {number} {type(exc).__name__}")
+                break
+            waiting.popleft()
+            running[process.pid] = (number, lane, time.monotonic(), output, process)
+        if not running:
+            break
+        pid, status, usage = os.wait4(next(iter(running)) if len(running) == 1 else -1, 0)
+        if pid not in running:
+            continue
+        number, _, began, output, process = running.pop(pid)
+        process.returncode = os.waitstatus_to_exitcode(status)
+        ended[number] = (process.returncode, time.monotonic() - began, usage.ru_utime + usage.ru_stime, output)
+        try:
+            verify_packet_digest(packet_path, packet_digest)
+        except PacketTransportError as exc:
+            if refusal is None:
+                refusal = exc
+                say(f"refused: {number} PacketChanged")
+        broken = refusal is not None or any(code for code, _, _, _ in ended.values())
+        for number in sorted(set(ended) - printed):
+            if not broken and number != len(printed) + 1:
+                break
+            printed.add(number)
+            show(number)
+    failed = [number for number in sorted(ended) if ended[number][0] != 0]
+    if failed or refusal is not None:
+        rest = f"not run: {waiting[0][0]} to {waiting[-1][0]}" if waiting else "none left out"
+        why = ", ".join(f"{number} ended {ended[number][0]}" for number in failed) or type(refusal).__name__
+        say(f"stopped: {why}; {rest}")
+    if refusal is not None:
+        raise refusal
+    if failed:
+        return ended[failed[0]][0]
+    if len(printed) != len(commands):
+        raise SystemExit("packet runner refused: not every command was run and printed")
     return 0
 
 
