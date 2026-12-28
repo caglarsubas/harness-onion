@@ -1,0 +1,40 @@
+{
+ "schemaVersion": "planeon.oracle-identity/v1",
+ "file": {
+  "path": "tests/test_met_perf_051_one_record_oracle.py",
+  "sha256": "8474074343052b2336198a058781f995b0104b917eef150265dd009af8e28416"
+ },
+ "oracle": {
+  "agentId": "ac45ecde-3dd7-4f3d-a38e-45d22d70ce43",
+  "model": "claude-opus-5-6"
+ },
+ "operator": {
+  "role": "LANE_SESSION",
+  "agentId": "830ea3a9-b728-4450-9292-ac54ca3c6f2a",
+  "lane": "Lane-Orchestration"
+ },
+ "author": {
+  "agentIds": [
+   "087a6268-06e2-4a11-88fb-495d12ae4087",
+   "30f41ed2-ae0a-451f-95df-9c65881b4f90"
+  ]
+ },
+ "briefSha256": "a5aaee307e14be7776b8710cf65e5a155af5a5b757c4e2c926c48cdb1dcb038e",
+ "candidateCommit": "e4bf85aa8091a6f9b4b26dbe033aa9503333a8ed",
+ "launched": "2026-12-25T19:29:09+08:00",
+ "finished": "2026-12-25T20:15:15+08:00",
+ "ruling": {
+  "decision": "KEEP",
+  "by": "LANE_MONITOR",
+  "ref": "ORC-R12-319-TESTS-R2-ACCEPTED",
+  "date": "2026-12-25"
+ },
+ "disclosures": [
+  "The author worked in three versions: filed 2026-12-25 19:41:42, 19:46:20 and 20:15:15; the first two never land.",
+  "The first two versions, 217 cases, were written without the code under test. Before the third the author had run them on the final module d7b7c9a4 (217 of 217) and then read that module whole; the third adds 7 cases and makes three assertions stricter.",
+  "The author also wrote the model of the contract and the planted faults on which the cases were tried.",
+  "The author worked before the candidate commit existed.",
+  "The first two versions were written from the contract's r0 80e62622427512c8faa701bea5709b1dbcfb1e9ee3d7d8863f51be8bbdc75b10.",
+  "There was no separate brief; briefSha256 is the digest of the contract of the event record, r3."
+ ]
+}

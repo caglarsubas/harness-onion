@@ -67,14 +67,13 @@ def test_phase_order_outcomes_and_microseconds_are_recorded(observed):
         _phase(state, phase)
     assert state.finish(0) == 0
     records = _records(sink)
-    assert [record["event"] for record in records] == ["END"] * 3 + ["SESSION_END"]
-    assert [record["phase"] for record in records[:-1]] == ["setup", "call", "teardown"]
-    assert [record["seq"] for record in records] == list(range(1, 5))
-    assert all(record["v"] == 2 for record in records)
-    assert all(record["durationUs"] == 250_000 for record in records if record["event"] == "END")
+    assert [record["event"] for record in records] == ["PASSED", "SESSION_END"]
+    assert [record["seq"] for record in records] == [1, 2]
+    assert all(record["v"] == 3 for record in records)
+    assert records[0]["durationUs"] == [250_000] * 3
     assert not any("label" in record for record in records)
-    # START reads the clock first (origin 0); the first END's stamp is one tick later.
-    assert records[0]["tUs"] == 125_000
+    # The first start reads the clock first (origin 0); each phase ends one tick after its start.
+    assert records[0]["tUs"] == [125_000, 375_000, 625_000]
     assert records[-1]["starts"] == records[-1]["ends"] == 3
     assert not records[-1]["incomplete"]
 
@@ -110,6 +109,18 @@ def test_invalid_node_latches_incomplete_without_rendering_input(observed, node)
     assert state.finish(0) == 1
     assert "INVALID_NODE" in state.reasons
     assert all(len(line) <= diagnostics.MAX_RECORD_BYTES for line in sink.lines)
+
+
+def test_v3_second_finish_with_zero_gives_one(observed):
+    """A second finish is an error of its own: 0 becomes 1, after an incomplete run and after a complete one."""
+    state, _, _ = observed
+    state.start(NODE, "setup")
+    assert state.finish(0) == 1 and state.finish(0) == 1
+    whole = diagnostics.Diagnostics(Sink(), Clock())
+    for phase in diagnostics.PHASES:
+        _phase(whole, phase)
+    assert whole.finish(0) == 0 and not whole.incomplete
+    assert whole.finish(0) == 1 and whole.reasons == {"PHASE_ORDER"}
 
 
 @pytest.mark.parametrize("phase", ["setup", "call", "teardown"])
@@ -323,9 +334,9 @@ def test_nested_failure_detail_limit_has_exact_omitted_count(observed):
 
 
 @pytest.mark.parametrize("bad", [
-    b'{"v":2,"v":2}', b'{"PRIVATE_EXCEPTION":',
+    b'{"v":3,"v":3}', b'{"PRIVATE_EXCEPTION":',
     b'{"v":true,"seq":1,"event":"ERROR","reason":"SINK","incomplete":true}',
-    b'{"v":2,"seq":1,"event":"ERROR","reason":["PRIVATE_REASON"],"incomplete":true}',
+    b'{"v":3,"seq":1,"event":"ERROR","reason":["PRIVATE_REASON"],"incomplete":true}',
     b"x" * 1200,
 ])
 def test_malformed_nested_records_are_bounded_and_redacted(bad):
@@ -492,7 +503,13 @@ def test_hook_wrappers_preserve_results_and_use_disabled_capture(monkeypatch, ph
     observer = hooks.pytest_runtest_makereport(item, None)
     next(observer)
     assert _complete(observer, report) is report
-    assert capture.entries == 1 and not capture.disabled and len(lines) == 1
+    if phase == "setup":
+        # v3: a plain setup is held until its test goes on or the session ends.
+        assert capture.entries == 0 and not lines
+        assert getattr(config, hooks._STATE_KEY).finish(0) == 0
+        assert capture.entries == 2 and not capture.disabled and len(lines) == 2
+    else:
+        assert capture.entries == 1 and not capture.disabled and len(lines) == 1
 
 
 def test_phase_hook_preserves_same_original_interruption(monkeypatch):
@@ -551,13 +568,14 @@ def test_session_wrapper_preserves_prior_failure_and_return_value(monkeypatch):
     assert session.exitstatus == 2
 
 
-# MET-PERF-043: v2 records (END only, label exactly when not passed) and the v2 reader.
+# MET-PERF-043: END records (label exactly when not passed) and their reader. The tests keep their names; MET-PERF-051
+# moved them to version 3.
 IDENTITY = diagnostics.node_identity(NODE)
 END_MEMBERS = {"v", "seq", "event", "node", "phase", "tUs", "outcome", "durationUs", "xfail"}
 
 
 def _end(seq=1, outcome="passed", **changes):
-    record = {"v": 2, "seq": seq, "event": "END", "node": IDENTITY["node"], "phase": "call", "tUs": 10,
+    record = {"v": 3, "seq": seq, "event": "END", "node": IDENTITY["node"], "phase": "call", "tUs": 10,
               "outcome": outcome, "durationUs": 5, "xfail": False}
     if outcome != "passed":
         record["label"] = IDENTITY["label"]
@@ -566,14 +584,14 @@ def _end(seq=1, outcome="passed", **changes):
 
 
 def _unfinished(seq=1, **changes):
-    record = {"v": 2, "seq": seq, "event": "ERROR", "reason": "UNFINISHED_PHASE", "incomplete": True,
+    record = {"v": 3, "seq": seq, "event": "ERROR", "reason": "UNFINISHED_PHASE", "incomplete": True,
               "node": IDENTITY["node"], "phase": "call", "label": IDENTITY["label"]}
     record.update(changes)
     return record
 
 
 def _session_end(seq, **changes):
-    record = {"v": 2, "seq": seq, "event": "SESSION_END", "tUs": 20, "exitCode": 0, "incomplete": False,
+    record = {"v": 3, "seq": seq, "event": "SESSION_END", "tUs": 20, "exitCode": 0, "incomplete": False,
               "reasons": [], "starts": 1, "ends": 1, "failed": 0, "skipped": 0, "dropped": 0}
     record.update(changes)
     return record
@@ -584,12 +602,12 @@ def _without(record, key):
 
 
 def _initial(**changes):
-    summary = {"schemaVersion": "planeon.pytest-diagnostic-summary/v2", "buffered": True,
+    summary = {"schemaVersion": "planeon.pytest-diagnostic-summary/v3", "buffered": True,
                "acceptance": False, "available": True, "status": "INCOMPLETE", "inputBytes": 0,
                "scannedBytes": 0, "inputTruncatedBytes": 0, "records": 0, "malformed": 0,
                "nonDiagnosticLines": 0, "completionSeen": False, "latestActive": None,
                "lastPhase": None, "failures": [], "failuresOmitted": 0, "starts": 0, "ends": 0,
-               "failed": 0, "skipped": 0, "sessionEnd": None, "incompleteReasons": []}
+               "failed": 0, "skipped": 0, "passedTests": 0, "sessionEnd": None, "incompleteReasons": []}
     summary.update(changes)
     return summary
 
@@ -610,9 +628,10 @@ def test_v2_end_label_is_present_exactly_when_outcome_is_not_passed(observed, ph
     _phase(state, phase, outcome, xfail=xfail)
     assert state.finish(int(outcome == "failed")) == int(outcome == "failed")
     end = _records(sink)[0]
-    assert end["event"] == "END" and end["v"] == 2 and end["outcome"] == outcome
+    assert end["event"] == "END" and end["v"] == 3 and end["outcome"] == outcome
     if outcome == "passed":
-        assert set(end) == END_MEMBERS
+        # v3: a plain setup alone is written late, by finish.
+        assert set(end) == END_MEMBERS | ({"held"} if phase == "setup" and not xfail else set())
     else:
         assert set(end) == END_MEMBERS | {"label"} and end["label"] == IDENTITY["label"]
     summary = diagnostics.summarize_nested(b"".join(sink.lines))
@@ -639,7 +658,7 @@ def test_v2_unfinished_phase_error_names_active_node_phase_and_label(observed, p
     assert state.finish(0) == 1
     records = _records(sink)
     assert [record["event"] for record in records] == ["ERROR", "SESSION_END"]
-    assert records[0] == {"v": 2, "seq": 1, "event": "ERROR", "reason": "UNFINISHED_PHASE", "incomplete": True,
+    assert records[0] == {"v": 3, "seq": 1, "event": "ERROR", "reason": "UNFINISHED_PHASE", "incomplete": True,
                           "node": IDENTITY["node"], "phase": phase, "label": IDENTITY["label"]}
     assert (records[1]["starts"], records[1]["ends"], records[1]["reasons"]) == (1, 0, ["UNFINISHED_PHASE"])
     summary = diagnostics.summarize_nested(b"".join(sink.lines))
@@ -734,7 +753,7 @@ def test_v2_hostile_label_node_and_phase_values_are_malformed(kind, member, valu
     assert "PRIVATE" not in json.dumps(summary)
 
 
-START_RECORD = {"v": 2, "seq": 1, "event": "START", "node": IDENTITY["node"], "phase": "call", "tUs": 0,
+START_RECORD = {"v": 3, "seq": 1, "event": "START", "node": IDENTITY["node"], "phase": "call", "tUs": 0,
                 "label": IDENTITY["label"]}
 PRESENCE_CASES = {
     "passed_end_with_label": _end(label=IDENTITY["label"]),
@@ -744,10 +763,11 @@ PRESENCE_CASES = {
     "unknown_outcome": _end(outcome="PRIVATE_OUTCOME", label=IDENTITY["label"]),
     "extra_end_member": _end(PRIVATE_EXTRA="PRIVATE_VALUE"),
     "version_1": _end(v=1),
-    "version_3": _end(v=3),
-    "version_float": _end(v=2.0),
+    "version_2": _end(v=2),
+    "version_4": _end(v=4),
+    "version_float": _end(v=3.0),
     "version_true": _end(v=True),
-    "start_v2": START_RECORD,
+    "start_v3": START_RECORD,
     "start_v1": {**START_RECORD, "v": 1},
     "unfinished_without_members": _without(_without(_without(_unfinished(), "node"), "phase"), "label"),
     "unfinished_without_label": _without(_unfinished(), "label"),
@@ -813,3 +833,449 @@ def test_v2_unpaired_producer_phase_is_never_complete(observed, unpaired):
     summary = diagnostics.summarize_nested(b"".join(sink.lines))
     assert summary["status"] == "INCOMPLETE" and "PRODUCER_INCOMPLETE" in summary["incompleteReasons"]
     assert "PHASE_ORDER" not in summary["incompleteReasons"]
+
+
+# MET-PERF-051: v3 records (one PASSED for each passed test) and the v3 reader. The outside author's cases are in
+# a file of their own; these are the module's own.
+PASS = (("setup", "passed", False), ("call", "passed", False), ("teardown", "passed", False))
+SKIP = (("setup", "skipped", False), ("teardown", "passed", False))
+FAIL = (("setup", "passed", False), ("call", "failed", False), ("teardown", "passed", False))
+
+
+def _node(name):
+    return "tests/test_example.py::test_" + name
+
+
+def _digest(name):
+    return diagnostics.node_identity(_node(name))["node"]
+
+
+def _steps(state, name, steps):
+    for phase, outcome, xfail in steps:
+        _phase(state, phase, outcome, node=_node(name), xfail=xfail)
+
+
+def _shape(records):
+    """(event, phase, held) of each record; the phase of a PASSED, ERROR or SESSION_END is None."""
+    return [(record["event"], record.get("phase") if record["event"] == "END" else None, "held" in record)
+            for record in records]
+
+
+def _phases(records):
+    """The phases a v3 stream tells: node, phase, outcome, xfail, durationUs, tUs."""
+    found = []
+    for record in records:
+        if record["event"] == "PASSED":
+            found += [(record["node"], phase, "passed", False, duration, stamp) for phase, duration, stamp
+                      in zip(diagnostics.PHASES, record["durationUs"], record["tUs"])]
+        elif record["event"] == "END":
+            found.append(tuple(record[key] for key in ("node", "phase", "outcome", "xfail", "durationUs", "tUs")))
+    return found
+
+
+def _merges(rows):
+    """Every order of the names that keeps each name's own number of steps."""
+    if not any(rows.values()):
+        yield ()
+        return
+    for name, left in rows.items():
+        if left:
+            for rest in _merges({**rows, name: left - 1}):
+                yield (name, *rest)
+
+
+def _hold_two(state):
+    """Test a holds setup and call, test b holds setup: three phases."""
+    _steps(state, "a", PASS[:2])
+    _steps(state, "b", PASS[:1])
+
+
+HELD_THREE = [("END", "setup", True), ("END", "call", True), ("END", "setup", True)]
+
+
+def test_v3_passed_test_is_one_exact_record(observed):
+    state, sink, _ = observed
+    for phase, duration in zip(diagnostics.PHASES, (0.5, 1.25, 0.0)):
+        state.start(NODE, phase)
+        state.end(NODE, phase, "passed", duration)
+        assert len(sink.lines) == (phase == "teardown")
+    assert _records(sink) == [{"v": 3, "seq": 1, "event": "PASSED", "node": IDENTITY["node"],
+                               "durationUs": [500_000, 1_250_000, 0], "tUs": [125_000, 375_000, 625_000]}]
+    assert state.finish(0) == 0
+    summary = diagnostics.summarize_nested(b"".join(sink.lines))
+    assert summary["status"] == "COMPLETE" and summary["passedTests"] == 1
+    assert (summary["records"], summary["starts"], summary["ends"]) == (2, 3, 3)
+    assert summary["lastPhase"] == {"node": IDENTITY["node"], "phase": "teardown", "tUs": 625_000,
+                                    "outcome": "passed", "durationUs": 0, "xfail": False, "event": "PASSED"}
+
+
+@pytest.mark.parametrize("steps,shape", [
+    (SKIP, [("END", "setup", False), ("END", "teardown", False)]),
+    (FAIL, [("END", "setup", True), ("END", "call", False), ("END", "teardown", False)]),
+    ((PASS[0], ("call", "passed", True), PASS[2]),
+     [("END", "setup", True), ("END", "call", False), ("END", "teardown", False)]),
+    ((PASS[0], ("call", "skipped", True), PASS[2]),
+     [("END", "setup", True), ("END", "call", False), ("END", "teardown", False)]),
+    ((*PASS[:2], ("teardown", "failed", False)),
+     [("END", "setup", True), ("END", "call", True), ("END", "teardown", False)]),
+    ((("setup", "failed", False), PASS[2]), [("END", "setup", False), ("END", "teardown", False)]),
+    ((("setup", "passed", True), *PASS[1:]),
+     [("END", "setup", False), ("END", "call", False), ("END", "teardown", False)]),
+    ((PASS[0], PASS[2]), [("END", "setup", True), ("END", "teardown", False)]),
+    (PASS[1:], [("END", "call", False), ("END", "teardown", False)]),
+    (PASS[2:], [("END", "teardown", False)]),
+    ((PASS[0], *PASS), [("END", "setup", True), ("END", "setup", False), ("END", "call", False),
+                        ("END", "teardown", False)]),
+    ((("setup", "failed", False), *PASS), [("END", "setup", False), ("END", "setup", False), ("END", "call", False),
+                                           ("END", "teardown", False)]),
+    ((*FAIL, *PASS), [("END", "setup", True), ("END", "call", False), ("END", "teardown", False),
+                      ("PASSED", None, False)]),
+    ((*PASS, *PASS), [("PASSED", None, False), ("PASSED", None, False)]),
+], ids=["skip", "fail", "xpass", "xfail", "teardown_error", "setup_error", "setup_xfail", "no_call", "no_setup",
+        "teardown_only", "setup_twice", "setup_again_after_error", "again_after_failure", "again_after_pass"])
+def test_v3_each_kind_of_test_gets_its_records(observed, steps, shape):
+    state, sink, _ = observed
+    _steps(state, "a", steps)
+    assert state.finish(0) == 0
+    records = _records(sink)
+    assert _shape(records) == [*shape, ("SESSION_END", None, False)]
+    assert all(record["held"] is True for record in records if "held" in record)
+    assert [found[1:4] for found in _phases(records)] == list(steps)
+    summary = diagnostics.summarize_nested(b"".join(sink.lines))
+    assert summary["status"] == "COMPLETE" and summary["ends"] == len(steps)
+
+
+def test_v3_mixed_tests_keep_their_own_records_and_every_phase():
+    kinds = {"a": PASS, "b": SKIP, "c": FAIL}
+    orders = list(_merges({name: len(steps) for name, steps in kinds.items()}))
+    assert len(orders) == 560
+    for order in orders:
+        sink = Sink()
+        state = diagnostics.Diagnostics(sink, Clock())
+        left, put_in = {name: iter(steps) for name, steps in kinds.items()}, []
+        for index, name in enumerate(order):
+            phase, outcome, xfail = next(left[name])
+            state.start(_node(name), phase)
+            state.end(_node(name), phase, outcome, index * 0.25, xfail=xfail)
+            put_in.append((_digest(name), phase, outcome, xfail, index * 250_000, (2 * index + 1) * 125_000))
+        assert state.finish(0) == 0
+        records = _records(sink)
+        assert [record["seq"] for record in records] == list(range(1, 8))
+        assert [record["node"] for record in records if record["event"] == "PASSED"] == [_digest("a")]
+        assert sorted(_phases(records), key=lambda found: found[-1]) == put_in
+        assert diagnostics.summarize_nested(b"".join(sink.lines))["status"] == "COMPLETE"
+
+
+def test_v3_sixty_fifth_open_test_is_written_directly(observed):
+    state, sink, _ = observed
+    names = ["n%d" % index for index in range(diagnostics.MAX_HELD_TESTS + 1)]
+    assert len(names) == 65
+    for name in names[:-1]:
+        _steps(state, name, PASS[:1])
+    assert not sink.lines
+    _steps(state, names[-1], PASS[:1])
+    assert _shape(_records(sink)) == [("END", "setup", False)]
+    for name in names:
+        _steps(state, name, PASS[1:])
+    assert state.finish(0) == 0 and state.dropped == 0
+    records = _records(sink)
+    assert [record["node"] for record in records if record["event"] == "PASSED"] == [_digest(n) for n in names[:-1]]
+    assert [record["node"] for record in records if record["event"] == "END"] == [_digest(names[-1])] * 3
+    summary = diagnostics.summarize_nested(b"".join(sink.lines))
+    assert summary["status"] == "COMPLETE" and (summary["passedTests"], summary["ends"]) == (64, 195)
+
+
+def test_v3_finish_writes_held_phases_in_the_order_the_tests_began(observed):
+    state, sink, _ = observed
+    _steps(state, "b", PASS[:1])
+    _steps(state, "a", PASS[:1])
+    _steps(state, "b", PASS[1:2])
+    assert not sink.lines and state.finish(0) == 0
+    records = _records(sink)
+    assert _shape(records) == [*HELD_THREE, ("SESSION_END", None, False)]
+    assert [record["node"] for record in records[:-1]] == [_digest("b"), _digest("b"), _digest("a")]
+    assert [record["tUs"] for record in records[:-1]] == [125_000, 625_000, 375_000]
+    summary = diagnostics.summarize_nested(b"".join(sink.lines))
+    assert summary["status"] == "COMPLETE" and summary["passedTests"] == 0
+
+
+def _other_error(state, clock, kind):
+    """The first error of each kind that does not come from writing."""
+    if kind == "INVALID_NODE":
+        state.start("", "setup")
+    elif kind == "INVALID_PHASE":
+        state.start(_node("c"), "PRIVATE_PHASE")
+    elif kind == "CLOCK":
+        kept, clock.value = clock.value, -100.0
+        state.start(_node("c"), "setup")
+        clock.value = kept
+    elif kind == "PHASE_ORDER":
+        state.end(_node("c"), "setup", "passed", 0)
+    else:
+        state.start(_node("c"), "setup")
+        if kind == "INVALID_REPORT":
+            state.end(_node("c"), "setup", "PRIVATE_OUTCOME", 0)
+
+
+@pytest.mark.parametrize("exit_code", range(6))
+@pytest.mark.parametrize("kind,dropped", [
+    ("INVALID_NODE", 1), ("INVALID_PHASE", 1), ("CLOCK", 1), ("PHASE_ORDER", 2), ("UNFINISHED_PHASE", 1),
+    # The refused end leaves its phase active, so finish adds UNFINISHED_PHASE.
+    ("INVALID_REPORT", 2)])
+def test_v3_held_phases_are_written_before_another_error(observed, kind, dropped, exit_code):
+    state, sink, clock = observed
+    _hold_two(state)
+    _other_error(state, clock, kind)
+    assert state.finish(exit_code) == (exit_code or 1)
+    records = _records(sink)
+    assert _shape(records) == [*HELD_THREE, ("ERROR", None, False), ("SESSION_END", None, False)]
+    assert records[3]["reason"] == kind
+    assert state.dropped == records[4]["dropped"] == dropped
+    assert records[4]["reasons"] == sorted({kind, "UNFINISHED_PHASE"} if kind == "INVALID_REPORT" else {kind})
+    summary = diagnostics.summarize_nested(b"".join(sink.lines))
+    assert summary["status"] == "INCOMPLETE" and summary["malformed"] == 0 and summary["completionSeen"]
+
+
+@pytest.mark.parametrize("kind", ["EVENT_LIMIT", "OUTPUT_LIMIT", "RECORD_LIMIT", "ENCODING", "SINK"])
+def test_v3_held_phases_are_dropped_by_an_error_from_writing(monkeypatch, kind):
+    lines, real = [], diagnostics._dumps
+
+    def sink(line):
+        if kind == "SINK":
+            raise OSError("PRIVATE_ERROR")
+        lines.append(line)
+        return len(line)
+
+    def dumps(record, **options):
+        if kind == "ENCODING" and record.get("outcome") == "failed":
+            raise ValueError("PRIVATE_ENCODER")
+        return real(record, **options)
+
+    monkeypatch.setattr(diagnostics, "_dumps", dumps)
+    if kind == "RECORD_LIMIT":
+        # Between SESSION_END's length and that of an END with its label.
+        monkeypatch.setattr(diagnostics, "MAX_RECORD_BYTES", 215)
+    limits = {"EVENT_LIMIT": {"event_limit": 5}, "OUTPUT_LIMIT": {"byte_limit": 3072}}.get(kind, {})
+    state = diagnostics.Diagnostics(sink, Clock(), **limits)
+    _hold_two(state)
+    while not state.incomplete:
+        _phase(state, "call", "failed")
+    assert state.reasons == {kind} and state.dropped == 1 + 3
+    assert state.finish(0) == 1
+    records = [json.loads(line[len(diagnostics.PREFIX):]) for line in lines]
+    assert not any("held" in record for record in records)
+    if kind == "SINK":
+        assert not records and state.dropped == 1 + 3 + 1  # the last one is SESSION_END
+        return
+    assert [record["event"] for record in records[-2:]] == ["ERROR", "SESSION_END"]
+    assert records[-2]["reason"] == kind and records[-1]["dropped"] == 4
+    assert sum(map(len, lines)) <= state.byte_limit and len(records) <= state.event_limit
+
+
+def test_v3_error_while_held_phases_are_written_becomes_the_error_record():
+    sink = Sink()
+    state = diagnostics.Diagnostics(sink, Clock(), event_limit=4)  # two records and the reserve
+    _hold_two(state)
+    state.start("", "setup")
+    assert state.finish(0) == 1
+    records = _records(sink)
+    assert _shape(records) == [*HELD_THREE[:2], ("ERROR", None, False), ("SESSION_END", None, False)]
+    assert records[2]["reason"] == "EVENT_LIMIT"
+    assert records[3]["reasons"] == ["EVENT_LIMIT", "INVALID_NODE"]
+    assert records[3]["dropped"] == 2  # the third held phase, and the refused start
+
+
+@pytest.mark.parametrize("broken", [False, True], ids=["does_not_fit", "sink_breaks"])
+def test_v3_lost_passed_record_counts_three_phases(broken):
+    lines = []
+
+    def sink(line):
+        if broken and lines:
+            raise OSError("PRIVATE_ERROR")
+        lines.append(line)
+        return len(line)
+
+    state = diagnostics.Diagnostics(sink, Clock(), event_limit=9 if broken else 3)
+    _steps(state, "a", PASS)
+    _steps(state, "b", PASS)
+    assert state.dropped == 3 and state.reasons == {"SINK" if broken else "EVENT_LIMIT"}
+    assert state.finish(0) == 1
+    assert len(lines) == (1 if broken else 3) and state.dropped == (4 if broken else 3)
+
+
+def test_v3_sink_that_breaks_at_finish_counts_the_held_phases_and_the_end_record():
+    def sink(_):
+        raise OSError("PRIVATE_ERROR")
+
+    state = diagnostics.Diagnostics(sink, Clock())
+    _hold_two(state)
+    assert state.finish(0) == 1
+    assert state.dropped == 3 + 1 and state.reasons == {"SINK"}
+
+
+def test_v3_phase_limit_has_two_sides():
+    for tests, complete in ((4, True), (5, False)):
+        sink = Sink()
+        state = diagnostics.Diagnostics(sink, Clock(), event_limit=6)  # 12 phases
+        for index in range(tests):
+            _steps(state, "n%d" % index, PASS)
+        assert state.finish(0) == (0 if complete else 1)
+        summary = diagnostics.summarize_nested(b"".join(sink.lines))
+        assert summary["passedTests"] == 4 and summary["malformed"] == 0 and summary["completionSeen"]
+        assert (summary["status"] == "COMPLETE") is complete
+
+
+def test_v3_refused_phase_leaves_the_held_setup_and_a_readable_end(monkeypatch):
+    monkeypatch.setattr(diagnostics, "MAX_EVENTS", 8)
+    sink = Sink()
+    state = diagnostics.Diagnostics(sink, Clock(), event_limit=8)  # 16 phases: five tests and one setup
+    for index in range(5):
+        _steps(state, "n%d" % index, PASS)
+    _steps(state, "last", PASS[:1])
+    assert not state.incomplete
+    state.start(_node("last"), "call")
+    assert state.active is None and state.starts == 16 and state.reasons == {"EVENT_LIMIT"} and state.dropped == 1
+    state.end(_node("last"), "call", "passed", 0)
+    assert state.reasons == {"EVENT_LIMIT", "PHASE_ORDER"} and state.dropped == 3
+    for index in range(10):
+        _steps(state, "later%d" % index, PASS)
+    # Not asked again: each later phase is counted, active and dropped once.
+    assert (state.starts, state.ends, state.dropped) == (46, 47, 33)
+    assert state.finish(0) == 1
+    records = _records(sink)
+    assert _shape(records) == [("PASSED", None, False)] * 5 + [
+        ("END", "setup", True), ("ERROR", None, False), ("SESSION_END", None, False)]
+    assert records[5]["node"] == _digest("last") and records[6]["reason"] == "EVENT_LIMIT"
+    assert records[7]["reasons"] == ["EVENT_LIMIT", "PHASE_ORDER"]
+    assert [records[7][key] for key in ("starts", "ends", "failed", "skipped", "dropped")] == [16, 16, 0, 0, 16]
+    summary = diagnostics.summarize_nested(b"".join(sink.lines))
+    assert (summary["records"], summary["malformed"], summary["completionSeen"]) == (8, 0, True)
+    assert summary["status"] == "INCOMPLETE" and "PRODUCER_INCOMPLETE" in summary["incompleteReasons"]
+
+
+def test_v3_stream_cut_after_any_record_is_never_complete(observed):
+    state, sink, _ = observed
+    _steps(state, "a", PASS[:1])
+    _steps(state, "b", FAIL)
+    _steps(state, "c", PASS)
+    _steps(state, "a", PASS[1:])
+    _steps(state, "d", PASS[:2])
+    assert state.finish(1) == 1
+    assert len(sink.lines) == 8
+    for cut in range(8):
+        summary = diagnostics.summarize_nested(b"".join(sink.lines[:cut]))
+        assert summary["status"] == "INCOMPLETE" and "NO_COMPLETION" in summary["incompleteReasons"]
+    assert diagnostics.summarize_nested(b"".join(sink.lines))["status"] == "COMPLETE"
+
+
+def _passed(seq=1, **changes):
+    record = {"v": 3, "seq": seq, "event": "PASSED", "node": IDENTITY["node"], "durationUs": [1, 2, 3],
+              "tUs": [5, 8, 10]}
+    record.update(changes)
+    return record
+
+
+REFUSED = {
+    "version_2": _passed(v=2), "version_true": _passed(v=True), "version_float": _passed(v=3.0),
+    "version_string": _passed(v="3"),
+    "no_node": _without(_passed(), "node"), "no_duration": _without(_passed(), "durationUs"),
+    "no_time": _without(_passed(), "tUs"), "node_upper": _passed(node="A" * 64), "node_short": _passed(node="a" * 63),
+    "label": _passed(label=IDENTITY["label"]), "outcome": _passed(outcome="passed"), "phase": _passed(phase="call"),
+    "xfail": _passed(xfail=False), "held_passed": _passed(held=True),
+    **{"%s_%s" % (key, name): _passed(**{key: value}) for key in ("durationUs", "tUs") for name, value in {
+        "two": [1, 2], "four": [1, 2, 3, 4], "number": 5, "none": None, "object": {"0": 1}, "true": [True, 2, 3],
+        "float": [1.0, 2, 3], "negative": [-1, 2, 3], "large": [1, 2, 10 ** 15 + 1]}.items()},
+    "time_falls_first": _passed(tUs=[9, 8, 10]), "time_falls_last": _passed(tUs=[5, 11, 10]),
+    "held_false": _end(phase="setup", held=False), "held_one": _end(phase="setup", held=1),
+    "held_none": _end(phase="setup", held=None), "held_teardown": _end(phase="teardown", held=True),
+    "held_failed": _end(outcome="failed", held=True), "held_skipped": _end(outcome="skipped", held=True),
+    "held_xfail": _end(xfail=True, held=True), "held_session_end": _session_end(1, held=True),
+    "held_error": _unfinished(held=True),
+}
+
+
+@pytest.mark.parametrize("case", sorted(REFUSED))
+def test_v3_reader_refuses_each_bad_passed_or_held_record(case):
+    summary = diagnostics.summarize_nested(_wire([REFUSED[case]]))
+    assert (summary["records"], summary["malformed"], summary["passedTests"]) == (0, 1, 0)
+    assert "MALFORMED_RECORD" in summary["incompleteReasons"] and summary["lastPhase"] is None
+
+
+def test_v3_reader_accepts_good_passed_and_held_records_and_edge_times():
+    records = [_passed(1, tUs=[0, 0, 0], durationUs=[0, 10 ** 15, 0]), _end(2, phase="setup", held=True),
+               _end(3, phase="call", held=True), _session_end(4, starts=5, ends=5)]
+    summary = diagnostics.summarize_nested(_wire(records))
+    assert summary["status"] == "COMPLETE" and (summary["passedTests"], summary["ends"]) == (1, 5)
+    assert summary["lastPhase"]["phase"] == "call" and "held" not in summary["lastPhase"]
+
+
+@pytest.mark.parametrize("held,stamp,expected", [(True, 7, []), (False, 7, ["TIME_ORDER"]),
+                                                 (True, 30, ["TIME_ORDER"])],
+                         ids=["held_and_older", "older", "held_and_newer_than_the_next"])
+def test_v3_only_a_held_phase_may_be_older(held, stamp, expected):
+    late = _end(2, phase="setup", tUs=stamp, **({"held": True} if held else {}))
+    summary = diagnostics.summarize_nested(_wire([_passed(1), late, _session_end(3, starts=4, ends=4)]))
+    assert (summary["records"], summary["malformed"]) == (3, 0)
+    assert summary["incompleteReasons"] == expected
+
+
+def test_v3_older_held_phase_does_not_lower_the_highest_time():
+    records = [_passed(1), _end(2, phase="setup", tUs=3, held=True), _end(3, "failed", tUs=9),
+               _session_end(4, starts=5, ends=5, failed=1)]
+    assert diagnostics.summarize_nested(_wire(records))["incompleteReasons"] == ["TIME_ORDER"]
+
+
+@pytest.mark.parametrize("records,expected", [
+    ([_end(1, phase="teardown", tUs=11), _passed(2), _session_end(3, starts=4, ends=4)], ["TIME_ORDER"]),
+    ([_end(1, phase="teardown", tUs=9), _passed(2), _session_end(3, starts=4, ends=4)], []),
+    ([_passed(1), _session_end(2, tUs=10, starts=3, ends=3), _passed(3)], ["AFTER_COMPLETION"]),
+], ids=["older", "only_its_first_two_times_are_older", "after_session_end"])
+def test_v3_passed_record_is_held_to_time_and_completion(records, expected):
+    summary = diagnostics.summarize_nested(_wire(records))
+    assert (summary["records"], summary["malformed"]) == (3, 0)
+    assert summary["incompleteReasons"] == expected
+
+
+@pytest.mark.parametrize("missing", [0, 1], ids=["fits", "one_byte_short"])
+def test_v3_passed_record_keeps_the_byte_reserve(observed, missing):
+    free, wide, _ = observed
+    sink = Sink()
+    for index in range(8):
+        _steps(free, "n%d" % index, PASS)
+    limit = sum(map(len, wide.lines)) + 2 * diagnostics.MAX_RECORD_BYTES - missing
+    state = diagnostics.Diagnostics(sink, Clock(), byte_limit=limit)
+    for index in range(8):
+        _steps(state, "n%d" % index, PASS)
+    assert state.finish(0) == missing and state.dropped == 3 * missing
+    assert sink.lines[:8 - missing] == wide.lines[:8 - missing] and sum(map(len, sink.lines)) <= limit
+    rest = _records(sink)[8 - missing:]
+    assert [record["event"] for record in rest] == ["ERROR"] * missing + ["SESSION_END"]
+    assert rest[-1]["reasons"] == ["OUTPUT_LIMIT"] * missing
+
+
+def test_v3_after_an_error_no_phase_is_held_and_no_test_is_written(observed):
+    state, sink, _ = observed
+    state.start("", "setup")
+    for count, phase in enumerate((*PASS, PASS[0]), 2):
+        _steps(state, "a", (phase,))
+        assert state.dropped == count  # at once, not at the teardown or at finish
+    assert state.finish(0) == 1
+    records = _records(sink)
+    assert _shape(records) == [("ERROR", None, False), ("SESSION_END", None, False)]
+    assert records[0]["reason"] == "INVALID_NODE" and records[1]["dropped"] == 5
+
+
+@pytest.mark.parametrize("outcome", ["failed", "skipped"])
+def test_v3_every_count_in_session_end_is_bounded_by_twice_max_events(monkeypatch, outcome):
+    monkeypatch.setattr(diagnostics, "MAX_EVENTS", 4)
+    sink = Sink()
+    state = diagnostics.Diagnostics(sink, Clock(), event_limit=3)  # its double is 6, the bound is 8
+    for _ in range(10):
+        _phase(state, "call", outcome)
+    assert (state.starts, state.ends, state.failures + state.skips, state.dropped) == (10, 10, 10, 9)
+    assert state.finish(0) == 1
+    last = _records(sink)[-1]
+    counts = {"starts": 8, "ends": 8, "failed": 0, "skipped": 0, "dropped": 8, outcome: 8}
+    assert {key: last[key] for key in counts} == counts
+    summary = diagnostics.summarize_nested(b"".join(sink.lines))
+    assert summary["malformed"] == 0 and summary["completionSeen"] and summary["status"] == "INCOMPLETE"

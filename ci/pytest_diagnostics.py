@@ -2,6 +2,9 @@
 
 The caller supplies an already-bound monotonic clock and a byte sink. Nested
 pytest stderr remains buffered by the existing subprocess.run invocation.
+
+Record version 3: a test whose three phases are all plain (passed, no expected
+failure) is one PASSED record; every other phase is one END record.
 """
 from hashlib import sha256 as _sha256
 from json import dumps as _dumps, loads as _loads
@@ -16,6 +19,7 @@ MAX_NODE_CHARS = 65_536
 MAX_SCAN_BYTES = MAX_PROCESS_BYTES + 1024 * 1024
 MAX_SCAN_LINES = MAX_EVENTS + MAX_EVENTS // 10
 MAX_FAILURES = 16
+MAX_HELD_TESTS = 64
 PHASES = ("setup", "call", "teardown")
 OUTCOMES = ("passed", "failed", "skipped")
 REASONS = frozenset(("INVALID_NODE", "INVALID_PHASE", "INVALID_REPORT", "CLOCK",
@@ -52,7 +56,11 @@ def _seconds_us(value):
 
 
 class Diagnostics:
-    """One process, one active phase; any diagnostic loss latches incomplete."""
+    """One process, one active phase; any diagnostic loss latches incomplete.
+
+    Plain phases are held in memory for each test until its teardown. A test
+    that cannot become one PASSED record is "direct": one END for each phase.
+    """
 
     def __init__(self, sink, clock, *, byte_limit=MAX_PROCESS_BYTES,
                  event_limit=MAX_EVENTS):
@@ -68,6 +76,8 @@ class Diagnostics:
         self.starts = self.ends = self.failures = self.skips = 0
         self._origin = self._last = None
         self._sink_failed = self._stopped = self._finished = False
+        self._held = {}  # node -> END fields of its plain phases, oldest test first
+        self._direct = set()
 
     def _time(self):
         value = self._clock()
@@ -82,19 +92,20 @@ class Diagnostics:
         self._last = value
         return elapsed
 
-    def _write(self, fields, *, control=False):
+    def _write(self, fields, *, control=False, phases=1):
+        """Write one record; `phases` is what `dropped` gains if it is lost."""
         if self._sink_failed or (self._stopped and not control):
-            self.dropped += 1
+            self.dropped += phases
             return False
-        record = {"v": 2, "seq": self.events_written + 1, **fields}
+        record = {"v": 3, "seq": self.events_written + 1, **fields}
         try:
             line = PREFIX + _dumps(record, sort_keys=True, separators=(",", ":"),
                                    ensure_ascii=True, allow_nan=False).encode("ascii") + b"\n"
         except Exception:
-            self._fail("ENCODING")
+            self._fail("ENCODING", phases, writing=True)
             return False
         if len(line) > MAX_RECORD_BYTES:
-            self._fail("RECORD_LIMIT")
+            self._fail("RECORD_LIMIT", phases, writing=True)
             return False
         reserve = 0 if control else 2 * MAX_RECORD_BYTES
         event_reserve = 0 if control else 2
@@ -103,14 +114,14 @@ class Diagnostics:
                 self.incomplete = True
                 self.reasons.add("OUTPUT_LIMIT")
                 return False
-            self._fail("OUTPUT_LIMIT")
+            self._fail("OUTPUT_LIMIT", phases, writing=True)
             return False
         if self.events_written + 1 + event_reserve > self.event_limit:
             if control:
                 self.incomplete = True
                 self.reasons.add("EVENT_LIMIT")
                 return False
-            self._fail("EVENT_LIMIT")
+            self._fail("EVENT_LIMIT", phases, writing=True)
             return False
         try:
             written = self._sink(line)
@@ -120,21 +131,41 @@ class Diagnostics:
             # An ambiguous sink is never retried; its contents are not exposed.
             self._sink_failed = self._stopped = self.incomplete = True
             self.reasons.add("SINK")
-            self.dropped += 1
+            self.dropped += phases
+            self._drop_held()
             return False
         self.bytes_written += len(line)
         self.events_written += 1
         return True
 
-    def _fail(self, reason):
+    def _drop_held(self):
+        self.dropped += sum(len(phases) for phases in self._held.values())
+        self._held.clear()
+
+    def _release(self, node):
+        """Write one test's held phases late, each with its own times."""
+        for fields in self._held.pop(node, ()):
+            self._write({**fields, "held": True})
+
+    def _release_all(self):
+        # A write that fails in here empties the rest, so the loop ends.
+        while self._held:
+            self._release(next(iter(self._held)))
+
+    def _fail(self, reason, phases=1, *, writing=False):
         reason = reason if reason in REASONS else "ENCODING"
         self.incomplete = True
         self.reasons.add(reason)
+        # Nothing is held once the writer has stopped: both do nothing then.
+        if writing:
+            self._drop_held()
+        else:
+            self._release_all()
+        self.dropped += phases
         if self._stopped:
-            self.dropped += 1
+            # Stopped before, or by an error while the held phases were written.
             return
         self._stopped = True
-        self.dropped += 1
         fields = {"event": "ERROR", "reason": reason, "incomplete": True}
         if reason == "UNFINISHED_PHASE" and self.active is not None:
             # A graceful finish still names the unfinished test (Q-P43-3 (a)).
@@ -160,7 +191,12 @@ class Diagnostics:
         except Exception:
             self._fail("CLOCK")
             return
-        # v2: the active phase is kept in memory only; START writes no record.
+        # Records do not bound the phases any more, but the reader bounds their
+        # counts. Asked last, and not again after an earlier error.
+        if not self._stopped and self.starts >= 2 * self.event_limit:
+            self._fail("EVENT_LIMIT")
+            return
+        # The active phase is kept in memory only; START writes no record.
         self.active = {**identity, "phase": phase, "tUs": stamp}
         self.starts += 1
 
@@ -194,7 +230,32 @@ class Diagnostics:
         if outcome != "passed":
             # The END's own label, never the active phase's (Q-P43-1 (a), P43-D1-1).
             fields["label"] = identity["label"]
+        self._record(fields)
+
+    def _record(self, fields):
+        """Hold a plain phase, or write what the test's phases have become."""
+        if self._stopped:
+            self._write(fields)
+            return
+        node, phase = fields["node"], fields["phase"]
+        held = self._held.get(node, ())
+        if (node not in self._direct and fields["outcome"] == "passed" and not fields["xfail"]
+                and phase == PHASES[len(held)]):
+            if phase == "teardown":
+                three = (*self._held.pop(node), fields)
+                self._write({"event": "PASSED", "node": node,
+                             "durationUs": [item["durationUs"] for item in three],
+                             "tUs": [item["tUs"] for item in three]}, phases=3)
+                return
+            if held or len(self._held) < MAX_HELD_TESTS:
+                self._held.setdefault(node, []).append(fields)
+                return
+        self._release(node)
         self._write(fields)
+        if phase == "teardown":
+            self._direct.discard(node)
+        else:
+            self._direct.add(node)
 
     def finish(self, exit_code):
         """Keep existing nonzero status; never certify missing diagnostics."""
@@ -203,6 +264,7 @@ class Diagnostics:
             return 1 if exit_code == 0 else exit_code
         if self.active is not None:
             self._fail("UNFINISHED_PHASE")
+        self._release_all()
         self._finished = True
         try:
             stamp = self._time()
@@ -210,10 +272,14 @@ class Diagnostics:
             self._fail("CLOCK")
             stamp = 0
         result = 1 if self.incomplete and exit_code == 0 else int(exit_code)
+        # The attributes hold what was counted; the record holds what the reader
+        # accepts, so a run past the phase limit still has its end record.
+        counts = {"starts": self.starts, "ends": self.ends, "failed": self.failures,
+                  "skipped": self.skips, "dropped": self.dropped}
         self._write({"event": "SESSION_END", "tUs": stamp, "exitCode": result,
                      "incomplete": self.incomplete, "reasons": sorted(self.reasons),
-                     "starts": self.starts, "ends": self.ends, "failed": self.failures,
-                     "skipped": self.skips, "dropped": self.dropped}, control=True)
+                     **{key: min(count, MAX_EVENTS * 2) for key, count in counts.items()}},
+                    control=True)
         return 1 if self.incomplete and exit_code == 0 else exit_code
 
 
@@ -232,14 +298,21 @@ def _valid_label(label):
                  or _fullmatch(r"[A-Za-z0-9_.-]{1,32}::test_[A-Za-z0-9_]{0,31}", label) is not None))
 
 
+def _valid_node(record):
+    return type(record.get("node")) is str and _fullmatch(r"[0-9a-f]{64}", record["node"]) is not None
+
+
 def _valid_node_phase(record):
-    return (type(record.get("node")) is str and _fullmatch(r"[0-9a-f]{64}", record["node"]) is not None
-            and type(record.get("phase")) is str and record["phase"] in PHASES)
+    return _valid_node(record) and type(record.get("phase")) is str and record["phase"] in PHASES
+
+
+def _valid_three(values):
+    return type(values) is list and len(values) == len(PHASES) and all(_integer(value) for value in values)
 
 
 def _valid_record(record):
-    """Version 2 only: END and ERROR carry the label rules; START is malformed."""
-    if (type(record) is not dict or record.get("v") != 2
+    """Version 3 only: END and ERROR carry the label rules; START is malformed."""
+    if (type(record) is not dict or record.get("v") != 3
             or type(record.get("v")) is not int
             or not _integer(record.get("seq"), MAX_EVENTS) or record["seq"] == 0):
         return False
@@ -263,11 +336,21 @@ def _valid_record(record):
                 and all(type(reason) is str and reason in REASONS for reason in record["reasons"])
                 and all(_integer(record[key], MAX_EVENTS * 2) for key in
                         ("starts", "ends", "failed", "skipped", "dropped")))
+    if event == "PASSED":
+        return (set(record) == common | {"node", "durationUs", "tUs"} and _valid_node(record)
+                and _valid_three(record["durationUs"]) and _valid_three(record["tUs"])
+                and record["tUs"] == sorted(record["tUs"]))
     if event != "END":
-        # START, like any other event, is malformed in v2.
+        # START, like any other event, is malformed.
         return False
     labelled = record.get("outcome") != "passed"
     members = common | {"node", "phase", "tUs", "outcome", "durationUs", "xfail"}
+    if "held" in record:
+        # Only a plain setup or call is ever written late.
+        if (record["held"] is not True or labelled or record.get("xfail") is not False
+                or record.get("phase") == "teardown"):
+            return False
+        members = members | {"held"}
     return (set(record) == (members | {"label"} if labelled else members)
             and _valid_node_phase(record) and _integer(record["tUs"])
             and type(record["outcome"]) is str and record["outcome"] in OUTCOMES
@@ -280,17 +363,17 @@ def summarize_nested(stderr):
 
 Returns no raw non-diagnostic output. A timeout lacking SESSION_END is always
 incomplete, even if every report observed so far passed. No side channel exists.
-Version 2 streams carry END records only: an END needs no prior START, and the
-active phase is named only by an UNFINISHED_PHASE ERROR record.
+Version 3 only. A PASSED record is one test's three passed phases; an END needs
+no prior START; the active phase is named only by an UNFINISHED_PHASE ERROR.
 """
-    summary = {"schemaVersion": "planeon.pytest-diagnostic-summary/v2", "buffered": True,
+    summary = {"schemaVersion": "planeon.pytest-diagnostic-summary/v3", "buffered": True,
                "acceptance": False, "available": stderr is not None,
                "status": "INCOMPLETE", "inputBytes": 0, "scannedBytes": 0,
                "inputTruncatedBytes": 0, "records": 0, "malformed": 0,
                "nonDiagnosticLines": 0, "completionSeen": False,
                "latestActive": None, "lastPhase": None, "failures": [],
                "failuresOmitted": 0, "starts": 0, "ends": 0, "failed": 0,
-               "skipped": 0, "sessionEnd": None, "incompleteReasons": []}
+               "skipped": 0, "passedTests": 0, "sessionEnd": None, "incompleteReasons": []}
     reasons = set()
     if stderr is None:
         summary["status"] = "ABSENT"
@@ -314,7 +397,7 @@ active phase is named only by an UNFINISHED_PHASE ERROR record.
         summary["inputTruncatedBytes"] = summary["inputBytes"] - len(raw)
     summary["scannedBytes"] = len(raw)
     cursor = lines = previous_seq = 0
-    previous_time = 0
+    latest_time = 0
     while cursor < len(raw) and lines < MAX_SCAN_LINES:
         end = raw.find(b"\n", cursor)
         if end < 0:
@@ -342,14 +425,22 @@ active phase is named only by an UNFINISHED_PHASE ERROR record.
         if record["seq"] != previous_seq + 1:
             reasons.add("SEQUENCE_GAP")
         previous_seq = record["seq"]
+        event = record["event"]
         if "tUs" in record:
-            if record["tUs"] < previous_time:
+            stamp = record["tUs"][-1] if event == "PASSED" else record["tUs"]
+            # A phase that was written late may be older; its time still counts.
+            if stamp < latest_time and "held" not in record:
                 reasons.add("TIME_ORDER")
-            previous_time = record["tUs"]
+            latest_time = max(latest_time, stamp)
         if summary["completionSeen"]:
             reasons.add("AFTER_COMPLETION")
-        event = record["event"]
-        if event == "END":
+        if event == "PASSED":
+            summary["passedTests"] += 1
+            summary["ends"] += len(PHASES)
+            summary["lastPhase"] = {"node": record["node"], "phase": PHASES[-1], "tUs": stamp,
+                                    "outcome": "passed", "durationUs": record["durationUs"][-1],
+                                    "xfail": False, "event": event}
+        elif event == "END":
             item = {key: record[key] for key in ("node", "phase", "tUs", "outcome", "durationUs", "xfail")}
             if "label" in record:
                 item["label"] = record["label"]
@@ -382,7 +473,7 @@ active phase is named only by an UNFINISHED_PHASE ERROR record.
                 reasons.add("COUNT_MISMATCH")
     if cursor < len(raw) and lines >= MAX_SCAN_LINES:
         reasons.add("SCAN_LIMIT")
-    # The reader never adds PHASE_ORDER: a v2 stream has no START to pair.
+    # The reader never adds PHASE_ORDER: the stream has no START to pair.
     if not summary["completionSeen"]:
         reasons.add("NO_COMPLETION")
     if not summary["records"]:

@@ -4,6 +4,9 @@ Written from DESIGN.md (rev 3, errata E1 and E2) section 2, section 5 and Append
 box: it is imported by path from the repository root this test runs in, and only the public names the design
 states are used (``Diagnostics`` with ``start``, ``end`` and ``finish``; ``node_identity``; ``summarize_nested``;
 the ``MAX_*`` constants; ``PREFIX``). Standard library and pytest only.
+
+Record version 3 (one PASSED record for a test whose three phases are plain) replaced version 2 later. Where the two
+differ, the cases follow CONTRACT-EVENT-RECORD r3, called "the contract" below: its sections 1, 2, 3 and 6.
 """
 
 from __future__ import annotations
@@ -31,7 +34,7 @@ _SPEC.loader.exec_module(diag)
 # ---------------------------------------------------------------------------------------------------------------
 
 PREFIX_BYTES = b"PYTEST_DIAGNOSTIC="
-SCHEMA = "planeon.pytest-diagnostic-summary/v2"
+SCHEMA = "planeon.pytest-diagnostic-summary/v3"
 MAX_EVENTS = 140_000
 MAX_PROCESS_BYTES = 30 * 1024 * 1024
 MAX_RECORD_BYTES = 1024
@@ -95,6 +98,7 @@ SUMMARY_MEMBERS = frozenset(
         "ends",
         "failed",
         "skipped",
+        "passedTests",
         "sessionEnd",
         "incompleteReasons",
     }
@@ -150,7 +154,7 @@ _DROP = object()
 def end_rec(seq=1, t_us=10, outcome="passed", phase="call", *, node=NODE_A, duration_us=7, xfail=False,
             label=_AUTO):
     rec = {
-        "v": 2,
+        "v": 3,
         "seq": seq,
         "event": "END",
         "node": node,
@@ -168,8 +172,20 @@ def end_rec(seq=1, t_us=10, outcome="passed", phase="call", *, node=NODE_A, dura
     return rec
 
 
+def passed_rec(seq=1, t_us=(10, 20, 30), *, node=NODE_A, duration_us=(5, 6, 7)):
+    """One passed test in one record: the contract, section 1."""
+    return {
+        "v": 3,
+        "seq": seq,
+        "event": "PASSED",
+        "node": node,
+        "durationUs": list(duration_us),
+        "tUs": list(t_us),
+    }
+
+
 def error_rec(seq=1, reason="SINK", **extra):
-    rec = {"v": 2, "seq": seq, "event": "ERROR", "reason": reason, "incomplete": True}
+    rec = {"v": 3, "seq": seq, "event": "ERROR", "reason": reason, "incomplete": True}
     rec.update(extra)
     return rec
 
@@ -181,7 +197,7 @@ def unfinished_rec(seq=1, node=NODE_A, phase="call", label=LABEL_A):
 def session_end_rec(seq=1, t_us=100, *, ends=0, failed=0, skipped=0, starts=None, exit_code=0, incomplete=False,
                     reasons=(), dropped=0):
     return {
-        "v": 2,
+        "v": 3,
         "seq": seq,
         "event": "SESSION_END",
         "tUs": t_us,
@@ -275,6 +291,7 @@ def expected_summary(**overrides):
         "ends": 0,
         "failed": 0,
         "skipped": 0,
+        "passedTests": 0,
         "sessionEnd": None,
         "incompleteReasons": [],
     }
@@ -303,13 +320,28 @@ def appendix_a_problems(rec):
     if type(rec) is not dict:
         return ["not an object"]
     problems = []
-    if not (type(rec.get("v")) is int and rec.get("v") == 2):
+    if not (type(rec.get("v")) is int and rec.get("v") == 3):
         problems.append("v")
     if not _is_int(rec.get("seq"), 1, MAX_EVENTS):
         problems.append("seq")
     event = rec.get("event")
-    if event == "END":
+    if event == "PASSED":  # the contract, sections 1 and 6
+        want = {"v", "seq", "event", "node", "durationUs", "tUs"}
+        if not _is_node(rec.get("node")):
+            problems.append("node")
+        for member in ("durationUs", "tUs"):
+            three = rec.get(member)
+            if not (type(three) is list and len(three) == 3 and all(_is_int(value, 0, INT_MAX) for value in three)):
+                problems.append(member)
+            elif member == "tUs" and three != sorted(three):
+                problems.append(member)
+    elif event == "END":
         want = {"v", "seq", "event", "node", "phase", "tUs", "outcome", "durationUs", "xfail"}
+        if "held" in rec:  # only a plain setup or call that was written late: the contract, sections 1, 2 and 6
+            want.add("held")
+            if not (rec["held"] is True and rec.get("phase") in ("setup", "call") and rec.get("outcome") == "passed"
+                    and rec.get("xfail") is False):
+                problems.append("held")
         if rec.get("outcome") != "passed":
             want.add("label")
             if not _is_label(rec.get("label")):
@@ -393,10 +425,10 @@ class _PinnedClock:
 
 
 class _Producer:
-    def __init__(self):
+    def __init__(self, **limits):
         self.sink = _Sink()
         self.clock = _PinnedClock()
-        self.diagnostics = _call(diag.Diagnostics, self.sink, self.clock)
+        self.diagnostics = _call(diag.Diagnostics, self.sink, self.clock, **limits)
         self.start_calls = 0
         self.end_calls = []
 
@@ -428,6 +460,19 @@ def encode_records(records):
     return b"".join(line(rec) for rec in records)
 
 
+def phase_ends(records):
+    """Every ended phase in stream order; a PASSED is read as its three phases (the contract, section 1)."""
+    out = []
+    for rec in records:
+        if rec["event"] == "END":
+            out.append(rec)
+        elif rec["event"] == "PASSED":
+            for phase, t_us, duration_us in zip(PHASES, rec["tUs"], rec["durationUs"]):
+                out.append({"event": "PASSED", "node": rec["node"], "phase": phase, "tUs": t_us, "outcome": "passed",
+                            "durationUs": duration_us, "xfail": False})
+    return out
+
+
 N_PASS = "tests/test_oracle_p.py::test_pass"
 N_FAIL = "tests/test_oracle_p.py::test_fail"
 N_SKIP = "tests/test_oracle_p.py::test_skip"
@@ -457,6 +502,13 @@ def run_script(script, exit_code=1):
             producer.end(nodeid, phase, outcome, 0.012345, xfail)
     producer.finish(exit_code)
     return producer
+
+
+def whole_test(producer, nodeid, *, xpass=False):
+    """All three phases of a test that passes: one PASSED, or three ENDs if its call is an unexpected pass."""
+    for phase in PHASES:
+        producer.start(nodeid, phase)
+        producer.end(nodeid, phase, "passed", xfail=xpass and phase == "call")
 
 
 # ===============================================================================================================
@@ -527,13 +579,14 @@ def test_producer_writes_no_start_record_for_any_phase():
     records = producer.records()
     events = collections.Counter(rec["event"] for rec in records)
     assert "START" not in events
-    assert set(events) == {"END", "SESSION_END"}
-    assert events["END"] == len(producer.end_calls) == 19
+    assert set(events) == {"END", "PASSED", "SESSION_END"}
+    assert events["PASSED"] == 1
+    assert events["END"] + 3 * events["PASSED"] == len(producer.end_calls) == 19
     assert events["SESSION_END"] == 1
     assert records[-1]["event"] == "SESSION_END"
 
 
-def test_producer_marks_every_record_version_2():
+def test_producer_marks_every_record_version_3():
     sessions = [run_script(MIXED_SCRIPT)]
     unfinished = _Producer()
     unfinished.start(N_PASS, "setup")
@@ -546,9 +599,9 @@ def test_producer_marks_every_record_version_2():
     seen = set()
     for producer in sessions:
         for rec in producer.records():
-            assert type(rec["v"]) is int and rec["v"] == 2, rec
+            assert type(rec["v"]) is int and rec["v"] == 3, rec
             seen.add(rec["event"])
-    assert seen == {"END", "ERROR", "SESSION_END"}
+    assert seen == {"END", "ERROR", "PASSED", "SESSION_END"}
 
 
 def test_producer_records_follow_appendix_a():
@@ -556,13 +609,19 @@ def test_producer_records_follow_appendix_a():
     for rec in records:
         assert appendix_a_problems(rec) == [], rec
     assert [rec["seq"] for rec in records] == list(range(1, len(records) + 1))
-    stamps = [rec["tUs"] for rec in records if "tUs" in rec]
+    stamps = [rec["tUs"] for rec in phase_ends(records) + records[-1:]]
     assert stamps == sorted(stamps)
+    late = [(rec["node"], rec["phase"]) for rec in records if "held" in rec]
+    assert late == [  # the plain phases before the phase that keeps the test from being one PASSED
+        (identity(nodeid)["node"], phase)
+        for nodeid, phase in [(N_FAIL, "setup"), (N_XFAIL, "setup"), (N_XPASS, "setup"),
+                              (N_TEARDOWN_ERROR, "setup"), (N_TEARDOWN_ERROR, "call")]
+    ]
 
 
 def test_producer_end_label_present_exactly_when_outcome_is_not_passed():
     producer = run_script(MIXED_SCRIPT)
-    ends = [rec for rec in producer.records() if rec["event"] == "END"]
+    ends = phase_ends(producer.records())
     assert len(ends) == len(producer.end_calls)
     for rec, (nodeid, phase, outcome, xfail) in zip(ends, producer.end_calls):
         assert (rec["phase"], rec["outcome"], rec["xfail"]) == (phase, outcome, xfail)
@@ -575,7 +634,7 @@ def test_producer_end_label_present_exactly_when_outcome_is_not_passed():
 
 def test_producer_end_label_equals_node_identity_label():
     producer = run_script(MIXED_SCRIPT)
-    ends = [rec for rec in producer.records() if rec["event"] == "END"]
+    ends = phase_ends(producer.records())
     labelled = 0
     for rec, (nodeid, _phase, outcome, _xfail) in zip(ends, producer.end_calls):
         ident = identity(nodeid)
@@ -738,8 +797,9 @@ def test_producer_stream_reads_back_complete():
     summary = summarize(producer.sink.stream())
     assert summary["status"] == "COMPLETE", summary["incompleteReasons"]
     assert (summary["records"], summary["ends"], summary["failed"], summary["skipped"], summary["starts"]) == (
-        20, 19, 3, 2, 19,
+        18, 19, 3, 2, 19,  # one of the seven tests is one PASSED in place of three ENDs
     )
+    assert summary["passedTests"] == 1
     failed_ends = [rec for rec in records if rec["event"] == "END" and rec["outcome"] == "failed"]
     assert_exact(
         summary["failures"],
@@ -773,6 +833,137 @@ def test_producer_writes_one_error_per_stream():
     assert "PRODUCER_INCOMPLETE" in summary["incompleteReasons"]
 
 
+def test_producer_puts_each_value_of_a_passed_in_its_place():
+    """The contract, section 1: durations and end times in the order setup, call, teardown, each in microseconds."""
+    now = [0.0]
+    sink = _Sink()
+    diagnostics = _call(diag.Diagnostics, sink, lambda: now[0])
+    for phase, started, ended, duration in [
+        ("setup", 0.0, 0.5, 0.25), ("call", 0.75, 2.0, 1.25), ("teardown", 2.25, 2.5, 0.125),
+    ]:
+        now[0] = started
+        _call(diagnostics.start, N_PASS, phase)
+        now[0] = ended
+        _call(diagnostics.end, N_PASS, phase, "passed", duration)
+    now[0] = 3.0
+    _call(diagnostics.finish, 0)
+    want = {
+        "v": 3, "seq": 1, "event": "PASSED", "node": hashlib.sha256(N_PASS.encode("utf-8")).hexdigest(),
+        "durationUs": [250_000, 1_250_000, 125_000], "tUs": [500_000, 2_000_000, 2_500_000],
+    }
+    records = parse_stream(sink.stream())
+    assert [rec["event"] for rec in records] == ["PASSED", "SESSION_END"]
+    assert_exact(records[0], want, "PASSED")
+    assert sink.chunks[0] == PREFIX_BYTES + json.dumps(want, sort_keys=True, separators=(",", ":")).encode() + b"\n"
+    assert (records[1]["tUs"], records[1]["starts"], records[1]["ends"]) == (3_000_000, 3, 3)
+
+
+@pytest.mark.parametrize("exit_code", [0, 1, 2, 3, 4, 5])
+def test_producer_exit_code_of_an_incomplete_and_of_a_complete_run(exit_code):
+    """The contract, section 4, item 3: incomplete turns 0 into 1, and every other code stays."""
+    unfinished = _Producer()
+    unfinished.start(N_PASS, "setup")
+    given_back = unfinished.finish(exit_code)
+    session_end = unfinished.records()[-1]
+    assert (session_end["event"], session_end["incomplete"]) == ("SESSION_END", True)
+    want = 1 if exit_code == 0 else exit_code
+    assert (session_end["exitCode"], given_back) == (want, want)
+    complete = run_script(LOSS_SCRIPT, exit_code).records()[-1]
+    assert (complete["event"], complete["incomplete"], complete["exitCode"]) == ("SESSION_END", False, exit_code)
+
+
+@pytest.mark.parametrize(
+    "broken",
+    [
+        ([("start", N_FAIL, "call"), ("end", N_SKIP, "call", "failed")], "PHASE_ORDER", 2),
+        ([("start", N_SKIP, "setup"), ("end", N_SKIP, "call", "failed")], "PHASE_ORDER", 2),
+        ([("end", N_SKIP, "call", "failed")], "PHASE_ORDER", 2),
+        ([("start", N_FAIL, "not-a-phase")], "INVALID_PHASE", 1),
+    ],
+    ids=["other_node_active", "other_phase_active", "no_phase_active", "invalid_phase"],
+)
+def test_producer_writes_nothing_of_a_whole_passed_test_after_an_error(broken):
+    """The contract, section 5: one ERROR record, afterwards only SESSION_END; a later phase is dropped and counted.
+
+    A passed test has its record at the teardown, so one passed setup after the error does not show it."""
+    calls, reason, dropped = broken
+    producer = _Producer()
+    for name, *arguments in calls:
+        getattr(producer, name)(*arguments)
+    whole_test(producer, N_PASS)
+    producer.finish(1)
+    records = producer.records()
+    assert [rec["event"] for rec in records] == ["ERROR", "SESSION_END"]
+    assert [appendix_a_problems(rec) for rec in records] == [[], []]
+    assert (records[0]["reason"], records[1]["reasons"]) == (reason, [reason])
+    assert (records[1]["incomplete"], records[1]["dropped"]) == (True, dropped + 3)
+    summary = summarize(producer.sink.stream())
+    assert (summary["status"], summary["ends"], summary["passedTests"], summary["lastPhase"]) == (
+        "INCOMPLETE", 0, 0, None,
+    )
+
+
+def test_producer_writes_the_passed_phases_of_an_unfinished_test_before_the_error():
+    producer = _Producer()
+    for phase in ("setup", "call"):
+        producer.start(N_PASS, phase)
+        producer.end(N_PASS, phase, "passed")
+    producer.start(N_PASS, "teardown")
+    producer.finish(0)
+    records = producer.records()
+    assert [(rec["event"], rec.get("phase"), rec.get("held")) for rec in records] == [
+        ("END", "setup", True), ("END", "call", True), ("ERROR", "teardown", None), ("SESSION_END", None, None),
+    ]
+    assert [appendix_a_problems(rec) for rec in records] == [[], [], [], []]
+    assert records[0]["tUs"] < records[1]["tUs"] < records[3]["tUs"]
+    assert (records[3]["reasons"], records[3]["dropped"]) == (["UNFINISHED_PHASE"], 1)
+
+
+def test_producer_passed_that_does_not_fit_the_record_limit_is_dropped_with_every_held_phase():
+    """The contract, sections 3 and 5: two of the twelve records are kept for ERROR and SESSION_END."""
+    producer = _Producer(event_limit=12)
+    for _ in range(2):
+        whole_test(producer, N_XPASS, xpass=True)
+    for _ in range(4):
+        whole_test(producer, N_PASS)
+    fitting = producer.records()
+    assert [rec["event"] for rec in fitting] == ["END"] * 6 + ["PASSED"] * 4
+    producer.start(N_FAIL, "setup")
+    producer.end(N_FAIL, "setup", "passed")  # held: one
+    whole_test(producer, N_PASS)  # the eleventh record: three
+    producer.start(N_FAIL, "call")
+    producer.end(N_FAIL, "call", "passed")  # after the error: one
+    producer.finish(0)
+    records = producer.records()
+    assert records[:10] == fitting
+    assert [(rec["event"], rec.get("reason")) for rec in records[10:]] == [
+        ("ERROR", "EVENT_LIMIT"), ("SESSION_END", None),
+    ]
+    session_end = records[-1]
+    assert (session_end["reasons"], session_end["dropped"], session_end["exitCode"]) == (["EVENT_LIMIT"], 5, 1)
+    assert (session_end["starts"], session_end["ends"]) == (23, 23)
+    summary = summarize(producer.sink.stream())
+    assert summary["incompleteReasons"] == ["COUNT_MISMATCH", "PRODUCER_INCOMPLETE"]
+    assert (summary["records"], summary["malformed"], summary["ends"], summary["passedTests"]) == (12, 0, 18, 4)
+
+
+def test_producer_passed_leaves_the_bytes_that_are_kept_for_error_and_session_end():
+    """The contract, section 3: 2,048 bytes are kept, so 1,024 of these 3,072 are free for other records."""
+    producer = _Producer(byte_limit=3 * MAX_RECORD_BYTES)
+    for _ in range(8):
+        whole_test(producer, N_PASS)
+    producer.finish(0)
+    records = producer.records()
+    written = len(records) - 2
+    assert written > 0
+    assert [rec["event"] for rec in records] == ["PASSED"] * written + ["ERROR", "SESSION_END"]
+    sizes = [len(chunk) for chunk in producer.sink.chunks]
+    assert sum(sizes[:written]) <= MAX_RECORD_BYTES < sum(sizes[:written]) + sizes[written - 1]
+    assert records[-2]["reason"] == "OUTPUT_LIMIT"
+    assert (records[-1]["reasons"], records[-1]["dropped"]) == (["OUTPUT_LIMIT"], 3 * (8 - written))
+    assert producer.sink.total <= 3 * MAX_RECORD_BYTES
+
+
 # ===============================================================================================================
 # Record rules (Appendix A, Records)
 # ===============================================================================================================
@@ -783,6 +974,7 @@ BASES = {
     "END_skipped": end_rec(outcome="skipped"),
     "ERROR": error_rec(),
     "ERROR_unfinished": unfinished_rec(),
+    "PASSED": passed_rec(),
     "SESSION_END": session_end_rec(),
 }
 
@@ -811,9 +1003,9 @@ def test_an_extra_member_is_malformed(name):
 @pytest.mark.parametrize(
     "rec",
     [
-        {"v": 2, "seq": 1, "event": "START", "node": NODE_A, "phase": "call", "tUs": 1},
-        {"v": 2, "seq": 1, "event": "START", "node": NODE_A, "phase": "call", "tUs": 1, "label": LABEL_A},
-        {"v": 2, "seq": 1, "event": "START", "label": LABEL_A},
+        {"v": 3, "seq": 1, "event": "START", "node": NODE_A, "phase": "call", "tUs": 1},
+        {"v": 3, "seq": 1, "event": "START", "node": NODE_A, "phase": "call", "tUs": 1, "label": LABEL_A},
+        {"v": 3, "seq": 1, "event": "START", "label": LABEL_A},
         mutate(end_rec(), event="START"),
     ],
     ids=["v1_shape", "v1_shape_with_label", "label_only", "end_members"],
@@ -823,7 +1015,7 @@ def test_start_record_is_malformed(rec):
 
 
 def test_start_records_in_a_stream_are_malformed_and_ends_still_count():
-    start = {"v": 2, "seq": 1, "event": "START", "node": NODE_A, "phase": "call", "tUs": 5, "label": LABEL_A}
+    start = {"v": 3, "seq": 1, "event": "START", "node": NODE_A, "phase": "call", "tUs": 5, "label": LABEL_A}
     summary = summarize(stream(start, end_rec(1, 10), session_end_rec(2, 20, ends=1)))
     assert summary["incompleteReasons"] == ["MALFORMED_RECORD"]
     assert (summary["malformed"], summary["records"], summary["ends"]) == (1, 2, 1)
@@ -834,8 +1026,8 @@ def test_unknown_event_is_malformed(event):
     assert_malformed(mutate(end_rec(), event=event))
 
 
-@pytest.mark.parametrize("version", [1, 3, 0, "2", 2.0, True, None, [2]], ids=repr)
-def test_version_other_than_integer_2_is_malformed(version):
+@pytest.mark.parametrize("version", [1, 2, 0, "3", 3.0, True, None, [3]], ids=repr)
+def test_version_other_than_integer_3_is_malformed(version):
     assert_malformed(mutate(end_rec(), v=version))
 
 
@@ -844,6 +1036,7 @@ INT_MEMBERS = [
     ("END_passed", "tUs"),
     ("END_passed", "durationUs"),
     ("ERROR", "seq"),
+    ("PASSED", "seq"),
     ("SESSION_END", "seq"),
     ("SESSION_END", "tUs"),
     ("SESSION_END", "exitCode"),
@@ -877,6 +1070,7 @@ BOUNDS = [
     ("END_passed", "seq", 1, MAX_EVENTS),
     ("END_passed", "tUs", 0, INT_MAX),
     ("END_passed", "durationUs", 0, INT_MAX),
+    ("PASSED", "seq", 1, MAX_EVENTS),
     ("SESSION_END", "tUs", 0, INT_MAX),
     ("SESSION_END", "exitCode", 0, 255),
 ] + [("SESSION_END", member, 0, COUNT_MAX) for member in ("starts", "ends", "failed", "skipped", "dropped")]
@@ -1190,12 +1384,16 @@ def test_malformed_line_is_counted_and_the_scan_continues():
         unfinished_rec(2, label="ZZMARK::test_\n"),
         unfinished_rec(2, phase="ZZMARK"),
         error_rec(2, reason="ZZMARK"),
-        {"v": 2, "seq": 2, "event": "ZZMARK"},
+        {"v": 3, "seq": 2, "event": "ZZMARK"},
         session_end_rec(2, 20, ends=1, reasons=["ZZMARK"]),
+        passed_rec(2, node="ZZMARK" + "0" * 58),
+        passed_rec(2, duration_us=(5, 6, "ZZMARK")),
+        passed_rec(2, t_us=(10, 20, "ZZMARK")),
+        mutate(passed_rec(2), label="ZZMARK.py::test_x"),
     ],
     ids=[
         "end_label_escape", "end_label_long", "end_node", "end_phase", "error_label", "error_phase", "error_reason",
-        "event", "session_end_reason",
+        "event", "session_end_reason", "passed_node", "passed_duration", "passed_time", "passed_label",
     ],
 )
 def test_malformed_record_text_does_not_reach_the_summary(hostile):
@@ -1612,6 +1810,179 @@ def test_non_diagnostic_lines_are_counted_and_never_returned():
 
 
 # ===============================================================================================================
+# The reader on a PASSED (the contract, sections 1 and 6): what the END cases above ask, asked of the new record
+# ===============================================================================================================
+
+
+@pytest.mark.parametrize("version", [1, 2, 0, "3", 3.0, True, None, [3]], ids=repr)
+def test_passed_of_a_version_other_than_integer_3_is_malformed(version):
+    assert_malformed(mutate(passed_rec(), v=version))
+
+
+@pytest.mark.parametrize("node", [v for _, v in HOSTILE_NODES], ids=[k for k, _ in HOSTILE_NODES])
+def test_hostile_node_on_a_passed_is_malformed(node):
+    assert_malformed(passed_rec(node=node))
+
+
+@pytest.mark.parametrize(
+    "extra",
+    [{"label": LABEL_A}, {"outcome": "passed"}, {"phase": "teardown"}, {"xfail": False}, {"held": True}],
+    ids=lambda extra: "".join(extra),
+)
+def test_passed_refuses_the_members_of_an_end(extra):
+    assert_malformed(passed_rec() | extra)
+
+
+NOT_THREE_INTEGERS = [
+    ("empty", []),
+    ("two", [1, 2]),
+    ("four", [1, 2, 3, 4]),
+    ("true_first", [True, 2, 3]),
+    ("true_second", [0, True, 3]),
+    ("true_third", [0, 0, True]),
+    ("float_first", [1.0, 2, 3]),
+    ("float_second", [1, 2.0, 3]),
+    ("float_third", [1, 2, 3.0]),
+    ("negative_first", [-1, 2, 3]),
+    ("negative_second", [1, -1, 3]),
+    ("negative_third", [1, 2, -1]),
+    ("above_first", [INT_MAX + 1, 2, 3]),
+    ("above_second", [1, INT_MAX + 1, 3]),
+    ("above_third", [1, 2, INT_MAX + 1]),
+    ("string_item", [1, 2, "3"]),
+    ("none_item", [None, 2, 3]),
+    ("nested", [[1, 2, 3]]),
+    ("integer", 3),
+    ("string", "123"),
+    ("object", {"0": 1, "1": 2, "2": 3}),
+    ("none", None),
+]
+
+
+@pytest.mark.parametrize("member", ["durationUs", "tUs"])
+@pytest.mark.parametrize("value", [v for _, v in NOT_THREE_INTEGERS], ids=[k for k, _ in NOT_THREE_INTEGERS])
+def test_passed_member_other_than_three_integers_is_malformed(member, value):
+    assert_malformed(mutate(passed_rec(), **{member: value}))
+
+
+@pytest.mark.parametrize("member", ["durationUs", "tUs"])
+def test_passed_integer_bounds_are_inclusive(member):
+    assert_valid(mutate(passed_rec(), **{member: [0, 0, 0]}))
+    assert_valid(mutate(passed_rec(), **{member: [0, 1, INT_MAX]}))
+    assert_valid(mutate(passed_rec(), **{member: [INT_MAX, INT_MAX, INT_MAX]}))
+
+
+@pytest.mark.parametrize("t_us", [(20, 10, 30), (10, 30, 20), (30, 20, 10)], ids=["second", "third", "both"])
+def test_passed_tus_that_falls_is_malformed(t_us):
+    assert_malformed(passed_rec(t_us=t_us))
+    assert_valid(passed_rec(duration_us=t_us))  # only the times have an order
+
+
+def test_duplicate_keys_in_a_passed_are_refused():
+    body = json.dumps(passed_rec(), separators=(",", ":"))
+    assert_valid(PREFIX_BYTES + body.encode() + b"\n")
+    assert_malformed(PREFIX_BYTES + (body[:-1] + ',"tUs":[10,20,30]}').encode() + b"\n")
+    assert_malformed(PREFIX_BYTES + (body[:-1] + ',"event":"PASSED"}').encode() + b"\n")
+
+
+def test_record_byte_cap_on_a_passed():
+    assert_valid(_padded_line(passed_rec(), MAX_RECORD_BYTES))
+    assert_malformed(_padded_line(passed_rec(), MAX_RECORD_BYTES + 1))
+
+
+def test_complete_stream_with_a_passed_summary_is_exact():
+    data = stream(passed_rec(1, (10, 25, 45), duration_us=(3, 14, 8)), session_end_rec(2, 50, ends=3))
+    assert_exact(
+        summarize(data),
+        expected_summary(
+            status="COMPLETE",
+            inputBytes=len(data),
+            scannedBytes=len(data),
+            records=2,
+            completionSeen=True,
+            lastPhase={
+                "event": "PASSED", "node": NODE_A, "phase": "teardown", "tUs": 45, "outcome": "passed",
+                "durationUs": 8, "xfail": False,
+            },
+            starts=3,
+            ends=3,
+            passedTests=1,
+            sessionEnd={"exitCode": 0, "incomplete": False, "reasons": [], "dropped": 0},
+        ),
+        "summary",
+    )
+
+
+def _passed_and_end_records():
+    return [
+        passed_rec(1, (10, 20, 30)),
+        end_rec(2, 40, "failed", "setup", node=NODE_B, label=LABEL_B),
+        end_rec(3, 50, "passed", "teardown", node=NODE_B),
+        passed_rec(4, (60, 70, 80), duration_us=(1, 2, 4)),
+        session_end_rec(5, 90, ends=8, failed=1),
+    ]
+
+
+def test_passed_and_end_records_are_counted_together():
+    records = _passed_and_end_records()
+    summary = summarize(stream(*records))
+    assert summary["status"] == "COMPLETE", summary["incompleteReasons"]
+    assert (summary["records"], summary["ends"], summary["passedTests"]) == (5, 8, 2)
+    assert (summary["failed"], summary["skipped"], len(summary["failures"])) == (1, 0, 1)
+    assert (summary["lastPhase"]["event"], summary["lastPhase"]["tUs"]) == ("PASSED", 80)
+    open_run = summarize(stream(*records[:3]))
+    assert open_run["incompleteReasons"] == ["NO_COMPLETION"]
+    assert (open_run["ends"], open_run["passedTests"], open_run["starts"]) == (5, 1, 0)
+    assert (open_run["lastPhase"]["event"], open_run["lastPhase"]["tUs"]) == ("END", 50)
+
+
+@pytest.mark.parametrize(
+    "change",
+    [{"ends": 6, "starts": 6}, {"ends": 4, "starts": 4}, {"ends": 9, "starts": 9}, {"failed": 3}, {"skipped": 2}],
+    ids=["passed_as_two", "passed_as_one", "ends_high", "failed", "skipped"],
+)
+def test_count_mismatch_with_a_passed(change):
+    records = _passed_and_end_records()
+    records[-1] = mutate(records[-1], **change)
+    assert summarize(stream(*records))["incompleteReasons"] == ["COUNT_MISMATCH"]
+
+
+@pytest.mark.parametrize("seq", [1, 3], ids=["repeated", "skipped"])
+def test_sequence_gap_at_a_passed(seq):
+    records = [passed_rec(1, (10, 20, 30)), passed_rec(seq, (40, 50, 60)), session_end_rec(seq + 1, 70, ends=6)]
+    assert summarize(stream(*records))["incompleteReasons"] == ["SEQUENCE_GAP"]
+
+
+def test_passed_older_than_its_neighbour_adds_time_order():
+    summary = summarize(stream(end_rec(1, 50), passed_rec(2, (10, 20, 30)), session_end_rec(3, 60, ends=4)))
+    assert summary["incompleteReasons"] == ["TIME_ORDER"]
+    assert (summary["records"], summary["malformed"]) == (3, 0)
+
+
+@pytest.mark.parametrize(
+    "after",
+    [end_rec(2, 25), passed_rec(2, (5, 15, 25)), session_end_rec(2, 25, ends=3)],
+    ids=["end", "passed", "session_end"],
+)
+def test_record_below_the_third_time_of_a_passed_adds_time_order(after):
+    records = [passed_rec(1, (10, 20, 30)), after]
+    if after["event"] != "SESSION_END":
+        records.append(session_end_rec(3, 40, ends=4 if after["event"] == "END" else 6))
+    assert summarize(stream(*records))["incompleteReasons"] == ["TIME_ORDER"]
+
+
+def test_only_the_third_time_of_a_passed_is_compared():
+    records = [end_rec(1, 25), passed_rec(2, (10, 20, 30)), end_rec(3, 30), session_end_rec(4, 30, ends=5)]
+    assert summarize(stream(*records))["incompleteReasons"] == []
+
+
+def test_passed_after_session_end_adds_after_completion():
+    summary = summarize(stream(*good_records(), passed_rec(5, (50, 60, 70))))
+    assert summary["incompleteReasons"] == ["AFTER_COMPLETION"]
+    assert (summary["records"], summary["malformed"], summary["passedTests"]) == (5, 0, 1)
+
+
+# ===============================================================================================================
 # No silent pass
 # ===============================================================================================================
 
@@ -1624,7 +1995,8 @@ def _drop_end(data, outcome, phase, *, resequence):
     records = parse_stream(data)
     index = next(
         i for i, rec in enumerate(records)
-        if rec["event"] == "END" and rec["outcome"] == outcome and rec["phase"] == phase
+        if (rec["event"] == "END" and rec["outcome"] == outcome and rec["phase"] == phase)
+        or (rec["event"] == "PASSED" and outcome == "passed")  # a passed test has one record for all its phases
     )
     kept = records[:index] + records[index + 1:]
     if resequence:
@@ -1683,21 +2055,24 @@ def test_truncated_stream_at_a_line_boundary_is_incomplete():
 # The headroom (section 5): END-only, label on non-passed END: last passing 46,666, EVENT_LIMIT one test later.
 # Profile: three phases per test, each `passed`, durations 0.012345 s, a clock adding 0.012345 s per call, and a
 # node id with a 61-character label (written only on non-passed ENDs, so it never reaches these bytes).
+# In version 3 these numbers hold if every test writes three records, so the call is an unexpected pass. If all pass,
+# the phase limit of 280,000 is met first: last passing 93,333 (the contract, section 3).
 # ===============================================================================================================
 
 HEADROOM_LAST_PASSING = 46_666
+HEADROOM_LAST_ALL_PASSING = 93_333
 HEADROOM_NODEID = "tests/test_met_perf_043_headroom.py::test_" + "p" * 25
 
 
-def _headroom_session(tests):
+def _headroom_session(tests, *, xpass=True, then_passed=0):
     sink = _Sink()
     diagnostics = _call(diag.Diagnostics, sink, _PinnedClock())
     try:
         start, end = diagnostics.start, diagnostics.end
-        for _ in range(tests):
+        for index in range(tests + then_passed):
             for phase in PHASES:
                 start(HEADROOM_NODEID, phase)
-                end(HEADROOM_NODEID, phase, "passed", 0.012345)
+                end(HEADROOM_NODEID, phase, "passed", 0.012345, xfail=xpass and phase == "call" and index < tests)
         diagnostics.finish(0)
     except Exception as exc:
         raise AssertionError(f"the subject raised {type(exc).__name__}") from None
@@ -1754,3 +2129,74 @@ def test_producer_stopped_on_a_cap_is_incomplete(headroom):
     assert summary["status"] == "INCOMPLETE"
     assert "PRODUCER_INCOMPLETE" in summary["incompleteReasons"]
     assert summary["malformed"] == 0
+
+
+def test_headroom_93333_tests_that_all_pass_fit_every_cap():
+    run = _headroom_session(HEADROOM_LAST_ALL_PASSING, xpass=False)
+    assert run["events"] == {"PASSED": HEADROOM_LAST_ALL_PASSING, "SESSION_END": 1}
+    session_end = run["sessionEnd"]
+    assert (session_end["incomplete"], session_end["reasons"], session_end["dropped"]) == (False, [], 0)
+    assert (session_end["starts"], session_end["ends"]) == (279_999, 279_999)
+    assert run["bytes"] <= MAX_PROCESS_BYTES
+    summary = run["summary"]
+    assert summary["status"] == "COMPLETE", summary["incompleteReasons"]
+    assert (summary["malformed"], summary["ends"], summary["passedTests"]) == (0, 279_999, HEADROOM_LAST_ALL_PASSING)
+
+
+def test_headroom_one_test_after_93333_that_all_pass_stops_on_the_phase_limit():
+    """The setup is phase 280,000 and is accepted; the call is refused, and its end finds no active phase."""
+    run = _headroom_session(HEADROOM_LAST_ALL_PASSING + 1, xpass=False)
+    assert run["events"] == {"PASSED": HEADROOM_LAST_ALL_PASSING, "END": 1, "ERROR": 1, "SESSION_END": 1}
+    assert run["errors"] == ["EVENT_LIMIT"]
+    session_end = run["sessionEnd"]
+    assert session_end["event"] == "SESSION_END"
+    assert (session_end["incomplete"], session_end["reasons"]) == (True, ["EVENT_LIMIT", "PHASE_ORDER"])
+    assert session_end["starts"] == COUNT_MAX
+    assert run["bytes"] <= MAX_PROCESS_BYTES
+    summary = run["summary"]
+    assert (summary["status"], summary["malformed"], summary["completionSeen"]) == ("INCOMPLETE", 0, True)
+    assert summary["lastPhase"]["phase"] == "setup"
+
+
+# The record limit met by a PASSED (the contract, section 3): 139,998 PASSED and other records fit together. Tests that
+# all pass stop at the phase limit before that, so half of the records here are the ENDs of tests with three records.
+HEADROOM_MIXED_XPASS = 23_333  # 69,999 ENDs
+HEADROOM_MIXED_PASSED = 69_999  # as many PASSED; 279,996 phases with those above
+
+
+@pytest.fixture(scope="module")
+def mixed_headroom():
+    return {
+        more: _headroom_session(HEADROOM_MIXED_XPASS, then_passed=HEADROOM_MIXED_PASSED + more) for more in (0, 1)
+    }
+
+
+def test_headroom_139998_records_of_both_kinds_fit(mixed_headroom):
+    run = mixed_headroom[0]
+    assert run["events"] == {"END": 69_999, "PASSED": 69_999, "SESSION_END": 1}
+    session_end = run["sessionEnd"]
+    assert (session_end["incomplete"], session_end["reasons"], session_end["dropped"]) == (False, [], 0)
+    assert (session_end["starts"], session_end["ends"], session_end["exitCode"]) == (279_996, 279_996, 0)
+    assert run["bytes"] <= MAX_PROCESS_BYTES
+    summary = run["summary"]
+    assert summary["status"] == "COMPLETE", summary["incompleteReasons"]
+    assert (summary["malformed"], summary["ends"], summary["passedTests"]) == (0, 279_996, 69_999)
+
+
+def test_headroom_one_passed_test_more_stops_on_the_record_limit(mixed_headroom):
+    run = mixed_headroom[1]
+    assert run["events"] == {"END": 69_999, "PASSED": 69_999, "ERROR": 1, "SESSION_END": 1}
+    assert run["errors"] == ["EVENT_LIMIT"]
+    session_end = run["sessionEnd"]
+    assert (session_end["event"], session_end["seq"]) == ("SESSION_END", MAX_EVENTS)
+    assert (session_end["incomplete"], session_end["reasons"], session_end["dropped"]) == (True, ["EVENT_LIMIT"], 3)
+    assert (session_end["starts"], session_end["ends"], session_end["exitCode"]) == (279_999, 279_999, 1)
+    assert run["bytes"] <= MAX_PROCESS_BYTES
+
+
+def test_headroom_stream_that_stopped_at_a_passed_reads_back_incomplete(mixed_headroom):
+    summary = mixed_headroom[1]["summary"]
+    assert summary["incompleteReasons"] == ["COUNT_MISMATCH", "PRODUCER_INCOMPLETE"]
+    assert (summary["records"], summary["malformed"]) == (MAX_EVENTS, 0)
+    assert (summary["ends"], summary["passedTests"], summary["starts"]) == (279_996, 69_999, 279_999)
+    assert summary["sessionEnd"] == {"exitCode": 1, "incomplete": True, "reasons": ["EVENT_LIMIT"], "dropped": 3}
