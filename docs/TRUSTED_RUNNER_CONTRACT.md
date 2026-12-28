@@ -97,6 +97,12 @@ route, or coincidentally disconnected host does not prove isolation and fails
 closed. The packet digest is rechecked after the canary and after every declared
 prefetch or acceptance argv.
 
+The runner starts single validators, by two closed argv forms, in four lanes;
+every other command runs alone. In a run that passes, the log keeps the packet's
+order. After a failure nothing more starts, and the running commands end by
+themselves. The runner has no time limit of its own: the launcher's cap ends a
+run that hangs. No command gets a session or a process group of its own.
+
 ## Early Linux runner candidate ownership
 
 MET-LINUX-002 owns ci/linux-runner/ and tests/linux_runner/ as a source-tested

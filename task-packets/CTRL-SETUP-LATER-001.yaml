@@ -1,0 +1,77 @@
+id: CTRL-SETUP-LATER-001
+repository: mas-harness-control-plane
+branch: codex/ctrl-setup-later-001-closed-setup
+objective: "Close the guided setup part of control-web for the first release: its four pages say 'Not in this release' and its 21 API routes answer 404 NOT_IN_THIS_RELEASE before they read a session, an id or a body, and no page links to a closed page, while the setup part's own code, components and tests stay and one constant opens its pages and routes again."
+predecessors: ["CTRL-TRANSPORT-002A", "CTRL-CLOSURE-001", "CTRL-CONSOLE-HONEST-001"]
+allowedPaths:
+  - apps/control-web/src/lib/release/setup-part.ts
+  - apps/control-web/src/components/release/SetupPartClosed.tsx
+  - apps/control-web/src/app/questionnaires/(catalogue)/page.tsx
+  - apps/control-web/src/app/questionnaires/[sessionId]/[stageId]/page.tsx
+  - apps/control-web/src/app/demands/page.tsx
+  - apps/control-web/src/app/profiles/page.tsx
+  - apps/control-web/src/app/operations/page.tsx
+  - apps/control-web/src/app/approvals/page.tsx
+  - apps/control-web/src/app/api/v1alpha1/questionnaires/route.ts
+  - apps/control-web/src/app/api/v1alpha1/sessions/route.ts
+  - apps/control-web/src/app/api/v1alpha1/sessions/[id]/route.ts
+  - apps/control-web/src/app/api/v1alpha1/sessions/[id]/answers/route.ts
+  - apps/control-web/src/app/api/v1alpha1/sessions/[id]/review/route.ts
+  - apps/control-web/src/app/api/v1alpha1/demands/route.ts
+  - apps/control-web/src/app/api/v1alpha1/demands/[id]/route.ts
+  - apps/control-web/src/app/api/v1alpha1/demands/[id]/validate/route.ts
+  - apps/control-web/src/app/api/v1alpha1/demands/[id]/approve/route.ts
+  - apps/control-web/src/app/api/v1alpha1/demands/[id]/compile/route.ts
+  - apps/control-web/src/app/api/v1alpha1/approvals/[id]/route.ts
+  - apps/control-web/src/app/api/v1alpha1/approvals/[id]/decision/route.ts
+  - apps/control-web/src/app/api/v1alpha1/profiles/[id]/route.ts
+  - apps/control-web/src/app/api/v1alpha1/profiles/[id]/explanation/route.ts
+  - apps/control-web/src/app/api/v1alpha1/profiles/[id]/approve/route.ts
+  - apps/control-web/src/app/api/v1alpha1/profiles/[id]/approval/route.ts
+  - apps/control-web/src/app/api/v1alpha1/profiles/[id]/approval/decision/route.ts
+  - apps/control-web/src/app/api/v1alpha1/profiles/[id]/lock/route.ts
+  - apps/control-web/src/app/api/v1alpha1/bundles/route.ts
+  - apps/control-web/src/app/api/v1alpha1/bundles/[id]/route.ts
+  - apps/control-web/src/app/api/v1alpha1/operations/[id]/route.ts
+  - apps/control-web/src/components/harness-overview/OverviewPage.tsx
+  - apps/control-web/src/components/harness-overview/DetailPages.tsx
+  - apps/control-web/src/components/harness-overview/OperatorPortfolio.tsx
+  - apps/control-web/src/components/harness-overview/render-document.ts
+  - tests/console/setup-part-closed.test.ts
+  - tests/console/release-unavailable.test.ts
+  - tests/questionnaire/page-resolution.test.ts
+  - ci/targets/ctrl-setup-later-001.json
+warmSourceAccess: PROHIBITED_DURING_IMPLEMENTATION
+sourceReuse: []
+contracts:
+  - "Base: control-plane main 7de9fc92d556d6a8e84bd958c866b11472d1cb6c (CTRL-CONSOLE-HONEST-001, pull request 17; tree 21080ab413c6b92a92704395b355cb753dc686c3). The build is commit d80dfab7d33c69ef9963eba069f7e9d873e74d26 on it, tree b9a7a1272010a4a5ca7af12ebc8d03bd2e0d13a9."
+  - "One switch: apps/control-web/src/lib/release/setup-part.ts exports SETUP_PART_IN_RELEASE: boolean = false. It is source, never a setting, header, query or environment value, so nobody can open the part in a running release. The comment beside it names the five files with fixed texts, and the links, that need a change when the part opens."
+  - "Routes: setupRoute(handler, open = SETUP_PART_IN_RELEASE) returns the refusal when open is false and calls the handler only when open is true. Each of the 21 route files wraps its whole body in setupRoute, the await of context.params included. Method, handler and runtime of each file stay as they are."
+  - "The refusal is status 404 with boundedError('NOT_IN_THIS_RELEASE', a new random correlation id) through secureJsonResponse, so it has the console's usual error shape and security headers. It is the same for every caller and id, on each method that the route has; HEAD belongs to a route that has GET. Any other method gets the framework's 405, and OPTIONS its 204 with the allowed methods, as on the base and the same for every caller. For the three setup paths that the contracts repository publishes at e9de8e53 (operations/{id}, approvals/{id}, approvals/{id}/decision) 404 is a published answer already."
+  - "Pages: each of the four (the questionnaire catalogue, the questionnaire stage page, demands, profiles) asks the constant first and returns SetupPartClosed, before headers(), params, a session or a workbench. The stage page therefore gives the same page for a known, an unknown and another tenant's session."
+  - "SetupPartClosed is a server component: main#main-content with tabIndex -1, the page's own heading, the sentence 'Not in this release: the guided setup comes with a later release.' and one link to /overview. No button, form or fetch."
+  - "No shared cache: the catalogue, demands, profiles, operations and approvals pages export dynamic = 'force-dynamic'. Without it the build makes them static and they answer cache-control s-maxage=31536000. The stage page has parameters in its address and is rendered for each request anyway. When the part opens, the catalogue page stays rendered for each request, so its cache header then differs from the base; nothing else about it does."
+  - "/operations and /approvals keep their form. Their sentence no longer sends the reader to a demand or a profile: 'Unavailable in this release: operations belong to the guided setup, which stays closed until the release that brings it.' and the same for approvals."
+  - "Links: 'Profile review' leaves the three navigation bars. The empty overview loses 'Begin guided setup', in OverviewPage.tsx and render-document.ts, and says that the guided setup is not in this release. In DetailPages.tsx a finding's first permitted action is one sentence without a link: ROLLBACK runs on the operator side; CONTACT_OWNER says that the owner is named there; each other action is 'not available in this console in this release'."
+  - "Unchanged: every http.ts, service, runtime and dependency file of the setup part, both workbenches, the catalogue and journey components, the loading.tsx of the catalogue, health, the five status pages and routes. The order of checks that CTRL-CONSOLE-HONEST-001 set stays true in the handlers, where its test reads it."
+  - "Known limit: the loading texts of the questionnaire and demand pages ('Preparing your guided setup', 'Preparing the demand workspace') and the loading label of the profile page for screen readers ('Preparing the profile review workspace') may still show for a moment, while a visitor moves to one of these pages and on a direct visit too. No open page links there. A predecessor test reads the three loading.tsx files, so they stay unchanged."
+  - "Known limit: /organizations is a status page, not a page of the setup part. It gets no rendering rule here, so a shared cache may keep it as on the base; the next packet for the status pages sets the rule there."
+  - "Predecessor tests change only as deliverables[3] names. If another assertion fails, the build stops and reports."
+deliverables:
+  - "Add setup-part.ts and SetupPartClosed.tsx; change the six pages, 21 routes and four link files as defined above."
+  - "Add tests/console/setup-part-closed.test.ts: (a) it lists every route file (.ts, .tsx, .js, .jsx) under the whole app folder. Five status and two health routes are named as open; the rest must be 21 and each must refuse. Every page file must be named too: five open, two unavailable, four closed. A new route or page in one of these forms turns the test red; (b) it calls every exported method of the 21, without a cookie, with a cookie and with a broken body: 404, NOT_IN_THIS_RELEASE, the headers cache-control no-store and x-content-type-options nosniff, request.bodyUsed false, no request header read, context.params never read; (c) setupRoute with open true calls the handler once, with open false never; the source line of the constant is the literal false, and the file reads no environment; (d) it calls the four page functions with no request at all: each returns SetupPartClosed; the five pages with a plain address export 'force-dynamic'; (e) no file under app/ or components/ holds a link to /questionnaires, /demands, /profiles, /operations or /approvals, except the four screens of the closed part itself, by name."
+  - "Add ci/targets/ctrl-setup-later-001.json with one target, ctrl-setup-later-001-closed: vitest run tests/console/setup-part-closed.test.ts --pool=forks --sequence.concurrent=false, acceptedVariables {}. The packet needs its own make target; no other descriptor is touched."
+  - "Change two predecessor tests. release-unavailable.test.ts: the 'derives writable' case also expects the constant to be asked before pageSessionContext; the J-6 case expects the sentence in place of the link. page-resolution.test.ts: the stage page's order (session, stage, notFound, return) is checked after its first line, which must ask the constant. No other predecessor test changes."
+excluded:
+  - "Any change to what the setup part does when open, except the catalogue page's cache header as contracts[6] says; removal of the setup part's code or tests; the example data of the status pages; sign-in, settings, store and health; next.config.ts, layout, error and not-found pages."
+  - "packages/db, prisma, workers, deploy, docs; the Makefile, ci/run_make_target.py, ci/handlers, every predecessor descriptor and the transport files; dependencies and lock files; network, prefetch, verifier or host configuration."
+prefetchCommands: []
+offlineAcceptanceCommands: [["make","transport-bootstrap"],["make","zero-bill"],["make","prefetch-lineage-regression"],["make","bootstrap-e2e"],["make","demand-contract"],["make","demand-approval-e2e"],["make","compiler-worker-contract"],["make","compiler-crash-matrix"],["make","profile-contract"],["make","profile-lock-e2e"],["make","accessibility"],["make","e2e-white-goods"],["make","status-contract"],["make","overview-e2e"],["make","overview-accessibility"],["make","zero-public-browser-requests"],["make","ctrl-fix-002-regression"],["make","ctrl-fix-003-regression"],["make","ctrl-fix-004-page-status"],["make","ctrl-fix-004-page-resolver"],["make","transport-raw-digest"],["make","questionnaire-e2e"],["make","ctrl-console-honest-001-console"],["make","ctrl-console-honest-001-refusal-pins"],["make","ctrl-setup-later-001-closed"],["make","security"]]
+offlineExecution: {"wrapperArgv":["./ci/verify-offline.sh"],"packetPathEnvironment":"HARNESS_TASK_PACKET","packetPathMode":"HASH_PINNED_READ_ONCE_NO_CHILD_PATH","commandTransport":"ARGV_ARRAY_V1","isolation":"OS_ENFORCED_DENY_ALL_OUTBOUND","sessionScope":"SINGLE_PROCESS_TREE","prefetchOutsideSession":false,"offlineEnvironment":{"UV_OFFLINE":"1","UV_FROZEN":"1","UV_NO_SYNC":"1"}}
+expectedEvidence:
+  - "The diff touches only the 37 allowed paths: 2 new source files, 6 pages, 21 routes, 4 link files, 1 new test, 2 changed predecessor tests and 1 new descriptor."
+  - "At the base 33 of the new test's 35 cases fail. Of the 21 routes, 17 read their params first, three answer 415 and one 401. The four pages throw: headers outside a request, missing params, or no app router. The module of the constant is missing, four files hold a closed link, and five pages lack the rendering rule. The two that pass there count the files, which are the same. At the head all pass."
+  - "Red first: a route.tsx, a route.js, a route beside v1alpha1, a route under app/demands, a new page, a constant read from the environment and a page without the rendering rule each turn the test red, one at a time."
+  - "offlineAcceptanceCommands keep CTRL-CONSOLE-HONEST-001's 25 commands byte for byte and in order, with ctrl-setup-later-001-closed inserted before the last one, security: 26. offlineExecution equals CTRL-CONSOLE-HONEST-001's byte for byte. The setup part's own suites (demands, profiles, questionnaire, operations) pass unchanged except the two named test files."
+  - "Dry run with a look at the screens, not a verifier command: next build, then the standalone server on 127.0.0.1. The four closed pages answer 200 with 'Not in this release'; one GET and one POST of the setup part answer 404 NOT_IN_THIS_RELEASE; no page links to a closed page; each of the four closed and the two unavailable pages answers cache-control no-store. Screens, wide and at 375 px, light and dark, looked at by the author."
+rollback: "Revert this commit. No data, schema, setting or dependency is involved."
