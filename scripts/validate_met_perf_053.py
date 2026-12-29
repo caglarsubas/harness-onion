@@ -23,7 +23,7 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parents[1]
 AUTHORITY_PATH = "architecture/chain-order-authority.json"
-AUTHORITY_SHA256 = "0070db0f059a048a5a49018705562b0725dfc8b4295435809188476bb33795dd"
+AUTHORITY_SHA256 = "d707cb390ccdf2c104a93a70ba53ecd8995834e68de957e83db0b92655eb2add"
 VALIDATOR_PATH = "scripts/validate_met_perf_053.py"
 BASE_COMMIT = "0be0eb99939409042d6658fd0b5b5eff4f1b2625"
 NEW_PACKET = "MET-PERF-053"
