@@ -1,0 +1,248 @@
+{
+ "baseDiagnostics": 151,
+ "closes": 11,
+ "counts": {
+  "CTRL-INTEGRATE-001 x CTRL-STATUS-HONEST-001": 10,
+  "KN-TRANSPORT-001 Makefile": 1
+ },
+ "liveDiagnosticsWithProducts": 162,
+ "noPredecessorSemantics": "no entry states that a product supersedes or succeeds the packet it overlaps",
+ "pairs": [
+  {
+   "message": "unordered same-repository packets CTRL-INTEGRATE-001 and CTRL-STATUS-HONEST-001 overlap at 'apps/control-web/src/lib/harness-status/' and 'apps/control-web/src/lib/harness-status/page-resolution.ts'",
+   "overlap": [
+    "apps/control-web/src/lib/harness-status/",
+    "apps/control-web/src/lib/harness-status/page-resolution.ts"
+   ],
+   "packets": [
+    {
+     "id": "CTRL-INTEGRATE-001",
+     "sha256": "28441f4febf41c7228b516ca8f674785d28842aa6c3443f8fefebeb4a6e7de95"
+    },
+    {
+     "id": "CTRL-STATUS-HONEST-001",
+     "sha256": "04d938aac1444e8cabda4a750257d7c58909d8b1ae107934eab8018ebf54e503"
+    }
+   ],
+   "reason": {
+    "ruling": "ORC-R00N-321-GUEST-CTRL",
+    "successorOfSuperseded": "CTRL-INTEGRATE-002",
+    "superseded": "CTRL-INTEGRATE-001"
+   }
+  },
+  {
+   "message": "unordered same-repository packets CTRL-INTEGRATE-001 and CTRL-STATUS-HONEST-001 overlap at 'apps/control-web/src/lib/harness-status/' and 'apps/control-web/src/lib/harness-status/runtime.ts'",
+   "overlap": [
+    "apps/control-web/src/lib/harness-status/",
+    "apps/control-web/src/lib/harness-status/runtime.ts"
+   ],
+   "packets": [
+    {
+     "id": "CTRL-INTEGRATE-001",
+     "sha256": "28441f4febf41c7228b516ca8f674785d28842aa6c3443f8fefebeb4a6e7de95"
+    },
+    {
+     "id": "CTRL-STATUS-HONEST-001",
+     "sha256": "04d938aac1444e8cabda4a750257d7c58909d8b1ae107934eab8018ebf54e503"
+    }
+   ],
+   "reason": {
+    "ruling": "ORC-R00N-321-GUEST-CTRL",
+    "successorOfSuperseded": "CTRL-INTEGRATE-002",
+    "superseded": "CTRL-INTEGRATE-001"
+   }
+  },
+  {
+   "message": "unordered same-repository packets CTRL-INTEGRATE-001 and CTRL-STATUS-HONEST-001 overlap at 'apps/control-web/src/app/overview/' and 'apps/control-web/src/app/overview/page.tsx'",
+   "overlap": [
+    "apps/control-web/src/app/overview/",
+    "apps/control-web/src/app/overview/page.tsx"
+   ],
+   "packets": [
+    {
+     "id": "CTRL-INTEGRATE-001",
+     "sha256": "28441f4febf41c7228b516ca8f674785d28842aa6c3443f8fefebeb4a6e7de95"
+    },
+    {
+     "id": "CTRL-STATUS-HONEST-001",
+     "sha256": "04d938aac1444e8cabda4a750257d7c58909d8b1ae107934eab8018ebf54e503"
+    }
+   ],
+   "reason": {
+    "ruling": "ORC-R00N-321-GUEST-CTRL",
+    "successorOfSuperseded": "CTRL-INTEGRATE-002",
+    "superseded": "CTRL-INTEGRATE-001"
+   }
+  },
+  {
+   "message": "unordered same-repository packets CTRL-INTEGRATE-001 and CTRL-STATUS-HONEST-001 overlap at 'apps/control-web/src/app/planes/' and 'apps/control-web/src/app/planes/[planeId]/page.tsx'",
+   "overlap": [
+    "apps/control-web/src/app/planes/",
+    "apps/control-web/src/app/planes/[planeId]/page.tsx"
+   ],
+   "packets": [
+    {
+     "id": "CTRL-INTEGRATE-001",
+     "sha256": "28441f4febf41c7228b516ca8f674785d28842aa6c3443f8fefebeb4a6e7de95"
+    },
+    {
+     "id": "CTRL-STATUS-HONEST-001",
+     "sha256": "04d938aac1444e8cabda4a750257d7c58909d8b1ae107934eab8018ebf54e503"
+    }
+   ],
+   "reason": {
+    "ruling": "ORC-R00N-321-GUEST-CTRL",
+    "successorOfSuperseded": "CTRL-INTEGRATE-002",
+    "superseded": "CTRL-INTEGRATE-001"
+   }
+  },
+  {
+   "message": "unordered same-repository packets CTRL-INTEGRATE-001 and CTRL-STATUS-HONEST-001 overlap at 'apps/control-web/src/app/harnesses/' and 'apps/control-web/src/app/harnesses/[harnessId]/page.tsx'",
+   "overlap": [
+    "apps/control-web/src/app/harnesses/",
+    "apps/control-web/src/app/harnesses/[harnessId]/page.tsx"
+   ],
+   "packets": [
+    {
+     "id": "CTRL-INTEGRATE-001",
+     "sha256": "28441f4febf41c7228b516ca8f674785d28842aa6c3443f8fefebeb4a6e7de95"
+    },
+    {
+     "id": "CTRL-STATUS-HONEST-001",
+     "sha256": "04d938aac1444e8cabda4a750257d7c58909d8b1ae107934eab8018ebf54e503"
+    }
+   ],
+   "reason": {
+    "ruling": "ORC-R00N-321-GUEST-CTRL",
+    "successorOfSuperseded": "CTRL-INTEGRATE-002",
+    "superseded": "CTRL-INTEGRATE-001"
+   }
+  },
+  {
+   "message": "unordered same-repository packets CTRL-INTEGRATE-001 and CTRL-STATUS-HONEST-001 overlap at 'apps/control-web/src/app/organizations/' and 'apps/control-web/src/app/organizations/page.tsx'",
+   "overlap": [
+    "apps/control-web/src/app/organizations/",
+    "apps/control-web/src/app/organizations/page.tsx"
+   ],
+   "packets": [
+    {
+     "id": "CTRL-INTEGRATE-001",
+     "sha256": "28441f4febf41c7228b516ca8f674785d28842aa6c3443f8fefebeb4a6e7de95"
+    },
+    {
+     "id": "CTRL-STATUS-HONEST-001",
+     "sha256": "04d938aac1444e8cabda4a750257d7c58909d8b1ae107934eab8018ebf54e503"
+    }
+   ],
+   "reason": {
+    "ruling": "ORC-R00N-321-GUEST-CTRL",
+    "successorOfSuperseded": "CTRL-INTEGRATE-002",
+    "superseded": "CTRL-INTEGRATE-001"
+   }
+  },
+  {
+   "message": "unordered same-repository packets CTRL-INTEGRATE-001 and CTRL-STATUS-HONEST-001 overlap at 'apps/control-web/src/app/organizations/' and 'apps/control-web/src/app/organizations/[organizationId]/page.tsx'",
+   "overlap": [
+    "apps/control-web/src/app/organizations/",
+    "apps/control-web/src/app/organizations/[organizationId]/page.tsx"
+   ],
+   "packets": [
+    {
+     "id": "CTRL-INTEGRATE-001",
+     "sha256": "28441f4febf41c7228b516ca8f674785d28842aa6c3443f8fefebeb4a6e7de95"
+    },
+    {
+     "id": "CTRL-STATUS-HONEST-001",
+     "sha256": "04d938aac1444e8cabda4a750257d7c58909d8b1ae107934eab8018ebf54e503"
+    }
+   ],
+   "reason": {
+    "ruling": "ORC-R00N-321-GUEST-CTRL",
+    "successorOfSuperseded": "CTRL-INTEGRATE-002",
+    "superseded": "CTRL-INTEGRATE-001"
+   }
+  },
+  {
+   "message": "unordered same-repository packets CTRL-INTEGRATE-001 and CTRL-STATUS-HONEST-001 overlap at 'tests/harness-status/' and 'tests/harness-status/ui-source.test.ts'",
+   "overlap": [
+    "tests/harness-status/",
+    "tests/harness-status/ui-source.test.ts"
+   ],
+   "packets": [
+    {
+     "id": "CTRL-INTEGRATE-001",
+     "sha256": "28441f4febf41c7228b516ca8f674785d28842aa6c3443f8fefebeb4a6e7de95"
+    },
+    {
+     "id": "CTRL-STATUS-HONEST-001",
+     "sha256": "04d938aac1444e8cabda4a750257d7c58909d8b1ae107934eab8018ebf54e503"
+    }
+   ],
+   "reason": {
+    "ruling": "ORC-R00N-321-GUEST-CTRL",
+    "successorOfSuperseded": "CTRL-INTEGRATE-002",
+    "superseded": "CTRL-INTEGRATE-001"
+   }
+  },
+  {
+   "message": "unordered same-repository packets CTRL-INTEGRATE-001 and CTRL-STATUS-HONEST-001 overlap at 'tests/harness-status/' and 'tests/harness-status/page-resolver.test.ts'",
+   "overlap": [
+    "tests/harness-status/",
+    "tests/harness-status/page-resolver.test.ts"
+   ],
+   "packets": [
+    {
+     "id": "CTRL-INTEGRATE-001",
+     "sha256": "28441f4febf41c7228b516ca8f674785d28842aa6c3443f8fefebeb4a6e7de95"
+    },
+    {
+     "id": "CTRL-STATUS-HONEST-001",
+     "sha256": "04d938aac1444e8cabda4a750257d7c58909d8b1ae107934eab8018ebf54e503"
+    }
+   ],
+   "reason": {
+    "ruling": "ORC-R00N-321-GUEST-CTRL",
+    "successorOfSuperseded": "CTRL-INTEGRATE-002",
+    "superseded": "CTRL-INTEGRATE-001"
+   }
+  },
+  {
+   "message": "unordered same-repository packets CTRL-INTEGRATE-001 and CTRL-STATUS-HONEST-001 overlap at 'docs/harness-overview.md' and 'docs/harness-overview.md'",
+   "overlap": [
+    "docs/harness-overview.md",
+    "docs/harness-overview.md"
+   ],
+   "packets": [
+    {
+     "id": "CTRL-INTEGRATE-001",
+     "sha256": "28441f4febf41c7228b516ca8f674785d28842aa6c3443f8fefebeb4a6e7de95"
+    },
+    {
+     "id": "CTRL-STATUS-HONEST-001",
+     "sha256": "04d938aac1444e8cabda4a750257d7c58909d8b1ae107934eab8018ebf54e503"
+    }
+   ],
+   "reason": {
+    "ruling": "ORC-R00N-321-GUEST-CTRL",
+    "successorOfSuperseded": "CTRL-INTEGRATE-002",
+    "superseded": "CTRL-INTEGRATE-001"
+   }
+  }
+ ],
+ "rule": "remove exactly these messages, each present exactly once, only while every listed packet's YAML bytes equal the pinned sha256; any other message, or a changed byte, stays a diagnostic",
+ "singles": [
+  {
+   "message": "product packet KN-TRANSPORT-001 may not share bootstrap-owned Makefile",
+   "packets": [
+    {
+     "id": "KN-TRANSPORT-001",
+     "sha256": "0fce77329d9675ca6344973768dfadd22c34fb6fde0f2ca4ba5ac3e1279133ab"
+    }
+   ],
+   "reason": {
+    "namedException": "one exact path, Makefile; no pattern; not a precedent",
+    "ruling": "2026-12-28 06:13"
+   }
+  }
+ ]
+}
