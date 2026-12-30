@@ -1,0 +1,49 @@
+{
+ "schemaVersion": "planeon.oracle-identity/v1",
+ "file": {
+  "path": "tests/test_met_perf_053_chain_order_oracle.py",
+  "sha256": "582ed697c93fc16ed4f074c671df43332c5a4df613b91d3245bb943f7d647828"
+ },
+ "oracle": {
+  "agentId": "a08c6a80203c68599",
+  "model": "claude-opus-5-6"
+ },
+ "operator": {
+  "role": "LANE_SESSION",
+  "agentId": "091213fd-035f-48b9-88ce-daaac7b3be76",
+  "lane": "Lane-Orchestration"
+ },
+ "author": {
+  "agentIds": [
+   "8da3f48d-606e-4247-a516-a1a9509ff117",
+   "dbeb49ac-3f34-4927-8190-0eb1a0f24c35",
+   "73569831-eab0-4728-87e8-a5a04ebd50ed",
+   "67024d5f-0e98-45e2-8a76-983484721b99",
+   "e020b641-5c7d-426d-96e1-21e14434dada",
+   "f440dfa2-a3cb-4d02-9ac9-b2ca1361f155"
+  ]
+ },
+ "briefSha256": "5cd0f4b4a6d57cbac65cad2e85ad17b410b80346af9e82873682039dfbf06236",
+ "candidateCommit": "f9082d4365d6898e08ff2647b111f13990340338",
+ "launched": "2026-12-29T14:02:30+08:00",
+ "finished": "2026-12-29T14:14:30+08:00",
+ "ruling": {
+  "decision": "KEEP",
+  "by": "LANE_MONITOR",
+  "ref": "ORC-R00-321-NA321-KEEP",
+  "date": "2026-12-29"
+ },
+ "disclosures": [
+  "Two outside authors wrote the file, one after the other; the second took the place of the first, abc6e5f0444bee0d7, who could not be asked any more.",
+  "The first froze a list of 111 cases before it saw main's starter; 26 cases came in the second stage, from the answers to its questions.",
+  "No later stage changed a byte of an earlier one's cases.",
+  "Neither author had the new order, the new starter, this step's head or its test, at any stage; both say that they saw nothing closed.",
+  "The second author could run, and was told not to read, the tree of accepted main, slot 320's head and test in it; it says it kept to that.",
+  "The names of the head's functions and what each refuses came to the second author as sentences from the lane that wrote the contract, not as code.",
+  "Planted faults in their own stand-ins: 57 of 58 caught (stage 2), 14 with 13 caught (stage 3), 33 and 17 all caught (stage 4). The one never caught breaks no sentence of the rule: one stack frame for each module is allowed.",
+  "The hub ran the frozen files on the new order and starter: 137 of 137, 145 of 145; no case was changed after it. The 186 of S6 ran on this step's head for the first time when Build-R00 ran the whole file: 331 of 331, and again 331 of 331 on the candidate commit's tree, e055f846.",
+  "Another agent read the final file for the hub: nothing blocking; its two should-fix notes and seven nits were left for a later file, the bytes did not change.",
+  "After its end the file got its final name by the hub; its bytes did not change.",
+  "The file grew in four stages, each with its own brief: stage 1, 2026-12-28 15:02:11 to 15:07:29 (brief 19323542), and stage 2, 15:15:53 to 15:29:17 (0edee4fa), by the first author; stage 3, 2026-12-29 13:23:30 to 13:39:52 (bca16081), and stage 4, which this record names, by the second; the operator session of the first two stages was 8cde8521-ce5a-426d-8bed-9461ce8ce813."
+ ]
+}

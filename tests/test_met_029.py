@@ -163,7 +163,7 @@ def test_exact_current_source_and_complete_history_chain():
     assert profile.validate() is None
     current = packets()
     accepted = profile.historical_catalog(current)
-    assert len(current) == 358 and len(accepted) == 341
+    assert len(current) == 363 and len(accepted) == 341
     assert set(accepted) == set(current) - {profile.NEW_PACKET, *profile.PRODUCT_PACKETS, profile.successor.NEW_PACKET,
                                             profile.successor.successor.NEW_PACKET,
                                             *profile.successor.successor.PRODUCT_PACKETS,
@@ -176,7 +176,9 @@ def test_exact_current_source_and_complete_history_chain():
                                             *profile.successor.successor.successor.successor.successor.successor.successor.PRODUCT_PACKETS,
                                             profile.successor.successor.successor.successor.successor.successor.successor.successor.NEW_PACKET,
                                             profile.successor.successor.successor.successor.successor.successor.successor.successor.successor.NEW_PACKET,
-                                            *profile.successor.successor.successor.successor.successor.successor.successor.successor.successor.PRODUCT_PACKETS}
+                                            *profile.successor.successor.successor.successor.successor.successor.successor.successor.successor.PRODUCT_PACKETS,
+                                            profile.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.NEW_PACKET,
+                                            *profile.successor.successor.successor.successor.successor.successor.successor.successor.successor.successor.PRODUCT_PACKETS}
     assert len(m028.historical_catalog(current)) == 338
     assert len(m027.historical_catalog(current)) == 337
     assert len(m026.historical_catalog(current)) == 336
@@ -1605,7 +1607,12 @@ DISPATCH_MESSAGE = "the dispatch chain closes every ownership diagnostic"
 
 def _ownership():
     from scripts.validate_packet_ownership import validate_packet_ownership
-    return validate_packet_ownership
+    # the era bridge, generic: this layer's counts hold without the product packets of every newer layer on its successor route
+    newer, layer = set(), profile.successor
+    while layer is not None:
+        newer.update(getattr(layer, "PRODUCT_PACKETS", ()))
+        layer = getattr(layer, "successor", None)
+    return lambda packets: validate_packet_ownership({name: packet for name, packet in packets.items() if name not in newer})
 
 
 def _dispatch():

@@ -1,0 +1,147 @@
+id: TRUST-SAFE-OPA-001
+repository: mas-harness-trust-plane
+branch: codex/trust-safe-opa-001-engine-adapter
+objective: >-
+  The policy half of H13's safety baseline: Open Policy Agent 1.23.3 as a second program beside the policy-decision
+  service. An adapter that takes an answer only from the active policy, a maker that turns one verified policy into the
+  one bundle that the engine loads, the chart for it, and the published record of one run in which the pinned Linux
+  file of the engine was tried against 109 sealed cases. No image is shipped, nothing is installed and nothing becomes
+  selectable.
+predecessors: ["TRUST-003", "TRUST-SAFE-ADOPT-PINS-001"]
+allowedPaths: ["adoption/opa/ENGINE.json", "ci/handlers/trust_safe_opa_001_tests.py", "ci/targets/trust-safe-opa-001.json", "deploy/helm/policy-decision/templates/deployment.yaml", "deploy/helm/policy-decision/values.schema.json", "deploy/helm/policy-decision/values.yaml", "src/planeon_trust/common/canonical.py", "src/planeon_trust/common/decision.py", "src/planeon_trust/common/engine_bundle.py", "src/planeon_trust/common/json_io.py", "src/planeon_trust/common/opa.py", "src/planeon_trust/common/policy.py", "tests/engine/author_probes.py", "tests/engine/case_run.py", "tests/engine/check_runner.py", "tests/engine/loopback-only.sb", "tests/engine/made_up_set.py", "tests/engine/run_opa_engine.py", "tests/engine/stub_engine.py", "tests/engine/trust_material.py", "tests/engine/vectors.py", "tests/foundation/engine_double.py", "tests/foundation/support.py", "tests/foundation/test_client_asgi.py", "tests/foundation/test_decision.py", "tests/foundation/test_dispatch_porting.py", "tests/foundation/test_engine_bundle.py", "tests/foundation/test_engine_record.py", "tests/foundation/test_engine_vectors.py", "tests/foundation/test_migration_helm.py", "tests/foundation/test_opa_contract_rows.py", "tests/foundation/test_opa_engine.py", "tests/foundation/test_policy.py", "fixtures/policy/engine/"]
+warmSourceAccess: PROHIBITED_DURING_IMPLEMENTATION
+sourceReuse: []
+contracts:
+  - >-
+    Tree: the pull request's base is R09 main at 932adb95a43c98ef7303e09223a8cd0e6d087266, the merge of
+    TRUST-SAFE-ADOPT-PINS-001. Every changed path is in allowedPaths and no file is deleted. The commits of the pull
+    request stay as they were made, for the record of the run names one of them,
+    33d708f5c9b944cd2df0d4484eac3efb194ecab9.
+  - >-
+    Order: this packet follows TRUST-SAFE-ADOPT-PINS-001. TRUST-003 is named as a predecessor for one reason only: its
+    allowedPaths hold all of src/planeon_trust/, and two packets of one repository that share a path need an order.
+    TRUST-003 is not built. This packet uses nothing of it and gives no evidence for it.
+  - >-
+    Mode: one, the engine as a second program in the service's own pod. An engine that a tenant brings and an engine
+    outside the pod are not claimed. One policy-decision pod serves one organization, the one whose policy its engine
+    has loaded.
+  - >-
+    Question: the adapter sends one POST to http://127.0.0.1:8181/v1/data/planeon/authz/decision, with provenance asked
+    for. That address is fixed, letter by letter. There is one try and one deadline for connecting, sending and reading
+    together, one second by default. No proxy is used, no redirect is followed and no name is looked up.
+  - >-
+    Answer: it counts only if its status is 200, if it is one whole HTTP reply with at most 65,536 bytes of body and
+    81,920 bytes in all, if it names exactly one bundle whose revision is the active policy's digest, and if its result
+    has exactly allowed, reasonCode, obligations and ttlSeconds in their closed forms. Everything else is a refusal with
+    allowed false and one of four names: OPA_UNAVAILABLE, OPA_NON_SUCCESS, OPA_POLICY_MISMATCH, OPA_RESPONSE_INVALID.
+    There is no second try.
+  - >-
+    Service: when the engine's answer is there, the service looks at the active policy once more; the answer counts only
+    if the same digest is still active. Only an allow to a question without a mutation is kept, for the answer's
+    ttlSeconds and 30 seconds at most. A failure of the store of kept answers is a refusal named CACHE_FAILURE. Ready is
+    true only if the active policy itself gives a complete deny to the reserved action planeon.readiness.probe; a user's
+    question with that action is refused.
+  - >-
+    Shared readers: a digest has one spelling, sha256: and 64 lower-case hex digits. JSON has at most 64 levels, no NaN
+    or Infinity and no whole number with more digits than Python reads. Canonical JSON takes text outside ASCII, each
+    such character as its escape; for ASCII the bytes are as before, so no digest of such a text changes. The policy,
+    guardrail and usage services and the client use the same functions. PolicyManager.revoke says whether the digest was
+    the active or the last known good policy's.
+  - >-
+    Maker: src/planeon_trust/common/engine_bundle.py writes one bundle.tar.gz from a verified policy artifact: its Rego
+    files, data.json and a manifest whose revision is the policy digest and whose root covers every path. The same
+    policy gives the same bytes. A policy that has a function which leaves the engine, prints or shows its environment
+    gets no bundle, and the refusal names the file. The rule goes by words, so it also refuses some harmless policies.
+    The bundle has no signature of its own; checking one before the engine loads it is TRUST-IDENTITY-001's.
+  - >-
+    Chart: with opa.enabled the engine starts with exactly run, --server, --addr=127.0.0.1:8181, --skip-version-check,
+    --bundle and /var/run/planeon/engine/bundle.tar.gz. It mounts the bundle from the Secret that
+    existingSecrets.engineBundle names, read-only, and no trust material. Rendering stops if that name is missing or
+    networkPolicy.enabled is false. The engine stays off by default, with no image, no digest and no Secret preset. A
+    new policy means a new bundle and a new pod; in between every question is refused.
+  - >-
+    Engine: opa_linux_amd64_static 1.23.3, 64,895,610 bytes, sha256
+    eb9f15fa31dcef64b0becae753dbd3e27ec6fe7641748614d4ea7903af50bd1c, the file that adoption/opa/PROVIDER.json pins and
+    that the image holds as /opa. adoption/opa/ENGINE.json records it as RUN, with the digests of record and set, the
+    start line and a list named notShown. The file for darwin/arm64 stands there as DEVELOPMENT_ONLY and NOT_RUN, for it
+    met no sealed case. Signatures stay NOT_VERIFIED. No engine file is in the repository.
+  - >-
+    Sealed cases: fixtures/policy/engine/set/ holds the 109 cases with their expected answers, whole and as played.
+    The sha256 of its SHA256SUMS is the seal, fad0288be1461f51078eb726ef0b9856d6b47ad4a9769156b5d040401a0da1de. No file
+    of it is changed, renamed or left out. The cases are public with this packet, so they can never again serve as
+    questions that the code's author does not know.
+  - >-
+    Record: the run was made once, on 2026-12-28 at 10:59:29 UTC, on one rented Linux x86_64 machine. run/record.json
+    has sha256 4149d530b9511df274be83d3d1b8b379f091ebe54de863ea3b4dbf85615b6fa3. 109 cases passed, 0 failed and 0 were
+    void. run/ holds the files that RESULTS.sha256 lists but for texts-apart.json, and RESULT.md says why. approved/
+    holds what was fixed before the start, and ENGINE.json as it was then. replay/ holds the program that reads the
+    record again without an engine and without a network, and the one that started the run.
+  - >-
+    Code of the run: the 54 files that decide (adoption/opa, deploy/helm/policy-decision, src, tests/engine and
+    tests/__init__.py in the tree, and the starter) have the common digest
+    10ff31c5fa38ed844c73ff29c47881a73d57918f9c45947cde310f7a76c4c20f, once approved/ENGINE.json is put in the place of
+    adoption/opa/ENGINE.json. No commit after the run changes another one of them or adds a file in these four folders.
+  - >-
+    Claims: RESULT.md says what the run shows for each gate and what it does not show; this packet claims nothing beyond
+    it. For G4 it is one mode of three. For G6 a caller that cancels, and two organizations with two policies at the
+    same time, have no case. For G7 it is the engine's part only: no pod was installed, upgraded or recovered.
+  - >-
+    Target: ci/targets/trust-safe-opa-001.json registers only trust-safe-opa-engine, with no accepted variable, running
+    python3 -B ci/handlers/trust_safe_opa_001_tests.py. The handler puts src on the import path and runs eleven named
+    test modules of tests/foundation, among them the three of policy-vectors and the three that TRUST-001 registers for
+    security. It starts no engine and reads the record from the tree.
+  - >-
+    Libraries: the tests need the four libraries of ci/toolchains/trust-002.lock.json. Where the Python that runs the
+    handler lacks one, the handler calls TRUST-002's own prefetch step, which holds TRUST-002's installed folder against
+    that lock file, and then starts itself again with that folder's Python. If the step refuses or a library is still
+    missing, the target fails with one sentence; it never passes without its tests. Nothing is downloaded.
+  - >-
+    Dispatch: in tests/foundation/test_dispatch_porting.py the closed set of target names gains trust-safe-opa-engine,
+    and one line names its owner. Its other assertions keep their bytes.
+deliverables:
+  - >-
+    The adapter in opa.py and decision.py, the maker in engine_bundle.py, and the rules of the shared readers in
+    canonical.py, json_io.py and policy.py.
+  - >-
+    The chart's start line, its bundle volume, the value existingSecrets.engineBundle and the two conditions under which
+    rendering stops.
+  - >-
+    The runner in tests/engine/, which plays a sealed set against a real engine file and writes the record, with a
+    stand-in engine, a made-up set and the author's own probes.
+  - >-
+    Unit tests for the adapter, the service, the maker, the runner's reading of a set, the chart, the shared readers and
+    the published record, with cases that must be refused. The test of the record fails if one byte of the set or of a
+    listed file of the run differs or a file is missing.
+  - >-
+    adoption/opa/ENGINE.json, and fixtures/policy/engine/ with set/, run/, approved/, replay/, RESULT.md and README.md.
+    README.md has the one command that checks the record in a clone.
+  - >-
+    The descriptor and its handler, each LF-only UTF-8 without a byte order mark, mode 100644.
+excluded:
+  - >-
+    The engine's image, its mirror, its signature and the licence texts that go with it: they belong to the packet that
+    ships the image. adoption/opa/PROVIDER.json, SBOM.cdx.json and NOTICE.md do not change, and selectable stays false.
+  - >-
+    A start program or an image of the policy-decision service; a pod, a cluster, an install, an upgrade or a recovery;
+    a second run; the presidio-analyzer half; checking a bundle's signature before load; an engine for several
+    organizations in one pod.
+  - >-
+    pyproject.toml, uv.lock, Makefile, PORTING.yaml, services/**, migrations/**, modules/**, every other ci/ path, a new
+    dependency, a workflow, and every file of harness-onion: its provider catalogue, its service edges and its
+    harness pages change in a packet of their own.
+  - Network, package-index access, hosted runners, API keys, telemetry and any paid service during acceptance.
+prefetchCommands: []
+offlineAcceptanceCommands: [["make","trust-fix-002-regression"],["make","zero-bill"],["make","trust-safe-adopt-dossiers"],["make","trust-safe-opa-engine"]]
+offlineExecution: {"wrapperArgv":["./ci/verify-offline.sh"],"packetPathEnvironment":"HARNESS_TASK_PACKET","packetPathMode":"HASH_PINNED_READ_ONCE_NO_CHILD_PATH","commandTransport":"ARGV_ARRAY_V1","isolation":"OS_ENFORCED_DENY_ALL_OUTBOUND","sessionScope":"SINGLE_PROCESS_TREE","prefetchOutsideSession":false,"offlineEnvironment":{"UV_OFFLINE":"1","UV_FROZEN":"1","UV_NO_SYNC":"1"}}
+expectedEvidence:
+  - Every path of the pull request is in allowedPaths, and every entry of allowedPaths is used.
+  - The four offline commands pass in one process tree with all outbound network denied.
+  - >-
+    The command of fixtures/policy/engine/README.md, run apart from the four commands in a clone of the head, ends with
+    code 0 and 0 differences.
+  - >-
+    Source, offline unit, PR check, merge and the published record of one engine run are the only evidence this packet
+    can prove. The image, the pod, deployment, runtime, signatures, assurance and tenant acceptance stay not run.
+rollback: >-
+  Revert the packet as a whole. The engine is off by default, no stored record changes its form, and nothing is
+  installed or selectable. The published cases and the record stay public in the history and are not sealed again.

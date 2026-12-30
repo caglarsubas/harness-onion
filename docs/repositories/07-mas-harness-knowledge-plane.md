@@ -422,6 +422,7 @@ Public source provenance is recorded only in `architecture/reuse-map.yaml`, `arc
 5. `KN-RET-001`: chunk/index lifecycle, PostgreSQL FTS/pgvector, local embeddings/reranking, retrieval citations, context limits, and source-version invalidation.
 6. `KN-MEM-001`: explicit purpose/consent write, read policy, TTL, deletion/tombstones, redaction, and proof that memory is not retrieval/runtime state.
 7. `KN-002-security-resilience`: tenant/store isolation, malicious documents, connector SSRF/egress, stale indexes, outage recovery, and air-gap operation.
+8. `KN-TRANSPORT-001-offline-transport`: over KN-DATA-002, adopt byte for byte the four offline transport files that the installed verifier pins, change the three tests that pin or describe the former runner, and give the make targets their source path by one line of the Makefile, a named exception to this plan; no change to product source, contracts, migrations, charts, dependencies, make targets, the workflow file or a public contract, and no provider, runtime or release claim. It starts only after MET-PERF-053 is merged and the installed verifier serves this repository.
 
 ## Testing, verification, and acceptance
 
