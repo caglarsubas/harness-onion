@@ -29,8 +29,12 @@ shutil or open among its arguments (by name, or as a dotted part of a string). A
 excluded.
 """
 import ast
+import contextlib
 import copy
+import os
+import pathlib
 import sys
+import tempfile
 
 import pytest
 
@@ -242,3 +246,43 @@ def pytest_make_collect_report(collector):
         return (yield)
     finally:
         sys.path[:] = path
+
+
+# MET-PERF-054 (3h): the Linux runner's inventory looks twice at every folder above a system tree and wants no change in
+# between. A test's tree lies below the computer's shared temporary folder, where any program, and every worker of the
+# whole run, may add or remove a file at any moment. For the temporary folder, this run's own base folder and the folders
+# above them, two looks compare device, inode, owner, group and mode; for everything below them, as in production, also
+# links, size and times. It acts only while a test module runs that holds ci/linux-runner/common.py as a module under a
+# name of its own. The runner's file and the installed launcher are never changed.
+def _runners(module, source):
+    return list({id(value): value for value in vars(module).values() if isinstance(value, type(sys)) and
+                 os.path.realpath(getattr(value, "__file__", None) or "") == os.path.realpath(source)}.values())
+
+
+@contextlib.contextmanager
+def _shared_folders_may_change(runners, bases):
+    above = {(m.st_dev, m.st_ino) for base in bases for m in (folder.lstat() for folder in (base, *base.parents))}
+    whole = [runner.identity for runner in runners]
+
+    def short_above(real):
+        return lambda m: real(m)[:5] if (m.st_dev, m.st_ino) in above else real(m)
+    try:
+        for runner, real in zip(runners, whole):
+            runner.identity = short_above(real)
+        yield
+    finally:
+        for runner, real in zip(runners, whole):
+            runner.identity = real
+
+
+@pytest.fixture(autouse=True, scope="module")
+def _runner_inventory_lets_shared_folders_change(request):
+    module = getattr(request, "module", None)
+    runners = _runners(module, request.config.rootpath / "ci" / "linux-runner" / "common.py") if module is not None else []
+    if not runners:
+        yield
+        return
+    bases = [pathlib.Path(tempfile.gettempdir()).resolve(strict=True),
+             request.getfixturevalue("tmp_path_factory").getbasetemp().resolve(strict=True)]
+    with _shared_folders_may_change(runners, bases):
+        yield

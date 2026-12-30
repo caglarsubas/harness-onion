@@ -54,9 +54,11 @@ def _acceptance_targets(packet):
 
 def test_the_live_catalog_gains_no_ownership_error_from_the_closure():
     packets = copy.deepcopy(_catalog())
-    without = {k: v for k, v in packets.items() if k != PACKET}
+    # the era bridge, generic: a later packet that names this one as a predecessor (CTRL-EXIT-001) is left out on both sides
+    shown = {k: v for k, v in packets.items() if PACKET not in v["predecessors"]}
+    without = {k: v for k, v in shown.items() if k != PACKET}
     assert PACKET in packets
-    assert _errors(packets) == _errors(without)
+    assert _errors(shown) == _errors(without)
     assert _mine(packets) == []
 
 
