@@ -23,7 +23,7 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parents[1]
 AUTHORITY_PATH = "architecture/checkpoint-off-authority.json"
-AUTHORITY_SHA256 = "ed4529d30e4ea155ca1ae2bab5a330999db70a8cdae24ad0b1cb8e08b074fbd8"
+AUTHORITY_SHA256 = "ea5f070db41a12b458cdb845d760f464f227dbb616957a50c61857d123b0b02e"
 VALIDATOR_PATH = "scripts/validate_met_perf_055.py"
 BASE_COMMIT = "2f024402e2265d45904ad1104fd580a94166c48f"
 NEW_PACKET = "MET-PERF-055"
