@@ -1485,7 +1485,7 @@ def test_the_era_holds_the_packet_files_the_base_files_and_the_fixed_reads():
     assert set(STEP_CHANGED) <= (prior & set(record["changedFiles"])) - own
     outside = [path for path in prior if path.startswith("tests/") and path.endswith("_" + CLASS + ".py")]
     assert set(RECORDS) == {_record_of(path) for path in outside} and len(RECORDS) == len(outside) == 4
-    assert [path for path in ADDED if path.endswith("_" + CLASS + ".py")] == [OUTSIDE] and _record_of(OUTSIDE) not in {*record["newFiles"], *profile.ERA_SHA256}
+    assert [path for path in ADDED if path.endswith("_" + CLASS + ".py")] == [OUTSIDE] and _record_of(OUTSIDE) in record["newFiles"] and _record_of(OUTSIDE) not in profile.ERA_SHA256
     assert set(profile.BASE_FILES) == prior - set(STEP_CHANGED) - own | {RUNNER_TEST, *RECORDS}
     assert len(profile.BASE_FILES) == len(set(profile.BASE_FILES)) == 28 and not {RUNNER_TEST, *RECORDS} & prior
     assert not set(profile.BASE_FILES) & (set(record["changedFiles"]) | set(record["newFiles"]))
