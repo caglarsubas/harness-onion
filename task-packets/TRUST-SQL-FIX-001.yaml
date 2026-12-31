@@ -1,0 +1,117 @@
+id: TRUST-SQL-FIX-001
+repository: mas-harness-trust-plane
+branch: codex/trust-sql-fix-001-migrations
+objective: >-
+  The three migrations of the trust plane take the records named under contracts and refuse the contradictions named
+  there: every key begins with the organization, a record that belongs to another one names all the parts that they
+  share, a revoked policy and a revoked guardrail profile stay revoked, and each file runs whole or not at all. No
+  service writes to a database yet, and none does so by this packet.
+predecessors: ["TRUST-OBS-001", "TRUST-SAFE-OPA-001"]
+allowedPaths: ["ci/targets/trust-sql-fix-001.json", "migrations/guardrails/001_guardrails.sql", "migrations/order.json", "migrations/policy/001_foundation.sql", "migrations/usage/001_usage.sql", "tests/foundation/migration_calls.sql", "tests/foundation/test_dispatch_porting.py", "tests/foundation/test_migrations.py"]
+warmSourceAccess: PROHIBITED_DURING_IMPLEMENTATION
+sourceReuse: []
+contracts:
+  - >-
+    Base: 50f4e07b84965d7e02d39d3ace64647cfd96e3ff, the merge of TRUST-SAFE-OPA-001 on the trust plane's main; comparator:
+    TRUST-SAFE-OPA-001, sha256 5f2236486cbf996a55098dbaa27b72b945c6db33a5c6553e15c2b619d47081f2. Every changed path is in
+    allowedPaths and no file is deleted.
+  - >-
+    The three files themselves change, and no migration follows them. No service has a database driver and nothing is
+    installed, so no installation holds their tables; a throw-away database is made anew. This holds for these files and
+    this once. From the first installation on, a merged migration is never changed; a correction is a new file.
+  - >-
+    Order: migrations/order.json names the files in their order, policy, guardrails, usage. A test holds it against the
+    folder. A later installer reads this file.
+  - >-
+    Whole or not at all: each file is one transaction. A schema or table that is there already is refused. A role that is
+    there already is taken only if it cannot log in, has none of the seven wider rights and is a member of no other role;
+    so a second database of the same server can be made.
+  - >-
+    Organization: every primary key, unique rule and reference begins with organization_id. Five keys of guardrails get
+    it with this packet.
+  - >-
+    Policy: an organization has one ACTIVE policy at most, also when two are made active at the same time. Of a policy
+    only its state can change, with one exception; from REVOKED it cannot change any more; a policy is never deleted. The
+    exception: the same rules signed again for a later end have the same digest and are the next version of the ACTIVE
+    policy; the row then takes that version, names its own digest as the one before and gets the later end, and its
+    start, signer and time of record may be new, the last never earlier than before; organization, id, digest and state
+    stay. Going back to the policy before stays possible, as the service does it.
+  - >-
+    Guardrail profile: a state event names a stored profile, except REVOKED, which may come before the profile is stored.
+    After REVOKED no other state of that profile is taken, also when two connections write at the same time; for this the
+    states of a profile are written under READ COMMITTED alone, one writer of a profile after the other.
+  - >-
+    Records that belong together: an audit record of a policy decision names the decision, subject, request, policy,
+    outcome and reason of its decision. A guardrail decision names id, version, digest and stage of a stored profile, and
+    a state event other than REVOKED its id and digest. Evidence names the id that its decision gave it, the digest of
+    that decision's profile and the result that follows from its outcome: PASS for ALLOW, WARN for REDACT, FAIL for the
+    rest. A reservation names digest and scope of its budget. A usage entry names budget, digest, scope, operation and
+    window of its reservation, and it exists only for a committed one, with the amounts of that commit. Snapshots and
+    findings name a stored budget. A reservation ends once and has one entry at most, and one command makes one
+    reservation. A budget digest belongs to one budget of an organization.
+  - >-
+    Values: digests of the policy schema have the form sha256: and 64 lower-case hex digits; an optional one may be
+    empty. obligation_ids is a JSON array of texts. The six JSON amounts are objects with at least one member, all
+    numbers from 0 on; a reservation that is RELEASED or EXPIRED has used nothing. A policy, a decision, a profile,
+    evidence and a window end at a real time; evidence ends after it was collected; a reservation lies inside its window.
+    A reconciliation is a MATCH exactly if its two digests are equal. Before a budget's first window nothing is due for
+    retention.
+  - >-
+    Usage takes what the service makes: an audit record holds either the reason of a refusal or, new, event_type and
+    aggregate_id of a success, never both and never neither; the same finding may be stored again in another second,
+    not twice in the same one, so its key has recorded_at.
+  - >-
+    Rights: the guardrail migrator can write profiles and their states. The tables and the function of usage belong to
+    planeon_usage_owner, for whom the row rules hold too. No function is open to everybody. Profiles, their states,
+    guardrail decisions, evidence and policy decisions become append-only.
+  - >-
+    New columns: outcome in policy_decision, evidence_result in guardrails.decisions, stored_digest in
+    guardrails.profile_state_events and reservation_state in usage_entry are made by the database itself; event_type and
+    aggregate_id in usage.audit_record are given. No column is removed or renamed. No function runs with the rights of
+    its owner, and none is STRICT.
+deliverables:
+  - "ci/targets/trust-sql-fix-001.json, sha256 e04e48c657ed118a13b0a5422e3970628f34fd6b3609c5b0c0bebeede36f03c5."
+  - "migrations/guardrails/001_guardrails.sql, sha256 42440b1c81a7aee874e3ca10da4f0c5cd9b2fd31d4c8f3dfafbd8d6a98897fbb."
+  - "migrations/order.json, sha256 0c4bef6a1c0a644d69b87d00a9bd970f0298a33855fb9b2fd7d2884502d00937."
+  - "migrations/policy/001_foundation.sql, sha256 9b18afaf1c675d59d73457635705dd964589280c50cefc81e9ba7a060b89a640."
+  - "migrations/usage/001_usage.sql, sha256 d5e5cae9bd7b2dc1a8b49c6c189303287c69e82211a4993cca3a396994b55a9a."
+  - "tests/foundation/migration_calls.sql, sha256 23096f70a4ac2e5e5dc0851b25513ee035f458da02edacc93a62ed35a18984d0."
+  - "tests/foundation/test_dispatch_porting.py, sha256 a8f9ac8eb8a34aacd57e4c21089495c8f9878206e1a94a5d61013a79284b75c9."
+  - "tests/foundation/test_migrations.py, sha256 8e094a441374c99c38fb7ad883da163f7fcfa860b940fe22b00f309d6a877093."
+  - >-
+    migration_calls.sql: plain SQL for a throw-away database after all migrations. It holds 259 calls in the roles of the
+    services and the owners, right and wrong ones, each undone; it ends in an error if one is not answered as wanted.
+  - >-
+    test_migrations.py: seven tests over all SQL files: the order, whole files, nothing taken that is there
+    already, keys, JSON columns, functions, and that the calls know every table.
+excluded:
+  - >-
+    A database driver, a store, an installer, a program that runs the calls, an image, a release and a deployment.
+  - >-
+    New tables. The border between organizations in the database guards against a mistake of the service; the service
+    stays responsible for the organization that it names.
+  - >-
+    src/**, services/**, deploy/**, every other ci/ path, pyproject.toml, uv.lock, Makefile, PORTING.yaml, a new
+    dependency, a workflow, and every file of harness-onion.
+  - Network, package-index access, hosted runners, API keys, telemetry and any paid service during acceptance.
+prefetchCommands: []
+offlineAcceptanceCommands: [["make","trust-fix-002-regression"],["make","zero-bill"],["make","trust-safe-adopt-dossiers"],["make","trust-safe-opa-engine"],["make","trust-sql-migrations"]]
+offlineExecution: {"wrapperArgv":["./ci/verify-offline.sh"],"packetPathEnvironment":"HARNESS_TASK_PACKET","packetPathMode":"HASH_PINNED_READ_ONCE_NO_CHILD_PATH","commandTransport":"ARGV_ARRAY_V1","isolation":"OS_ENFORCED_DENY_ALL_OUTBOUND","sessionScope":"SINGLE_PROCESS_TREE","prefetchOutsideSession":false,"offlineEnvironment":{"UV_OFFLINE":"1","UV_FROZEN":"1","UV_NO_SYNC":"1"}}
+expectedEvidence:
+  - The name-status against the base is four M and four A.
+  - >-
+    The five offline commands pass in one process tree with all outbound network denied. trust-sql-migrations needs
+    no library beside Python itself; in test_dispatch_porting.py the closed set of names gains it, with its owner.
+  - >-
+    Outside the checker, by hand, on the exact head, on a throw-away PostgreSQL 16 without a network: the three files run
+    in their order, for the all-powerful user and for an administrator without that power, also in a second database of
+    the same server. That administrator has CREATEROLE and the setting createrole_self_grant = 'set, inherit'; without
+    the setting each file is refused whole. The 259 calls are answered as wanted. Two connections at the same time: of
+    two first active policies one is kept, a policy signed again twice is one version further, and a revoked policy or
+    profile stays revoked. Each repair was taken out once, alone, and was missed.
+  - >-
+    NOT proved, and to be written so: other versions of PostgreSQL, Linux, other calls of two writers at once, a restart,
+    a service that uses the database. Sums, limits and the order of times stay with the service. The offline commands
+    read the SQL and do not run it.
+rollback: >-
+  Revert the packet as a whole. No service writes to a database yet, so no data are involved.

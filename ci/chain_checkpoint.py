@@ -79,6 +79,13 @@ MET-007 (slot 288, CONTRACT_288 r4 section 8.1) adds:
   checkpointSlot plus its rank by baseline (as head_slot counts), and names RULE_V25_SHA256 if and only if slot >=
   V25_FROM_SLOT (288); records 282 to 287 keep their own rule. A v2.5 record has v2.4's closed members and context
   keys.
+Slot 323 adds:
+- **Class rule v2.6** (RULE_V26_SHA256, the block after v2.5's): a rule of its own. Old and new lines are compared piece by
+  piece at the same place; an added member counts only where Python's parser sees it as an element of a set, tuple or list
+  that already holds its kind, and a bridge only where the old lines have its == A and where it ends its comparison; for
+  both, and for a number that touches a letter, a dot or a quote, the old text is parsed too, and its tree must be the
+  new one's without them; white space counts. A record names it if and only if its slot >= V26_FROM_SLOT (323); v2.5 then
+  holds for 288 to 322. Members and context keys are v2.4's.
 """
 import base64
 import difflib
@@ -108,7 +115,10 @@ RULE_V22_SHA256 = "c4a77f027b244d6f1c22178fadfa7c0d4b6f7b607ada89b2eebdebc014174
 RULE_V24_SHA256 = "8c61a0df32e396d52e3c3b2dc3cef416f3d9473b684b855a18ba357377dcc0c4"   # the pinned hunk_class_v24.py (CONTRACT_286 r3 3.1)
 RULE_V25_SHA256 = "106e577175d692a5d627b2b21a0adfab8c4cb9cc4e06d7d45d97be5ef663c778"   # the pinned hunk_class_v25.py (CONTRACT_288 r4 8.1)
 V25_FROM_SLOT = 288   # OQ-1 (1), MET007-RD1-3: a newer authority's record is named <slot>.json (the slot counted as
-# head_slot counts) and names RULE_V25_SHA256 if and only if slot >= V25_FROM_SLOT
+# head_slot counts) and names RULE_V25_SHA256 if and only if V25_FROM_SLOT <= slot < V26_FROM_SLOT
+RULE_V26_SHA256 = "442eb6ad580a9bcd189020270e9f0e05b780078a011e39ac836ae5f6738da78d"   # the pinned hunk_class_v26.py (slot 323)
+V26_FROM_SLOT = 323   # from here on a record names RULE_V26_SHA256, and no earlier record does
+RULES_SINCE_V24 = (RULE_V24_SHA256, RULE_V25_SHA256, RULE_V26_SHA256)   # v2.4's members and context keys
 PREFIX = "chain-checkpoint shadow:"
 RECORD_LINE = "chain-checkpoint shadow record:"
 COUNT_EFFECT = {"input": ("A", "restart"), "stale": ("A", "restart"), "outcome": ("B", "restart"),
@@ -560,10 +570,421 @@ def classify_v25(path, after, at, remove, insert, ctx, seen=None):
                     return "cascade"
     return register_class(path, after, at, remove, insert, new_id, seen)
 # ---- end of chainmech v2.5's class rule ----
+# ---- chainmech v2.6's class rule (hunk_class_v26.py; slot 323), copied byte for byte into the reader after v2.5's
+# ---- rule; it reuses v2.3's RECORDS, _lines, record_class and register_class and v2.4's V24_WEIGHTS, _v24_id_run and
+# ---- weights_class_v24.
+# A rule of its own, no longer v2.5 with changes (C8-F1; DESIGN-V26-R4):
+# 1. Old and new lines are cut into pieces: whole numbers, white space, single signs and names. A run of "successor." is
+#    one piece with the name behind it. They are compared by place, never searched for the best fit.
+# 2. Two pieces are the same if they are equal, a declared pair of numbers as text, or a NEW_PACKET or PRODUCT_PACKETS
+#    chain, this one with its star, that has a "successor." already and gets exactly one more.
+# 3. A bridge, "== A" that becomes "in (A, B)" at K = 0 and "in (A, B, *C)" at K >= 1 with B and C one step deeper than A,
+#    counts only where the old lines have that "== A" at that very place and where it ends its comparison.
+# 4. At most one member is added, and none beside a bridge: A at K = 0, A and its product list at K >= 1, or the step's ids.
+#    One comma leaves with it, its own: the one between it and its neighbour, or the last one inside the brackets.
+# 5. Python's own parser sees the member as whole elements of a set, tuple or list that still is one without it, and that
+#    stands in no index and in no unpacked argument, unless another list or the arguments of a call hold it there.
+# 6. A chain stands beside a NEW_PACKET chain with its receiver, an id beside an id with its quotes; A and its product list
+#    have one receiver and one depth; no depth is left out between the chains of one receiver; it does not stand there yet.
+# 7. Members and bridges count only in a .py file that the running Python can parse. Everything else is no cascade.
+# The second lock, for every member and bridge: the old text of the outermost statements that the edit touches is parsed
+# too, and its tree is the new one with the member taken out or the bridge read back; else it is no cascade. An edit of
+# numbers and chains alone passes it too if a number that moved touches a letter, a digit, a dot, a quote or a backslash, if it
+# may be an exponent, or if the lines may name the encoding: any other number is one for Python as well, or stands for itself.
+import ast
+import bisect
+import io
+import tokenize
+import warnings
+
+V26_PIECE = re.compile(
+    rb"((?:successor\.)*)([A-Za-z_\x80-\xff][A-Za-z_0-9\x80-\xff]*)|"                  # depth and name
+    rb"\.?\d[\w\x80-\xff]*(?:\.\d[\w\x80-\xff]*)*(?:(?<=[eE])[+-]\d+)?|"               # a whole number, its dot in front too
+    rb"\s+|.", re.S)
+V26_NEW, V26_PRODUCTS = b"NEW_PACKET", b"PRODUCT_PACKETS"
+V26_STAR = re.compile(rb"\*(?:[A-Za-z_][A-Za-z_0-9]{0,99}\.)?\Z")     # what stands in front of a product list
+V26_KIN = re.compile(rb"(?=\*.*S\Z|[^*]*T\Z)\*?"
+                     rb"((?:(?!successor\.)[A-Za-z_][A-Za-z_0-9]*\.)?)((?:successor\.)*)"   # receiver, depth
+                     rb"(?:NEW_PACKET|PRODUCT_PACKETS)")
+V26_ID = re.compile(rb"""(["'])[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+\1""")
+V26_NEXT = re.compile(rb"\s*[^\n]*")
+V26_BEFORE = re.compile(rb"""(?:[\w\x80-\xff."'\\]|[eE][-+]|\\\r?\n)\Z""")     # what a number touches: here the second
+V26_BEHIND = re.compile(rb"""[\w\x80-\xff."'\\]""")                          # lock has a look
+V26_PLACES = 8     # so many places of a member are shown to the parser, no more
+V26_READ = {"text": None, "tops": [], "firsts": [], "starts": ()}     # the file that was parsed last: its edits come in a row
+
+
+def _v26_pieces(raw):
+    """The pieces, each (depth, text), a name's depth being its run of "successor."; and where each begins, and the end."""
+    pieces, starts = [], []
+    for m in V26_PIECE.finditer(raw):
+        starts.append(m.start())
+        name = m.group(2)
+        if name == V26_PRODUCTS and not V26_STAR.search(raw, max(0, m.start() - 102), m.start()):
+            name += b" without a star"                       # equal to its like, and no chain that gets deeper
+        pieces.append((len(m.group(1)) // 10, name) if name is not None else (0, m.group(0)))
+    return pieces, starts + [len(raw)]
+
+
+def _v26_same(old, new, pairs):
+    if old == new:
+        return True
+    if old[1] == new[1]:
+        return old[1] in (V26_NEW, V26_PRODUCTS) and 1 <= old[0] == new[0] - 1
+    return (old[1], new[1]) in pairs
+
+
+def _v26_touching(raw, starts, old, new):
+    """True if the text alone may mislead: a number that moved touches such a sign, or the lines may name the encoding."""
+    return b"coding" in raw or any(a[1] != b[1] and (V26_BEFORE.search(raw[max(0, s - 3):s]) or V26_BEHIND.match(raw, e))
+                                   for a, b, s, e in zip(old, new, starts, starts[1:]))
+
+
+def _v26_run(old, new, pairs):
+    """How many pieces are the same from the front on."""
+    n = 0
+    while n < len(old) and n < len(new) and _v26_same(old[n], new[n], pairs):
+        n += 1
+    return n
+
+
+def _v26_bridge(new, j, k):
+    """The bridge whose "in" is new[j]: (the piece behind it, the pieces of its "== A"), or None."""
+    if new[j] != (0, b"in") or new[j - 1:j] == [(0, b".")] or new[j + 1:j + 2] != [(0, b" ")]:
+        return None
+    solid = [n for n in range(j + 1, min(len(new), j + 40)) if not new[n][1].isspace()]
+    found = [new[n] for n in solid]
+    receiver = found[1:3] if k and found[2:3] == [(0, b".")] and not found[1][0] else []
+    a = found[1 + len(receiver)] if len(found) > 1 + len(receiver) else (0, b"")
+    if a[1] != V26_NEW or a[0] < 1:
+        return None
+    form = [(0, b"("), *receiver, a, (0, b","), *receiver, (a[0] + 1, V26_NEW)]
+    form += [(0, b","), (0, b"*"), *receiver, (a[0] + 1, V26_PRODUCTS)] if k else []
+    form.append((0, b")"))
+    if found[:len(form)] != form:
+        return None
+    return solid[len(form) - 1] + 1, [(0, b"="), (0, b"="), (0, b" "), *receiver, a]
+
+
+def _v26_bridged(old, new, pairs, k):
+    """The bridges [(first piece, piece behind it)] with which the new pieces are the old ones, or None."""
+    used, i, j = [], 0, 0
+    while i < len(old) and j < len(new):
+        bridge = _v26_bridge(new, j, k)
+        if bridge and old[i:i + len(bridge[1])] == bridge[1]:
+            used.append((j, bridge[0]))
+            i, j = i + len(bridge[1]), bridge[0]
+        elif _v26_same(old[i], new[j], pairs):
+            i, j = i + 1, j + 1
+        else:
+            return None
+    return used if i == len(old) and j == len(new) else None
+
+
+def _v26_parse(text, head=None):
+    """The statements of a text, or None if this Python cannot read it. head: the file that names the encoding of a part."""
+    try:
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            if tokenize.detect_encoding(io.BytesIO(text if head is None else head).readline)[0] == "utf-8":
+                return ast.parse(text if head is None else text.decode()).body     # else the places are not the file's
+    except (SyntaxError, ValueError, RecursionError, MemoryError):
+        pass
+    return None
+
+
+def _v26_touched(text, s, e):
+    """The outermost statements of the file that text[s:e] touches, each (begin, end, node); none if it cannot be read."""
+    if V26_READ["text"] != text:
+        V26_READ.update(text=text, starts=[0] + [m.end() for m in re.finditer(rb"\r\n|\r|\n", text)])
+        tops = [(_v26_span(min([n, *getattr(n, "decorator_list", ())], key=lambda x: x.lineno))[0], _v26_span(n)[1], n)
+                for n in _v26_parse(text) or ()]
+        V26_READ.update(tops=tops, firsts=[t[0] for t in tops])
+    n = max(0, bisect.bisect_right(V26_READ["firsts"], s) - 1)
+    found = []
+    while n < len(V26_READ["tops"]) and V26_READ["tops"][n][0] < e:
+        if V26_READ["tops"][n][1] > s:
+            found.append(V26_READ["tops"][n])
+        n += 1
+    return found
+
+
+def _v26_nodes(text, s, e):
+    """The nodes of the file that text[s:e] touches, the outer before the inner; one walk."""
+    found, todo = [], [t[2] for t in _v26_touched(text, s, e)]
+    while todo:
+        node = todo.pop()
+        if hasattr(node, "lineno"):
+            top = min([node, *getattr(node, "decorator_list", ())], key=lambda n: n.lineno)
+            if _v26_span(top)[0] >= e or _v26_span(node)[1] <= s:
+                continue
+            found.append(node)
+        todo.extend(ast.iter_child_nodes(node))
+    return found
+
+
+def _v26_span(node):
+    starts = V26_READ["starts"]
+    return starts[node.lineno - 1] + node.col_offset, starts[node.end_lineno - 1] + node.end_col_offset
+
+
+def _v26_compared(text, s, e):
+    """The comparisons in text[s:e] whose last part is "in" and a tuple, by the place of that tuple."""
+    return {_v26_span(n.comparators[-1]): n for n in _v26_nodes(text, s, e)
+            if isinstance(n, ast.Compare) and isinstance(n.ops[-1], ast.In) and isinstance(n.comparators[-1], ast.Tuple)}
+
+
+def _v26_chain(node):
+    """(depth, receiver or None) of a chain, else None."""
+    if not (isinstance(node, ast.Attribute) and node.attr in ("NEW_PACKET", "PRODUCT_PACKETS")):
+        return None
+    depth, node = 0, node.value
+    while isinstance(node, ast.Attribute) and node.attr == "successor":
+        depth, node = depth + 1, node.value
+    return (depth + 1, None) if isinstance(node, ast.Name) and node.id == "successor" else (depth, node)
+
+
+def _v26_same_value(old, new, pairs):
+    if type(old) is not type(new) or old == new:
+        return type(old) is type(new)
+    if type(old) is int:
+        return any((old, new) == (int(x), int(y)) for x, y in pairs)
+    if isinstance(old, str):
+        old, new = old.encode("utf-8", "surrogatepass"), new.encode("utf-8", "surrogatepass")
+    if not isinstance(old, bytes):
+        return False
+    old, new = _v26_pieces(old)[0], _v26_pieces(new)[0]
+    return len(old) == len(new) == _v26_run(old, new, pairs)
+
+
+def _v26_shared(a, b):
+    """How many bytes are the same from the front on."""
+    n = min(len(a), len(b))
+    return n if a[:n] == b[:n] else next(i for i in range(n) if a[i] != b[i])
+
+
+def _v26_window(text, s, e):
+    """The whole lines and outermost statements that text[s:e] touches: (begin, end, statements). One walk to each side."""
+    def line_end(place):
+        found = text.find(b"\n", place)
+        return len(text) if found < 0 else found
+
+    tops, first, last = V26_READ["tops"], text.rfind(b"\n", 0, s) + 1, line_end(e)
+    lo = hi = bisect.bisect_left(V26_READ["firsts"], first)
+    while True:
+        if lo and tops[lo - 1][1] > first:
+            lo, last = lo - 1, max(last, line_end(tops[lo - 1][1]))
+            first = min(first, text.rfind(b"\n", 0, tops[lo][0]) + 1)
+        elif hi < len(tops) and tops[hi][0] < last:
+            hi, last = hi + 1, max(last, line_end(tops[hi][1]))
+        elif text[max(0, first - 3):first].rstrip(b"\r\n").endswith(b"\\"):          # a line that goes on in the next one
+            first = text.rfind(b"\n", 0, first - 1) + 1
+        elif last < len(text) and text[max(0, last - 2):last].rstrip(b"\r").endswith(b"\\"):
+            last = line_end(last + 1)
+        else:
+            return first, last, [t[2] for t in tops[lo:hi]]
+
+
+def _v26_alike(text, at, remove, insert, gone, read, pairs):
+    """The second lock: the old text of the statements that the edit touches has the new one's tree, without the elements
+    `gone`, with the bridges `read` read back, and with declared numbers and deeper chains. However the edit is cut."""
+    front = _v26_shared(remove, insert)
+    back = _v26_shared(remove[front:][::-1], insert[front:][::-1])
+    s, e, was = at + front, at + len(remove) - back, insert[front:len(insert) - back]
+    spans = [(s, e), *map(_v26_span, (*gone, *read))]
+    first, last, tops = _v26_window(text, min(x for x, _ in spans), max(x for _, x in spans))
+    near = s < (V26_READ["starts"][2:3] or [len(text) + 1])[0]              # only the first two lines name the encoding
+    body = _v26_parse(text[first:s] + was + text[e:last] + b"\n", text[:s] + was + text[e:] if near else b"")
+    if body is None:
+        return False
+    gone, read = {id(n) for n in gone}, {id(n) for n in read}
+    todo = [(body, tops)]
+    while todo:
+        old, new = todo.pop()
+        if type(old) is not type(new):
+            return False
+        if isinstance(new, list):
+            new = [x for x in new if id(x) not in gone]
+            if len(old) != len(new):
+                return False
+            todo.extend(zip(old, new))
+        elif id(new) in read:
+            if len(old.ops) != len(new.ops) or not isinstance(old.ops[-1], ast.Eq):
+                return False
+            todo += [(old.left, new.left), (old.ops[:-1], new.ops[:-1]), (old.comparators[:-1], new.comparators[:-1]),
+                     (old.comparators[-1], new.comparators[-1].elts[0])]
+        elif isinstance(new, ast.Constant):
+            if not _v26_same_value(old.value, new.value, pairs):
+                return False
+        elif isinstance(new, ast.AST):
+            a, b = _v26_chain(old), _v26_chain(new)
+            if a and b:
+                if old.attr != new.attr or not (a[0] == b[0] or 1 <= a[0] == b[0] - 1):
+                    return False
+                todo.append((a[1], b[1]))
+            else:
+                todo.extend((getattr(old, f, None), getattr(new, f, None)) for f in new._fields)
+        elif old != new:
+            return False
+    return True
+
+
+def _v26_members(raw, pieces, starts, k, ids):
+    """Each member form in the new lines: (first piece, piece behind it, how many elements)."""
+    for j, (depth, name) in enumerate(pieces):
+        if name != V26_NEW or not depth:
+            continue
+        s = j - 2 if j >= 2 and pieces[j - 1] == (0, b".") and re.match(rb"[A-Za-z_]", pieces[j - 2][1]) else j
+        if not k:
+            yield s, j + 1, 1
+            continue
+        solid = [n for n in range(j + 1, min(len(pieces), j + 10)) if not pieces[n][1].isspace()]
+        found = [pieces[n] for n in solid]
+        n = 4 if found[3:4] == [(0, b".")] else 2
+        if found[:2] == [(0, b","), (0, b"*")] and len(found) > n and found[n][1] == V26_PRODUCTS and found[n][0]:
+            yield s, solid[n] + 1, 2
+    for form in _v24_id_run(ids):
+        for m in form.finditer(raw):
+            s, e = bisect.bisect_left(starts, m.start()), bisect.bisect_left(starts, m.end())
+            if (starts[s], starts[e]) == m.span():
+                yield s, e, len(ids)
+
+
+def _v26_cuts(pieces, s, e):
+    """The member with the comma and the white space on one of its sides: (first piece, piece behind it), twice at most."""
+    left = s - 1 if s and not pieces[s - 1][1].isspace() else s - 2
+    if left >= 0 and pieces[left] == (0, b","):
+        yield left, e
+    right = e if e < len(pieces) and not pieces[e][1].isspace() else e + 1
+    if right < len(pieces) and pieces[right] == (0, b","):
+        yield s, right + 2 if right + 1 < len(pieces) and pieces[right + 1][1].isspace() else right + 1
+
+
+def _v26_own_comma(text, node, spans, at, count, first):
+    """True if the comma that leaves is the member's own (4). first: where the cut begins."""
+    if first < spans[at][0]:
+        return at > 0 and not text[spans[at - 1][1]:first].strip(b" \t\r\n)")     # else one of a remark or of another line
+    return at + count < len(spans) or text.index(b",", spans[-1][1]) + 1 < _v26_span(node)[1]     # the last one: in brackets
+
+
+def _v26_moves(holders, node):
+    """True if the node is (a part of) an index or of what a star unpacks into a call's arguments, and stands there in no
+    other call's arguments and in no other list."""
+    for outer in reversed(holders):
+        if isinstance(outer, ast.Subscript) and outer.slice is node:
+            return True
+        if isinstance(outer, ast.Call) and outer.func is not node or isinstance(outer, ast.ClassDef):
+            return isinstance(node, ast.Starred)
+        if isinstance(outer, ast.List):
+            return False
+        node = outer
+    return False
+
+
+def _v26_is_member(text, s, e, count, first):
+    """The `count` whole elements of a set, tuple or list that text[s:e] is, if they fit in (4 to 6), else None."""
+    holders = [n for n in _v26_nodes(text, s, e) if _v26_span(n)[0] <= s and _v26_span(n)[1] >= e]
+    for node in holders:
+        if not isinstance(node, (ast.Set, ast.Tuple, ast.List)):
+            continue
+        spans = [_v26_span(x) for x in node.elts]
+        at = next((i for i in range(len(spans) - count + 1) if (spans[i][0], spans[i + count - 1][1]) == (s, e)), None)
+        if at is not None:
+            break
+    else:
+        return None
+    if not isinstance(getattr(node, "ctx", None), (ast.Load, type(None))):
+        return None                                          # names that are given a value
+    if _v26_moves(holders[:holders.index(node)], node):
+        return None
+    words, mine = [text[a:b] for a, b in spans], node.elts[at:at + count]
+    own, rest = words[at:at + count], words[:at] + words[at + count:]
+    if not rest or any(w in rest for w in own):
+        return None
+    if isinstance(node, ast.Tuple) and len(rest) == 1 and not (
+            text[spans[-1][1]:_v26_span(node)[1]].strip(b" \t\r\n)").startswith(b",")):
+        return None                                          # "(x)" is no tuple: without the member there was none
+    if not _v26_own_comma(text, node, spans, at, count, first):
+        return None
+    if own[0][:1] in (b'"', b"'"):
+        values = [x.value for x in node.elts[:at] + node.elts[at + count:] if isinstance(x, ast.Constant)]
+        beside = [node.elts[i] for i in (at - 1, at + count) if 0 <= i < len(words)]
+        quotes = [text[_v26_span(x)[0]:][:1] for x in beside if isinstance(x, ast.Constant) and isinstance(x.value, str)]
+        fits = (any(V26_ID.fullmatch(w) for w in rest) and bool(quotes) and all(q == own[0][:1] for q in quotes)
+                and not any(x.value in values for x in mine))
+        return mine if fits else None
+    kin, own = [V26_KIN.fullmatch(w) for w in rest], [V26_KIN.fullmatch(w) for w in own]
+    if not all(own) or len({m.groups() for m in own}) != 1:
+        return None
+    kin = [m for m in kin if m and m.group(1) == own[0].group(1)]
+    depths = {len(m.group(2)) // 10 for m in kin}
+    whole = depths | {len(own[0].group(2)) // 10}
+    return mine if any(m.group().endswith(V26_NEW) for m in kin) and max(whole) - min(whole) == len(whole) - 1 else None
+
+
+def classify_v26(path, after, at, remove, insert, ctx, seen=None):
+    """The closed v2.6 class of one reverse hunk. ctx as classify_v24's: prevValidator, prevTest, newPacket, products, steps,
+    pairs and newTests."""
+    if path in (ctx["prevValidator"], ctx["prevTest"]):
+        return "bridge"
+    new_id, products, k = ctx["newPacket"], list(ctx["products"]), len(ctx["products"])
+    if path == V24_WEIGHTS:
+        return weights_class_v24(after, at, remove, insert, frozenset(ctx["newTests"]))
+    if path in RECORDS:
+        c = record_class(path, after, at, remove, insert, new_id, seen)
+        return register_class(path, after, at, remove, insert, new_id, seen) if c == "other" else c
+    a_lines, b_lines = _lines(after, at, remove, insert)
+    start = after.rfind(b"\n", 0, at) + 1                    # a_lines == after[start:...], as _lines cuts it
+    above = after.rfind(b"\n", 0, len(after[:start].rstrip())) + 1     # up to the next line that is not blank, on both sides:
+    below = V26_NEXT.match(after, start + len(a_lines)).group(0)       # a member's comma and all its white space stand there
+    a_lines, b_lines = after[above:start] + a_lines + below, after[above:start] + b_lines + below
+    pairs = frozenset((str(x).encode(), str(y).encode()) for x, y in ctx["pairs"])
+    (new, starts), (old, _) = _v26_pieces(a_lines), _v26_pieces(b_lines)
+    front = _v26_run(old, new, pairs)
+    if front == len(old) == len(new):
+        if path.endswith(".py") and _v26_touching(a_lines, starts, old, new):
+            _v26_touched(after, 0, 0)                        # reads the file; one that Python cannot read has no statements
+            if V26_READ["tops"] and not _v26_alike(after, at, remove, insert, (), (), pairs):
+                return register_class(path, after, at, remove, insert, new_id, seen)
+        return "cascade"
+    if path.endswith(".py"):
+        used = _v26_bridged(old, new, pairs, k)
+        lines = (above, above + len(a_lines))
+        if used is not None:
+            compared = _v26_compared(after, *lines)
+            read = [compared.get((after.index(b"(", above + starts[s]), above + starts[e])) for s, e in used]
+            if all(read) and _v26_alike(after, at, remove, insert, (), read, pairs):
+                return "cascade"
+        elif len(new) > len(old):
+            back, places = _v26_run(old[::-1], new[::-1], pairs), 0
+            for s, e, count in _v26_members(a_lines, new, starts, k, [new_id] + products):
+                for first, behind in _v26_cuts(new, s, e):
+                    if places == V26_PLACES or first > front or len(new) - behind > back:
+                        continue
+                    if len(new) - (behind - first) != len(old):
+                        continue
+                    places += 1
+                    member = _v26_is_member(after, above + starts[s], above + starts[e], count, above + starts[first])
+                    if member and _v26_alike(after, at, remove, insert, member, (), pairs):
+                        return "cascade"
+    return register_class(path, after, at, remove, insert, new_id, seen)
+# ---- end of chainmech v2.6's class rule ----
 VOCABULARY_V22 = ("bridge", "cascade", "other", "record")   # chainmech v2.2's closed vocabulary
 RULES_BY_SHA = {RULE_V22_SHA256: (VOCABULARY_V22, False), RULE_SHA256: (CLASSES, True),
-                RULE_V24_SHA256: (CLASSES, True), RULE_V25_SHA256: (CLASSES, True)}   # (vocabulary, register); v2.4
-# classifies by classify_v24 and v2.5 by classify_v25; a v2.5 record has v2.4's members and context keys
+                RULE_V24_SHA256: (CLASSES, True), RULE_V25_SHA256: (CLASSES, True),
+                RULE_V26_SHA256: (CLASSES, True)}   # (vocabulary, register); v2.4
+# classifies by classify_v24, v2.5 by classify_v25 and v2.6 by classify_v26; v2.5's and v2.6's records have v2.4's
+# members and context keys
+
+
+def _era_fault(rule_sha, slot):
+    """True when a record's rule is not its slot's: v2.6 from V26_FROM_SLOT on, v2.5 from V25_FROM_SLOT up to it, and
+    neither before."""
+    if slot >= V26_FROM_SLOT:
+        return rule_sha != RULE_V26_SHA256
+    if slot >= V25_FROM_SLOT:
+        return rule_sha != RULE_V25_SHA256
+    return rule_sha in (RULE_V25_SHA256, RULE_V26_SHA256)
 
 
 def _sha(raw):
@@ -678,10 +1099,11 @@ def attach_classes(apath, rec, sides, slot=None):
         return bad("the hunk-class record does not parse as an object")
     name = named[0].rsplit("/", 1)[1]
     if type(slot) is not int or name != "%d.json" % slot or not re.fullmatch(r"[1-9][0-9]*\.json", name) \
-            or (side.get("hunkClassRuleSha256") == RULE_V25_SHA256) != (slot >= V25_FROM_SLOT):
+            or _era_fault(side.get("hunkClassRuleSha256"), slot):
         return bad("the hunk-class record's rule is not its slot's era (named <slot>.json for its counted slot; "
-                   "v2.5 if and only if slot >= %d)" % V25_FROM_SLOT)
-    members = SIDE_MEMBERS_V24 if side.get("hunkClassRuleSha256") in (RULE_V24_SHA256, RULE_V25_SHA256) else SIDE_MEMBERS
+                   "v2.5 if and only if %d <= slot < %d, v2.6 if and only if slot >= %d)"
+                   % (V25_FROM_SLOT, V26_FROM_SLOT, V26_FROM_SLOT))
+    members = SIDE_MEMBERS_V24 if side.get("hunkClassRuleSha256") in RULES_SINCE_V24 else SIDE_MEMBERS
     if set(side) != members:
         return bad("the hunk-class record's members are not the closed set")
     if members is SIDE_MEMBERS_V24:
@@ -771,7 +1193,7 @@ def bind_context(apath, rec):
     if rec.get("hunkClassBinding"):     # MON-282-W1-A2, condition 2': a binding fault is class A
         return rec["hunkClassBinding"]
     ctx = rec.get("hunkClassContext")
-    v24 = rec.get("hunkClassRuleSha256") in (RULE_V24_SHA256, RULE_V25_SHA256)
+    v24 = rec.get("hunkClassRuleSha256") in RULES_SINCE_V24
     if not (isinstance(ctx, dict) and set(ctx) == (CONTEXT_KEYS_V24 if v24 else CONTEXT_KEYS)):
         return "hunkClassContext missing or malformed"
     if ctx["newPacket"] != rec.get("authorityPacket"):
@@ -783,7 +1205,7 @@ def bind_context(apath, rec):
     rule_sha = rec.get("hunkClassRuleSha256")
     rule = RULES_BY_SHA.get(rule_sha) if isinstance(rule_sha, str) else None
     if rule is None:     # MON-282-W2-RULED: the record's rule picks its vocabulary and whether register is decided
-        return "hunkClassRuleSha256 is not a rule the reader holds (v2.2, v2.3, v2.4 or v2.5)"
+        return "hunkClassRuleSha256 is not a rule the reader holds (v2.2, v2.3, v2.4, v2.5 or v2.6)"
     if rec.get("hunkClassVocabulary") != list(rule[0]):
         return "hunkClassVocabulary is not the closed vocabulary of its rule"
     if v24:     # 286 3.1: countPairs, distinct integer pairs each moving by steps[1], never the catalog pair
@@ -888,8 +1310,8 @@ def _recheck(path, cur, apath, rec, entry, classes):
         key = (classes[0][apath], path)
     hit = classes[1].get(key) if key else None
     keep, seen, prior = [], set(), -1
-    v24 = rec["hunkClassRuleSha256"] in (RULE_V24_SHA256, RULE_V25_SHA256)
-    rule_v = classify_v25 if rec["hunkClassRuleSha256"] == RULE_V25_SHA256 else classify_v24
+    v24 = rec["hunkClassRuleSha256"] in RULES_SINCE_V24
+    rule_v = {RULE_V25_SHA256: classify_v25, RULE_V26_SHA256: classify_v26}.get(rec["hunkClassRuleSha256"], classify_v24)
     c24 = context_v24(rec, ctx) if v24 else None
     register = RULES_BY_SHA[rec["hunkClassRuleSha256"]][1]
     for i, h in enumerate(entry["reverseHunks"]):

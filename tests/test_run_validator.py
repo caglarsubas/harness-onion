@@ -244,6 +244,20 @@ def test_the_ordered_chain_imports_under_the_starters_import_limit(form):
     assert (run.returncode, run.stdout, run.stderr[-400:]) == (0, "", "")
 
 
+@pytest.mark.parametrize("form", ["package", "bare"])
+def test_every_module_of_the_ordered_chain_imports_under_500_by_itself(form):
+    # The case above sets 500 once, so a module that raises the limit and does not give it back would hide a wrong order in
+    # the modules after it. Here 500 is set again before each module, in the order that chain_order gives.
+    prefix = "scripts." if form == "package" else ""
+    code = ("import importlib, sys\nsys.path.insert(0, %r)\norder = importlib.import_module(%r)\n"
+            "for name in ('validate_credential_lifecycle', 'validate_ci_performance'):\n"
+            "    for module in [*order.order('scripts/' + name + '.py'), name]:\n"
+            "        sys.setrecursionlimit(500)\n        importlib.import_module(%r + module)\n"
+            % ("" if prefix else "scripts", prefix + "chain_order", prefix))
+    run = _run(ROOT, "-c", code)
+    assert (run.returncode, run.stdout, run.stderr[-400:]) == (0, "", "")
+
+
 def test_the_order_can_read_every_script_of_the_folder():
     # A head whose import lines have another form is found here, before the push, and not by a refused command.
     from scripts import chain_order

@@ -942,7 +942,10 @@ def test_v3_each_kind_of_test_gets_its_records(observed, steps, shape):
     assert all(record["held"] is True for record in records if "held" in record)
     assert [found[1:4] for found in _phases(records)] == list(steps)
     summary = diagnostics.summarize_nested(b"".join(sink.lines))
-    assert summary["status"] == "COMPLETE" and summary["ends"] == len(steps)
+    # Since slot 323 one test counts once: a second PASSED record of it makes the summary INCOMPLETE.
+    twice = shape.count(("PASSED", None, False)) > 1
+    assert summary["status"] == ("INCOMPLETE" if twice else "COMPLETE") and summary["ends"] == len(steps)
+    assert summary["incompleteReasons"] == (["REPEATED_TEST"] if twice else [])
 
 
 def test_v3_mixed_tests_keep_their_own_records_and_every_phase():
@@ -1228,7 +1231,7 @@ def test_v3_older_held_phase_does_not_lower_the_highest_time():
 @pytest.mark.parametrize("records,expected", [
     ([_end(1, phase="teardown", tUs=11), _passed(2), _session_end(3, starts=4, ends=4)], ["TIME_ORDER"]),
     ([_end(1, phase="teardown", tUs=9), _passed(2), _session_end(3, starts=4, ends=4)], []),
-    ([_passed(1), _session_end(2, tUs=10, starts=3, ends=3), _passed(3)], ["AFTER_COMPLETION"]),
+    ([_passed(1), _session_end(2, tUs=10, starts=3, ends=3), _passed(3, node="b" * 64)], ["AFTER_COMPLETION"]),
 ], ids=["older", "only_its_first_two_times_are_older", "after_session_end"])
 def test_v3_passed_record_is_held_to_time_and_completion(records, expected):
     summary = diagnostics.summarize_nested(_wire(records))

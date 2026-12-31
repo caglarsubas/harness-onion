@@ -2,7 +2,8 @@
 changes; the reader only observes and records, never changes a session's outcome, and a missing or failing reader
 prints one class-C line. MET-PERF-049 (P-048-2, inert at 286): one guarded collection hook calls the reader's selection
 entry point only when the reader exposes one (no reader does at 286; MET-PERF-048's G1 module would), and a failure
-there is one class-C line with the selection unchanged."""
+there is one class-C line with the selection unchanged. Since slot 323 the reader is off: `if False:` below keeps it from
+loading, so no session prints its line and the hooks for it do nothing."""
 from importlib.util import module_from_spec as _module_from_spec
 from importlib.util import spec_from_file_location as _spec_from_file_location
 from os import environ as _environ
@@ -56,7 +57,7 @@ def _load_checkpoint_reader():
 
 
 _CHECKPOINT, _CHECKPOINT_ERROR = None, None
-if _OUTERMOST:
+if False:   # slot 323: the reader is off; before, this was `if _OUTERMOST:`
     try:
         _CHECKPOINT = _load_checkpoint_reader()
     except Exception as _exc:

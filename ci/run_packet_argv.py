@@ -89,6 +89,8 @@ def read_packet_bytes(path: Path) -> tuple[bytes, str, str]:
         flags |= os.O_CLOEXEC
     if hasattr(os, "O_NOFOLLOW"):
         flags |= os.O_NOFOLLOW
+    if hasattr(os, "O_NONBLOCK"):   # a named pipe without a writer: the open returns, and the check below refuses it
+        flags |= os.O_NONBLOCK
     try:
         descriptor = os.open(path, flags)
     except OSError as exc:
@@ -102,7 +104,10 @@ def read_packet_bytes(path: Path) -> tuple[bytes, str, str]:
     except OSError as exc:
         raise PacketTransportError("packet cannot be read") from exc
     finally:
-        os.close(descriptor)
+        try:
+            os.close(descriptor)
+        except OSError as exc:   # refused like a packet that cannot be read, so the runner's own lines still come
+            raise PacketTransportError("packet cannot be closed") from exc
     if raw.startswith(b"\xef\xbb\xbf"):
         raise PacketTransportError("packet starts with a UTF-8 byte order mark")
     try:
@@ -234,8 +239,8 @@ def run_commands(
     that ends other than 0, a changed packet or a failed start nothing more starts; the running ones end by themselves,
     and from then on each output is printed as soon as its command has ended. A failed start and a changed packet have a
     line of their own at once, so that a hang cannot hide any of the three. Before each start every command that
-    has ended is taken and printed, until a look finds no further one (issue 315); one that fails after that look can
-    still be followed by one start."""
+    has ended is taken, and printed as soon as the order allows, until a look finds no further one (issue 315); one
+    that fails after that look can still be followed by one start."""
 
     def say(text: str) -> None:
         print(f"{phase} {text}", flush=True)
