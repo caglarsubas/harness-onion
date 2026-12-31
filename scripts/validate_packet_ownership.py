@@ -315,12 +315,14 @@ def validate_packet_ownership(packets: dict[str, dict[str, Any]]) -> list[str]:
 
         is_product_bootstrap = packet_id == bootstrap_packet
         # MET-020 (#277, OQ-C302-2 (a)): CTRL-CLOSURE-001 is never a generic consumer, so its named checks below run
-        # whatever the generic clauses say. MET-031 (#301): neither is DIST-CLOSURE-001, for the same reason.
+        # whatever the generic clauses say. MET-031 (#301): neither is DIST-CLOSURE-001, for the same reason;
+        # MET-PERF-054: nor is CTRL-EXIT-001.
         is_generic_conformance_consumer = (
             repository == "mas-harness-conformance-labs"
             and packet_id != "CONF-001"
             and packet_id != "CTRL-CLOSURE-001"
             and packet_id != "DIST-CLOSURE-001"
+            and packet_id != "CTRL-EXIT-001"
             and bool(targets)
             and targets <= CONFORMANCE_GENERIC_MAKE_TARGETS
         )
@@ -414,8 +416,8 @@ def validate_packet_ownership(packets: dict[str, dict[str, Any]]) -> list[str]:
                     f"generic conformance packet {packet_id} must depend transitively on CONF-001"
                 )
         elif packet_id == "CTRL-CLOSURE-001":
-            # MET-018 (slot 300, R00-300-F2 as ruled, CTRL-FIX-001's form): the first of two closed exact exemptions from the
-            # exact-descriptor rule below. A verified re-run that adds its declaration only owns no descriptor; its
+            # MET-018 (slot 300, R00-300-F2 as ruled, CTRL-FIX-001's form): the first of three closed exact exemptions from
+            # the exact-descriptor rule below. A verified re-run that adds its declaration only owns no descriptor; its
             # Make targets are exactly transport-bootstrap plus the union of the acceptance targets of the seven closed
             # packets and CTRL-TRANSPORT-002A (R00-300-F3 (a)), read over the whole catalog, never the in-loop make_targets.
             closure_sources = ("CTRL-003", "CTRL-004", "CTRL-005", "CTRL-006", "CTRL-007", "CTRL-FIX-002",
@@ -465,6 +467,32 @@ def validate_packet_ownership(packets: dict[str, dict[str, Any]]) -> list[str]:
                         closure_targets.add(closure_target)
             if targets != closure_targets:
                 errors.append("DIST-CLOSURE-001 Make targets are not the closed verified re-run set")
+        elif packet_id == "CTRL-EXIT-001":
+            # MET-PERF-054 (slot 322, CONTRACT_322 section 3e): the third closed exact exemption from the exact-descriptor
+            # rule below. A verified re-run that adds its two exit records only owns no descriptor; its Make targets are
+            # exactly transport-bootstrap plus the union of its five predecessors' acceptance targets (27), read over the
+            # whole catalog, never the in-loop make_targets.
+            exit_sources = ("CTRL-TRANSPORT-002A", "CTRL-CLOSURE-001", "CTRL-CONSOLE-HONEST-001", "CTRL-SETUP-LATER-001",
+                            "CTRL-STATUS-HONEST-001")
+            if repository != "mas-harness-control-plane":
+                errors.append("CTRL-EXIT-001 must target mas-harness-control-plane")
+            if packet.get("predecessors") != list(exit_sources):
+                errors.append("CTRL-EXIT-001 must depend only on its five closed predecessors")
+            if allowed_paths != ["evidence/exit/control-web.json", "evidence/exit/profile-compiler-worker.json"]:
+                errors.append("CTRL-EXIT-001 path authority is not the two closed exit records")
+            if any(packets.get(source, {}).get("repository") != "mas-harness-control-plane"
+                   for source in exit_sources):
+                errors.append(
+                    "CTRL-EXIT-001 closed predecessors are not in the catalog for mas-harness-control-plane"
+                )
+            exit_targets = {"transport-bootstrap"}
+            for source in exit_sources:
+                for command in packets.get(source, {}).get("offlineAcceptanceCommands", []):
+                    exit_target, _ = parse_make_command(source, command)
+                    if exit_target is not None:
+                        exit_targets.add(exit_target)
+            if targets != exit_targets:
+                errors.append("CTRL-EXIT-001 Make targets are not the closed verified re-run set")
         elif targets and not is_product_bootstrap and repository in PRODUCT_BOOTSTRAP_PACKETS:
             if not owns_descriptor:
                 errors.append(

@@ -1,0 +1,59 @@
+{
+ "schemaVersion": "planeon.oracle-identity/v1",
+ "file": {
+  "path": "tests/test_met_perf_054_runner_stop_oracle.py",
+  "sha256": "71e29554ee661a2d4fc896bae69d46fdeb23798c0a850f764c402e50674bb27f"
+ },
+ "oracle": {
+  "agentId": "a51293276adff3622",
+  "model": "claude-opus-5-6"
+ },
+ "operator": {
+  "role": "LANE_SESSION",
+  "agentId": "091213fd-035f-48b9-88ce-daaac7b3be76",
+  "lane": "Lane-Orchestration"
+ },
+ "author": {
+  "agentIds": [
+   "8da3f48d-606e-4247-a516-a1a9509ff117",
+   "73569831-eab0-4728-87e8-a5a04ebd50ed",
+   "30ebcb12-9de7-4e4e-b209-e286bbefdf64",
+   "4b7da39f-da6a-4a43-8821-9c583ec78742",
+   "a05e4079-6c93-4737-a0b0-5267c6fa3488",
+   "67024d5f-0e98-45e2-8a76-983484721b99",
+   "794a1f5e-d9ae-4193-aa3a-e3bc76e760eb",
+   "bae6cf08-febc-4c27-9d9f-81e33aaee09d"
+  ]
+ },
+ "briefSha256": "5d62798924dc7939799c4cc46dc62e98589a97ee9bcb11d7d9f3fc2d18e6afca",
+ "candidateCommit": "43293c276993c78a29b92bcc14dea8b425b362da",
+ "launched": "2026-12-30T17:29:39+08:00",
+ "finished": "2026-12-30T17:33:20+08:00",
+ "ruling": {
+  "decision": "KEEP",
+  "by": "LANE_MONITOR",
+  "ref": "ORC-NA322-K3-KEEP-HEAD",
+  "date": "2026-12-31"
+ },
+ "disclosures": [
+  "Two outside authors wrote the file, one after the other: abec0a42e9cc7e4b5 the first 79 cases, a51293276adff3622 the other 136. The second changed no byte of the first one's part, whose sha256 is 4bb0afede6da00c86c73bb93a90dc45c8570ac87e9556c7f320ddb907f25e79b.",
+  "The file grew in four stages: stage 1, 2026-12-29 15:29:37 to 15:34:03, and stage 2, 15:39:58 to 16:07:29, by the first author with one brief (f89fee6e); stage 3, 2026-12-30 02:14:45 to 03:01:06, by the second with its own brief (48fb46de); stage 4, which this record names, by the second again.",
+  "Stage 4 changed the file because one product packet left the step. Its brief is three messages of the hub, kept word for word as one page. The second author took that packet's row out, reported by itself that its check of the named exception was weaker for one packet than for two, and closed that with the sentence of record from the hub, whose first wording the hub corrected once.",
+  "Two limits of stage 4, named by its author: other text in the same entry as the named exception is not checked, and a head that still takes the old sentence with the packet that left is not caught.",
+  "Stage 3 stood still from 02:17:48, for an official check was running on the same machine. Its author wrote on without running anything, changed one value at 02:25 on the hub's word, and ran its proof from 02:57:35. The brief's next revision (69ce4805) differs from the first one in that value only.",
+  "The first author froze a list of 59 cases before it saw any program; 20 cases came in stage 2, from the answers to its questions and its own planted faults. The second author's part had no list before it: its brief gave the sentences in tables.",
+  "Neither author had the new runner, this step's head or its test, at any stage; both say that they saw nothing closed.",
+  "The first author read and ran main's runner in stage 2. The second author could run, and was told not to read, the tree of slot 321's last commit, with that slot's head and its closed outside test file in it; it says that it kept to that.",
+  "The names of the head's functions and what each refuses came to the second author as sentences from the lane that wrote the contract, not as code.",
+  "An index of notes stood in front of the first author; it names slots, packets and digests. The author opened none of its files. The second author's launch text said the same of such an index.",
+  "The second author loaded one packet that its brief did not name by its id, slot 321's own; it told the hub at once, and the hub allowed it.",
+  "The second part, as it was after stage 3, was proven on slot 321's head with that slot's four guests: 172 of 172 cases, two functions only on the author's own stand-in. One case more belongs to a table in which a guest asks for the named exception.",
+  "Planted faults, all in the authors' own stand-ins or wrappers: 16 of 16 caught in stage 2, 57 of 57 in stage 3, 9 of 9 in stage 4. In stage 4 only the 7 cases of the named exception were run, on the author's stand-in.",
+  "The first author began stage 1 some seconds before the start instant of its launch text and once sent two calls in one message; the second once sent two edits in one message. All were wanted and harmless.",
+  "The hub ran the first part on the new runner, 79 of 79 cases, six times, and on main's runner, where 28 cases miss, as they must. It ran the whole file on the head of record on 2026-12-31, 06:09:02 to 06:16:15: 215 of 215 cases with no further head behind it, with one and with ten. No case was changed after them.",
+  "A scan for reads of live files marks 12 places. The hub looked at them: packets are read by name, plans and records through the head's own functions; it allowed them on condition of the run with further heads.",
+  "The hub read the first part whole. The second part was run and scanned; no other agent has reviewed it line by line.",
+  "The file has not been run on Linux by its authors or the hub; its branch for Linux is written only.",
+  "Known limit, named by the first author: a named pipe without a writer in the packet's place hangs both runners; it gives no wrong pass."
+ ]
+}

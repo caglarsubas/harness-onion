@@ -99,6 +99,8 @@ def read_packet_bytes(path: Path) -> tuple[bytes, str, str]:
             raise PacketTransportError("HARNESS_TASK_PACKET must name a regular file")
         with os.fdopen(descriptor, "rb", closefd=False) as stream:
             raw = stream.read()
+    except OSError as exc:
+        raise PacketTransportError("packet cannot be read") from exc
     finally:
         os.close(descriptor)
     if raw.startswith(b"\xef\xbb\xbf"):
@@ -231,7 +233,9 @@ def run_commands(
     all before it have ended and been printed, runs alone and writes straight to this process's output. After a command
     that ends other than 0, a changed packet or a failed start nothing more starts; the running ones end by themselves,
     and from then on each output is printed as soon as its command has ended. A failed start and a changed packet have a
-    line of their own at once, so that a hang cannot hide any of the three."""
+    line of their own at once, so that a hang cannot hide any of the three. Before each start every command that
+    has ended is taken and printed, until a look finds no further one (issue 315); one that fails after that look can
+    still be followed by one start."""
 
     def say(text: str) -> None:
         print(f"{phase} {text}", flush=True)
@@ -244,15 +248,15 @@ def run_commands(
         size = ""
         if output is not None:
             say_argv(commands[number - 1])
-            length = output.seek(0, os.SEEK_END)
-            output.seek(max(0, length - 1))
-            last = output.read(1)
-            output.seek(0)
-            shutil.copyfileobj(output, sys.stdout.buffer)
+            # A child that a command left behind shares the file's position: read by place and never move it.
+            length, place, last = os.fstat(output.fileno()).st_size, 0, b""
+            while place < length and (piece := os.pread(output.fileno(), min(1 << 20, length - place), place)):
+                sys.stdout.buffer.write(piece)
+                place, last = place + len(piece), piece[-1:]
             output.close()
             if last not in (b"", b"\n"):
                 sys.stdout.buffer.write(b"\n")
-            size = f" bytes {length}"
+            size = f" bytes {place}"
         say(f"end: {number} exit {code} seconds {seconds:.2f} cpu {cpu:.2f}{size}")
 
     waiting = deque(enumerate(commands, 1))
@@ -260,8 +264,40 @@ def run_commands(
     ended: dict[int, tuple[int, float, float, BinaryIO | None]] = {}
     printed: set[int] = set()
     refusal: BaseException | None = None
+
+    def broken() -> bool:
+        return refusal is not None or any(code for code, _, _, _ in ended.values())
+
+    def take(pid: int, status: int, usage: Any) -> None:
+        nonlocal refusal
+        number, _, began, output, process = running.pop(pid)
+        process.returncode = os.waitstatus_to_exitcode(status)
+        ended[number] = (process.returncode, time.monotonic() - began, usage.ru_utime + usage.ru_stime, output)
+        try:
+            verify_packet_digest(packet_path, packet_digest)
+        except PacketTransportError as exc:
+            if refusal is None:
+                refusal = exc
+                say(f"refused: {number} PacketChanged")
+
+    def settle() -> None:
+        while True:
+            for pid in list(running):
+                done, status, usage = os.wait4(pid, os.WNOHANG)
+                if done:
+                    take(pid, status, usage)
+            due = sorted(set(ended) - printed)
+            if not broken():
+                due = [number for place, number in enumerate(due, len(printed) + 1) if number == place]
+            if not due:
+                return
+            for number in due:
+                printed.add(number)
+                show(number)
+
     while True:
-        while waiting and refusal is None and not any(code for code, _, _, _ in ended.values()):
+        settle()
+        while waiting and not broken():
             number, command = waiting[0]
             together = runs_in_lane(command)
             if running and (not together or len(running) >= LANES or any(row[3] is None for row in running.values())):
@@ -273,32 +309,18 @@ def run_commands(
                 if not together:
                     say_argv(command)
                 process = _start(command, environment, output)
-            except (OSError, SystemExit) as exc:
+            except (OSError, UnicodeError, SystemExit) as exc:
                 refusal = exc
                 say(f"refused: {number} {type(exc).__name__}")
                 break
             waiting.popleft()
             running[process.pid] = (number, lane, time.monotonic(), output, process)
+            settle()
         if not running:
             break
         pid, status, usage = os.wait4(next(iter(running)) if len(running) == 1 else -1, 0)
-        if pid not in running:
-            continue
-        number, _, began, output, process = running.pop(pid)
-        process.returncode = os.waitstatus_to_exitcode(status)
-        ended[number] = (process.returncode, time.monotonic() - began, usage.ru_utime + usage.ru_stime, output)
-        try:
-            verify_packet_digest(packet_path, packet_digest)
-        except PacketTransportError as exc:
-            if refusal is None:
-                refusal = exc
-                say(f"refused: {number} PacketChanged")
-        broken = refusal is not None or any(code for code, _, _, _ in ended.values())
-        for number in sorted(set(ended) - printed):
-            if not broken and number != len(printed) + 1:
-                break
-            printed.add(number)
-            show(number)
+        if pid in running:
+            take(pid, status, usage)
     failed = [number for number in sorted(ended) if ended[number][0] != 0]
     if failed or refusal is not None:
         rest = f"not run: {waiting[0][0]} to {waiting[-1][0]}" if waiting else "none left out"
