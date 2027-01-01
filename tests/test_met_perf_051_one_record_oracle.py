@@ -160,8 +160,8 @@ def PASSED(name):
 ERROR, SESSION_END = ("ERROR",), ("SESSION_END",)
 
 
-def assert_whole(session):
-    """A session without an error: nothing lost, no gap, read as COMPLETE."""
+def assert_whole(session, reasons=()):
+    """A session without an error: nothing lost, no gap, read as COMPLETE, or as INCOMPLETE for exactly `reasons`."""
     records, summary = session.records, session.summary
     assert [record["seq"] for record in records] == list(range(1, len(records) + 1))
     assert all(type(record["v"]) is int and record["v"] == 3 for record in records)
@@ -172,7 +172,8 @@ def assert_whole(session):
                     "exitCode": last["exitCode"], "incomplete": False, "reasons": [], "dropped": 0,
                     "starts": len(session.went_in), "ends": len(session.went_in),
                     "failed": count["failed"], "skipped": count["skipped"]}
-    assert (summary["status"], summary["incompleteReasons"], summary["malformed"]) == ("COMPLETE", [], 0)
+    assert (summary["status"], summary["incompleteReasons"], summary["malformed"]) == (
+        "INCOMPLETE" if reasons else "COMPLETE", list(reasons), 0)
     assert summary["starts"] == summary["ends"] == len(session.went_in)
     assert (summary["failed"], summary["skipped"]) == (count["failed"], count["skipped"])
     assert summary["passedTests"] == sum(record["event"] == "PASSED" for record in records)
@@ -266,7 +267,7 @@ def test_plain_phases_out_of_order_or_twice_keep_a_record_each(order, expected):
     assert short(session.records) == [PASSED("one") if item == "P" else END("one", names[item[0]], item[1])
                                       for item in expected]
     session.finish()
-    assert_whole(session)
+    assert_whole(session, ["REPEATED_TEST"] if expected.count("P") > 1 else [])     # one test is counted once
 
 
 def test_held_phases_keep_their_own_times():

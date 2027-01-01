@@ -1,0 +1,49 @@
+id: CTRL-SQL-FIX-001
+repository: mas-harness-control-plane
+branch: codex/ctrl-sql-fix-001-migrations-that-run
+objective: "Repair the migrations that a real PostgreSQL refuses, so that all six files run in one written order, and repair five faults that a run with data showed behind them."
+predecessors: ["CTRL-TRANSPORT-002A", "CTRL-CLOSURE-001", "CTRL-CONSOLE-HONEST-001", "CTRL-SETUP-LATER-001", "CTRL-STATUS-HONEST-001", "CTRL-EXIT-001"]
+allowedPaths:
+  - packages/db/migrations/order.json
+  - packages/db/migrations/compiler-jobs/004_compiler_jobs.sql
+  - packages/db/migrations/profile-lock/005_profile_lock.sql
+  - packages/db/migrations/harness-status/001_status_projection.sql
+  - workers/profile-compiler/profile_compiler/domain.py
+  - workers/profile-compiler/profile_compiler/postgres.py
+  - tests/bootstrap/migrations.test.ts
+  - tests/harness-status/migration.test.ts
+  - tests/compiler-worker/test_migration.py
+  - tests/compiler-worker/test_crash_matrix.py
+  - docs/security/postgresql-status.md
+  - docs/harness-overview.md
+  - ci/targets/ctrl-sql-fix-001.json
+warmSourceAccess: PROHIBITED_DURING_IMPLEMENTATION
+sourceReuse: []
+contracts:
+  - "Base: control-plane main as CTRL-EXIT-001 leaves it, named by its content and not by a commit: tree ad2146b7886deeefa7b1190f25510f36777cf6fb, which CTRL-STATUS-HONEST-001 leaves, and in it two more files and nothing else, evidence/exit/control-web.json and evidence/exit/profile-compiler-worker.json. If main holds anything else, this packet gets a revised text before the build."
+  - "Three merged migrations are changed in place, once: compiler-jobs/004, profile-lock/005 and harness-status/001. PostgreSQL never accepted 004 (jsonb_object_length does not exist), and 005 needs 004, so no database can hold these two, and a new file cannot repair them, because the run stops at 004. harness-status/001 was refused only because two roles that 004 makes were missing; roles belong to the whole server, so a server that already had both accepted the old file. No installation did that, and a database that holds the old file has to be made anew. 001, 002 and 003 were accepted and stay byte-identical; a test holds their digests. From the first installation on, a migration is never changed: a change is a new file at the end of the order."
+  - "packages/db/migrations/order.json is the one place that states the order. A test holds that it names every file once and that each role, table and function is made before a file uses it."
+  - "004: the output digests are exactly the six named ones; a missing or a further one, a JSON null and an empty text are refused."
+  - "The rules named here take no empty value. An event of the inbox or outbox carries all of the compiler's fields or none. The lists of stages, prerequisites and reviewers hold no NULL: 005 adds one rule to each of the three tables of 002 and 003, and its own list of a profile's reviewers refuses a JSON null. A rule on an optional column says that the column may be missing. The guard of a job refuses when a comparison has no answer."
+  - "Source cursors: 1 to 256 characters of the same set as before. The old pattern counted to 256, PostgreSQL counts to 255, and so no cursor could be stored at all."
+  - "Approvals: the open state is REQUESTED in both approval tables and both guards, the word that the console already writes. 005 changes the table of 003; a test holds that its guard differs from the one of 003 in that word only. A database that was stopped after 003 may hold an approval in PENDING; then 005 stops at that row, and the row needs a decision by hand first. An earlier decision of a profile's approval can no longer be replaced, as one of a demand's approval already could not. PENDING stays the word of an operation, and the published form of an approval is not touched."
+  - "Jobs: a claim passes over a job whose third lease ran out, so a healthy job behind it is taken. The guard lets such a job end without its token, only as DEAD_LETTERED with RETRY_EXHAUSTED and only after the lease is over. After the third attempt no job waits for another. The worker's store in memory ends the job and its operation at the next claim. Claiming and ending both trust the time that a worker of the same organization sends, not the server's clock."
+  - "The operator's portfolio function returns no row unless the policy's answer is true: NULL now means no, as its audit record already said. A missing limit is refused. It has a fixed search path, and a test holds that for every function that runs with its owner's rights."
+  - "Every key and unique rule of a table with an organization begins with that organization. Three did not: the source event of a status cursor, and the source event and the source sequence of a bundle request. Before, one organization could learn that another holds an event id."
+  - "Open, named here and not repaired: the portfolio function sees one organization only and nobody may call it; an event of the outbox cannot be marked as published; source cursors are compared as text; in the database nothing ends a job whose third lease ran out yet; the claim statement does not move the operation from PENDING to RUNNING, which the store in memory does; the guard of an operation has no way from PENDING to FAILED; in nine places the database does not check yet that rows agree with each other or do not go back, nor does it check who may review a profile or what a decision of an approval holds. They belong to the packet that brings the store."
+  - "The official check has no PostgreSQL and reads the files as text. docs/security/postgresql-status.md says what ran by hand, where and when, and what did not."
+  - "Unchanged: every page, route, role, grant and row rule, control-web, the session, dependencies and public contracts. The control plane does not use this database yet."
+deliverables:
+  - "Change 004, 005 and harness-status/001 in place; add order.json; change the claim statement in postgres.py and the claim in domain.py."
+  - "Add tests/bootstrap/migrations.test.ts: the order; only functions that a real server has run; no pattern that counts beyond 255; 001 to 003 by digest; keys and unique rules within one organization; the console's approval states; the guard of 005 beside the one of 003; the earlier decisions of both approvals; the rules that take no empty value; the token and the worker of a lease; the triggers of two guards; the portfolio's refusal, and that it is taken from everybody; the search path. Change the line about that path in tests/harness-status/migration.test.ts. Change test_migration.py, which asked for the wrong function by its text, and add the cases of the third lease, the last attempt and the empty values there and in test_crash_matrix.py."
+  - "Rewrite docs/security/postgresql-status.md, change the sentence about the search path in docs/harness-overview.md, and add ci/targets/ctrl-sql-fix-001.json with one target, ctrl-sql-fix-001-migrations."
+excluded:
+  - "A database client, connection, password or migration runner; a PostgreSQL in the official check; the seven open points; new tables, columns, roles, grants or migrations; the published approval form; the Makefile, predecessor descriptors, transport files, dependencies, network."
+prefetchCommands: []
+offlineAcceptanceCommands: [["make","transport-bootstrap"],["make","zero-bill"],["make","prefetch-lineage-regression"],["make","bootstrap-e2e"],["make","demand-contract"],["make","demand-approval-e2e"],["make","compiler-worker-contract"],["make","compiler-crash-matrix"],["make","profile-contract"],["make","profile-lock-e2e"],["make","accessibility"],["make","e2e-white-goods"],["make","status-contract"],["make","overview-e2e"],["make","overview-accessibility"],["make","zero-public-browser-requests"],["make","ctrl-fix-002-regression"],["make","ctrl-fix-003-regression"],["make","ctrl-fix-004-page-status"],["make","ctrl-fix-004-page-resolver"],["make","transport-raw-digest"],["make","questionnaire-e2e"],["make","ctrl-console-honest-001-console"],["make","ctrl-console-honest-001-refusal-pins"],["make","ctrl-setup-later-001-closed"],["make","ctrl-status-honest-001-not-known"],["make","ctrl-sql-fix-001-migrations"],["make","security"]]
+offlineExecution: {"wrapperArgv":["./ci/verify-offline.sh"],"packetPathEnvironment":"HARNESS_TASK_PACKET","packetPathMode":"HASH_PINNED_READ_ONCE_NO_CHILD_PATH","commandTransport":"ARGV_ARRAY_V1","isolation":"OS_ENFORCED_DENY_ALL_OUTBOUND","sessionScope":"SINGLE_PROCESS_TREE","prefetchOutsideSession":false,"offlineEnvironment":{"UV_OFFLINE":"1","UV_FROZEN":"1","UV_NO_SYNC":"1"}}
+expectedEvidence:
+  - "The diff touches only the 13 allowed paths."
+  - "At the base 20 of the 50 cases of migrations.test.ts fail, one of harness-status/migration.test.ts, and 6 of the worker's cases; at the head they pass, and the 28 commands pass."
+  - "By hand, not a verifier command: on a throw-away PostgreSQL 16 the base is refused at 004, and the head runs all six files, twice, by a superuser and by an administrator without superuser; every function runs, the empty values are refused, and one organization sees no row of another in 26 tables."
+rollback: "Revert this commit. No installation holds these files and no dependency is involved; the migrations are then refused again."

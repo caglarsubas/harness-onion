@@ -106,6 +106,7 @@ SUMMARY_MEMBERS = frozenset(
 
 NODE_A = hashlib.sha256(b"tests/test_oracle_a.py::test_one").hexdigest()
 NODE_B = hashlib.sha256(b"tests/test_oracle_b.py::test_two").hexdigest()
+NODE_C = hashlib.sha256(b"tests/test_oracle_c.py::test_three").hexdigest()
 LABEL_A = "test_oracle_a.py::test_one"
 LABEL_B = "test_oracle_b.py::test_two"
 
@@ -924,8 +925,8 @@ def test_producer_passed_that_does_not_fit_the_record_limit_is_dropped_with_ever
     producer = _Producer(event_limit=12)
     for _ in range(2):
         whole_test(producer, N_XPASS, xpass=True)
-    for _ in range(4):
-        whole_test(producer, N_PASS)
+    for index in range(4):
+        whole_test(producer, f"{N_PASS}[{index}]")
     fitting = producer.records()
     assert [rec["event"] for rec in fitting] == ["END"] * 6 + ["PASSED"] * 4
     producer.start(N_FAIL, "setup")
@@ -1918,7 +1919,7 @@ def _passed_and_end_records():
         passed_rec(1, (10, 20, 30)),
         end_rec(2, 40, "failed", "setup", node=NODE_B, label=LABEL_B),
         end_rec(3, 50, "passed", "teardown", node=NODE_B),
-        passed_rec(4, (60, 70, 80), duration_us=(1, 2, 4)),
+        passed_rec(4, (60, 70, 80), node=NODE_C, duration_us=(1, 2, 4)),
         session_end_rec(5, 90, ends=8, failed=1),
     ]
 
@@ -1949,7 +1950,8 @@ def test_count_mismatch_with_a_passed(change):
 
 @pytest.mark.parametrize("seq", [1, 3], ids=["repeated", "skipped"])
 def test_sequence_gap_at_a_passed(seq):
-    records = [passed_rec(1, (10, 20, 30)), passed_rec(seq, (40, 50, 60)), session_end_rec(seq + 1, 70, ends=6)]
+    second = passed_rec(seq, (40, 50, 60), node=NODE_B)
+    records = [passed_rec(1, (10, 20, 30)), second, session_end_rec(seq + 1, 70, ends=6)]
     assert summarize(stream(*records))["incompleteReasons"] == ["SEQUENCE_GAP"]
 
 
@@ -1961,7 +1963,7 @@ def test_passed_older_than_its_neighbour_adds_time_order():
 
 @pytest.mark.parametrize(
     "after",
-    [end_rec(2, 25), passed_rec(2, (5, 15, 25)), session_end_rec(2, 25, ends=3)],
+    [end_rec(2, 25), passed_rec(2, (5, 15, 25), node=NODE_B), session_end_rec(2, 25, ends=3)],
     ids=["end", "passed", "session_end"],
 )
 def test_record_below_the_third_time_of_a_passed_adds_time_order(after):
@@ -2070,9 +2072,12 @@ def _headroom_session(tests, *, xpass=True, then_passed=0):
     try:
         start, end = diagnostics.start, diagnostics.end
         for index in range(tests + then_passed):
+            nodeid = HEADROOM_NODEID
+            if not xpass or index >= tests:  # one PASSED: a name of its own, as long as the one name
+                nodeid = f"{HEADROOM_NODEID[:-5]}{index:05d}"
             for phase in PHASES:
-                start(HEADROOM_NODEID, phase)
-                end(HEADROOM_NODEID, phase, "passed", 0.012345, xfail=xpass and phase == "call" and index < tests)
+                start(nodeid, phase)
+                end(nodeid, phase, "passed", 0.012345, xfail=xpass and phase == "call" and index < tests)
         diagnostics.finish(0)
     except Exception as exc:
         raise AssertionError(f"the subject raised {type(exc).__name__}") from None

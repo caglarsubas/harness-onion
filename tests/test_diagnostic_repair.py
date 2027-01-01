@@ -130,8 +130,8 @@ def test_driver_guard_rejects_failure_semantic_drift(change):
 def test_existing_strict_mock_regressions_and_recorder_are_byte_identical():
     pins = {
         "tests/linux_runner/test_predecessor_diagnostics.py": "3c0afe5686f0c39cea2f68d97f50549d0faba890539c3e20aae1d88b2305139f",
-        "ci/pytest_diagnostics.py": "d7b7c9a4c89a9b7286d96fedb42d6c75fac1aabed63cb2e432191a7340f73cec",
-        "conftest.py": "ca9230511c1c4c14aed3099fb82733900491893c70538b644a3f4d33aa304fad",
+        "ci/pytest_diagnostics.py": "17504629753c1c96c77da17af21426569c2a8a61395af918241a112c0a800846",
+        "conftest.py": "3b83866e00afbaca22030623d1d9e6a37e02fc5ff7518ddfb39d562cbd3fb3a6",
     }
     for path, expected in pins.items():
         assert sha256((ROOT / path).read_bytes()).hexdigest() == expected

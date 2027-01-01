@@ -365,6 +365,7 @@ Returns no raw non-diagnostic output. A timeout lacking SESSION_END is always
 incomplete, even if every report observed so far passed. No side channel exists.
 Version 3 only. A PASSED record is one test's three passed phases; an END needs
 no prior START; the active phase is named only by an UNFINISHED_PHASE ERROR.
+A second PASSED record of one test is REPEATED_TEST: it would count one test twice.
 """
     summary = {"schemaVersion": "planeon.pytest-diagnostic-summary/v3", "buffered": True,
                "acceptance": False, "available": stderr is not None,
@@ -398,6 +399,7 @@ no prior START; the active phase is named only by an UNFINISHED_PHASE ERROR.
     summary["scannedBytes"] = len(raw)
     cursor = lines = previous_seq = 0
     latest_time = 0
+    passed = set()  # the nodes that have a PASSED record
     while cursor < len(raw) and lines < MAX_SCAN_LINES:
         end = raw.find(b"\n", cursor)
         if end < 0:
@@ -435,6 +437,9 @@ no prior START; the active phase is named only by an UNFINISHED_PHASE ERROR.
         if summary["completionSeen"]:
             reasons.add("AFTER_COMPLETION")
         if event == "PASSED":
+            if record["node"] in passed:
+                reasons.add("REPEATED_TEST")
+            passed.add(record["node"])
             summary["passedTests"] += 1
             summary["ends"] += len(PHASES)
             summary["lastPhase"] = {"node": record["node"], "phase": PHASES[-1], "tUs": stamp,

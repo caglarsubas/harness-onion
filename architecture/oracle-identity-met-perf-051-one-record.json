@@ -2,39 +2,38 @@
  "schemaVersion": "planeon.oracle-identity/v1",
  "file": {
   "path": "tests/test_met_perf_051_one_record_oracle.py",
-  "sha256": "8474074343052b2336198a058781f995b0104b917eef150265dd009af8e28416"
+  "sha256": "8063f7d408bb86bb8a72410d7676755f083e8b9968dffa787ca7a8170996951e"
  },
  "oracle": {
-  "agentId": "ac45ecde-3dd7-4f3d-a38e-45d22d70ce43",
+  "agentId": "ac14801ff3d060581",
   "model": "claude-opus-5-6"
  },
  "operator": {
   "role": "LANE_SESSION",
-  "agentId": "830ea3a9-b728-4450-9292-ac54ca3c6f2a",
+  "agentId": "1aaea1bb-8a75-46bf-8536-4ad003217f76",
   "lane": "Lane-Orchestration"
  },
  "author": {
   "agentIds": [
-   "087a6268-06e2-4a11-88fb-495d12ae4087",
-   "30f41ed2-ae0a-451f-95df-9c65881b4f90"
+   "73569831-eab0-4728-87e8-a5a04ebd50ed",
+   "bae6cf08-febc-4c27-9d9f-81e33aaee09d"
   ]
  },
- "briefSha256": "a5aaee307e14be7776b8710cf65e5a155af5a5b757c4e2c926c48cdb1dcb038e",
- "candidateCommit": "e4bf85aa8091a6f9b4b26dbe033aa9503333a8ed",
- "launched": "2026-12-25T19:29:09+08:00",
- "finished": "2026-12-25T20:15:15+08:00",
+ "briefSha256": "ac757f7b37cc0656b37094bc7ba2fe92c6c04232089d121dfea0edb131491be1",
+ "candidateCommit": "7053f8bbf6d3fda79a3a1293d4c105c1d2abb10e",
+ "launched": "2026-12-31T20:05:32+08:00",
+ "finished": "2026-12-31T20:07:04+08:00",
  "ruling": {
   "decision": "KEEP",
   "by": "LANE_MONITOR",
-  "ref": "ORC-R12-319-TESTS-R2-ACCEPTED",
-  "date": "2026-12-25"
+  "ref": "ORC-323-TWO-CLOSED-KEEP",
+  "date": "2026-12-31"
  },
  "disclosures": [
-  "The author worked in three versions: filed 2026-12-25 19:41:42, 19:46:20 and 20:15:15; the first two never land.",
-  "The first two versions, 217 cases, were written without the code under test. Before the third the author had run them on the final module d7b7c9a4 (217 of 217) and then read that module whole; the third adds 7 cases and makes three assertions stricter.",
-  "The author also wrote the model of the contract and the planted faults on which the cases were tried.",
+  "The author changed two files that others had written; no case came or went, 17 lines in and 11 out in both together.",
+  "The author got the new rule as one sentence, and the list of the 14 cases that had been red when the hub ran the old files on the new program. They did not open the program and did not run the files.",
+  "The hub read every changed line and ran both files: on tree 08a28f3f 594 of 594 and 224 of 224; on main 2f024402 594 of 594, and 223 of 224, the one red case being the one that states the new rule.",
   "The author worked before the candidate commit existed.",
-  "The first two versions were written from the contract's r0 80e62622427512c8faa701bea5709b1dbcfb1e9ee3d7d8863f51be8bbdc75b10.",
-  "There was no separate brief; briefSha256 is the digest of the contract of the event record, r3."
+  "The cases that only got names of their own pass with the rule and without it; one case shows the rule."
  ]
 }

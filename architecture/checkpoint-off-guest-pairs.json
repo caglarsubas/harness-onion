@@ -1,0 +1,72 @@
+{
+ "baseDiagnostics": 162,
+ "closes": 3,
+ "counts": {
+  "CTRL-INTEGRATE-001 x CTRL-SQL-FIX-001": 2,
+  "KN-TRANSPORT-001A Makefile": 1
+ },
+ "liveDiagnosticsWithProducts": 165,
+ "noPredecessorSemantics": "no entry states that a product supersedes or succeeds the packet it overlaps",
+ "pairs": [
+  {
+   "message": "unordered same-repository packets CTRL-INTEGRATE-001 and CTRL-SQL-FIX-001 overlap at 'tests/harness-status/' and 'tests/harness-status/migration.test.ts'",
+   "overlap": [
+    "tests/harness-status/",
+    "tests/harness-status/migration.test.ts"
+   ],
+   "packets": [
+    {
+     "id": "CTRL-INTEGRATE-001",
+     "sha256": "28441f4febf41c7228b516ca8f674785d28842aa6c3443f8fefebeb4a6e7de95"
+    },
+    {
+     "id": "CTRL-SQL-FIX-001",
+     "sha256": "9c84c46eee8e72e78cf6752bb0048a1dc1814e9820d88215d1a062527c869893"
+    }
+   ],
+   "reason": {
+    "ruling": "ORC-R00N-LAST-DIGESTS",
+    "successorOfSuperseded": "CTRL-INTEGRATE-002",
+    "superseded": "CTRL-INTEGRATE-001"
+   }
+  },
+  {
+   "message": "unordered same-repository packets CTRL-INTEGRATE-001 and CTRL-SQL-FIX-001 overlap at 'docs/harness-overview.md' and 'docs/harness-overview.md'",
+   "overlap": [
+    "docs/harness-overview.md",
+    "docs/harness-overview.md"
+   ],
+   "packets": [
+    {
+     "id": "CTRL-INTEGRATE-001",
+     "sha256": "28441f4febf41c7228b516ca8f674785d28842aa6c3443f8fefebeb4a6e7de95"
+    },
+    {
+     "id": "CTRL-SQL-FIX-001",
+     "sha256": "9c84c46eee8e72e78cf6752bb0048a1dc1814e9820d88215d1a062527c869893"
+    }
+   ],
+   "reason": {
+    "ruling": "ORC-R00N-LAST-DIGESTS",
+    "successorOfSuperseded": "CTRL-INTEGRATE-002",
+    "superseded": "CTRL-INTEGRATE-001"
+   }
+  }
+ ],
+ "rule": "remove exactly these messages, each present exactly once, only while every listed packet's YAML bytes equal the pinned sha256; any other message, or a changed byte, stays a diagnostic",
+ "singles": [
+  {
+   "message": "product packet KN-TRANSPORT-001A may not share bootstrap-owned Makefile",
+   "packets": [
+    {
+     "id": "KN-TRANSPORT-001A",
+     "sha256": "01dec534235e228f80a794470591190bd5650ad212db0bfbfc62bbc478357719"
+    }
+   ],
+   "reason": {
+    "namedException": "one exact path, Makefile; no pattern; not a precedent",
+    "ruling": "ORC-R00N-001A-FACTS"
+   }
+  }
+ ]
+}

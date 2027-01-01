@@ -671,12 +671,12 @@ def test_a_class_key_inside_a_reverse_hunk(tmp_path, cls, expect):
 @pytest.mark.parametrize("vocab, rule, reason", [
     (("bridge", "cascade", "other", "record"), "v22", None),
     (("bridge", "cascade", "other", "record", "register"), "v22", "hunkClassVocabulary is not the closed vocabulary of its rule"),
-    (("bridge", "cascade", "other", "record", "register"), "none", "not a rule the reader holds (v2.2, v2.3, v2.4 or v2.5)")])
+    (("bridge", "cascade", "other", "record", "register"), "none", "not a rule the reader holds (v2.2, v2.3, v2.4, v2.5 or v2.6)")])
 def test_rules_by_sha_bind_each_records_own_rule(tmp_path, vocab, rule, reason):
     """MON-282-W2-RULED: a record's hunkClassRuleSha256 picks chainmech v2.2's or v2.3's rule and its vocabulary."""
     assert CK.RULES_BY_SHA == {CK.RULE_V22_SHA256: (("bridge", "cascade", "other", "record"), False),
                                CK.RULE_SHA256: (CK.CLASSES, True), CK.RULE_V24_SHA256: (CK.CLASSES, True),
-                               CK.RULE_V25_SHA256: (CK.CLASSES, True)}
+                               CK.RULE_V25_SHA256: (CK.CLASSES, True), CK.RULE_V26_SHA256: (CK.CLASSES, True)}
     assert CK.CLASSES == ("bridge", "cascade", "other", "record", "register")
     root = _cascade_repo(tmp_path)
     apath = "architecture/next1-authority.json"

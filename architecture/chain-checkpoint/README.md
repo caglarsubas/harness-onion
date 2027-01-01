@@ -279,3 +279,25 @@ attesting that path, which then runs live until the next rewrite; a changed outc
 "demoted-outcome-explained" (pending isolation) only with a matching outcomeStatements entry, otherwise class A.
 Normalised classes (bridge, cascade, record, register) demote nothing. So the C18 sweep of the 289-291 head tests landed
 before the writing run, and the third ledger attests their swept form.
+
+## Slot 323: the reader is off, class rule v2.6
+
+**The reader is off.** `conftest.py` holds `if False:` where `if _OUTERMOST:` stood, so no session loads the reader
+or prints its line. What stands above on sessions, on the shadow period, on a new checkpoint every ten slots and on
+MET-PERF-048 tells how it was until slot 322; so does the sentence on the lane monitor, and no tool looks for the line.
+The ledger, its vectors, the writer and the reader's file stay: authorities and heads name them by digest, and the heads
+take the class rule from the reader's file. Each slot still writes its hunk-class record.
+
+**Class rule v2.6** (`RULE_V26_SHA256`, `classify_v26`), the block after v2.5's, is a rule of its own. Old and new lines
+are cut into pieces, a run of `successor.` with the name behind it being one, and compared place by place. Equal are
+equal pieces, the declared pairs of whole numbers, and a `NEW_PACKET` or, with its star, a `PRODUCT_PACKETS` chain one
+`successor.` deeper that had one before. A bridge `in (A, B)` at K = 0, `in (A, B, *C)` at K >= 1, with B and C one step
+deeper than A, stands for the old `== A` at that very place, if it ends its comparison. At most one member is added,
+never beside a bridge, and only its own comma comes with it: Python's parser sees it as whole elements of a set, tuple
+or list that already holds its kind, with the same receiver or quotes, and that stands in no index and in no unpacked
+argument of a call, unless another list or call holds it there; it does not stand there already, and a chain leaves no
+gap between the depths. Members and bridges count only in a .py file that parses, and only if the old text of the
+touched statements parses to the same tree without them; so does a changed number that touches a letter, a dot or a
+quote. White space counts, but for that which leaves with a member. Everything else is `other`. A record names
+`RULE_V26_SHA256` if and only if its slot is `V26_FROM_SLOT` (323) or later; so v2.5 holds for 288 to 322, and the
+sentence on v2.5 above is read with that end. Members and context keys are v2.5's.

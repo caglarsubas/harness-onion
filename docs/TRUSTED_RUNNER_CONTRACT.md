@@ -106,7 +106,10 @@ followed by one start. The runner has no time limit of its own: the launcher's
 cap ends a run that hangs. The log then lacks the output of the hanging command
 and of those behind it that ended with 0 while nothing had failed; a failed
 command is printed at once. What a child that a command left behind writes
-later may be missing. No command gets a session or a process group of its own.
+later may be missing; if it cuts the command's output file or writes over its
+start, bytes of the command itself are missing too. No command gets a session or
+a process group of its own. What stands in the packet's place and is no regular
+file is refused, a named pipe without waiting for a writer.
 
 ## Early Linux runner candidate ownership
 
