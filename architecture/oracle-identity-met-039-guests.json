@@ -1,0 +1,61 @@
+{
+ "schemaVersion": "planeon.oracle-identity/v1",
+ "file": {
+  "path": "tests/test_met_039_guests_oracle.py",
+  "sha256": "872f0213b33e3116e40cc53f08347f3c33683d86303e1cd788a4bdffc023798a"
+ },
+ "oracle": {
+  "agentId": "a7a8f6b4e30e26138",
+  "model": "claude-opus-5-6"
+ },
+ "operator": {
+  "role": "LANE_SESSION",
+  "agentId": "1aaea1bb-8a75-46bf-8536-4ad003217f76",
+  "lane": "Lane-Orchestration"
+ },
+ "author": {
+  "agentIds": [
+   "8da3f48d-606e-4247-a516-a1a9509ff117",
+   "bae6cf08-febc-4c27-9d9f-81e33aaee09d",
+   "73569831-eab0-4728-87e8-a5a04ebd50ed",
+   "30ebcb12-9de7-4e4e-b209-e286bbefdf64",
+   "4b7da39f-da6a-4a43-8821-9c583ec78742",
+   "a05e4079-6c93-4737-a0b0-5267c6fa3488",
+   "e4f8b477-6ccd-4e3c-aac8-e508e8ef3c6f",
+   "ec3954b1-5f42-4ede-b5b6-f9336a448e5c",
+   "3acd5273-5a2c-437c-8de5-2d54b083257a",
+   "b7b0e551-b4de-4b05-adf4-4e34f8ed3081",
+   "001cebdb-4845-452f-83f8-b58accb7e241",
+   "82cc87fd-dc8c-43c5-8b32-b2e0abc26cf0",
+   "33fb5822-6b0b-459c-91a8-71afcb36716d",
+   "48638be2-63ea-4450-b3b2-339f1a21495f",
+   "93e4b009-4c0f-4e6a-90f6-85dd73de907e",
+   "4774eb14-783c-4c4b-b3b6-e2ee75522054",
+   "1b70140d-39c1-417a-9640-451301c05653",
+   "bb4644d4-859b-4147-838c-8be66dde578f"
+  ]
+ },
+ "briefSha256": "1a5dd4c5cd9d0d16660f58e82df74c2394a4d2189c59b5fd4837ed751a012f48",
+ "candidateCommit": "d5231d2bff1629e110a47a1b4efb71eb2d55e621",
+ "launched": "2027-01-01T01:57:53+08:00",
+ "finished": "2027-01-01T02:01:56+08:00",
+ "ruling": {
+  "decision": "KEEP",
+  "by": "LANE_MONITOR",
+  "ref": "ORC-324-IDENTITY-KEEP",
+  "date": "2027-01-01"
+ },
+ "disclosures": [
+  "One outside author wrote the file in two stages, from one page of facts in two revisions and six product packets. The page has the names and the rules of the head's functions and no code of it.",
+  "Stage 1 ran on 2027-01-01 from 01:45:45 to 01:56:14 (+08:00), on the page's revision with the digest 18d494557f8b44224c7a1f477c57cb0d2c63c5595d815e2e617ea45154c26cfb; it made 312 cases (sha256 389beab32ad4efa5f92bcd33a483cdcdad6b7e8af43dbe796378106965fc899f). Stage 2 added ten cases, all on check_pairs.",
+  "The author had one section of slot 323's outside file, S8, written by an earlier outside author, as a form to start from (sha256 begins d030625f).",
+  "The author had slot 323's tree without its git data to run the file on and to copy, not to read, list or search. On its head, with slot 323's table, which has three packets in the place of six, the file has fewer cases: after stage 1 there were 172 and all passed; with stage 2 there were 182, of which 179 passed and three missed, as the page says.",
+  "The three cases that could not be green on slot 323's head were green on the author's own made-up head, and then on the first built head of this step.",
+  "The author did not have this step's contract, head, tools or, but for that section, any test of the tree to read.",
+  "Planted faults: 38 in stage 1 and 10 in stage 2. All were caught.",
+  "After the author had finished, the text of five of the six product packets changed by the content review: EXEC-ORCH-PG-001, MODEL-PATH-001, TRUST-ACCESS-START-001, CTRL-ASK-PAGE-001 and RUN-UI-ADOPT-PINS-001A. The file holds no digest and no sentence of the six and did not change. It passed whole on the final texts.",
+  "Slip: the author sent two calls in one message once; both were wanted.",
+  "On the last trial tree, before the commits of record, all 322 cases passed: with the network denied and plainly, and with none, one and ten made-up later slots on top.",
+  "The file was not run on Linux."
+ ]
+}

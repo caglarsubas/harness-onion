@@ -5,7 +5,8 @@ recorded. It is the reviewed successor of one section of
 [LINUX_READINESS.md](LINUX_READINESS.md), "Fail-closed runtime coding gate",
 lines 27 to 34. That file keeps its published bytes, sha256
 `ce9c3dfbc7265735b5f41874c82d18b64260f6e3f8f44e623c6b623dbf9bf171`, because
-later authorities bind them. Every other line of it stands.
+later authorities bind them. Every other line of it stands, read as the list
+below says.
 
 ## The rule
 
@@ -44,6 +45,9 @@ These texts keep their bytes. Where they ask for the native Linux PASS before
 runtime dispatch, coding or implementation, read "before the release":
 
 - LINUX_READINESS.md, the table under "Ordered work and gates";
+- LINUX_READINESS_REPAIRS.md, the table under "Ordered, single-packet work": the
+  rows of CTRL-INTEGRATE-001 and of MODEL-001, EXEC-001 and RUN-001, and its
+  section on acceptance, limitations and rollback;
 - the expectedEvidence of CONF-LINUX-001, CTRL-INTEGRATE-001, MODEL-001,
   EXEC-001 and RUN-001, and the MET-LINUX-001 deliverable on the early gate;
 - task-packets/README.md, "Early Linux runtime coding gate";
@@ -54,6 +58,9 @@ runtime dispatch, coding or implementation, read "before the release":
   ADR 0004, "Approved early Linux amendment";
 - MODEL_PREREQUISITES.md, "Linux release prerequisite"; READINESS_REPAIRS.md and
   LINUX_TEST_OWNERSHIP_REPAIR.md, wherever they name the runtime-coding gate.
+
+The list holds what was found by January 1, 2027. The rule above counts for a
+published sentence of the same kind that is not on it.
 
 scripts/validate_linux_readiness.py still requires these packets to name
 CONF-LINUX-001 and to keep their published sentence. That check binds the texts
