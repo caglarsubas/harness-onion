@@ -1,0 +1,50 @@
+{
+ "schemaVersion": "planeon.oracle-identity/v1",
+ "file": {
+  "path": "tests/test_met_040_guests_oracle.py",
+  "sha256": "84b2c882386cf1609f28e32dfb94a2ca009f8326a9a505b59949e348afc01944"
+ },
+ "oracle": {
+  "agentId": "ac6ac4d53c48c64b0",
+  "model": "claude-opus-5-6"
+ },
+ "operator": {
+  "role": "LANE_SESSION",
+  "agentId": "1aaea1bb-8a75-46bf-8536-4ad003217f76",
+  "lane": "Lane-Orchestration"
+ },
+ "author": {
+  "agentIds": [
+   "349d0c8d-657b-47d0-a5de-5c8ba9c3da16",
+   "36f2d921-2ac3-467c-a6f7-fa535710b8f6",
+   "1c78d18f-2a45-4a6a-acd4-4bd5640d9850",
+   "ac69ddff-5d3e-4e56-a361-06998fddb868",
+   "0d87c4a7-f474-46ae-aaa2-ca516c7faa10"
+  ]
+ },
+ "briefSha256": "bc1acdfcbd17be0a12a25841a0ef21f1391cc5add1cbedc1eb0a59c4923aa455",
+ "candidateCommit": "068e184873da993c10fb51ce8666b9675dfbb9db",
+ "launched": "2027-01-01T13:14:58+08:00",
+ "finished": "2027-01-01T13:27:25+08:00",
+ "ruling": {
+  "decision": "KEEP",
+  "by": "LANE_MONITOR",
+  "ref": "ORC-R00-C1-325-GO",
+  "date": "2027-01-01"
+ },
+ "disclosures": [
+  "One outside author wrote the file in one stage, from one page of facts on the head's functions and from the four product packets. Two of the packets were read whole and two in part. The page has the names and the rules of the head's functions.",
+  "The author was given the page, the four product packets, slot 324's tree without its git data and the launch text (sha256 begins 06d8712c), nothing else. No section of an earlier outside file was given this time.",
+  "Slot 324's tree was given to run the file on and to copy. In it the author read only parts of the packets that the page names and what slot 324's functions give back, and saw names of closed files, no content.",
+  "The author has not seen this step's contract, head or tools.",
+  "The file has 262 cases in 17 groups. The operator ran it plainly and with the network denied, with the same results: without the head of this step all 262 missed by their own messages; on a full made-up head of this step 262 passed; on slot 324's head with that slot's table 356 passed.",
+  "Planted faults: 55. All were caught.",
+  "One line of the file opens a file of the repository.",
+  "The author's one question was ruled by the operator after the file's end: a hyphen directly behind a product's id in the head's own plan item is refused, as slot 324's head does. No case was added and the head stayed as it was.",
+  "Slip: the author's second message held two calls.",
+  "The step's authors are named by the session ids of the app, the operator by the id that slot 324's record has.",
+  "After the author had finished, KN-PATH-001, RUN-PATH-001 and CTRL-CONSOLE-TRUE-001 got new sentences; the author has not seen them, and the file was not changed.",
+  "On c2, which has the changed packets, 262 of 262 passed on 1 January 2027, plainly and with the network denied. On the c2 before it, with the packets that the author had, the same.",
+  "The file was not run on Linux."
+ ]
+}
