@@ -1,0 +1,182 @@
+id: TRUST-ACCESS-START-001
+repository: mas-harness-trust-plane
+branch: codex/trust-access-start-001
+objective: >-
+  policy-decision can be started as a program. It answers policy:decide for one person, one organization and one action,
+  and policy:decideList for one known calling program that asks for a person. It listens for calls with TLS 1.3, or
+  without TLS on 127.0.0.1 alone, and has a port of its own for health. It keeps its records in memory: a program for
+  trying out the working path, not for an installation. A JSON number that becomes infinity is now refused, and a
+  registry of sign-in services names each organization once.
+predecessors: ["CONF-LINUX-001", "TRUST-SQL-FIX-001"]
+allowedPaths: ["README.md", "ci/handlers/trust_access_start_001_tests.py", "ci/targets/trust-access-start-001.json", "fixtures/policy/access/", "fixtures/policy/oidc-registry.json", "services/policy-decision/app.py", "src/planeon_trust/common/asgi.py", "src/planeon_trust/common/decide_list.py", "src/planeon_trust/common/decision.py", "src/planeon_trust/common/identity.py", "src/planeon_trust/common/json_io.py", "src/planeon_trust/common/listener.py", "src/planeon_trust/common/settings.py", "src/planeon_trust/common/start.py", "tests/access/", "tests/foundation/test_client_asgi.py", "tests/foundation/test_dispatch_porting.py", "tests/foundation/test_identity.py"]
+warmSourceAccess: PROHIBITED_DURING_IMPLEMENTATION
+sourceReuse: []
+contracts:
+  - >-
+    Base: main of mas-harness-trust-plane as TRUST-SQL-FIX-001 leaves it, named by its content and not by a commit: tree
+    6d2d1146190f93dc0e1a539c79df0eabd35049fb. If main holds anything else, the base moves in a revised text before the
+    build. Every changed path is in allowedPaths and no file is deleted.
+  - >-
+    Order: this packet follows TRUST-SQL-FIX-001, the newest packet of this repository, and uses nothing of it: the program has
+    no database. It uses nothing of TRUST-003, which is not built, and gives no evidence for it.
+  - >-
+    Linux: a current and independently verified native Linux AMD64 PASS of CONF-LINUX-001 is required before the release
+    of this program, not before this packet is written, checked or merged. It covers only what it tested; this program needs its own Linux
+    run before anybody says that it works there.
+  - >-
+    Numbers: load_json_bytes refuses a number whose value is not finite, such as 1e999, with JsonNumberError, as it
+    already refuses NaN and Infinity. This closes public issue 8. Every service here reads its JSON with it.
+  - >-
+    Start: services/policy-decision/app.py, run as a program, reads settings.json in the folder that PLANEON_SETTINGS_DIR
+    names, one flat object. oidcRegistryFile, policyArtifactFile and policyKeysetFile are needed. callPort is 8443 and
+    healthPort 8080 if not set (1024 to 65535, not the same), requestSeconds 10 (1 to 10). An unknown member, a doubled
+    one or a wrong value ends the program with code 64 and one sentence that says what is wrong and never shows a
+    value; a port that is taken ends it with 65. Every file is read once, and a file that is a link, as a cluster makes them, is followed once. The engine is not asked at
+    the start: until it is there, ready is 503 and every answer of policy:decide is a refusal. SIGTERM and SIGINT end the
+    program with code 0 after the questions that have begun.
+  - >-
+    Registry: load_registry refuses a registry that names an issuer or an organization more than once. The rule holds for
+    every service that reads a registry with it; a registry that breaks it has to be changed before the service starts.
+    fixtures/policy/oidc-registry.json follows it; its keys and the tokens stay as they are.
+  - >-
+    One sign-in service: the program's registry names exactly one, for the organization of the policy; more are refused
+    at the start.
+  - >-
+    First policy only: a start takes a policy of version 1 and refuses a later one, for PolicyManager.activate takes no
+    other as its first. A restart after a change of the policy is therefore not possible with this packet.
+  - >-
+    Address: listenAddress is an address in numbers, 127.0.0.1 if not set. Any other one, ::1 too, needs
+    tlsCertificateFile and tlsKeyFile, or the program does not start. No setting turns that off.
+  - >-
+    TLS for calls: 1.3 and nothing older, http/1.1. The key file is closed to others, its group may only read it, and a
+    key with a password is refused. A new certificate needs a new start. The handshake runs in the connection's own
+    thread and counts into the time limit. Who speaks plain HTTP or an older TLS there gets no HTTP answer. An
+    answer ends with TLS's own last word, so that a caller knows that it is whole.
+  - >-
+    Health: its own port at the same address, without TLS for good, for a cluster asks often and cannot check the
+    certificate. GET /health/live says {"status":"alive"}. GET /health/ready says {"status":"ready"} with 200,
+    or 503 with not_ready and the reasonCode DEPENDENCY_UNAVAILABLE or STOPPING. Another path is 404 and another method
+    405. It names no organization, version, address or count, and it closes last. The port for calls has no health.
+  - >-
+    Requests: one question for each connection, at most 64 connections at a time on each port (silent callers can
+    hold all of them for those 10 seconds; the closed network is what holds against it), one time limit for the
+    whole request. The head has at most 65,536 bytes for all its lines together and at most 99 header lines; more is
+    refused with 431, or with 414 if its first line alone is too long. Every line of the head has the plain form and ends
+    in CR LF. A first line that is empty or has only blanks ends the connection without an answer. Any other line that is
+    not so, a request that ends early, a POST without exactly one plain Content-Length and any Transfer-Encoding are refused with 400, a body over
+    the limit with 413. A fault inside is 500 with allowed false, never a yes. No line of the log holds a path, an
+    address or a piece of a request.
+  - >-
+    Still to come: mutual TLS, as a packet of its own after the cluster's token for a program. A caller is known by its
+    token or its key, and nothing here is mutually authenticated. It is a condition of the release. The program itself
+    calls nobody but the engine at 127.0.0.1:8181 in its own pod.
+  - >-
+    decide: the route, its answers and its limits are those of TRUST-SAFE-OPA-001 but for one refusal more. A token whose
+    sub has the form person. and 64 small hex digits gets 403 with SUBJECT_FORM_RESERVED before the engine is asked, for
+    the engine knows persons by that form from policy:decideList. This refusal is the only change in decision.py.
+    Nothing in opa.py changes.
+  - >-
+    decideList: POST /trust/v1/policy:decideList is there only if callerId and callerKeyFile are
+    both set; without them it is 404, and one without the other stops the start. The
+    caller shows the key in Planeon-Workload-Token and names the person in Planeon-Asked-By as person. and 64 hex
+    digits. An unknown caller, a doubled header or an Authorization header is 401 with one text for all.
+  - >-
+    The key is PROVISIONAL: it is one shared secret in a file, and whoever holds it can ask for every person; the calling
+    program must have checked the person itself. It has 32 to
+    512 visible ASCII characters. Its file is closed to others and its group may
+    only read it, or the program does not start; it names the key provisional in its log at each start. The cluster's
+    own token for a program is TRUST-WORKLOAD-IDENTITY-001's, and no installation may use this key.
+  - >-
+    Short id of a person: person. and the sha256 of the RFC 8785 JSON list of organization id, issuer and subject. The
+    engine gets this id as subjectId at decideList. What it gets at decide does not change. A policy that serves both
+    routes lists a person for each of them.
+  - >-
+    Question of decideList: one of three actions, knowledge.retrieval.search, .resolve or .confirm, and 1 to 129 rows of
+    the kinds knowledge.search, knowledge.source-class and knowledge.document. knowledge.search stands in each question
+    exactly once, and no row stands twice. The body has at most 1,048,576 bytes for the known caller and 65,536 for
+    anybody else.
+  - >-
+    Answer of decideList: all rows under one policy, or no answer. Without the right to search every other row is
+    SEARCH_NOT_ALLOWED. An engine that fails on one row, a policy that changed meanwhile, a record that could not be
+    kept or a time that is over is 503 without a row. The limit is 4 seconds; Planeon-Time-Left-Ms can shorten it and
+    never lengthen it. An answer lives for 30 seconds at most, and none is kept for a second question.
+  - >-
+    Records: each complete answer of decideList makes one decision record, one audit record and one event record with
+    digests and reasons, without a document's id or attribute. The time is checked before the record and after it; only
+    if it ends in between does a record stand for an answer that nobody got. The records are kept in memory and lost at
+    the end of the program; the program says so at each start.
+  - >-
+    Policy of the trial: fixtures/policy/access/policy.rego allows what its data lists for a person and nothing else. A
+    right to change something says mutation true and answers only a question that says so too. The word mutation is the
+    caller's: a right to change something that does not say it is a yes to a caller who says false. Only a list of groups
+    makes a person a reader. The file is an example and no bank's policy.
+  - >-
+    Whose signature: the key that checks the policy comes from the policy's own key set, so the check shows that the files belong
+    together and not who signed them. TRUST-SIGN-TOOL-001 changes this with the custodian's key in the settings.
+  - >-
+    A policy's revision is a name, not a proof: an engine that loaded other rules under the same revision is believed.
+    Checking the bundle before the engine loads it is TRUST-IDENTITY-001's.
+  - >-
+    Record of the engine's run: asgi.py, decision.py, identity.py and json_io.py are among the files that decided the
+    published run of TRUST-SAFE-OPA-001, and new files stand beside them. That record stays as it is and speaks for the code of its own
+    time. This packet claims no run of the sealed cases with the changed files.
+  - >-
+    Target: ci/targets/trust-access-start-001.json registers only trust-access-start, with no accepted variable, running
+    python3 -B ci/handlers/trust_access_start_001_tests.py. It runs six named test modules. It uses TRUST-002's locked
+    folder for the four libraries under the same conditions as trust-safe-opa-engine and fails with one sentence without
+    them.
+  - >-
+    What the check cannot run: it has no network, not even 127.0.0.1. Its tests give the listener's own handler one end of
+    a pair of connected sockets, with a scripted engine, and start the program only where it ends before it listens. TLS
+    is tried over such a pair too, with certificates made in the test. The
+    tests of the running program stand in tests/access/live/ and are run by hand with run.py beside them. They need
+    127.0.0.1, ::1 and a free port 8181. The official check runs none of them, and nothing may say that it did. They ran
+    on one developer's Mac (arm64). The native Linux run, a condition of the release, runs them again.
+  - >-
+    The scripted engine reads no Rego. A test of the target holds the sha256 of policy.rego as a real engine last judged
+    it; whoever changes the file runs tests/access/run_real_engine.py first.
+  - >-
+    Dispatch: in tests/foundation/test_dispatch_porting.py the closed set of target names gains trust-access-start, and
+    one line names its owner. Its other assertions keep their bytes.
+deliverables:
+  - The start program in start.py and app.py, its settings in settings.py and the listener in listener.py.
+  - The route policy:decideList in asgi.py and decide_list.py.
+  - The rule for numbers in json_io.py, with its tests in tests/foundation/test_client_asgi.py.
+  - The rule for the registry in identity.py, with its test in tests/foundation/test_identity.py.
+  - fixtures/policy/access/policy.rego.
+  - >-
+    tests/access/ with the tests that need no network, live/ with those that do, the maker of trial files,
+    run_real_engine.py, which asks the same table of questions of a real engine file, path_program.py, which starts engine
+    and service as one program for a trial on one machine, and leash.py, which ends both if that program is killed (not if leash.py itself is).
+  - >-
+    The descriptor and its handler, each LF-only UTF-8 without a byte order mark, mode 100644.
+excluded:
+  - >-
+    Mutual TLS, a pod, an image, an installation or an upgrade; guardrail-service and usage-ledger as programs.
+  - >-
+    The chart. deploy/helm/policy-decision still sets the variables of before and one port, so a pod made from it would
+    not start this program. README.md says so and names the
+    chart of mas-harness-distribution, which installs the program.
+  - >-
+    A store that outlives the program, a second version of a policy at the start, the cluster's token for a calling
+    program, several organizations in one program.
+  - >-
+    opa.py, policy.py, storage.py, client.py, pyproject.toml, uv.lock, Makefile, PORTING.yaml,
+    deploy/**, migrations/**, adoption/**, every other ci/ path, a new dependency, a workflow, and every file of
+    harness-onion.
+  - Network, package-index access, hosted runners, API keys, telemetry and any paid service during acceptance.
+prefetchCommands: []
+offlineAcceptanceCommands: [["make","trust-fix-002-regression"],["make","zero-bill"],["make","trust-safe-adopt-dossiers"],["make","trust-safe-opa-engine"],["make","trust-sql-migrations"],["make","trust-access-start"]]
+offlineExecution: {"wrapperArgv":["./ci/verify-offline.sh"],"packetPathEnvironment":"HARNESS_TASK_PACKET","packetPathMode":"HASH_PINNED_READ_ONCE_NO_CHILD_PATH","commandTransport":"ARGV_ARRAY_V1","isolation":"OS_ENFORCED_DENY_ALL_OUTBOUND","sessionScope":"SINGLE_PROCESS_TREE","prefetchOutsideSession":false,"offlineEnvironment":{"UV_OFFLINE":"1","UV_FROZEN":"1","UV_NO_SYNC":"1"}}
+expectedEvidence:
+  - Every path of the pull request is in allowedPaths, and every entry of allowedPaths is used.
+  - The six offline commands pass in one process tree with all outbound network denied.
+  - >-
+    Source, offline unit, PR check and merge are the only evidence this packet can prove. The live tests, the questions to
+    the engine's darwin/arm64 file and the trials with other planes' programs were made on one developer's machine and
+    are not evidence. Nothing here was tried on Linux. Image, pod, deployment, runtime, assurance and tenant acceptance
+    stay open.
+rollback: >-
+  Revert the packet as a whole. Nothing is installed, no stored record changes its form, and policy:decide answers as
+  before. With the revert a number such as 1e999 is read as infinity again, issue 8 is open again,
+  and a registry is read by the rules of before.

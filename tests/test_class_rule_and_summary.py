@@ -1,9 +1,11 @@
 """Slot 323: the chain checkpoint's reader is off, class rule v2.6 is in force from slot 323 on, and the summary of the
 diagnostics counts one test once. Every case is made up; the three files are read as they stand in the tree."""
+import ast
 import hashlib
 import importlib.util
 import json
 import re
+import warnings
 from pathlib import Path
 
 import pytest
@@ -487,8 +489,21 @@ def _blind_spots(raw):
     return found + (["a sign by its name"] if b"\\" + b"N{" in raw else [])
 
 
+def _readable(raw):
+    """Python can read the file. In one that it cannot read, the rule judges a number by its form alone."""
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        try:
+            ast.parse(raw)
+        except (SyntaxError, ValueError, RecursionError):
+            return False
+    return True
+
+
 def test_no_python_file_has_what_the_rule_does_not_see():
     # If a file ever needs one of the three, this is red: first the rule is repaired, then the file comes.
+    # So is a file that Python cannot read: the rule's second lock asks the parser and has no answer there.
+    assert _readable(b'if p == "\\12":\n    pass\n') and not _readable(b'if p == ("\\12":\n    pass\n')
     line = b"# cod" + b"ing: "
     for raw, found in ((b"x = 1\n", []), (line + b"utf-8\n", []), (b"\n\n" + line + b"latin-1\n", []), (b"x = 1\n\xef\xbb\xbf", []),
                        (b"\xef\xbb\xbfx = 1\n", ["a UTF-8 mark"]), (line + b"latin-1\n", ["another encoding"]),
@@ -499,7 +514,8 @@ def test_no_python_file_has_what_the_rule_does_not_see():
         parts = path.relative_to(ROOT).parts
         if not any(part.startswith(".") or part in ("__pycache__", "node_modules") for part in parts[:-1]) and path.is_file():
             seen += 1
-            found = _blind_spots(path.read_bytes())
+            raw = path.read_bytes()
+            found = _blind_spots(raw) + ([] if _readable(raw) else ["Python cannot read it"])
             if found:
                 bad["/".join(parts)] = found
     assert seen > 700 and bad == {}
