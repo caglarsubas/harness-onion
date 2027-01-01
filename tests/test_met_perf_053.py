@@ -170,12 +170,14 @@ def test_exact_current_source_and_complete_history_chain():
     assert profile.validate() is None
     current = packets()
     accepted = profile.historical_catalog(current)
-    assert len(current) == 378 and len(accepted) == 358
+    assert len(current) == 383 and len(accepted) == 358
     assert set(accepted) == set(current) - {profile.NEW_PACKET, *profile.PRODUCT_PACKETS, profile.successor.NEW_PACKET, *profile.successor.PRODUCT_PACKETS,
                                             profile.successor.successor.NEW_PACKET,
                                             *profile.successor.successor.PRODUCT_PACKETS,
                                             profile.successor.successor.successor.NEW_PACKET,
-                                            *profile.successor.successor.successor.PRODUCT_PACKETS}
+                                            *profile.successor.successor.successor.PRODUCT_PACKETS,
+                                            profile.successor.successor.successor.successor.NEW_PACKET,
+                                            *profile.successor.successor.successor.successor.PRODUCT_PACKETS}
     assert len(p052.historical_catalog(current)) == 355
     assert len(p051.historical_catalog(current)) == 354
     assert len(m036.historical_catalog(current)) == 351
@@ -2744,7 +2746,7 @@ def test_validate_refuses_each_of_its_own_points_with_its_message(monkeypatch, c
     monkeypatch.setattr(profile, "authority", lambda: record)
     if change == "catalog":
         record["baselinePackets"].pop("MET-001")
-        message = "closed 378-packet catalog retaining the 363-packet checkpoint"
+        message = "closed 383-packet catalog retaining the 363-packet checkpoint"
     elif change in ("packet_form", "commands"):
         own_raw = profile.reviewed_bytes(OWN_PATH)
         own = _load_once(own_raw)

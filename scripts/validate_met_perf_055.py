@@ -1362,12 +1362,12 @@ def validate() -> None:
             == record["validatorNormalizedSha256"], "checkpoint off validator drift")
     paths = sorted((ROOT / "task-packets").glob("*.yaml"))
     old = set(record["baselinePackets"])
-    require(len(paths) == 378
-            and {path.stem for path in paths} == old | {NEW_PACKET, successor.NEW_PACKET, *successor.PRODUCT_PACKETS} | set(PRODUCT_PACKETS),
-            "closed 378-packet catalog retaining the 371-packet checkpoint")
+    require(len(paths) == 383
+            and {path.stem for path in paths} == old | {NEW_PACKET, successor.NEW_PACKET, *successor.PRODUCT_PACKETS, successor.successor.NEW_PACKET, *successor.successor.PRODUCT_PACKETS} | set(PRODUCT_PACKETS),
+            "closed 383-packet catalog retaining the 371-packet checkpoint")
     packets = {}
     for path in paths:
-        if path.stem == successor.NEW_PACKET:
+        if path.stem in (successor.NEW_PACKET, successor.successor.NEW_PACKET, *successor.successor.PRODUCT_PACKETS):
             continue
         if path.stem in successor.PRODUCT_PACKETS:
             continue
@@ -1408,4 +1408,4 @@ def validate() -> None:
 
 if __name__ == "__main__":
     validate()
-    print("Checkpoint off valid: 378 current specifications at slot 323; 371-packet checkpoint and exact 367-packet predecessor; contract reviewed.")
+    print("Checkpoint off valid: 383 current specifications at slot 323; 371-packet checkpoint and exact 367-packet predecessor; contract reviewed.")
