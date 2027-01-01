@@ -23,7 +23,7 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parents[1]
 AUTHORITY_PATH = "architecture/working-path-authority.json"
-AUTHORITY_SHA256 = "45cd9ea1eaa5f4dc941423bee8dfb8aa30d166c88bbb1e5588fe9be4b6be9cc5"
+AUTHORITY_SHA256 = "b12661bd656cb9f4f7f5d5ef1c46b7f616f7f8a46baa14ee134088d5482874a1"
 VALIDATOR_PATH = "scripts/validate_met_039.py"
 BASE_COMMIT = "26e5d4ef3dd03fb9c024d0071f988260a032634a"
 NEW_PACKET = "MET-039"
