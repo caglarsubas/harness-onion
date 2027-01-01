@@ -1,0 +1,149 @@
+id: RUN-PATH-001
+repository: mas-harness-runtime-plane
+branch: codex/run-path-001-gateway
+objective: >-
+  Build the smallest gateway of the working path: a person signs in, opens a session, sees the notice, asks one
+  question and reads its answer with its source; without the right the person gets a refusal and nothing is asked. It
+  checks the person's token, asks policy-decision, hands the question to orchestration-api and gives the page a stream
+  of events.
+predecessors: [CONF-LINUX-001, RUN-UI-ADOPT-PINS-001A]
+allowedPaths: ["go/"]
+warmSourceAccess: PROHIBITED_DURING_IMPLEMENTATION
+sourceReuse: []
+contracts:
+  - >-
+    Base: main of mas-harness-runtime-plane as RUN-UI-ADOPT-PINS-001A leaves it, named by its content and not by a
+    commit: tree c871b004bea1900c1cd813fcc2b5e33e3f7aa277. If main holds anything else, the base moves in a revised
+    text before the build.
+  - >-
+    Go: the fourth command needs `go` on the PATH of the check's host, 1.26 or newer. The code uses
+    Go's standard library and no other module, so nothing is downloaded and no module store is needed. Without Go the
+    fourth command fails, and with it the check.
+  - >-
+    OPEN: the person is stated to orchestration-api and to the knowledge service (a caller key and the person's short
+    id), not proven to them. Mutual TLS between the services is still to come. Sessions live in memory: a restart
+    forgets them, and two gateways do not share them. go/README.md lists these limits and all others.
+  - >-
+    Linux condition: a PASS of CONF-LINUX-001 is required before the release, not before this packet is written,
+    checked or merged. CONF-LINUX-001 is a predecessor for that reason. This packet claims nothing about Linux.
+  - >-
+    Commands: the first three are those of RUN-UI-ADOPT-PINS-001A, unchanged. The fourth runs all Go tests that need
+    no port. In them servers and callers meet in memory, TLS included; the neighbours are stand-ins in the test.
+  - >-
+    Tests that open a port: three, in go/porttests, behind the build tag ports. The official check does not run them,
+    because it gives no port. Two start the built gateway as a program of its own: one asks it over TLS on 127.0.0.1,
+    one checks that each of the two CAs is believed in its own place. The third opens the ports in the test's own
+    process and checks that a taken port is refused with an error of its own. The three run on the
+    lane's Mac (macOS, ARM64) before the pull request, which names the commit and the result. The native Linux run, a
+    condition of the release and not of the merge, runs them again: go test -tags ports ./porttests, in the folder go.
+  - >-
+    The first three commands need the files of RUN-UI-ADOPT-PINS-001A, a predecessor: tests/adoption, scripts/ and
+    adoption/ are not in this packet. On a tree without them the second command fails.
+  - >-
+    Calls between machines: TLS 1.3 alone, with the installation's one CA. Plain http is taken from and sent to
+    127.0.0.1 alone: without a certificate the gateway starts there alone, and it calls a neighbour there without TLS.
+    The customer's sign-in service has a CA of its own and may speak TLS 1.2.
+    Health is on a port of its own, without TLS. GET /health/ready answers 200 with exactly {"status":"ready"}, or 503 with
+    exactly {"status":"not_ready","reasonCode":"RECORD_NOT_WRITABLE"} while the record takes no line, or 503 with exactly
+    {"status":"not_ready","reasonCode":"STOPPING"} while the gateway stops. GET /health/live answers 200 with exactly
+    {"status":"alive"}.
+  - >-
+    A yes of policy-decision counts only in its exact form and only if it was judged after the question was sent.
+    Anything else, a yes with an obligation included, is no yes. The gateway asks with mutation true each time, also when a
+    person sends the same question again, so policy-decision judges anew and gives no answer that it kept. The time of its
+    judgement is a whole second: it may not lie before the second in which the gateway asked, nor after the moment at which
+    the answer came. There is no allowance for two clocks that differ: less than a second already refuses some questions, and
+    more refuses most or all. The person is then told to try again, not that they have no right, and nothing is asked. So
+    the machines of both programs must keep the same time. A question is taken only after the notice has gone
+    out: all of it was handed to the system without an error. Nobody confirms that it was read.
+    Known limit: when the policy engine is away, a person may read that they have no right, and the record gets a
+    refusal.
+    Known limit: two gateways must never use the same record file; nothing prevents it yet.
+  - >-
+    Record of questions: one file of the installation, one line for each question taken, ended or refused. The line is
+    on the disk before the reply, and before an answer goes out. If it cannot be written, the person is told to try
+    again and gets no task's id (the task may exist, and the same key finds it), and an answer that is ready goes out
+    without its text. A line has the person's short id,
+    the session, the task and the places of the sources, never a question, an answer, a token or a name. The gateway
+    never turns the file over or shortens it. After a sign-out, a session's end by time, a stop or a kill, a question can
+    have a first line and no last one.
+  - >-
+    Time of a question: if the gateway could read no end answerLimitSeconds after it took the question (330 unless set,
+    an hour at most), it ends the question itself, with a reason of its own that says only this. The task is not stopped
+    in orchestration-api, and an answer that is stored there later is not shown. The number must be larger than the
+    time that orchestration-api gives a task; the gateway does not check that.
+    On a computer that does not sleep meanwhile, the text of an answer is sent no later than showForSeconds after the
+    request for its last check, a time that does not begin anew when the answer arrives; then the gateway deletes it.
+  - >-
+    Registry: the form harness.planeon.ai/oidc-tenant-registry/v1alpha2, which is no published contract yet. The gateway
+    takes less than that form allows in four points: one issuer alone, for an installation serves one organization; RS256 is the one
+    algorithm; a key's exponent has 4 bytes at most; the services that the gateway needs must have an audience.
+    Sign-in: the token that a person brings is made out for the gateway, and the gateway sends it to that one sign-in service
+    alone. There it exchanges it (OAuth 2.0 token exchange, RFC 8693), with a client id and a secret of its own and the scope
+    that its settings name, for a second token of the same person that is made out for policy-decision. This second token
+    goes to policy-decision with each question, and to nobody else. orchestration-api and the knowledge service get no token
+    of the person: each gets a key of the gateway and the person's short id. A token made out for orchestration-api, by the
+    same exchange with another scope, is built and tested, and the first release does not use it.
+    What the sign-in service must allow: this client may make the exchange, and for that scope it gets an access token with
+    the audience that the registry names for policy-decision, with no other audience or client of the registry beside it,
+    from the same issuer, for the same person and organization, and no refresh token with it. The gateway checks the second
+    token as it checks the first. If anything of this is missing, the question is not sent and the person is told to try
+    again. The second token stays in memory and is used again until it or the first one ends.
+    With a registry that has more than one issuer the gateway does not start. The registry is read once, at the start.
+    A token that is bound or limited in a way this service does not check (the claims cnf and authorization_details)
+    is refused.
+  - >-
+    Bounds: a body of 32,768 bytes, 30 questions of a person in a minute, wrong bodies counted; 2,000 connections for calls
+    and 64 for health. A refused token ends its connection, 15 seconds after its request began at the latest. There is no
+    limit of other requests per second. Whoever reaches the health port can take all its places, and the cluster may then
+    restart the program; so the cluster's network rules have to open that port to the cluster's own checks and the console's
+    page (CTRL-CONSOLE-TRUE-001), nobody else.
+  - >-
+    Routes under /experience/v1/sessions: open a session, read it, end it, ask a question, the stream of events, and the
+    words of an answer's sources. Calls that go out: the sign-in service; POST /trust/v1/policy:decide; POST and GET
+    /runtime/v1/tasks; POST /knowledge/v1/passages:resolve, for the words of the sources alone.
+  - >-
+    Differences from this repository's plan page, which this packet does not change: the gateway asks orchestration-api
+    itself, with no ai-gateway between them; it asks the knowledge service for the words of an answer's sources; ending a
+    session and reading those words are routes that the page does not list; input, cancel, approvals and evidence are not
+    built; there is no database and no event for other services; the code stands in go/ and not in services/; it takes Go
+    1.26 or newer, where the page names Go 1.26.7; there is no OpenTelemetry and no metrics route.
+  - >-
+    go/test-signin is a sign-in service for tests: invented people, no password, 127.0.0.1 alone. It is never shipped.
+deliverables:
+  - >-
+    go/gateway and go/internal: the gateway, with its settings read strictly, its secrets read from files, and the
+    record of questions.
+  - >-
+    go/test-signin: the sign-in service for tests.
+  - >-
+    The tests beside the code, go/porttests, and go/README.md with the routes, the start and the named limits.
+excluded:
+  - >-
+    Any other path of the repository, ci/** and the packets' folder included; any module from outside Go's standard
+    library; images, charts and databases; stopping a task and feedback; turning over, deleting
+    or protecting the record's file; a check of a question's or an answer's text;
+    any claim about Linux, load or a real model.
+prefetchCommands: []
+offlineAcceptanceCommands: [["python3","-I","-B","-m","unittest","discover","-s","tests/health"],["python3","-I","-B","-m","unittest","discover","-s","tests/adoption"],["python3","-I","-B","scripts/adoption_check.py","adoption/ag-ui"],["go","test","-C","go","-count=1","./..."]]
+offlineExecution: {"wrapperArgv":["./ci/verify-offline.sh"],"packetPathEnvironment":"HARNESS_TASK_PACKET","packetPathMode":"HASH_PINNED_READ_ONCE_NO_CHILD_PATH","commandTransport":"ARGV_ARRAY_V1","isolation":"OS_ENFORCED_DENY_ALL_OUTBOUND","sessionScope":"SINGLE_PROCESS_TREE","prefetchOutsideSession":false,"offlineEnvironment":{"UV_OFFLINE":"1","UV_FROZEN":"1","UV_NO_SYNC":"1"}}
+expectedEvidence:
+  - >-
+    The head's name-status has paths under go/ alone, all A.
+  - >-
+    The four commands pass without network and without a port, on a tree that has RUN-UI-ADOPT-PINS-001A.
+  - >-
+    With the right: one question, one answer with its source, over the stream. Without the right, without a valid
+    token, or with another person's session: a refusal, and orchestration-api is not asked.
+  - >-
+    No reply and no answer before its line is on the disk; no text of an answer whose line cannot be written; one end
+    for each question, also when orchestration-api is silent, away or has lost the task.
+  - >-
+    A foreign CA, another name in the certificate, a caller with TLS 1.2 and plain http on the call port are refused.
+  - >-
+    Evidence state: SOURCE_PREPARED. The three tests with a port and the runs with the real neighbours are reported
+    beside it with their machine, and never as a result of the official check. The last ones, of 2026-12-31, were
+    made on these files; after it only words in go/README.md changed, no line of code or test.
+rollback: >-
+  Revert this pull request. It adds the folder go/ alone and changes no file of an earlier packet. A record file that
+  a running gateway has written stays where it is; whoever runs it decides about it.

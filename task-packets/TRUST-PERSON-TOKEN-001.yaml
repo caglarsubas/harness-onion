@@ -1,0 +1,128 @@
+id: TRUST-PERSON-TOKEN-001
+repository: mas-harness-trust-plane
+branch: codex/trust-person-token-001
+objective: >-
+  policy-decision checks a person's token as sign-in services make them: claims that it does not use no longer refuse a
+  token, and nbf and jti may be missing. A token that is bound to a key or to a list of things is refused, and an answer
+  never outlives the token that asked.
+predecessors: ["CONF-LINUX-001", "TRUST-ACCESS-START-001"]
+allowedPaths: ["README.md", "ci/handlers/trust_person_token_001_tests.py", "ci/targets/trust-person-token-001.json", "migrations/guardrails/001_guardrails.sql", "migrations/policy/001_foundation.sql", "src/planeon_trust/common/access_token.py", "src/planeon_trust/common/decision.py", "src/planeon_trust/common/start.py", "tests/access/", "tests/engine/trust_material.py", "tests/foundation/migration_calls.sql", "tests/foundation/support.py", "tests/foundation/test_access_token.py", "tests/foundation/test_decision.py", "tests/foundation/test_dispatch_porting.py", "tests/foundation/test_migrations.py", "tests/foundation/test_opa_engine.py"]
+warmSourceAccess: PROHIBITED_DURING_IMPLEMENTATION
+sourceReuse: []
+contracts:
+  - >-
+    Base: main of mas-harness-trust-plane as TRUST-ACCESS-START-001 leaves it, named by its content and not by a commit: tree
+    b3a0ef14df7b489ad3eaf715cdf964cd80c1a27c. If main holds anything else, the base moves in a revised text before the
+    build. Every changed path is in allowedPaths and no file is deleted.
+  - >-
+    Linux: a current and independently verified native Linux AMD64 PASS of CONF-LINUX-001 is required before the release
+    of this program, not before this packet is written, checked or merged. It covers only what it tested.
+  - >-
+    First release, who judges a person's token: experience-gateway, with a check of its own in its own repository, and
+    policy-decision, with this one. orchestration-api takes the person from the gateway's statement, the knowledge service gets a
+    short id of the person, and model-service knows its caller by a key. The question page's server hands the token on and
+    looks only at its form and its life.
+  - >-
+    The first release installs neither guardrail-service nor usage-ledger. They keep the check in identity.py, and it refuses a
+    person's access token from Keycloak: 401 with TOKEN_MALFORMED if their registry names its issuer, for the token has more
+    than their eight claims and no nbf, and 403 with ISSUER_UNKNOWN if not.
+  - >-
+    Two forms of registry file: guardrail-service and usage-ledger read version v1alpha1 alone and policy-decision v1alpha2
+    alone. Each refuses the other's file at its start, so one file cannot serve both.
+  - >-
+    Needed in a token: iss, aud, sub, iat, exp and the organization's claim that the registry names, and in the header
+    alg, kid and the one typ that the registry names. nbf and jti may be missing; if they are there, they are checked.
+  - >-
+    Refused: a typ, issuer, key or algorithm that the registry does not name; a wrong signature; an audience that is not
+    this service's, or this service's beside another service or a sign-in client that the registry names; another value of the
+    organization's claim; a life over the registry's limit; a token before its begin, with the registry's allowance; a
+    token at its end or after it, without any allowance. crit in the header is refused.
+  - >-
+    Claims that limit: a token with cnf (good only with a key) or authorization_details (good only for what it lists) is
+    refused with TOKEN_MALFORMED, whatever the claim's value is, for nothing here checks such a limit.
+  - >-
+    Other claims: they refuse nothing and change nothing. No right comes from a token: it says who asks and for which
+    organization, and the signed policy alone gives rights. A role, a group or a scope in a token therefore gives nothing.
+    A scope takes nothing away either: the audience is the limit, and README.md says so. A limit under another name than the
+    two above is not recognized; the names in the log are there so that the administrator can look for one.
+  - >-
+    Names in the log: the name of a claim that is not used is written into the log once, from an accepted token alone,
+    never with its value, at most 256 names and 100 characters of each. This is the one piece of a request that a line
+    of the log may hold.
+  - >-
+    Programs: a program's own token is refused only because the sign-in service writes the organization's claim into
+    persons' tokens alone. The registry states that with audiencesForPersonsOnly; no token proves it.
+  - >-
+    Registry: version v1alpha2, with one audience for each service, the sign-in clients, the token's typ and the statement
+    above. The version of before is refused at the start and not translated. One organization has one sign-in service:
+    the loader refuses a registry that names an organization twice. The program itself still takes exactly one
+    sign-in service, for the organization of its policy. Its keys are read once, at the start.
+  - >-
+    README.md tells an operator how to change an old registry file for policy-decision, and which members a key may have:
+    a further member refuses the file, and so does a key for encryption, which a sign-in service can show beside its signing key. The program's own
+    settings.json does not change.
+  - >-
+    jti: one jti belongs to one person while its token lives. That is no protection against a copied token, which works
+    until it ends.
+  - >-
+    End of an answer: expiresAt of policy:decide is the earliest of the policy's end, the end of ttlSeconds (one
+    second at least, for a ttlSeconds of 0 and for a refusal) and the end of the token that asks now, also when the answer was kept from an earlier question. The clock is read once for each
+    question, as before: an answer whose token ends while the engine works is still given, with that end in it.
+  - >-
+    Not claimed: this packet does not say that it follows a published record for access tokens, for harness-onion has none
+    yet. It names its own rules. The record, its cases and the two other services are later work. 565 of 600
+    closed cases were played against the check outside this repository, and all agreed; the other 35 ask for an answer or a
+    reservation, which this check does not make. None of them shows the refusal of cnf, of
+    authorization_details or of an organization that is named twice: this packet's own tests alone show these three.
+  - >-
+    Engine's run: tests/engine/trust_material.py, decision.py and start.py change. The record of TRUST-SAFE-OPA-001 stays as
+    it is and speaks for the code of its own time. This packet claims no run of the sealed cases with the changed files.
+  - >-
+    Target: ci/targets/trust-person-token-001.json registers only trust-person-token, with no accepted variable, running
+    python3 -B ci/handlers/trust_person_token_001_tests.py, in the form of trust-access-start. It runs six named test
+    modules without a network and fails with one sentence without the four libraries.
+  - >-
+    What the check cannot run: the tests of the running program in tests/access/live/, which need 127.0.0.1, ::1 and a free port
+    8181, and run_real_engine.py and run_path_twice.py in tests/access/, which need the engine too. They are run by hand. The
+    official check runs none of them, and nothing may say that it did. They ran on one developer's Mac (arm64).
+    The native Linux run, a condition of the release, runs the tests in live/ and run_real_engine.py again; run_path_twice.py
+    needs macOS.
+  - >-
+    Trial program: tests/access/path_program.py can be started again in one folder, also after a kill. It keeps the files of the
+    first start and ends an engine of that folder that was left behind. It deletes nothing that it did not make itself in the same
+    run, and refuses a folder that has files of others under its names. It is for trying out, never for an installation.
+  - >-
+    Migrations: migrations/policy/001_foundation.sql and migrations/guardrails/001_guardrails.sql change by one line each;
+    the two digests below name the files as they are afterwards. Nothing is installed yet, so the files are changed in
+    their place. tests/foundation/test_migrations.py and two calls more in migration_calls.sql cover both lines. By hand, on a
+    throw-away PostgreSQL 16 without a network, all three files run and the 261 calls are answered as wanted; the official
+    check runs no database.
+  - "migrations/policy/001_foundation.sql, sha256 634bc869c8dbb9e6a1f445c81dd6d0b4ff3b5cae995a67456fc4344bf726be2f."
+  - "migrations/guardrails/001_guardrails.sql, sha256 6ee04d0a6cd952ed630857638d6ffcf50e86b4289bef62742f6a98073f70ff05."
+  - >-
+    Dispatch: in tests/foundation/test_dispatch_porting.py the closed set of target names gains trust-person-token, and
+    one line names its owner. Its other assertions keep their bytes.
+deliverables:
+  - The check and the loader of the registry in access_token.py, with their tests in tests/foundation/test_access_token.py.
+  - The end of an answer in decision.py, and the check's place in start.py.
+  - The trial files of tests/access/ and the tests' own registries in the new form, with tokens in the form that a Keycloak 26 made in a trial.
+  - The descriptor and its handler, each LF-only UTF-8 without a byte order mark, mode 100644.
+excluded:
+  - >-
+    guardrail-service, usage-ledger and the check in identity.py; the clock that is read again when an answer is given; reading keys
+    again without a new start; a person known by another claim than sub, as Microsoft Entra ID needs; a sign-out before the token's end.
+  - Every other ci/ path, a new dependency, a chart, a new migration file, an image, an installation, and every file of harness-onion.
+  - Network, package-index access, hosted runners, API keys, telemetry and any paid service during acceptance.
+prefetchCommands: []
+offlineAcceptanceCommands: [["make","trust-fix-002-regression"],["make","zero-bill"],["make","trust-safe-adopt-dossiers"],["make","trust-safe-opa-engine"],["make","trust-sql-migrations"],["make","trust-access-start"],["make","trust-person-token"]]
+offlineExecution: {"wrapperArgv":["./ci/verify-offline.sh"],"packetPathEnvironment":"HARNESS_TASK_PACKET","packetPathMode":"HASH_PINNED_READ_ONCE_NO_CHILD_PATH","commandTransport":"ARGV_ARRAY_V1","isolation":"OS_ENFORCED_DENY_ALL_OUTBOUND","sessionScope":"SINGLE_PROCESS_TREE","prefetchOutsideSession":false,"offlineEnvironment":{"UV_OFFLINE":"1","UV_FROZEN":"1","UV_NO_SYNC":"1"}}
+expectedEvidence:
+  - Every path of the pull request is in allowedPaths, and every entry of allowedPaths is used.
+  - The seven offline commands pass in one process tree with all outbound network denied.
+  - >-
+    Source, offline unit, PR check and merge are the only evidence this packet can prove. No real sign-in service was asked with these
+    files; the tests' tokens have the claims that a Keycloak 26 made in another trial. Nothing here was tried on Linux. Image, deployment, runtime, assurance and tenant
+    acceptance stay open.
+rollback: >-
+  Revert the packet as a whole. Nothing is installed and no stored record changes its form. With the revert the program
+  needs a registry of version v1alpha1 again, and it refuses every token that has one claim more than its eight.

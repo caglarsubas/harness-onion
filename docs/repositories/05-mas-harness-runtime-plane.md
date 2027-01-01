@@ -72,6 +72,7 @@ mas-harness-runtime-plane/
 ├── migrations/
 │   └── interaction/
 ├── deploy/helm/
+├── go/
 ├── reference-client/
 │   └── src/app/
 ├── fixtures/{failures,interactions,routing,streaming}/
@@ -84,7 +85,6 @@ mas-harness-runtime-plane/
 ```
 
 ## Deployables and toolchain
-
 - `ai-gateway`: Go 1.26.7, OpenTelemetry, and SSE support ([ADR 0012](../adr/0012-hot-path-language.md)); its packet chooses the Go libraries, with exact versions frozen in `go.mod` and `go.sum`, and the build generates the internal contract bindings from the pinned `mas-harness-contracts` snapshot.
 - `experience-gateway`: Go 1.26.7 (ADR 0012), same toolchain, separate image/process and service account; its packet chooses the Go module and libraries.
 - `reference-channel-ui`: Node 24.20.0 LTS, Next.js 16.3.3 Active LTS App
@@ -165,6 +165,7 @@ Public source provenance is recorded only in `architecture/reuse-map.yaml`, `arc
 6. `PLANE-BOOTSTRAP-R05-health-shell`: Bootstrap R05 mas-harness-runtime-plane as a health-only shell over its empty initial commit (owner PA-D1 (D1a), the KN-001 pattern): exact CPython 3.12.14, standard library only, one health module with its unittest, and harness-onion's four offline transport files at verifier bundle v9's pins; no image, database, deployment, hosted workflow, model server, Makefile, porting ledger or runtime code (published by MET-009). It precedes RUN-001 by harness-onion's plane-shell ordering annex and is verifiable only once the owner installs verifier bundle v9.
 7. `RUN-UI-ADOPT-PINS-001-ag-ui-dossier`: G1, and G2 in part, for H4's AG-UI baseline: a records-only dossier with exact pins of AG-UI's own event definitions (three protobuf files at the commit of the release tag @ag-ui/proto@1.0.4) and, as records, of six npm tarballs; a declared-licence inventory, a CycloneDX SBOM, NOTICE, a release-age review and a stdlib checker with its test. Signatures, known vulnerabilities and licence texts are recorded as open, never as passed. No runtime code, no service, no JavaScript toolchain, no artifact bytes. Published by MET-033 at slot 315 (K = 1); it follows PLANE-BOOTSTRAP-R05, its predecessor. The adapter is a later packet.
 8. `RUN-UI-ADOPT-PINS-001A-ag-ui-dossier`: over RUN-UI-ADOPT-PINS-001, which is published, was never built and is replaced by this packet: the same records-only dossier for H4's AG-UI baseline. The closed key set of its npm entries now has the tarball's size, the value of their member kind and the JSON types of four members are stated, and every pin, path, command and open line is equal. Signatures, known vulnerabilities and licence texts stay open, never recorded as passed. No runtime code, no service, no artifact bytes.
+9. `RUN-PATH-001-gateway`: over RUN-UI-ADOPT-PINS-001A, the smallest gateway of the working path, in Go and in the folder go/: a person signs in, opens a session, sees the notice, asks one question and reads its answer with its source; without the right the person gets a refusal and nothing is asked. It checks the person's token, asks policy-decision, hands the question to orchestration-api itself and writes a line in a record file for each question taken, ended or refused. Sessions live in memory. No mutual TLS between the services, no database, no events for other services, no stopping of a task, no image and no chart. The official check opens no port, and the packet claims nothing about Linux.
 
 ## Testing, verification, and acceptance
 
