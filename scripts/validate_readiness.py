@@ -158,7 +158,7 @@ EXPECTED_BASE_SOURCES = {
     "harness-onion-raster",
 }
 
-EXPECTED_PACKET_COUNT = 371
+EXPECTED_PACKET_COUNT = 378
 EXPECTED_REUSE_PATH_COUNT = 5107
 LIVE_CAMPAIGN_PACKET_IDS = {
     "CONF-A1-001",
@@ -5379,6 +5379,16 @@ def validate_packets(
                             for path in packets["MET-PERF-055"]["allowedPaths"]
                             if path in authority_owner or path.startswith(("architecture/", "scripts/"))})
     authority_owner["task-packets/MET-PERF-055.yaml"] = "MET-PERF-055"
+    authority_owner.update({path: "MET-039"
+                            for path in packets["MET-039"]["allowedPaths"]
+                            if path in authority_owner or path.startswith(("architecture/", "scripts/"))})
+    authority_owner["task-packets/MET-039.yaml"] = "MET-039"
+    authority_owner["task-packets/CON-RETRIEVAL-001.yaml"] = "MET-039"
+    authority_owner["task-packets/EXEC-ORCH-PG-001.yaml"] = "MET-039"
+    authority_owner["task-packets/MODEL-PATH-001.yaml"] = "MET-039"
+    authority_owner["task-packets/TRUST-ACCESS-START-001.yaml"] = "MET-039"
+    authority_owner["task-packets/CTRL-ASK-PAGE-001.yaml"] = "MET-039"
+    authority_owner["task-packets/RUN-UI-ADOPT-PINS-001A.yaml"] = "MET-039"
     authority_owner["task-packets/KN-TRANSPORT-001A.yaml"] = "MET-PERF-055"
     authority_owner["task-packets/CTRL-SQL-FIX-001.yaml"] = "MET-PERF-055"
     authority_owner["task-packets/TRUST-SQL-FIX-001.yaml"] = "MET-PERF-055"

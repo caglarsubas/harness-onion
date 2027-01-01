@@ -1,0 +1,324 @@
+{
+ "baseDiagnostics": 165,
+ "closes": 14,
+ "counts": {
+  "EXEC-001 x EXEC-ORCH-PG-001": 3,
+  "EXEC-002 x EXEC-ORCH-PG-001": 3,
+  "EXEC-ORCH-001 x EXEC-ORCH-PG-001": 6,
+  "MODEL-001 x MODEL-PATH-001": 2
+ },
+ "liveDiagnosticsWithProducts": 179,
+ "noPredecessorSemantics": "no entry states that a product supersedes or succeeds the packet it overlaps",
+ "pairs": [
+  {
+   "message": "unordered same-repository packets EXEC-001 and EXEC-ORCH-PG-001 overlap at 'services/' and 'services/orchestration-api/'",
+   "overlap": [
+    "services/",
+    "services/orchestration-api/"
+   ],
+   "packets": [
+    {
+     "id": "EXEC-001",
+     "sha256": "7a6a95f429315d157c8f2ee4bcfb63584bbfd2ae9dcfb26420adaf30fbf76108"
+    },
+    {
+     "id": "EXEC-ORCH-PG-001",
+     "sha256": "29efda7c3350e83d6b37911bb8e45ced5f48d1f8571720b2763a925b081ae396"
+    }
+   ],
+   "reason": {
+    "olderPacket": "EXEC-001",
+    "ruling": "ORC-324-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets EXEC-001 and EXEC-ORCH-PG-001 overlap at 'services/' and 'services/orchestration-worker/'",
+   "overlap": [
+    "services/",
+    "services/orchestration-worker/"
+   ],
+   "packets": [
+    {
+     "id": "EXEC-001",
+     "sha256": "7a6a95f429315d157c8f2ee4bcfb63584bbfd2ae9dcfb26420adaf30fbf76108"
+    },
+    {
+     "id": "EXEC-ORCH-PG-001",
+     "sha256": "29efda7c3350e83d6b37911bb8e45ced5f48d1f8571720b2763a925b081ae396"
+    }
+   ],
+   "reason": {
+    "olderPacket": "EXEC-001",
+    "ruling": "ORC-324-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets EXEC-001 and EXEC-ORCH-PG-001 overlap at 'migrations/' and 'migrations/orchestration/'",
+   "overlap": [
+    "migrations/",
+    "migrations/orchestration/"
+   ],
+   "packets": [
+    {
+     "id": "EXEC-001",
+     "sha256": "7a6a95f429315d157c8f2ee4bcfb63584bbfd2ae9dcfb26420adaf30fbf76108"
+    },
+    {
+     "id": "EXEC-ORCH-PG-001",
+     "sha256": "29efda7c3350e83d6b37911bb8e45ced5f48d1f8571720b2763a925b081ae396"
+    }
+   ],
+   "reason": {
+    "olderPacket": "EXEC-001",
+    "ruling": "ORC-324-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets EXEC-002 and EXEC-ORCH-PG-001 overlap at 'src/planeon_execution/' and 'src/planeon_execution/orchestration/'",
+   "overlap": [
+    "src/planeon_execution/",
+    "src/planeon_execution/orchestration/"
+   ],
+   "packets": [
+    {
+     "id": "EXEC-002",
+     "sha256": "a8eeb8d1a1c56c87329818c827d398a329356420fdc2dd0b9df8e8d23f4c76c5"
+    },
+    {
+     "id": "EXEC-ORCH-PG-001",
+     "sha256": "29efda7c3350e83d6b37911bb8e45ced5f48d1f8571720b2763a925b081ae396"
+    }
+   ],
+   "reason": {
+    "olderPacket": "EXEC-002",
+    "ruling": "ORC-324-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets EXEC-002 and EXEC-ORCH-PG-001 overlap at 'services/' and 'services/orchestration-api/'",
+   "overlap": [
+    "services/",
+    "services/orchestration-api/"
+   ],
+   "packets": [
+    {
+     "id": "EXEC-002",
+     "sha256": "a8eeb8d1a1c56c87329818c827d398a329356420fdc2dd0b9df8e8d23f4c76c5"
+    },
+    {
+     "id": "EXEC-ORCH-PG-001",
+     "sha256": "29efda7c3350e83d6b37911bb8e45ced5f48d1f8571720b2763a925b081ae396"
+    }
+   ],
+   "reason": {
+    "olderPacket": "EXEC-002",
+    "ruling": "ORC-324-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets EXEC-002 and EXEC-ORCH-PG-001 overlap at 'services/' and 'services/orchestration-worker/'",
+   "overlap": [
+    "services/",
+    "services/orchestration-worker/"
+   ],
+   "packets": [
+    {
+     "id": "EXEC-002",
+     "sha256": "a8eeb8d1a1c56c87329818c827d398a329356420fdc2dd0b9df8e8d23f4c76c5"
+    },
+    {
+     "id": "EXEC-ORCH-PG-001",
+     "sha256": "29efda7c3350e83d6b37911bb8e45ced5f48d1f8571720b2763a925b081ae396"
+    }
+   ],
+   "reason": {
+    "olderPacket": "EXEC-002",
+    "ruling": "ORC-324-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets EXEC-ORCH-001 and EXEC-ORCH-PG-001 overlap at 'services/orchestration-api/' and 'services/orchestration-api/'",
+   "overlap": [
+    "services/orchestration-api/",
+    "services/orchestration-api/"
+   ],
+   "packets": [
+    {
+     "id": "EXEC-ORCH-001",
+     "sha256": "bab8ff0d2a85f22484c29011836c2458449755634bf27b3462199ef445354d75"
+    },
+    {
+     "id": "EXEC-ORCH-PG-001",
+     "sha256": "29efda7c3350e83d6b37911bb8e45ced5f48d1f8571720b2763a925b081ae396"
+    }
+   ],
+   "reason": {
+    "olderPacket": "EXEC-ORCH-001",
+    "ruling": "ORC-324-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets EXEC-ORCH-001 and EXEC-ORCH-PG-001 overlap at 'services/orchestration-worker/' and 'services/orchestration-worker/'",
+   "overlap": [
+    "services/orchestration-worker/",
+    "services/orchestration-worker/"
+   ],
+   "packets": [
+    {
+     "id": "EXEC-ORCH-001",
+     "sha256": "bab8ff0d2a85f22484c29011836c2458449755634bf27b3462199ef445354d75"
+    },
+    {
+     "id": "EXEC-ORCH-PG-001",
+     "sha256": "29efda7c3350e83d6b37911bb8e45ced5f48d1f8571720b2763a925b081ae396"
+    }
+   ],
+   "reason": {
+    "olderPacket": "EXEC-ORCH-001",
+    "ruling": "ORC-324-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets EXEC-ORCH-001 and EXEC-ORCH-PG-001 overlap at 'src/planeon_execution/orchestration/' and 'src/planeon_execution/orchestration/'",
+   "overlap": [
+    "src/planeon_execution/orchestration/",
+    "src/planeon_execution/orchestration/"
+   ],
+   "packets": [
+    {
+     "id": "EXEC-ORCH-001",
+     "sha256": "bab8ff0d2a85f22484c29011836c2458449755634bf27b3462199ef445354d75"
+    },
+    {
+     "id": "EXEC-ORCH-PG-001",
+     "sha256": "29efda7c3350e83d6b37911bb8e45ced5f48d1f8571720b2763a925b081ae396"
+    }
+   ],
+   "reason": {
+    "olderPacket": "EXEC-ORCH-001",
+    "ruling": "ORC-324-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets EXEC-ORCH-001 and EXEC-ORCH-PG-001 overlap at 'migrations/orchestration/' and 'migrations/orchestration/'",
+   "overlap": [
+    "migrations/orchestration/",
+    "migrations/orchestration/"
+   ],
+   "packets": [
+    {
+     "id": "EXEC-ORCH-001",
+     "sha256": "bab8ff0d2a85f22484c29011836c2458449755634bf27b3462199ef445354d75"
+    },
+    {
+     "id": "EXEC-ORCH-PG-001",
+     "sha256": "29efda7c3350e83d6b37911bb8e45ced5f48d1f8571720b2763a925b081ae396"
+    }
+   ],
+   "reason": {
+    "olderPacket": "EXEC-ORCH-001",
+    "ruling": "ORC-324-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets EXEC-ORCH-001 and EXEC-ORCH-PG-001 overlap at 'tests/orchestration/' and 'tests/orchestration/'",
+   "overlap": [
+    "tests/orchestration/",
+    "tests/orchestration/"
+   ],
+   "packets": [
+    {
+     "id": "EXEC-ORCH-001",
+     "sha256": "bab8ff0d2a85f22484c29011836c2458449755634bf27b3462199ef445354d75"
+    },
+    {
+     "id": "EXEC-ORCH-PG-001",
+     "sha256": "29efda7c3350e83d6b37911bb8e45ced5f48d1f8571720b2763a925b081ae396"
+    }
+   ],
+   "reason": {
+    "olderPacket": "EXEC-ORCH-001",
+    "ruling": "ORC-324-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets EXEC-ORCH-001 and EXEC-ORCH-PG-001 overlap at 'fixtures/orchestration/' and 'fixtures/orchestration/'",
+   "overlap": [
+    "fixtures/orchestration/",
+    "fixtures/orchestration/"
+   ],
+   "packets": [
+    {
+     "id": "EXEC-ORCH-001",
+     "sha256": "bab8ff0d2a85f22484c29011836c2458449755634bf27b3462199ef445354d75"
+    },
+    {
+     "id": "EXEC-ORCH-PG-001",
+     "sha256": "29efda7c3350e83d6b37911bb8e45ced5f48d1f8571720b2763a925b081ae396"
+    }
+   ],
+   "reason": {
+    "olderPacket": "EXEC-ORCH-001",
+    "ruling": "ORC-324-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets MODEL-001 and MODEL-PATH-001 overlap at 'src/planeon_model/' and 'src/planeon_model/service/'",
+   "overlap": [
+    "src/planeon_model/",
+    "src/planeon_model/service/"
+   ],
+   "packets": [
+    {
+     "id": "MODEL-001",
+     "sha256": "753847ad57b2247a281b23c8f7db1956da3ae5d33f32433b25e80d44585160c0"
+    },
+    {
+     "id": "MODEL-PATH-001",
+     "sha256": "ca6d05d869503647c7e6352bedd5602426ff240184c7f784aca83bcbd17546a2"
+    }
+   ],
+   "reason": {
+    "olderPacket": "MODEL-001",
+    "ruling": "ORC-324-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets MODEL-001 and MODEL-PATH-001 overlap at 'README.md' and 'README.md'",
+   "overlap": [
+    "README.md",
+    "README.md"
+   ],
+   "packets": [
+    {
+     "id": "MODEL-001",
+     "sha256": "753847ad57b2247a281b23c8f7db1956da3ae5d33f32433b25e80d44585160c0"
+    },
+    {
+     "id": "MODEL-PATH-001",
+     "sha256": "ca6d05d869503647c7e6352bedd5602426ff240184c7f784aca83bcbd17546a2"
+    }
+   ],
+   "reason": {
+    "olderPacket": "MODEL-001",
+    "ruling": "ORC-324-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  }
+ ],
+ "rule": "remove exactly these messages, each present exactly once, only while every listed packet's YAML bytes equal the pinned sha256; any other message, or a changed byte, stays a diagnostic",
+ "singles": []
+}
