@@ -1,0 +1,1181 @@
+{
+ "baseDiagnostics": 179,
+ "closes": 53,
+ "counts": {
+  "CTRL-INTEGRATE-001 x CTRL-CONSOLE-TRUE-001": 4,
+  "KN-002 x KN-PATH-001": 20,
+  "KN-RET-001 x KN-PATH-001": 29
+ },
+ "liveDiagnosticsWithProducts": 232,
+ "noPredecessorSemantics": "no entry states that a product supersedes or succeeds the packet it overlaps",
+ "pairs": [
+  {
+   "message": "unordered same-repository packets KN-002 and KN-PATH-001 overlap at 'src/planeon_knowledge/' and 'src/planeon_knowledge/common/identity_forms.py'",
+   "overlap": [
+    "src/planeon_knowledge/",
+    "src/planeon_knowledge/common/identity_forms.py"
+   ],
+   "packets": [
+    {
+     "id": "KN-002",
+     "sha256": "96a61677ee41b973a9282f858c4f355d54afe4b2c5f47d6cc18aea2114226fb6"
+    },
+    {
+     "id": "KN-PATH-001",
+     "sha256": "0eb46c076e0c11a5cb19e8f7ed66680d2907950c28fa0deac5b2f77acfccbe97"
+    }
+   ],
+   "reason": {
+    "olderPacket": "KN-002",
+    "ruling": "ORC-325-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets KN-002 and KN-PATH-001 overlap at 'src/planeon_knowledge/' and 'src/planeon_knowledge/retrieval/__init__.py'",
+   "overlap": [
+    "src/planeon_knowledge/",
+    "src/planeon_knowledge/retrieval/__init__.py"
+   ],
+   "packets": [
+    {
+     "id": "KN-002",
+     "sha256": "96a61677ee41b973a9282f858c4f355d54afe4b2c5f47d6cc18aea2114226fb6"
+    },
+    {
+     "id": "KN-PATH-001",
+     "sha256": "0eb46c076e0c11a5cb19e8f7ed66680d2907950c28fa0deac5b2f77acfccbe97"
+    }
+   ],
+   "reason": {
+    "olderPacket": "KN-002",
+    "ruling": "ORC-325-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets KN-002 and KN-PATH-001 overlap at 'src/planeon_knowledge/' and 'src/planeon_knowledge/retrieval/asgi.py'",
+   "overlap": [
+    "src/planeon_knowledge/",
+    "src/planeon_knowledge/retrieval/asgi.py"
+   ],
+   "packets": [
+    {
+     "id": "KN-002",
+     "sha256": "96a61677ee41b973a9282f858c4f355d54afe4b2c5f47d6cc18aea2114226fb6"
+    },
+    {
+     "id": "KN-PATH-001",
+     "sha256": "0eb46c076e0c11a5cb19e8f7ed66680d2907950c28fa0deac5b2f77acfccbe97"
+    }
+   ],
+   "reason": {
+    "olderPacket": "KN-002",
+    "ruling": "ORC-325-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets KN-002 and KN-PATH-001 overlap at 'src/planeon_knowledge/' and 'src/planeon_knowledge/retrieval/contracts.py'",
+   "overlap": [
+    "src/planeon_knowledge/",
+    "src/planeon_knowledge/retrieval/contracts.py"
+   ],
+   "packets": [
+    {
+     "id": "KN-002",
+     "sha256": "96a61677ee41b973a9282f858c4f355d54afe4b2c5f47d6cc18aea2114226fb6"
+    },
+    {
+     "id": "KN-PATH-001",
+     "sha256": "0eb46c076e0c11a5cb19e8f7ed66680d2907950c28fa0deac5b2f77acfccbe97"
+    }
+   ],
+   "reason": {
+    "olderPacket": "KN-002",
+    "ruling": "ORC-325-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets KN-002 and KN-PATH-001 overlap at 'src/planeon_knowledge/' and 'src/planeon_knowledge/retrieval/generations.py'",
+   "overlap": [
+    "src/planeon_knowledge/",
+    "src/planeon_knowledge/retrieval/generations.py"
+   ],
+   "packets": [
+    {
+     "id": "KN-002",
+     "sha256": "96a61677ee41b973a9282f858c4f355d54afe4b2c5f47d6cc18aea2114226fb6"
+    },
+    {
+     "id": "KN-PATH-001",
+     "sha256": "0eb46c076e0c11a5cb19e8f7ed66680d2907950c28fa0deac5b2f77acfccbe97"
+    }
+   ],
+   "reason": {
+    "olderPacket": "KN-002",
+    "ruling": "ORC-325-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets KN-002 and KN-PATH-001 overlap at 'src/planeon_knowledge/' and 'src/planeon_knowledge/retrieval/hand_load.py'",
+   "overlap": [
+    "src/planeon_knowledge/",
+    "src/planeon_knowledge/retrieval/hand_load.py"
+   ],
+   "packets": [
+    {
+     "id": "KN-002",
+     "sha256": "96a61677ee41b973a9282f858c4f355d54afe4b2c5f47d6cc18aea2114226fb6"
+    },
+    {
+     "id": "KN-PATH-001",
+     "sha256": "0eb46c076e0c11a5cb19e8f7ed66680d2907950c28fa0deac5b2f77acfccbe97"
+    }
+   ],
+   "reason": {
+    "olderPacket": "KN-002",
+    "ruling": "ORC-325-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets KN-002 and KN-PATH-001 overlap at 'src/planeon_knowledge/' and 'src/planeon_knowledge/retrieval/last_check.py'",
+   "overlap": [
+    "src/planeon_knowledge/",
+    "src/planeon_knowledge/retrieval/last_check.py"
+   ],
+   "packets": [
+    {
+     "id": "KN-002",
+     "sha256": "96a61677ee41b973a9282f858c4f355d54afe4b2c5f47d6cc18aea2114226fb6"
+    },
+    {
+     "id": "KN-PATH-001",
+     "sha256": "0eb46c076e0c11a5cb19e8f7ed66680d2907950c28fa0deac5b2f77acfccbe97"
+    }
+   ],
+   "reason": {
+    "olderPacket": "KN-002",
+    "ruling": "ORC-325-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets KN-002 and KN-PATH-001 overlap at 'src/planeon_knowledge/' and 'src/planeon_knowledge/retrieval/passages.py'",
+   "overlap": [
+    "src/planeon_knowledge/",
+    "src/planeon_knowledge/retrieval/passages.py"
+   ],
+   "packets": [
+    {
+     "id": "KN-002",
+     "sha256": "96a61677ee41b973a9282f858c4f355d54afe4b2c5f47d6cc18aea2114226fb6"
+    },
+    {
+     "id": "KN-PATH-001",
+     "sha256": "0eb46c076e0c11a5cb19e8f7ed66680d2907950c28fa0deac5b2f77acfccbe97"
+    }
+   ],
+   "reason": {
+    "olderPacket": "KN-002",
+    "ruling": "ORC-325-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets KN-002 and KN-PATH-001 overlap at 'src/planeon_knowledge/' and 'src/planeon_knowledge/retrieval/permission.py'",
+   "overlap": [
+    "src/planeon_knowledge/",
+    "src/planeon_knowledge/retrieval/permission.py"
+   ],
+   "packets": [
+    {
+     "id": "KN-002",
+     "sha256": "96a61677ee41b973a9282f858c4f355d54afe4b2c5f47d6cc18aea2114226fb6"
+    },
+    {
+     "id": "KN-PATH-001",
+     "sha256": "0eb46c076e0c11a5cb19e8f7ed66680d2907950c28fa0deac5b2f77acfccbe97"
+    }
+   ],
+   "reason": {
+    "olderPacket": "KN-002",
+    "ruling": "ORC-325-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets KN-002 and KN-PATH-001 overlap at 'src/planeon_knowledge/' and 'src/planeon_knowledge/retrieval/ranking.py'",
+   "overlap": [
+    "src/planeon_knowledge/",
+    "src/planeon_knowledge/retrieval/ranking.py"
+   ],
+   "packets": [
+    {
+     "id": "KN-002",
+     "sha256": "96a61677ee41b973a9282f858c4f355d54afe4b2c5f47d6cc18aea2114226fb6"
+    },
+    {
+     "id": "KN-PATH-001",
+     "sha256": "0eb46c076e0c11a5cb19e8f7ed66680d2907950c28fa0deac5b2f77acfccbe97"
+    }
+   ],
+   "reason": {
+    "olderPacket": "KN-002",
+    "ruling": "ORC-325-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets KN-002 and KN-PATH-001 overlap at 'src/planeon_knowledge/' and 'src/planeon_knowledge/retrieval/secret_file.py'",
+   "overlap": [
+    "src/planeon_knowledge/",
+    "src/planeon_knowledge/retrieval/secret_file.py"
+   ],
+   "packets": [
+    {
+     "id": "KN-002",
+     "sha256": "96a61677ee41b973a9282f858c4f355d54afe4b2c5f47d6cc18aea2114226fb6"
+    },
+    {
+     "id": "KN-PATH-001",
+     "sha256": "0eb46c076e0c11a5cb19e8f7ed66680d2907950c28fa0deac5b2f77acfccbe97"
+    }
+   ],
+   "reason": {
+    "olderPacket": "KN-002",
+    "ruling": "ORC-325-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets KN-002 and KN-PATH-001 overlap at 'src/planeon_knowledge/' and 'src/planeon_knowledge/retrieval/serve.py'",
+   "overlap": [
+    "src/planeon_knowledge/",
+    "src/planeon_knowledge/retrieval/serve.py"
+   ],
+   "packets": [
+    {
+     "id": "KN-002",
+     "sha256": "96a61677ee41b973a9282f858c4f355d54afe4b2c5f47d6cc18aea2114226fb6"
+    },
+    {
+     "id": "KN-PATH-001",
+     "sha256": "0eb46c076e0c11a5cb19e8f7ed66680d2907950c28fa0deac5b2f77acfccbe97"
+    }
+   ],
+   "reason": {
+    "olderPacket": "KN-002",
+    "ruling": "ORC-325-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets KN-002 and KN-PATH-001 overlap at 'src/planeon_knowledge/' and 'src/planeon_knowledge/retrieval/service.py'",
+   "overlap": [
+    "src/planeon_knowledge/",
+    "src/planeon_knowledge/retrieval/service.py"
+   ],
+   "packets": [
+    {
+     "id": "KN-002",
+     "sha256": "96a61677ee41b973a9282f858c4f355d54afe4b2c5f47d6cc18aea2114226fb6"
+    },
+    {
+     "id": "KN-PATH-001",
+     "sha256": "0eb46c076e0c11a5cb19e8f7ed66680d2907950c28fa0deac5b2f77acfccbe97"
+    }
+   ],
+   "reason": {
+    "olderPacket": "KN-002",
+    "ruling": "ORC-325-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets KN-002 and KN-PATH-001 overlap at 'src/planeon_knowledge/' and 'src/planeon_knowledge/retrieval/settings.py'",
+   "overlap": [
+    "src/planeon_knowledge/",
+    "src/planeon_knowledge/retrieval/settings.py"
+   ],
+   "packets": [
+    {
+     "id": "KN-002",
+     "sha256": "96a61677ee41b973a9282f858c4f355d54afe4b2c5f47d6cc18aea2114226fb6"
+    },
+    {
+     "id": "KN-PATH-001",
+     "sha256": "0eb46c076e0c11a5cb19e8f7ed66680d2907950c28fa0deac5b2f77acfccbe97"
+    }
+   ],
+   "reason": {
+    "olderPacket": "KN-002",
+    "ruling": "ORC-325-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets KN-002 and KN-PATH-001 overlap at 'src/planeon_knowledge/' and 'src/planeon_knowledge/retrieval/store_pg.py'",
+   "overlap": [
+    "src/planeon_knowledge/",
+    "src/planeon_knowledge/retrieval/store_pg.py"
+   ],
+   "packets": [
+    {
+     "id": "KN-002",
+     "sha256": "96a61677ee41b973a9282f858c4f355d54afe4b2c5f47d6cc18aea2114226fb6"
+    },
+    {
+     "id": "KN-PATH-001",
+     "sha256": "0eb46c076e0c11a5cb19e8f7ed66680d2907950c28fa0deac5b2f77acfccbe97"
+    }
+   ],
+   "reason": {
+    "olderPacket": "KN-002",
+    "ruling": "ORC-325-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets KN-002 and KN-PATH-001 overlap at 'src/planeon_knowledge/' and 'src/planeon_knowledge/retrieval/tls.py'",
+   "overlap": [
+    "src/planeon_knowledge/",
+    "src/planeon_knowledge/retrieval/tls.py"
+   ],
+   "packets": [
+    {
+     "id": "KN-002",
+     "sha256": "96a61677ee41b973a9282f858c4f355d54afe4b2c5f47d6cc18aea2114226fb6"
+    },
+    {
+     "id": "KN-PATH-001",
+     "sha256": "0eb46c076e0c11a5cb19e8f7ed66680d2907950c28fa0deac5b2f77acfccbe97"
+    }
+   ],
+   "reason": {
+    "olderPacket": "KN-002",
+    "ruling": "ORC-325-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets KN-002 and KN-PATH-001 overlap at 'src/planeon_knowledge/' and 'src/planeon_knowledge/retrieval/trust_list.py'",
+   "overlap": [
+    "src/planeon_knowledge/",
+    "src/planeon_knowledge/retrieval/trust_list.py"
+   ],
+   "packets": [
+    {
+     "id": "KN-002",
+     "sha256": "96a61677ee41b973a9282f858c4f355d54afe4b2c5f47d6cc18aea2114226fb6"
+    },
+    {
+     "id": "KN-PATH-001",
+     "sha256": "0eb46c076e0c11a5cb19e8f7ed66680d2907950c28fa0deac5b2f77acfccbe97"
+    }
+   ],
+   "reason": {
+    "olderPacket": "KN-002",
+    "ruling": "ORC-325-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets KN-002 and KN-PATH-001 overlap at 'src/planeon_knowledge/' and 'src/planeon_knowledge/retrieval/vocabulary.py'",
+   "overlap": [
+    "src/planeon_knowledge/",
+    "src/planeon_knowledge/retrieval/vocabulary.py"
+   ],
+   "packets": [
+    {
+     "id": "KN-002",
+     "sha256": "96a61677ee41b973a9282f858c4f355d54afe4b2c5f47d6cc18aea2114226fb6"
+    },
+    {
+     "id": "KN-PATH-001",
+     "sha256": "0eb46c076e0c11a5cb19e8f7ed66680d2907950c28fa0deac5b2f77acfccbe97"
+    }
+   ],
+   "reason": {
+    "olderPacket": "KN-002",
+    "ruling": "ORC-325-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets KN-002 and KN-PATH-001 overlap at 'src/planeon_knowledge/' and 'src/planeon_knowledge/retrieval/waiting.py'",
+   "overlap": [
+    "src/planeon_knowledge/",
+    "src/planeon_knowledge/retrieval/waiting.py"
+   ],
+   "packets": [
+    {
+     "id": "KN-002",
+     "sha256": "96a61677ee41b973a9282f858c4f355d54afe4b2c5f47d6cc18aea2114226fb6"
+    },
+    {
+     "id": "KN-PATH-001",
+     "sha256": "0eb46c076e0c11a5cb19e8f7ed66680d2907950c28fa0deac5b2f77acfccbe97"
+    }
+   ],
+   "reason": {
+    "olderPacket": "KN-002",
+    "ruling": "ORC-325-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets KN-002 and KN-PATH-001 overlap at 'src/planeon_knowledge/' and 'src/planeon_knowledge/retrieval/words.py'",
+   "overlap": [
+    "src/planeon_knowledge/",
+    "src/planeon_knowledge/retrieval/words.py"
+   ],
+   "packets": [
+    {
+     "id": "KN-002",
+     "sha256": "96a61677ee41b973a9282f858c4f355d54afe4b2c5f47d6cc18aea2114226fb6"
+    },
+    {
+     "id": "KN-PATH-001",
+     "sha256": "0eb46c076e0c11a5cb19e8f7ed66680d2907950c28fa0deac5b2f77acfccbe97"
+    }
+   ],
+   "reason": {
+    "olderPacket": "KN-002",
+    "ruling": "ORC-325-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets KN-PATH-001 and KN-RET-001 overlap at 'fixtures/retrieval/path/branch-loan-handbook.md' and 'fixtures/retrieval/'",
+   "overlap": [
+    "fixtures/retrieval/path/branch-loan-handbook.md",
+    "fixtures/retrieval/"
+   ],
+   "packets": [
+    {
+     "id": "KN-RET-001",
+     "sha256": "d417da2b27707a0b69590019e556f35cf6d6f737c37858c9099481323415a5b1"
+    },
+    {
+     "id": "KN-PATH-001",
+     "sha256": "0eb46c076e0c11a5cb19e8f7ed66680d2907950c28fa0deac5b2f77acfccbe97"
+    }
+   ],
+   "reason": {
+    "olderPacket": "KN-RET-001",
+    "ruling": "ORC-325-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets KN-PATH-001 and KN-RET-001 overlap at 'fixtures/retrieval/path/questions.json' and 'fixtures/retrieval/'",
+   "overlap": [
+    "fixtures/retrieval/path/questions.json",
+    "fixtures/retrieval/"
+   ],
+   "packets": [
+    {
+     "id": "KN-RET-001",
+     "sha256": "d417da2b27707a0b69590019e556f35cf6d6f737c37858c9099481323415a5b1"
+    },
+    {
+     "id": "KN-PATH-001",
+     "sha256": "0eb46c076e0c11a5cb19e8f7ed66680d2907950c28fa0deac5b2f77acfccbe97"
+    }
+   ],
+   "reason": {
+    "olderPacket": "KN-RET-001",
+    "ruling": "ORC-325-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets KN-PATH-001 and KN-RET-001 overlap at 'migrations/retrieval/002_working_path.sql' and 'migrations/retrieval/'",
+   "overlap": [
+    "migrations/retrieval/002_working_path.sql",
+    "migrations/retrieval/"
+   ],
+   "packets": [
+    {
+     "id": "KN-RET-001",
+     "sha256": "d417da2b27707a0b69590019e556f35cf6d6f737c37858c9099481323415a5b1"
+    },
+    {
+     "id": "KN-PATH-001",
+     "sha256": "0eb46c076e0c11a5cb19e8f7ed66680d2907950c28fa0deac5b2f77acfccbe97"
+    }
+   ],
+   "reason": {
+    "olderPacket": "KN-RET-001",
+    "ruling": "ORC-325-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets KN-PATH-001 and KN-RET-001 overlap at 'migrations/retrieval/003_last_check.sql' and 'migrations/retrieval/'",
+   "overlap": [
+    "migrations/retrieval/003_last_check.sql",
+    "migrations/retrieval/"
+   ],
+   "packets": [
+    {
+     "id": "KN-RET-001",
+     "sha256": "d417da2b27707a0b69590019e556f35cf6d6f737c37858c9099481323415a5b1"
+    },
+    {
+     "id": "KN-PATH-001",
+     "sha256": "0eb46c076e0c11a5cb19e8f7ed66680d2907950c28fa0deac5b2f77acfccbe97"
+    }
+   ],
+   "reason": {
+    "olderPacket": "KN-RET-001",
+    "ruling": "ORC-325-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets KN-PATH-001 and KN-RET-001 overlap at 'src/planeon_knowledge/retrieval/__init__.py' and 'src/planeon_knowledge/retrieval/'",
+   "overlap": [
+    "src/planeon_knowledge/retrieval/__init__.py",
+    "src/planeon_knowledge/retrieval/"
+   ],
+   "packets": [
+    {
+     "id": "KN-RET-001",
+     "sha256": "d417da2b27707a0b69590019e556f35cf6d6f737c37858c9099481323415a5b1"
+    },
+    {
+     "id": "KN-PATH-001",
+     "sha256": "0eb46c076e0c11a5cb19e8f7ed66680d2907950c28fa0deac5b2f77acfccbe97"
+    }
+   ],
+   "reason": {
+    "olderPacket": "KN-RET-001",
+    "ruling": "ORC-325-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets KN-PATH-001 and KN-RET-001 overlap at 'src/planeon_knowledge/retrieval/asgi.py' and 'src/planeon_knowledge/retrieval/'",
+   "overlap": [
+    "src/planeon_knowledge/retrieval/asgi.py",
+    "src/planeon_knowledge/retrieval/"
+   ],
+   "packets": [
+    {
+     "id": "KN-RET-001",
+     "sha256": "d417da2b27707a0b69590019e556f35cf6d6f737c37858c9099481323415a5b1"
+    },
+    {
+     "id": "KN-PATH-001",
+     "sha256": "0eb46c076e0c11a5cb19e8f7ed66680d2907950c28fa0deac5b2f77acfccbe97"
+    }
+   ],
+   "reason": {
+    "olderPacket": "KN-RET-001",
+    "ruling": "ORC-325-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets KN-PATH-001 and KN-RET-001 overlap at 'src/planeon_knowledge/retrieval/contracts.py' and 'src/planeon_knowledge/retrieval/'",
+   "overlap": [
+    "src/planeon_knowledge/retrieval/contracts.py",
+    "src/planeon_knowledge/retrieval/"
+   ],
+   "packets": [
+    {
+     "id": "KN-RET-001",
+     "sha256": "d417da2b27707a0b69590019e556f35cf6d6f737c37858c9099481323415a5b1"
+    },
+    {
+     "id": "KN-PATH-001",
+     "sha256": "0eb46c076e0c11a5cb19e8f7ed66680d2907950c28fa0deac5b2f77acfccbe97"
+    }
+   ],
+   "reason": {
+    "olderPacket": "KN-RET-001",
+    "ruling": "ORC-325-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets KN-PATH-001 and KN-RET-001 overlap at 'src/planeon_knowledge/retrieval/generations.py' and 'src/planeon_knowledge/retrieval/'",
+   "overlap": [
+    "src/planeon_knowledge/retrieval/generations.py",
+    "src/planeon_knowledge/retrieval/"
+   ],
+   "packets": [
+    {
+     "id": "KN-RET-001",
+     "sha256": "d417da2b27707a0b69590019e556f35cf6d6f737c37858c9099481323415a5b1"
+    },
+    {
+     "id": "KN-PATH-001",
+     "sha256": "0eb46c076e0c11a5cb19e8f7ed66680d2907950c28fa0deac5b2f77acfccbe97"
+    }
+   ],
+   "reason": {
+    "olderPacket": "KN-RET-001",
+    "ruling": "ORC-325-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets KN-PATH-001 and KN-RET-001 overlap at 'src/planeon_knowledge/retrieval/hand_load.py' and 'src/planeon_knowledge/retrieval/'",
+   "overlap": [
+    "src/planeon_knowledge/retrieval/hand_load.py",
+    "src/planeon_knowledge/retrieval/"
+   ],
+   "packets": [
+    {
+     "id": "KN-RET-001",
+     "sha256": "d417da2b27707a0b69590019e556f35cf6d6f737c37858c9099481323415a5b1"
+    },
+    {
+     "id": "KN-PATH-001",
+     "sha256": "0eb46c076e0c11a5cb19e8f7ed66680d2907950c28fa0deac5b2f77acfccbe97"
+    }
+   ],
+   "reason": {
+    "olderPacket": "KN-RET-001",
+    "ruling": "ORC-325-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets KN-PATH-001 and KN-RET-001 overlap at 'src/planeon_knowledge/retrieval/last_check.py' and 'src/planeon_knowledge/retrieval/'",
+   "overlap": [
+    "src/planeon_knowledge/retrieval/last_check.py",
+    "src/planeon_knowledge/retrieval/"
+   ],
+   "packets": [
+    {
+     "id": "KN-RET-001",
+     "sha256": "d417da2b27707a0b69590019e556f35cf6d6f737c37858c9099481323415a5b1"
+    },
+    {
+     "id": "KN-PATH-001",
+     "sha256": "0eb46c076e0c11a5cb19e8f7ed66680d2907950c28fa0deac5b2f77acfccbe97"
+    }
+   ],
+   "reason": {
+    "olderPacket": "KN-RET-001",
+    "ruling": "ORC-325-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets KN-PATH-001 and KN-RET-001 overlap at 'src/planeon_knowledge/retrieval/passages.py' and 'src/planeon_knowledge/retrieval/'",
+   "overlap": [
+    "src/planeon_knowledge/retrieval/passages.py",
+    "src/planeon_knowledge/retrieval/"
+   ],
+   "packets": [
+    {
+     "id": "KN-RET-001",
+     "sha256": "d417da2b27707a0b69590019e556f35cf6d6f737c37858c9099481323415a5b1"
+    },
+    {
+     "id": "KN-PATH-001",
+     "sha256": "0eb46c076e0c11a5cb19e8f7ed66680d2907950c28fa0deac5b2f77acfccbe97"
+    }
+   ],
+   "reason": {
+    "olderPacket": "KN-RET-001",
+    "ruling": "ORC-325-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets KN-PATH-001 and KN-RET-001 overlap at 'src/planeon_knowledge/retrieval/permission.py' and 'src/planeon_knowledge/retrieval/'",
+   "overlap": [
+    "src/planeon_knowledge/retrieval/permission.py",
+    "src/planeon_knowledge/retrieval/"
+   ],
+   "packets": [
+    {
+     "id": "KN-RET-001",
+     "sha256": "d417da2b27707a0b69590019e556f35cf6d6f737c37858c9099481323415a5b1"
+    },
+    {
+     "id": "KN-PATH-001",
+     "sha256": "0eb46c076e0c11a5cb19e8f7ed66680d2907950c28fa0deac5b2f77acfccbe97"
+    }
+   ],
+   "reason": {
+    "olderPacket": "KN-RET-001",
+    "ruling": "ORC-325-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets KN-PATH-001 and KN-RET-001 overlap at 'src/planeon_knowledge/retrieval/ranking.py' and 'src/planeon_knowledge/retrieval/'",
+   "overlap": [
+    "src/planeon_knowledge/retrieval/ranking.py",
+    "src/planeon_knowledge/retrieval/"
+   ],
+   "packets": [
+    {
+     "id": "KN-RET-001",
+     "sha256": "d417da2b27707a0b69590019e556f35cf6d6f737c37858c9099481323415a5b1"
+    },
+    {
+     "id": "KN-PATH-001",
+     "sha256": "0eb46c076e0c11a5cb19e8f7ed66680d2907950c28fa0deac5b2f77acfccbe97"
+    }
+   ],
+   "reason": {
+    "olderPacket": "KN-RET-001",
+    "ruling": "ORC-325-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets KN-PATH-001 and KN-RET-001 overlap at 'src/planeon_knowledge/retrieval/secret_file.py' and 'src/planeon_knowledge/retrieval/'",
+   "overlap": [
+    "src/planeon_knowledge/retrieval/secret_file.py",
+    "src/planeon_knowledge/retrieval/"
+   ],
+   "packets": [
+    {
+     "id": "KN-RET-001",
+     "sha256": "d417da2b27707a0b69590019e556f35cf6d6f737c37858c9099481323415a5b1"
+    },
+    {
+     "id": "KN-PATH-001",
+     "sha256": "0eb46c076e0c11a5cb19e8f7ed66680d2907950c28fa0deac5b2f77acfccbe97"
+    }
+   ],
+   "reason": {
+    "olderPacket": "KN-RET-001",
+    "ruling": "ORC-325-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets KN-PATH-001 and KN-RET-001 overlap at 'src/planeon_knowledge/retrieval/serve.py' and 'src/planeon_knowledge/retrieval/'",
+   "overlap": [
+    "src/planeon_knowledge/retrieval/serve.py",
+    "src/planeon_knowledge/retrieval/"
+   ],
+   "packets": [
+    {
+     "id": "KN-RET-001",
+     "sha256": "d417da2b27707a0b69590019e556f35cf6d6f737c37858c9099481323415a5b1"
+    },
+    {
+     "id": "KN-PATH-001",
+     "sha256": "0eb46c076e0c11a5cb19e8f7ed66680d2907950c28fa0deac5b2f77acfccbe97"
+    }
+   ],
+   "reason": {
+    "olderPacket": "KN-RET-001",
+    "ruling": "ORC-325-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets KN-PATH-001 and KN-RET-001 overlap at 'src/planeon_knowledge/retrieval/service.py' and 'src/planeon_knowledge/retrieval/'",
+   "overlap": [
+    "src/planeon_knowledge/retrieval/service.py",
+    "src/planeon_knowledge/retrieval/"
+   ],
+   "packets": [
+    {
+     "id": "KN-RET-001",
+     "sha256": "d417da2b27707a0b69590019e556f35cf6d6f737c37858c9099481323415a5b1"
+    },
+    {
+     "id": "KN-PATH-001",
+     "sha256": "0eb46c076e0c11a5cb19e8f7ed66680d2907950c28fa0deac5b2f77acfccbe97"
+    }
+   ],
+   "reason": {
+    "olderPacket": "KN-RET-001",
+    "ruling": "ORC-325-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets KN-PATH-001 and KN-RET-001 overlap at 'src/planeon_knowledge/retrieval/settings.py' and 'src/planeon_knowledge/retrieval/'",
+   "overlap": [
+    "src/planeon_knowledge/retrieval/settings.py",
+    "src/planeon_knowledge/retrieval/"
+   ],
+   "packets": [
+    {
+     "id": "KN-RET-001",
+     "sha256": "d417da2b27707a0b69590019e556f35cf6d6f737c37858c9099481323415a5b1"
+    },
+    {
+     "id": "KN-PATH-001",
+     "sha256": "0eb46c076e0c11a5cb19e8f7ed66680d2907950c28fa0deac5b2f77acfccbe97"
+    }
+   ],
+   "reason": {
+    "olderPacket": "KN-RET-001",
+    "ruling": "ORC-325-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets KN-PATH-001 and KN-RET-001 overlap at 'src/planeon_knowledge/retrieval/store_pg.py' and 'src/planeon_knowledge/retrieval/'",
+   "overlap": [
+    "src/planeon_knowledge/retrieval/store_pg.py",
+    "src/planeon_knowledge/retrieval/"
+   ],
+   "packets": [
+    {
+     "id": "KN-RET-001",
+     "sha256": "d417da2b27707a0b69590019e556f35cf6d6f737c37858c9099481323415a5b1"
+    },
+    {
+     "id": "KN-PATH-001",
+     "sha256": "0eb46c076e0c11a5cb19e8f7ed66680d2907950c28fa0deac5b2f77acfccbe97"
+    }
+   ],
+   "reason": {
+    "olderPacket": "KN-RET-001",
+    "ruling": "ORC-325-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets KN-PATH-001 and KN-RET-001 overlap at 'src/planeon_knowledge/retrieval/tls.py' and 'src/planeon_knowledge/retrieval/'",
+   "overlap": [
+    "src/planeon_knowledge/retrieval/tls.py",
+    "src/planeon_knowledge/retrieval/"
+   ],
+   "packets": [
+    {
+     "id": "KN-RET-001",
+     "sha256": "d417da2b27707a0b69590019e556f35cf6d6f737c37858c9099481323415a5b1"
+    },
+    {
+     "id": "KN-PATH-001",
+     "sha256": "0eb46c076e0c11a5cb19e8f7ed66680d2907950c28fa0deac5b2f77acfccbe97"
+    }
+   ],
+   "reason": {
+    "olderPacket": "KN-RET-001",
+    "ruling": "ORC-325-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets KN-PATH-001 and KN-RET-001 overlap at 'src/planeon_knowledge/retrieval/trust_list.py' and 'src/planeon_knowledge/retrieval/'",
+   "overlap": [
+    "src/planeon_knowledge/retrieval/trust_list.py",
+    "src/planeon_knowledge/retrieval/"
+   ],
+   "packets": [
+    {
+     "id": "KN-RET-001",
+     "sha256": "d417da2b27707a0b69590019e556f35cf6d6f737c37858c9099481323415a5b1"
+    },
+    {
+     "id": "KN-PATH-001",
+     "sha256": "0eb46c076e0c11a5cb19e8f7ed66680d2907950c28fa0deac5b2f77acfccbe97"
+    }
+   ],
+   "reason": {
+    "olderPacket": "KN-RET-001",
+    "ruling": "ORC-325-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets KN-PATH-001 and KN-RET-001 overlap at 'src/planeon_knowledge/retrieval/vocabulary.py' and 'src/planeon_knowledge/retrieval/'",
+   "overlap": [
+    "src/planeon_knowledge/retrieval/vocabulary.py",
+    "src/planeon_knowledge/retrieval/"
+   ],
+   "packets": [
+    {
+     "id": "KN-RET-001",
+     "sha256": "d417da2b27707a0b69590019e556f35cf6d6f737c37858c9099481323415a5b1"
+    },
+    {
+     "id": "KN-PATH-001",
+     "sha256": "0eb46c076e0c11a5cb19e8f7ed66680d2907950c28fa0deac5b2f77acfccbe97"
+    }
+   ],
+   "reason": {
+    "olderPacket": "KN-RET-001",
+    "ruling": "ORC-325-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets KN-PATH-001 and KN-RET-001 overlap at 'src/planeon_knowledge/retrieval/waiting.py' and 'src/planeon_knowledge/retrieval/'",
+   "overlap": [
+    "src/planeon_knowledge/retrieval/waiting.py",
+    "src/planeon_knowledge/retrieval/"
+   ],
+   "packets": [
+    {
+     "id": "KN-RET-001",
+     "sha256": "d417da2b27707a0b69590019e556f35cf6d6f737c37858c9099481323415a5b1"
+    },
+    {
+     "id": "KN-PATH-001",
+     "sha256": "0eb46c076e0c11a5cb19e8f7ed66680d2907950c28fa0deac5b2f77acfccbe97"
+    }
+   ],
+   "reason": {
+    "olderPacket": "KN-RET-001",
+    "ruling": "ORC-325-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets KN-PATH-001 and KN-RET-001 overlap at 'src/planeon_knowledge/retrieval/words.py' and 'src/planeon_knowledge/retrieval/'",
+   "overlap": [
+    "src/planeon_knowledge/retrieval/words.py",
+    "src/planeon_knowledge/retrieval/"
+   ],
+   "packets": [
+    {
+     "id": "KN-RET-001",
+     "sha256": "d417da2b27707a0b69590019e556f35cf6d6f737c37858c9099481323415a5b1"
+    },
+    {
+     "id": "KN-PATH-001",
+     "sha256": "0eb46c076e0c11a5cb19e8f7ed66680d2907950c28fa0deac5b2f77acfccbe97"
+    }
+   ],
+   "reason": {
+    "olderPacket": "KN-RET-001",
+    "ruling": "ORC-325-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets KN-PATH-001 and KN-RET-001 overlap at 'tests/retrieval/__init__.py' and 'tests/retrieval/'",
+   "overlap": [
+    "tests/retrieval/__init__.py",
+    "tests/retrieval/"
+   ],
+   "packets": [
+    {
+     "id": "KN-RET-001",
+     "sha256": "d417da2b27707a0b69590019e556f35cf6d6f737c37858c9099481323415a5b1"
+    },
+    {
+     "id": "KN-PATH-001",
+     "sha256": "0eb46c076e0c11a5cb19e8f7ed66680d2907950c28fa0deac5b2f77acfccbe97"
+    }
+   ],
+   "reason": {
+    "olderPacket": "KN-RET-001",
+    "ruling": "ORC-325-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets KN-PATH-001 and KN-RET-001 overlap at 'tests/retrieval/test_cited_search_passages.py' and 'tests/retrieval/'",
+   "overlap": [
+    "tests/retrieval/test_cited_search_passages.py",
+    "tests/retrieval/"
+   ],
+   "packets": [
+    {
+     "id": "KN-RET-001",
+     "sha256": "d417da2b27707a0b69590019e556f35cf6d6f737c37858c9099481323415a5b1"
+    },
+    {
+     "id": "KN-PATH-001",
+     "sha256": "0eb46c076e0c11a5cb19e8f7ed66680d2907950c28fa0deac5b2f77acfccbe97"
+    }
+   ],
+   "reason": {
+    "olderPacket": "KN-RET-001",
+    "ruling": "ORC-325-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets KN-PATH-001 and KN-RET-001 overlap at 'tests/retrieval/test_cited_search_ranking.py' and 'tests/retrieval/'",
+   "overlap": [
+    "tests/retrieval/test_cited_search_ranking.py",
+    "tests/retrieval/"
+   ],
+   "packets": [
+    {
+     "id": "KN-RET-001",
+     "sha256": "d417da2b27707a0b69590019e556f35cf6d6f737c37858c9099481323415a5b1"
+    },
+    {
+     "id": "KN-PATH-001",
+     "sha256": "0eb46c076e0c11a5cb19e8f7ed66680d2907950c28fa0deac5b2f77acfccbe97"
+    }
+   ],
+   "reason": {
+    "olderPacket": "KN-RET-001",
+    "ruling": "ORC-325-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets KN-PATH-001 and KN-RET-001 overlap at 'tests/retrieval/test_cited_search_service.py' and 'tests/retrieval/'",
+   "overlap": [
+    "tests/retrieval/test_cited_search_service.py",
+    "tests/retrieval/"
+   ],
+   "packets": [
+    {
+     "id": "KN-RET-001",
+     "sha256": "d417da2b27707a0b69590019e556f35cf6d6f737c37858c9099481323415a5b1"
+    },
+    {
+     "id": "KN-PATH-001",
+     "sha256": "0eb46c076e0c11a5cb19e8f7ed66680d2907950c28fa0deac5b2f77acfccbe97"
+    }
+   ],
+   "reason": {
+    "olderPacket": "KN-RET-001",
+    "ruling": "ORC-325-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets KN-PATH-001 and KN-RET-001 overlap at 'tests/retrieval/test_security_cited_search_last_check.py' and 'tests/retrieval/'",
+   "overlap": [
+    "tests/retrieval/test_security_cited_search_last_check.py",
+    "tests/retrieval/"
+   ],
+   "packets": [
+    {
+     "id": "KN-RET-001",
+     "sha256": "d417da2b27707a0b69590019e556f35cf6d6f737c37858c9099481323415a5b1"
+    },
+    {
+     "id": "KN-PATH-001",
+     "sha256": "0eb46c076e0c11a5cb19e8f7ed66680d2907950c28fa0deac5b2f77acfccbe97"
+    }
+   ],
+   "reason": {
+    "olderPacket": "KN-RET-001",
+    "ruling": "ORC-325-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets KN-PATH-001 and KN-RET-001 overlap at 'tests/retrieval/test_security_cited_search_settings.py' and 'tests/retrieval/'",
+   "overlap": [
+    "tests/retrieval/test_security_cited_search_settings.py",
+    "tests/retrieval/"
+   ],
+   "packets": [
+    {
+     "id": "KN-RET-001",
+     "sha256": "d417da2b27707a0b69590019e556f35cf6d6f737c37858c9099481323415a5b1"
+    },
+    {
+     "id": "KN-PATH-001",
+     "sha256": "0eb46c076e0c11a5cb19e8f7ed66680d2907950c28fa0deac5b2f77acfccbe97"
+    }
+   ],
+   "reason": {
+    "olderPacket": "KN-RET-001",
+    "ruling": "ORC-325-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets CTRL-CONSOLE-TRUE-001 and CTRL-INTEGRATE-001 overlap at 'apps/control-web/src/app/harnesses/[harnessId]/page.tsx' and 'apps/control-web/src/app/harnesses/'",
+   "overlap": [
+    "apps/control-web/src/app/harnesses/[harnessId]/page.tsx",
+    "apps/control-web/src/app/harnesses/"
+   ],
+   "packets": [
+    {
+     "id": "CTRL-INTEGRATE-001",
+     "sha256": "28441f4febf41c7228b516ca8f674785d28842aa6c3443f8fefebeb4a6e7de95"
+    },
+    {
+     "id": "CTRL-CONSOLE-TRUE-001",
+     "sha256": "ce9ba9ead6fa5425bdcd6b535a66a62b120a959d4273ece6adb38158916c91d3"
+    }
+   ],
+   "reason": {
+    "olderPacket": "CTRL-INTEGRATE-001",
+    "ruling": "ORC-325-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets CTRL-CONSOLE-TRUE-001 and CTRL-INTEGRATE-001 overlap at 'apps/control-web/src/app/overview/page.tsx' and 'apps/control-web/src/app/overview/'",
+   "overlap": [
+    "apps/control-web/src/app/overview/page.tsx",
+    "apps/control-web/src/app/overview/"
+   ],
+   "packets": [
+    {
+     "id": "CTRL-INTEGRATE-001",
+     "sha256": "28441f4febf41c7228b516ca8f674785d28842aa6c3443f8fefebeb4a6e7de95"
+    },
+    {
+     "id": "CTRL-CONSOLE-TRUE-001",
+     "sha256": "ce9ba9ead6fa5425bdcd6b535a66a62b120a959d4273ece6adb38158916c91d3"
+    }
+   ],
+   "reason": {
+    "olderPacket": "CTRL-INTEGRATE-001",
+    "ruling": "ORC-325-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets CTRL-CONSOLE-TRUE-001 and CTRL-INTEGRATE-001 overlap at 'apps/control-web/src/app/planes/[planeId]/page.tsx' and 'apps/control-web/src/app/planes/'",
+   "overlap": [
+    "apps/control-web/src/app/planes/[planeId]/page.tsx",
+    "apps/control-web/src/app/planes/"
+   ],
+   "packets": [
+    {
+     "id": "CTRL-INTEGRATE-001",
+     "sha256": "28441f4febf41c7228b516ca8f674785d28842aa6c3443f8fefebeb4a6e7de95"
+    },
+    {
+     "id": "CTRL-CONSOLE-TRUE-001",
+     "sha256": "ce9ba9ead6fa5425bdcd6b535a66a62b120a959d4273ece6adb38158916c91d3"
+    }
+   ],
+   "reason": {
+    "olderPacket": "CTRL-INTEGRATE-001",
+    "ruling": "ORC-325-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  },
+  {
+   "message": "unordered same-repository packets CTRL-CONSOLE-TRUE-001 and CTRL-INTEGRATE-001 overlap at 'docs/harness-overview.md' and 'docs/harness-overview.md'",
+   "overlap": [
+    "docs/harness-overview.md",
+    "docs/harness-overview.md"
+   ],
+   "packets": [
+    {
+     "id": "CTRL-INTEGRATE-001",
+     "sha256": "28441f4febf41c7228b516ca8f674785d28842aa6c3443f8fefebeb4a6e7de95"
+    },
+    {
+     "id": "CTRL-CONSOLE-TRUE-001",
+     "sha256": "ce9ba9ead6fa5425bdcd6b535a66a62b120a959d4273ece6adb38158916c91d3"
+    }
+   ],
+   "reason": {
+    "olderPacket": "CTRL-INTEGRATE-001",
+    "ruling": "ORC-325-OVERLAP-RULED",
+    "why": "published and not built"
+   }
+  }
+ ],
+ "rule": "remove exactly these messages, each present exactly once, only while every listed packet's YAML bytes equal the pinned sha256; any other message, or a changed byte, stays a diagnostic",
+ "singles": []
+}

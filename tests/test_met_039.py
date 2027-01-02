@@ -160,6 +160,11 @@ def packets():
             for name in current_catalog_names()}
 
 
+def layer_packets():
+    # The newer MET-040 layer is projected away before this layer's payload checks.
+    return profile.successor.historical_catalog(packets())
+
+
 def changed_test():
     return next(path for path in profile._PROJECTION_RULES if path.startswith("tests/"))
 
@@ -168,8 +173,8 @@ def test_exact_current_source_and_complete_history_chain():
     assert profile.validate() is None
     current = packets()
     accepted = profile.historical_catalog(current)
-    assert len(current) == 378 and len(accepted) == 371
-    assert set(accepted) == set(current) - {profile.NEW_PACKET, *profile.PRODUCT_PACKETS}
+    assert len(current) == 383 and len(accepted) == 371
+    assert set(accepted) == set(current) - {profile.NEW_PACKET, *profile.PRODUCT_PACKETS, profile.successor.NEW_PACKET, *profile.successor.PRODUCT_PACKETS}
     assert len(p055.historical_catalog(current)) == 367
     assert len(p054.historical_catalog(current)) == 363
     assert len(p053.historical_catalog(current)) == 358
@@ -308,7 +313,7 @@ def test_exact_current_source_and_complete_history_chain():
     for name, expected in profile.authority()["baselinePackets"].items():
         assert profile.digest(profile.regular_bytes("task-packets/" + name + ".yaml")) == expected
     for path, rule in profile._PROJECTION_RULES.items():
-        raw = profile.regular_bytes(path)
+        raw = profile.successor.historical_bytes(path, profile.regular_bytes(path))
         assert profile.digest(raw) == rule["afterSha256"]
         before = profile.historical_bytes(path, raw)
         assert profile.digest(before) == rule["beforeSha256"]
@@ -317,7 +322,7 @@ def test_exact_current_source_and_complete_history_chain():
 
 @pytest.mark.parametrize("fault", ["missing_new", "missing_old", "extra", "new_payload", "old_payload", "projected"])
 def test_catalog_refuses_all_packet_substitution_and_loss(fault):
-    current = deepcopy(packets())
+    current = deepcopy(layer_packets())
     if fault == "missing_new":
         current.pop(profile.NEW_PACKET)
     elif fault == "missing_old":
@@ -325,7 +330,7 @@ def test_catalog_refuses_all_packet_substitution_and_loss(fault):
     elif fault == "extra":
         current["UNREVIEWED-001"] = {}
     elif fault == "projected":
-        current = profile.historical_catalog(current)
+        current = profile.historical_catalog(deepcopy(packets()))
     else:
         name = profile.NEW_PACKET if fault == "new_payload" else "MET-001"
         current[name]["objective"] += " unreviewed"
@@ -334,7 +339,7 @@ def test_catalog_refuses_all_packet_substitution_and_loss(fault):
 
 
 def test_every_predecessor_payload_is_checked_without_a_verdict_cache():
-    current = packets()
+    current = layer_packets()
     profile.validate_packet_payloads(current)
     for name in sorted(profile.authority()["baselinePackets"]):
         original = current[name]
@@ -643,7 +648,8 @@ def test_newest_authority_is_freshly_checked_on_every_route(monkeypatch, route):
     path = changed_test()
     raw = profile.regular_bytes(path)
     before = profile.historical_bytes(path, raw) if route in ("current_test", "old_bytes") else None
-    current_packets = packets() if route in ("catalog", "payloads") else None
+    current_packets = packets() if route == "catalog" else None
+    layer = layer_packets() if route == "payloads" else None
     master_raw = roadmap.regular_bytes(roadmap.MASTER_PATH)
     old_p055 = p055.historical_bytes(roadmap.MASTER_PATH, master_raw) if route == "p055_old" else None
     old_p054 = p054.historical_bytes(roadmap.MASTER_PATH, master_raw) if route == "p054_old" else None
@@ -788,7 +794,7 @@ def test_newest_authority_is_freshly_checked_on_every_route(monkeypatch, route):
         "historical_test": lambda: profile.historical_test_bytes(raw),
         "current_test": lambda: profile.current_test_bytes(before),
         "catalog": lambda: profile.historical_catalog(current_packets),
-        "payloads": lambda: profile.validate_packet_payloads(current_packets),
+        "payloads": lambda: profile.validate_packet_payloads(layer),
         "p055_old": lambda: p055.historical_bytes(roadmap.MASTER_PATH, old_p055),
         "p054_old": lambda: p054.historical_bytes(roadmap.MASTER_PATH, old_p054),
         "p053_old": lambda: p053.historical_bytes(roadmap.MASTER_PATH, old_p053),
@@ -938,7 +944,7 @@ def test_newest_authority_is_freshly_checked_on_every_route(monkeypatch, route):
 
 
 def test_catalog_uses_only_pinned_parsed_data_and_checks_each_input_again(monkeypatch):
-    current = packets()
+    current = layer_packets()
     profile._packet_rules()
 
     def unexpected_yaml(_raw):
@@ -997,7 +1003,7 @@ def test_full_packet_expectations_initialize_once_and_remain_immutable(monkeypat
 
 
 def test_first_full_packet_check_refuses_changed_old_yaml(monkeypatch):
-    current = packets()
+    current = layer_packets()
     profile._packet_rules_for.cache_clear()
     original = profile.regular_bytes
 
@@ -1012,7 +1018,7 @@ def test_first_full_packet_check_refuses_changed_old_yaml(monkeypatch):
 
 
 def test_cached_expected_rules_do_not_cache_payload_or_authority_verdict(monkeypatch):
-    current = packets()
+    current = layer_packets()
     profile.validate_packet_payloads(current)
     current["MET-001"]["objective"] += " unreviewed"
     with pytest.raises(ValueError, match="changed packet payload: MET-001"):
@@ -1029,7 +1035,7 @@ def test_cached_expected_rules_do_not_cache_payload_or_authority_verdict(monkeyp
 
 
 def test_cached_expected_rules_are_bound_to_source_root(tmp_path, monkeypatch):
-    current = packets()
+    current = layer_packets()
     profile.validate_packet_payloads(current)
     authority_dir = tmp_path / "architecture"
     authority_dir.mkdir()
@@ -1055,7 +1061,7 @@ def test_historical_traversal_leaves_predecessor_refusal_to_its_owner(fault):
     previous = profile.historical_catalog(current)
     assert previous["MET-001"] is current["MET-001"]
     with pytest.raises(ValueError, match="changed packet payload"):
-        profile.validate_packet_payloads(current)
+        profile.validate_packet_payloads(profile.successor.historical_catalog(current))
 
 
 @pytest.mark.parametrize("fault", ["payload", "yaml"])
@@ -1099,7 +1105,8 @@ def test_normalized_validator_pin_rejects_source_mutation(monkeypatch, mutation)
         return raw
 
     monkeypatch.setattr(profile, "regular_bytes", changed_reader)
-    with pytest.raises(ValueError, match="working path validator drift"):
+    # The newer MET-040 layer refuses a mutated validator before this layer.
+    with pytest.raises(ValueError, match="unreviewed current source: scripts/validate_met_039.py"):
         profile.validate()
 
 
@@ -1238,12 +1245,14 @@ def test_new_projection_has_no_predecessor_validator_import():
         if isinstance(node, ast.ImportFrom):
             assert "validate_" not in (node.module or "")
         elif isinstance(node, ast.Import):
-            assert all("validate_" not in alias.name for alias in node.names)
+            # Only the newer successor layer may be imported, never a predecessor.
+            assert all("validate_" not in alias.name or alias.name == "validate_met_040"
+                       for alias in node.names)
 
 
 def _count_authority_reads(monkeypatch):
     counts = {}
-    for module in (profile, p055, p054, p053, p052, p051, m036, m035, m034, m033, m032, m031, m030, m029, m028, m027, m026, m025, m024, m023, m022, m021, m020, m019, m018, m017, m016, m015, m014, m013, m012, m011, m010, m009, p050, m008, m007, m006, p049, a008, r001, v007, p047, a007, v046, v006, sec5, perf45, sec4, vf5, sec3, cpp, adopt6, ev12, perf43, gov5, adopt5, gov4, ml8, pod2, ml9, lpka, lpi, lkg, pks, rrv, pod, evs, e9, ccomp, i6v4, dcap, np5, lrp, wpa3, cfp3, sol, mx6, np4, tcv1, wpa2, la2, i5v4, cdh, cfp2, smx, phr, sv4, hs43, rav3, deadlines, events, filters, loop, manifest, ledger, adoption, amendment, bprofile, mprofile, eprofile, lprofile, fprofile, oprofile, uprofile, jprofile, kprofile, tprofile, zprofile, yprofile, xprofile, pprofile, aprofile, vprofile, cprofile, qprofile, hprofile, dprofile, sprofile, wprofile, rprofile, gprofile, iprofile, nprofile, resolution, account, canary, isolated, portable, proof, recheck, verifier, linux, performance, runner):
+    for module in (profile.successor, profile, p055, p054, p053, p052, p051, m036, m035, m034, m033, m032, m031, m030, m029, m028, m027, m026, m025, m024, m023, m022, m021, m020, m019, m018, m017, m016, m015, m014, m013, m012, m011, m010, m009, p050, m008, m007, m006, p049, a008, r001, v007, p047, a007, v046, v006, sec5, perf45, sec4, vf5, sec3, cpp, adopt6, ev12, perf43, gov5, adopt5, gov4, ml8, pod2, ml9, lpka, lpi, lkg, pks, rrv, pod, evs, e9, ccomp, i6v4, dcap, np5, lrp, wpa3, cfp3, sol, mx6, np4, tcv1, wpa2, la2, i5v4, cdh, cfp2, smx, phr, sv4, hs43, rav3, deadlines, events, filters, loop, manifest, ledger, adoption, amendment, bprofile, mprofile, eprofile, lprofile, fprofile, oprofile, uprofile, jprofile, kprofile, tprofile, zprofile, yprofile, xprofile, pprofile, aprofile, vprofile, cprofile, qprofile, hprofile, dprofile, sprofile, wprofile, rprofile, gprofile, iprofile, nprofile, resolution, account, canary, isolated, portable, proof, recheck, verifier, linux, performance, runner):
         original = module.regular_bytes
 
         def counted(relative, _module=module, _original=original):
@@ -1270,7 +1279,7 @@ def test_every_newer_authority_is_read_exactly_once_per_route(monkeypatch, route
         "current_test": lambda: runner.current_test_bytes(before),
     }
     calls[route]()
-    expected = {module.__name__: 1 for module in (profile, p055, p054, p053, p052, p051, m036, m035, m034, m033, m032, m031, m030, m029, m028, m027, m026, m025, m024, m023, m022, m021, m020, m019, m018, m017, m016, m015, m014, m013, m012, m011, m010, m009, p050, m008, m007, m006, p049, a008, r001, v007, p047, a007, v046, v006, sec5, perf45, sec4, vf5, sec3, cpp, adopt6, ev12, perf43, gov5, adopt5, gov4, ml8, pod2, ml9, lpka, lpi, lkg, pks, rrv, pod, evs, e9, ccomp, i6v4, dcap, np5, lrp, wpa3, cfp3, sol, mx6, np4, tcv1, wpa2, la2, i5v4, cdh, cfp2, smx, phr, sv4, hs43, rav3, deadlines, events, filters, loop, manifest, ledger, adoption, amendment, bprofile, mprofile, eprofile, lprofile, fprofile, oprofile, uprofile, jprofile, kprofile, tprofile, zprofile, yprofile, xprofile, pprofile, aprofile, vprofile, cprofile, qprofile, hprofile, dprofile, sprofile, wprofile, rprofile, gprofile, iprofile, nprofile, resolution, account, canary, isolated, portable, proof, recheck, verifier, linux, performance, runner)}
+    expected = {module.__name__: 1 for module in (profile.successor, profile, p055, p054, p053, p052, p051, m036, m035, m034, m033, m032, m031, m030, m029, m028, m027, m026, m025, m024, m023, m022, m021, m020, m019, m018, m017, m016, m015, m014, m013, m012, m011, m010, m009, p050, m008, m007, m006, p049, a008, r001, v007, p047, a007, v046, v006, sec5, perf45, sec4, vf5, sec3, cpp, adopt6, ev12, perf43, gov5, adopt5, gov4, ml8, pod2, ml9, lpka, lpi, lkg, pks, rrv, pod, evs, e9, ccomp, i6v4, dcap, np5, lrp, wpa3, cfp3, sol, mx6, np4, tcv1, wpa2, la2, i5v4, cdh, cfp2, smx, phr, sv4, hs43, rav3, deadlines, events, filters, loop, manifest, ledger, adoption, amendment, bprofile, mprofile, eprofile, lprofile, fprofile, oprofile, uprofile, jprofile, kprofile, tprofile, zprofile, yprofile, xprofile, pprofile, aprofile, vprofile, cprofile, qprofile, hprofile, dprofile, sprofile, wprofile, rprofile, gprofile, iprofile, nprofile, resolution, account, canary, isolated, portable, proof, recheck, verifier, linux, performance, runner)}
     if route == "current_test":
         # The forward route reads this layer's newest bytes and then projects them forward once more.
         assert all(counts[name] >= 1 for name in expected) and set(counts) == set(expected)
@@ -3015,7 +3024,7 @@ def test_validate_refuses_each_of_its_own_points_with_its_message(monkeypatch, c
     monkeypatch.setattr(profile, "authority", lambda: record)
     if change == "catalog":
         record["baselinePackets"].pop("MET-001")
-        message = "closed 378-packet catalog"
+        message = "closed 383-packet catalog retaining the 378-packet checkpoint"
     elif change == "validator":
         record["validatorNormalizedSha256"] = "0" * 64
         message = "working path validator drift"
@@ -3054,7 +3063,7 @@ def test_validate_holds_a_changed_files_older_digest(monkeypatch):
     record = deepcopy(profile.authority())
     monkeypatch.setattr(profile, "safe_load", _load_once)
     monkeypatch.setattr(profile, "authority", lambda: record)
-    assert _sha(profile.regular_bytes(NAMED)) == record["changedFiles"][NAMED]["afterSha256"]
+    assert _sha(profile.reviewed_bytes(NAMED)) == record["changedFiles"][NAMED]["afterSha256"]
     record["changedFiles"][NAMED]["beforeSha256"] = "0" * 64
     _raises("unreviewed current source: " + NAMED, profile.validate)
 
@@ -3135,7 +3144,7 @@ def test_the_layers_checks_are_handed_what_was_read(monkeypatch):
 def test_the_expected_payloads_are_this_catalogs(monkeypatch, change):
     """The expected payloads are frozen for this root and this authority alone, and their digests are the record's."""
     monkeypatch.setattr(profile, "safe_load", _load_once)
-    packets = _chain_packets()
+    packets = profile.successor.historical_catalog(_chain_packets())
     assert profile.validate_packet_payloads(packets) is None
     if change in ("other_root", "other_authority"):
         given = {"other_root": (profile.ROOT / "tests", profile.AUTHORITY_SHA256),
